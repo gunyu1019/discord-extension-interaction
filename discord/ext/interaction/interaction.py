@@ -21,6 +21,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 """
 
+import asyncio
 import logging
 from collections.abc import Sequence
 
@@ -44,6 +45,11 @@ from .http import InteractionHTTPClient, InteractionData, handler_message_parame
 from .message import Message
 
 log = logging.getLogger()
+
+_DEFERRED_RESPONSES = (
+    discord.InteractionResponseType.deferred_channel_message,
+    discord.InteractionResponseType.deferred_message_update,
+)
 
 
 class InteractionContext:
@@ -81,6 +87,11 @@ class InteractionContext:
         When ``defer`` called, deferred becomes ``True``
     responded: bool
         Whether the Interaction responded through send, defer, update and defer_update
+
+    Notes
+    -----
+    A response sent through ``interaction.response`` is reflected in ``deferred`` and
+    ``responded`` once a response method of this context is called.
     """
 
     def __init__(self, interaction: discord.Interaction, client):
@@ -163,6 +174,47 @@ class InteractionContext:
             payload["components"] = components
         return payload
 
+    def _adopt_response(self) -> None:
+        """Take over the state of a response sent through ``interaction.response``."""
+        response_type = self.interaction.response.type
+        if response_type is None or self.deferred or self.responded:
+            return
+        self.deferred = response_type in _DEFERRED_RESPONSES
+        self.responded = not self.deferred
+
+    def _set_initial_response(
+        self, response_type: discord.InteractionResponseType
+    ) -> None:
+        """Record an initial response that Discord has accepted."""
+        self.deferred = response_type in _DEFERRED_RESPONSES
+        self.responded = not self.deferred
+        # discord.py has no public way to record a response sent without it, and
+        # unrecorded, ``interaction.response`` would try to respond a second time.
+        self.interaction.response._response_type = response_type
+
+    def _set_original_completed(self) -> None:
+        # The original response exists, so a deferred one is no longer waiting.
+        self.deferred = False
+        self.responded = True
+
+    def _to_message(self, data: dict) -> Message:
+        return Message(state=self._state, channel=self.channel, data=data)
+
+    def _delete_after(self, delay: float | None, message_id) -> None:
+        """Delete a response in the background after ``delay`` seconds."""
+        if delay is None:
+            return
+
+        async def delete():
+            await asyncio.sleep(delay)
+            try:
+                # The channel endpoint can not delete ephemeral messages.
+                await self.http.delete_followup(message_id=message_id, data=self.data)
+            except discord.HTTPException:
+                pass
+
+        asyncio.create_task(delete())
+
     @property
     def voice_client(self) -> discord.VoiceClient | None:
         if self.guild is None:
@@ -178,6 +230,7 @@ class InteractionContext:
         hidden: bool
             Indicates whether to hide delayed messages.
         """
+        self._adopt_response()
         if self.deferred:
             raise AlreadyDeferred
 
@@ -186,7 +239,9 @@ class InteractionContext:
             base["data"] = {"flags": 64}
 
         await self.http.post_initial_response(payload=base, data=self.data)
-        self.deferred = True
+        self._set_initial_response(
+            discord.InteractionResponseType.deferred_channel_message
+        )
         return
 
     async def send(
@@ -202,6 +257,9 @@ class InteractionContext:
         allowed_mentions: discord.AllowedMentions = None,
         suppress_embeds: bool = False,
         components: list[ActionRow | Button | Selection] = None,
+        poll: discord.Poll = MISSING,
+        silent: bool = False,
+        delete_after: float = None,
     ):
         """Responds to this interaction by sending a message.
 
@@ -227,13 +285,29 @@ class InteractionContext:
             Whether to suppress embeds for the message. This sends the message without any embeds if set to True.
         components: list[Components]
             The component to send with the message
+        poll: discord.Poll
+            The poll to send with the message.
+        silent: bool
+            Whether to suppress push and desktop notifications for the message.
+            Discord ignores it when this edits a deferred response,
+            as an edit never notifies anyone.
+        delete_after: Optional[float]
+            If provided, the number of seconds to wait in the background before
+            deleting the message. A failure to delete it is ignored.
+
+        Returns
+        -------
+        Message
+            The message that was sent.
         """
-        if suppress_embeds or hidden:
+        self._adopt_response()
+        if suppress_embeds or hidden or silent:
             flags = discord.MessageFlags(
                 ephemeral=hidden,
                 suppress_embeds=(
                     suppress_embeds if suppress_embeds and not self.responded else False
                 ),
+                suppress_notifications=silent,
             )
         else:
             flags = MISSING
@@ -248,8 +322,10 @@ class InteractionContext:
             allowed_mentions=allowed_mentions,
             components=components,
             flags=flags,
+            poll=poll,
         )
 
+        message_id = "@original"
         if not self.responded:
             if (files is not MISSING or file is not MISSING) and not self.deferred:
                 await self.defer(hidden=hidden)
@@ -261,13 +337,17 @@ class InteractionContext:
                     files=params.files,
                     data=self.data,
                 )
-                self.deferred = False
+                self._set_original_completed()
             else:
-                await self.http.post_initial_response(
-                    payload={"type": 4, "data": params.payload}, data=self.data
+                callback = await self.http.post_initial_response(
+                    payload={"type": 4, "data": params.payload},
+                    data=self.data,
+                    with_response=True,
                 )
-                resp = await self.http.get_initial_response(data=self.data)
-            self.responded = True
+                self._set_initial_response(
+                    discord.InteractionResponseType.channel_message
+                )
+                resp = callback["resource"]["message"]
         else:
             resp = await self.http.post_followup(
                 payload=params.payload,
@@ -275,19 +355,22 @@ class InteractionContext:
                 files=params.files,
                 data=self.data,
             )
-        ret = Message(state=self._state, channel=self.channel, data=resp)
-        return ret
+            message_id = resp["id"]
+        self._delete_after(delete_after, message_id)
+        return self._to_message(resp)
 
     async def edit(
         self,
         message_id="@original",
-        content=None,
+        content: str | None = MISSING,
         *,
         embed: discord.Embed = MISSING,
         embeds: list[discord.Embed] = MISSING,
         attachments: Sequence[discord.Attachment | discord.File] = MISSING,
         allowed_mentions: discord.AllowedMentions = MISSING,
         components: list[ActionRow | Button | Selection] = MISSING,
+        poll: discord.Poll = MISSING,
+        delete_after: float = None,
     ):
         """Responds to this interaction by editing the original message or followed message.
 
@@ -298,7 +381,8 @@ class InteractionContext:
             It can replace followed message and respond message.
             Default message id is ``@original``
         content: Optional[str]
-            The content of the message to edit
+            The content of the message to edit.
+            The current content is kept if not passed, and ``None`` removes it.
         embed: Optional[discord.Embed]
             The rich embed for the content to edit. This cannot be mixed with ``embeds`` parameter.
         embeds: Optional[list[discord.Embed]]
@@ -310,6 +394,17 @@ class InteractionContext:
             Controls the mentions being processed in this message.
         components: list[Components]
             The component to edit with the message
+        poll: discord.Poll
+            The poll to create. Discord only accepts it when this edits the original
+            response of a deferred interaction.
+        delete_after: Optional[float]
+            If provided, the number of seconds to wait in the background before
+            deleting the message. A failure to delete it is ignored.
+
+        Returns
+        -------
+        Message
+            The edited message.
         """
         params = handler_message_parameter(
             content=content,
@@ -319,6 +414,7 @@ class InteractionContext:
             attachments=attachments,
             allowed_mentions=allowed_mentions,
             components=components,
+            poll=poll,
         )
 
         if message_id == "@original":
@@ -328,6 +424,7 @@ class InteractionContext:
                 files=params.files,
                 data=self.data,
             )
+            self._set_original_completed()
         else:
             resp = await self.http.edit_followup(
                 message_id=message_id,
@@ -336,14 +433,13 @@ class InteractionContext:
                 files=params.files,
                 data=self.data,
             )
-        ret = Message(state=self._state, channel=self.channel, data=resp)
-        if self.deferred:
-            self.deferred = False
-        return ret
+        self._delete_after(delete_after, message_id)
+        return self._to_message(resp)
 
     async def delete(self, message_id="@original"):
         if message_id == "@original":
             await self.http.delete_initial_response(data=self.data)
+            self._set_original_completed()
         else:
             await self.http.delete_followup(message_id=message_id, data=self.data)
         return
@@ -363,7 +459,6 @@ class ModalPossible(InteractionContext):
             A list of component included in the modal.
             Only input-text and action row are used.
         """
-        self.responded = True
         payload = {
             "type": 9,
             "data": {
@@ -375,7 +470,9 @@ class ModalPossible(InteractionContext):
                 ],
             },
         }
-        return await self.http.post_initial_response(data=self.data, payload=payload)
+        resp = await self.http.post_initial_response(data=self.data, payload=payload)
+        self._set_initial_response(discord.InteractionResponseType.modal)
+        return resp
 
 
 # Option type and resolved data to look up for each target type.
@@ -557,12 +654,18 @@ class ComponentsContext(ModalPossible):
         hidden: bool
             Indicates whether to hide delayed messages.
         """
+        self._adopt_response()
+        if self.deferred:
+            raise AlreadyDeferred
+
         base = {"type": 6}
         if hidden:
             base["data"] = {"flags": 64}
 
         await self.http.post_initial_response(payload=base, data=self.data)
-        self.deferred = True
+        self._set_initial_response(
+            discord.InteractionResponseType.deferred_message_update
+        )
         return
 
     async def update(
@@ -578,6 +681,7 @@ class ComponentsContext(ModalPossible):
         allowed_mentions: discord.AllowedMentions = None,
         suppress_embeds: bool = False,
         components: list[ActionRow | Button | Selection] = None,
+        delete_after: float = None,
     ):
         """Responds to this interaction by update a message.
 
@@ -604,7 +708,11 @@ class ComponentsContext(ModalPossible):
             Whether to suppress embeds for the message. This updates the message without any embeds if set to True.
         components: list[Components]
             The component to update with the message
+        delete_after: Optional[float]
+            If provided, the number of seconds to wait in the background before
+            deleting the message. A failure to delete it is ignored.
         """
+        self._adopt_response()
         if suppress_embeds or hidden:
             flags = discord.MessageFlags(
                 ephemeral=hidden,
@@ -622,34 +730,43 @@ class ComponentsContext(ModalPossible):
             embeds=embeds,
             file=file,
             files=files,
+            previous_allowed_mentions=self._state.allowed_mentions,
             allowed_mentions=allowed_mentions,
             components=components,
             flags=flags,
         )
 
+        message_id = "@original"
         if not self.responded:
-            if files is not MISSING or file is not MISSING:
+            if (files is not MISSING or file is not MISSING) and not self.deferred:
                 await self.defer_update()
 
             if self.deferred:
-                await self.client.http.edit_message(
-                    channel_id=self.channel.id,
-                    message_id=self.message.id,
-                    params=params,
+                # Unlike the channel endpoint, this also reaches ephemeral messages
+                # and guilds the bot is not in.
+                await self.http.edit_initial_response(
+                    payload=params.payload,
+                    form=params.multipart,
+                    files=params.files,
+                    data=self.data,
                 )
-                self.deferred = False
+                self._set_original_completed()
             else:
                 await self.http.post_initial_response(
                     payload={"type": 7, "data": params.payload}, data=self.data
                 )
-            self.responded = True
+                self._set_initial_response(
+                    discord.InteractionResponseType.message_update
+                )
         else:
-            await self.http.post_followup(
+            resp = await self.http.post_followup(
                 payload=params.payload,
                 form=params.multipart,
                 files=params.files,
                 data=self.data,
             )
+            message_id = resp["id"]
+        self._delete_after(delete_after, message_id)
 
 
 class AutocompleteContext(ApplicationContext):
@@ -663,12 +780,13 @@ class AutocompleteContext(ApplicationContext):
         choices: list[CommandOptionChoice]
             choice items that users can choose from in application command option
         """
-        self.responded = True
         payload = {
             "type": 8,
             "data": {"choices": [choice.to_dict() for choice in choices]},
         }
-        return await self.http.post_initial_response(data=self.data, payload=payload)
+        resp = await self.http.post_initial_response(data=self.data, payload=payload)
+        self._set_initial_response(discord.InteractionResponseType.autocomplete_result)
+        return resp
 
 
 class ModalContext(InteractionContext):

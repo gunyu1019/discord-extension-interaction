@@ -223,7 +223,10 @@ def test_send_works_with_the_received_context(client, place):
 
     async def request(route, **kwargs):
         requests.append((route.method, route.url))
-        return make_message(guild)
+        return {
+            "interaction": {"id": str(INTERACTION_ID), "type": 2},
+            "resource": {"type": 4, "message": make_message(guild)},
+        }
 
     client.http.request = request
     message = run(client, ctx.send("content"))
