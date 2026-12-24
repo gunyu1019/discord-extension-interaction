@@ -31,11 +31,9 @@ import logging
 import os
 import sys
 import types
-import zlib
 from typing import Any
 
 import discord.http
-from discord.gateway import DiscordWebSocket
 from discord.state import ConnectionState
 
 from ._types import CoroutineFunction, UserCheck, _Coroutine, T
@@ -52,7 +50,7 @@ from .interaction import (
     ModalContext,
 )
 from .message import Message
-from .utils import _from_json, async_all
+from .utils import async_all
 
 log = logging.getLogger()
 
@@ -76,13 +74,8 @@ class ClientBase:
         intents: discord.Intents = discord.Intents.default(),
         **options,
     ):
-        if discord.version_info.major >= 2:
-            options["enable_debug_events"] = True
         super().__init__(intents=intents, **options)
         self.global_sync_command = global_sync_command
-
-        self.__buffer = bytearray()
-        self.__zlib = zlib.decompressobj()
 
         self._application_id_value = None
         self._interactions_of_group = []
@@ -110,7 +103,10 @@ class ClientBase:
 
         self.interaction_http = InteractionHTTPClient(self.http)
 
-        self.extra_events["on_ready"] = [self.on_ready]
+        # Not public ``on_*`` methods: ``@client.event`` and subclasses would replace them.
+        self.extra_events["on_ready"] = [self._handle_ready_sync]
+        self.extra_events["on_interaction"] = [self._handle_interaction]
+        self.extra_events["on_message"] = [self._handle_message]
 
     def dispatch(self, event_name: str, /, *args: Any, **kwargs: Any) -> None:
         # super() will resolve to Client
@@ -119,7 +115,7 @@ class ClientBase:
         for event in self.extra_events.get(ev, []):
             self._schedule_event(event, ev, *args, **kwargs)  # type: ignore
 
-    async def on_ready(self):
+    async def _handle_ready_sync(self):
         await self._sync_command_task()
 
     async def setup_hook(self):
@@ -756,59 +752,35 @@ class ClientBase:
                         self.add_listener(attr, name=name)
         return
 
-    # Socket Decoding
-    async def on_socket_raw_receive(self, msg):
-        if type(msg) is bytes:
-            self.__buffer.extend(msg)
-            if len(msg) < 4 or msg[-4:] != b"\x00\x00\xff\xff":
-                return
-            try:
-                msg = self.__zlib.decompress(self.__buffer)
-            except zlib.error as error:
-                # zlib.error: Error -3 while decompressing data: invalid stored block lengths
-                log.debug(
-                    "zlib.error: {0}\npayload data: {1}".format(
-                        [str(arg) for arg in error.args], msg
-                    )
-                )
-                log.warning("zlib.error: Client will reset zlib decompress object")
-                self.__zlib = zlib.decompressobj()
-                msg = self.__zlib.decompress(self.__buffer)
-            msg = msg.decode("utf-8")
-            self.__buffer = bytearray()
-        payload = _from_json(msg)
-
-        data = payload.get("d", {})
-        t = payload.get("t", "")
-        op = payload.get("op", "")
-
-        if op != DiscordWebSocket.DISPATCH:
-            return
-        self.dispatch("payload_receive", payload=payload)
-
+    # Gateway events
+    async def _handle_interaction(self, interaction: discord.Interaction):
         state: ConnectionState = self._connection
-        if t == "INTERACTION_CREATE":
-            state.dispatch("interaction_create", payload)
-            if data.get("type") == 2:
-                result = ApplicationContext(data, self)
-                if len(self._interactions[result.application_type - 1]) != 0:
-                    state.dispatch("interaction_command", result)
-            elif data.get("type") == 3:
-                result = ComponentsContext(data, self)
-                await self.process_components(result)
-                state.dispatch("components", result)
-            elif data.get("type") == 4:
-                result = AutocompleteContext(data, self)
-                state.dispatch("autocomplete", result)
-            elif data.get("type") == 5:
-                result = ModalContext(data, self)
-                state.dispatch("modal", result)
-            return
-        elif t == "MESSAGE_CREATE":
-            channel, _ = getattr(state, "_get_guild_channel")(data)
-            message = Message(state=state, data=data, channel=channel)
-            state.dispatch("interaction_message", message)
-            return
+        if interaction.type is discord.InteractionType.application_command:
+            result = ApplicationContext(interaction, self)
+            # Activity entry point commands (type 4) can not be registered here.
+            if result.application_type > len(self._interactions):
+                return
+            if len(self._interactions[result.application_type - 1]) != 0:
+                state.dispatch("interaction_command", result)
+        elif interaction.type is discord.InteractionType.component:
+            result = ComponentsContext(interaction, self)
+            await self.process_components(result)
+            state.dispatch("components", result)
+        elif interaction.type is discord.InteractionType.autocomplete:
+            state.dispatch("autocomplete", AutocompleteContext(interaction, self))
+        elif interaction.type is discord.InteractionType.modal_submit:
+            state.dispatch("modal", ModalContext(interaction, self))
+
+    async def _handle_message(self, message: discord.Message):
+        # This runs for every message, so skip the conversion when nothing uses it.
+        if (
+            hasattr(self, "on_interaction_message")
+            or self.extra_events.get("on_interaction_message")
+            or self._listeners.get("interaction_message")  # Pending wait_for() calls
+        ):
+            self._connection.dispatch(
+                "interaction_message", Message.from_message(message)
+            )
 
     # Application Context
     async def process_interaction(self, ctx: ApplicationContext):
@@ -831,8 +803,10 @@ class ClientBase:
                     is_subcommand = getattr(command, "is_subcommand", False)
                     if is_subcommand:
                         options = command.options
+                        selected = ctx.options
                         if "subcommand_group" in ctx.options:
                             sub_command_group = ctx.options["subcommand_group"]
+                            selected = sub_command_group.options
                             for opt in command.options:
                                 if (
                                     isinstance(opt, SubCommandGroup)
@@ -840,7 +814,7 @@ class ClientBase:
                                 ):
                                     options = opt.options
                                     break
-                        sub_command = ctx.options["subcommand"]
+                        sub_command = selected["subcommand"]
                         for opt in options:
                             if opt.name == sub_command.name and isinstance(
                                 opt, SubCommand

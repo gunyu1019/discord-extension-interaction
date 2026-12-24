@@ -1,0 +1,352 @@
+"""Events that the client dispatches for what discord.py receives."""
+
+import asyncio
+
+import discord
+import pytest
+
+import discord.ext.interaction as interaction
+from discord.ext.interaction.message import Message
+from tests.helpers import (
+    MESSAGE_ID,
+    feed,
+    make_bot_user,
+    make_interaction,
+    make_message,
+    run,
+    settle,
+)
+
+Type = discord.InteractionType
+
+SLASH = {"id": "1", "name": "ping", "type": 1}
+BUTTON = {"custom_id": "button", "component_type": 2}
+MODAL = {
+    "custom_id": "modal",
+    "components": [
+        {
+            "type": 1,
+            "components": [{"type": 4, "custom_id": "text", "value": "value"}],
+        }
+    ],
+}
+
+
+def receive(client, type, data, **kwargs):
+    payload = make_interaction(type, data, **kwargs)
+    run(client, feed(client, "INTERACTION_CREATE", payload))
+
+
+def record_events(client):
+    """Record the names of all events dispatched from now on."""
+    events = []
+    dispatch = client._connection.dispatch
+
+    def recorder(name, *args, **kwargs):
+        events.append(name)
+        return dispatch(name, *args, **kwargs)
+
+    client._connection.dispatch = recorder
+    return events
+
+
+def add_ping(client, calls):
+    @interaction.command(name="ping")
+    async def ping(ctx):
+        calls.append(ctx)
+
+    client.add_interaction(ping, sync_command=False)
+
+
+# Commands
+def test_command_runs_once(client):
+    calls = []
+    add_ping(client, calls)
+    events = record_events(client)
+    receive(client, Type.application_command, SLASH)
+
+    assert [type(x) for x in calls] == [interaction.ApplicationContext]
+    assert calls[0].is_context
+    assert events == [
+        "interaction",
+        "interaction_command",
+        "command",
+        "command_complete",
+    ]
+
+
+def test_command_event_needs_a_command_of_the_type(client):
+    add_ping(client, [])
+    events = record_events(client)
+    receive(client, Type.application_command, {**SLASH, "type": 2, "target_id": "1"})
+
+    assert events == ["interaction"]
+
+
+def test_entry_point_command_is_ignored(client):
+    add_ping(client, [])
+    events = record_events(client)
+    receive(client, Type.application_command, {**SLASH, "type": 4})
+
+    assert events == ["interaction"]
+
+
+@pytest.mark.parametrize("kind", [1, 99])
+def test_other_interaction_types_are_ignored(client, kind):
+    events = record_events(client)
+    receive(client, kind, {})
+
+    assert events == ["interaction"]
+
+
+@pytest.mark.parametrize("decorator, kind", [("user", 2), ("context", 3)])
+def test_context_menu_command(client, decorator, kind):
+    calls = []
+
+    @getattr(interaction, decorator)(name="menu")
+    async def menu(ctx):
+        calls.append(ctx.target_id)
+
+    client.add_interaction(menu, sync_command=False)
+    data = {"id": "1", "name": "menu", "type": kind, "target_id": "5"}
+    receive(client, Type.application_command, data)
+
+    assert calls == ["5"]
+
+
+def test_renamed_option(client):
+    calls = []
+
+    @interaction.command(name="ping")
+    @interaction.option(name="shown-name")
+    async def ping(ctx, parameter: str):
+        calls.append(parameter)
+
+    client.add_interaction(ping, sync_command=False)
+    options = [{"type": 3, "name": "shown-name", "value": "text"}]
+    receive(client, Type.application_command, {**SLASH, "options": options})
+
+    assert calls == ["text"]
+
+
+def test_subcommand_and_subcommand_group(client):
+    calls = []
+
+    @interaction.command(name="top")
+    async def top(ctx):
+        calls.append("top")
+
+    @top.subcommand(name="sub")
+    async def sub(ctx, value: int):
+        calls.append(("sub", value))
+
+    @top.subcommand_group(name="group")
+    async def group(ctx):
+        calls.append("group")
+
+    # Same name as the direct subcommand: the group must select its own.
+    @group.subcommand(name="sub")
+    async def group_sub(ctx, value: int):
+        calls.append(("group sub", value))
+
+    client.add_interaction(top, sync_command=False)
+    selected = {
+        "type": 1,
+        "name": "sub",
+        "options": [{"type": 4, "name": "value", "value": 1}],
+    }
+    data = {"id": "1", "name": "top", "type": 1}
+    receive(client, Type.application_command, {**data, "options": [selected]})
+    grouped = {"type": 2, "name": "group", "options": [selected]}
+    receive(client, Type.application_command, {**data, "options": [grouped]})
+
+    assert calls == [("sub", 1), ("group sub", 1)]
+
+
+# Other interactions
+def test_component_callback_runs_before_the_event(client):
+    order = []
+
+    @interaction.detect_component(custom_id="button")
+    async def callback(ctx):
+        await asyncio.sleep(0.01)
+        order.append("callback")
+
+    async def on_components(ctx):
+        order.append("event")
+
+    client.add_detect_component(callback)
+    client.add_listener(on_components)
+    receive(client, Type.component, BUTTON, message=make_message())
+
+    assert order == ["callback", "event"]
+
+
+def test_wait_for_component(client):
+    async def main():
+        waiting = asyncio.ensure_future(client.wait_for_component("button", timeout=1))
+        await asyncio.sleep(0)
+        payload = make_interaction(Type.component, BUTTON, message=make_message())
+        await feed(client, "INTERACTION_CREATE", payload)
+        return await waiting
+
+    assert run(client, main()).custom_id == "button"
+
+
+@pytest.mark.parametrize(
+    "kind, data, event",
+    [
+        (Type.autocomplete, SLASH, "autocomplete"),
+        (Type.modal_submit, MODAL, "modal"),
+    ],
+)
+def test_autocomplete_and_modal_events(client, kind, data, event):
+    events = record_events(client)
+    receive(client, kind, data)
+
+    assert events == ["interaction", event]
+
+
+# Users' own listeners
+def test_user_events_do_not_replace_ours(client):
+    commands, seen = [], []
+    add_ping(client, commands)
+
+    @client.event
+    async def on_interaction(value):
+        seen.append(type(value))
+
+    @client.event
+    async def on_message(value):
+        seen.append(type(value))
+
+    @client.listen()
+    async def on_interaction_message(value):
+        seen.append(type(value))
+
+    receive(client, Type.application_command, SLASH)
+    run(client, feed(client, "MESSAGE_CREATE", make_message()))
+
+    assert len(commands) == 1
+    assert seen == [discord.Interaction, discord.Message, Message]
+
+
+# Messages
+@pytest.fixture
+def built(monkeypatch):
+    """The messages that were converted."""
+    built = []
+    original = Message.from_message.__func__
+
+    def from_message(cls, message):
+        built.append(message.id)
+        return original(cls, message)
+
+    monkeypatch.setattr(Message, "from_message", classmethod(from_message))
+    return built
+
+
+def test_message_is_not_built_without_a_listener(client, built):
+    events = record_events(client)
+    run(client, feed(client, "MESSAGE_CREATE", make_message()))
+
+    assert built == []
+    assert events == ["message"]
+
+
+def test_message_is_not_built_after_the_listener_is_removed(client, built):
+    async def on_interaction_message(message):
+        pass
+
+    client.add_listener(on_interaction_message)
+    client.remove_listener(on_interaction_message, "on_interaction_message")
+    run(client, feed(client, "MESSAGE_CREATE", make_message()))
+
+    assert built == []
+
+
+@pytest.mark.parametrize("how", ["event", "listen"])
+def test_message_event(client, built, how):
+    received = []
+
+    async def on_interaction_message(message):
+        received.append(message)
+
+    if how == "event":
+        client.event(on_interaction_message)
+    else:
+        client.add_listener(on_interaction_message)
+    run(client, feed(client, "MESSAGE_CREATE", make_message()))
+
+    assert [type(x) for x in received] == [Message]
+    assert received[0].id == MESSAGE_ID
+    assert built == [MESSAGE_ID]
+
+
+def test_message_wait_for(client):
+    async def main():
+        waiting = asyncio.ensure_future(
+            client.wait_for("interaction_message", timeout=1)
+        )
+        await asyncio.sleep(0)
+        await feed(client, "MESSAGE_CREATE", make_message())
+        return await waiting
+
+    assert isinstance(run(client, main()), Message)
+
+
+# Ready
+def dispatch_ready(client):
+    async def main():
+        client.dispatch("ready")
+        await settle()
+
+    run(client, main())
+
+
+@pytest.mark.parametrize("override", ["none", "event", "subclass"])
+def test_ready_syncs_once(override):
+    calls = []
+
+    class Client(interaction.Client):
+        async def _sync_command_task(self):
+            calls.append("sync")
+
+    class Overriding(Client):
+        async def on_ready(self):
+            calls.append("user")
+
+    client = (Overriding if override == "subclass" else Client)()
+    if override == "event":
+
+        @client.event
+        async def on_ready():
+            calls.append("user")
+
+    dispatch_ready(client)
+
+    expected = ["sync"] if override == "none" else ["sync", "user"]
+    assert sorted(calls) == expected
+
+
+# Raw gateway events
+@pytest.mark.parametrize("enabled", [True, False])
+def test_debug_events_follow_the_option(enabled):
+    options = {"enable_debug_events": True} if enabled else {}
+    client = interaction.Client(**options)
+
+    assert client._enable_debug_events is enabled
+    assert not hasattr(client, "on_socket_raw_receive")
+
+
+def test_auto_sharded_client():
+    client = interaction.AutoShardedClient(intents=discord.Intents.default())
+    client._connection.user = discord.ClientUser(
+        state=client._connection, data=make_bot_user()
+    )
+    calls = []
+    client.event_errors = []
+    add_ping(client, calls)
+    receive(client, Type.application_command, SLASH)
+
+    assert len(calls) == 1

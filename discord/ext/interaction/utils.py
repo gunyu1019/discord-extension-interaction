@@ -24,32 +24,6 @@ SOFTWARE.
 import json
 import inspect
 import logging
-import discord
-
-try:
-    import orjson
-except ModuleNotFoundError:
-    HAS_ORJSON = False
-else:
-    HAS_ORJSON = True
-
-
-if HAS_ORJSON:
-    _from_json = orjson.loads
-else:
-    _from_json = json.loads
-
-
-channel_types = [
-    discord.TextChannel,
-    discord.VoiceChannel,
-    discord.DMChannel,
-    discord.StageChannel,
-    discord.GroupChannel,
-    discord.CategoryChannel,
-    discord.ForumChannel,
-]
-
 
 try:
     from deprecated import deprecated
@@ -63,15 +37,6 @@ except ModuleNotFoundError:
             return func
 
         return decorator
-
-
-def get_as_snowflake(data, key):
-    try:
-        value = data[key]
-    except KeyError:
-        return None
-    else:
-        return value and int(value)
 
 
 def get_enum(cls, val):
