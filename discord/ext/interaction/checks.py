@@ -300,8 +300,7 @@ def has_permissions(**perms: bool) -> Callable:
         raise TypeError(f"Invalid permission(s): {', '.join(invalid)}")
 
     def predicate(ctx: InteractionContext) -> bool:
-        ch = ctx.channel
-        permissions = ch.permissions_for(ctx.author)  # type: ignore
+        permissions = ctx.interaction.permissions
 
         missing = [
             perm for perm, value in perms.items() if getattr(permissions, perm) != value
@@ -328,9 +327,7 @@ def bot_has_permissions(**perms: bool) -> Callable:
         raise TypeError(f"Invalid permission(s): {', '.join(invalid)}")
 
     def predicate(ctx: InteractionContext) -> bool:
-        guild = ctx.guild
-        me = guild.me if guild is not None else ctx.client.user
-        permissions = ctx.channel.permissions_for(me)  # type: ignore
+        permissions = ctx.interaction.app_permissions
 
         missing = [
             perm for perm, value in perms.items() if getattr(permissions, perm) != value
@@ -460,10 +457,8 @@ def is_nsfw() -> Callable:
 
     def pred(ctx: InteractionContext) -> bool:
         ch = ctx.channel
-        if ctx.guild is None or (
-            isinstance(ch, (discord.TextChannel, getattr(discord, "Thread", None)))
-            and ch.is_nsfw()
-        ):
+        # ``ch`` may be None for a channel type unknown to discord.py.
+        if ctx.guild is None or (hasattr(ch, "is_nsfw") and ch.is_nsfw()):
             return True
         raise NSFWChannelRequired(ch)  # type: ignore
 
