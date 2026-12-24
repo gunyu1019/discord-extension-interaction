@@ -34,6 +34,7 @@ import types
 from typing import Any
 
 import discord.http
+from discord.ext import commands
 from discord.state import ConnectionState
 
 from ._types import CoroutineFunction, UserCheck, _Coroutine, T
@@ -92,9 +93,6 @@ class ClientBase:
         self.__sync_command_before_ready_popping = []
 
         self._checks: list[UserCheck] = []
-
-        self._deferred_components: dict[str, list] = dict()
-        self._deferred_global_components: list = list()
 
         self._multiple_setup_hook: list[CoroutineFunction] = list()
 
@@ -765,7 +763,10 @@ class ClientBase:
         elif interaction.type is discord.InteractionType.component:
             result = ComponentsContext(interaction, self)
             await self.process_components(result)
+            # The checks of pending wait_for() calls run inside dispatch().
             state.dispatch("components", result)
+            if not getattr(result, "_handled", False):
+                state.dispatch("components_cancelled", result)
         elif interaction.type is discord.InteractionType.autocomplete:
             state.dispatch("autocomplete", AutocompleteContext(interaction, self))
         elif interaction.type is discord.InteractionType.modal_submit:
@@ -841,7 +842,7 @@ class ClientBase:
             else:
                 raise CheckFailure("The global check once functions failed.")
         except Exception as error:
-            if isinstance(error, CheckFailure):
+            if isinstance(error, commands.CheckFailure):
                 _state.dispatch("command_permission_error", ctx, error)
             _state.dispatch("interaction_command_error", ctx, error)
             raise error
@@ -877,23 +878,10 @@ class ClientBase:
         -------
             Returns a `ComponentsContext` that satisfies the custom_id.
         """
-        future = self.loop.create_future()
-        if check is None:
-
-            def _check(_: ComponentsContext):
-                return True
-
-            check = _check
-
-        ev = custom_id.lower()
-        try:
-            listeners = self._deferred_components[ev]
-        except KeyError:
-            listeners = []
-            self._deferred_components[ev] = listeners
-
-        listeners.append((future, check, False))
-        return asyncio.wait_for(future, timeout)
+        return self._wait_for_component(
+            lambda ctx: ctx.custom_id == custom_id and (check is None or check(ctx)),
+            timeout,
+        )
 
     def wait_for_global_component(
         self, check=None, timeout=None
@@ -916,16 +904,18 @@ class ClientBase:
         -------
             Returns a :class:`ComponentContext` that satisfies the condition on `check`.
         """
-        future = self.loop.create_future()
-        if check is None:
+        return self._wait_for_component(check or (lambda ctx: True), timeout)
 
-            def _check(_: ComponentsContext):
-                return True
+    def _wait_for_component(self, check, timeout) -> _Coroutine[ComponentsContext]:
+        def _check(ctx: ComponentsContext) -> bool:
+            # dispatch() skips cancelled and timed out waiters before calling this.
+            result = check(ctx)
+            if result:
+                ctx._handled = True
+            return result
 
-            check = _check
-
-        self._deferred_global_components.append((future, check, True))
-        return asyncio.wait_for(future, timeout)
+        # Not a coroutine function: wait_for() registers the waiter right here.
+        return self.wait_for("components", check=_check, timeout=timeout)
 
     async def can_run(self, ctx: ApplicationContext | ComponentsContext) -> bool:
         data = self._checks
@@ -935,12 +925,20 @@ class ClientBase:
         return await async_all(f(ctx) for f in data)  # type: ignore
 
     async def process_components(self, component: ComponentsContext):
+        """Run the ``detect_component`` callbacks registered for the component.
+
+        The client calls this for every received component, before it dispatches the ``components`` event.
+
+        Parameters
+        ----------
+        component : ComponentsContext
+            The context of the component.
+        """
         _state: ConnectionState = self._connection
 
         detect_component = self._detect_components.get(component.custom_id)
         if detect_component is None:
             detect_component = []
-        active_component = []
         for _component in detect_component:
             if (
                 _component.type_id == component.component_type
@@ -950,57 +948,19 @@ class ClientBase:
                     if await self.can_run(component):
                         if await _component.can_run(component):
                             await _component.callback(component)
+                        else:
+                            raise CheckFailure(
+                                "The check functions for component failed."
+                            )
                     else:
                         raise CheckFailure("The global check once functions failed.")
                 except Exception as error:
-                    if isinstance(error, CheckFailure):
+                    if isinstance(error, commands.CheckFailure):
                         _state.dispatch("component_permission_error", component, error)
                     _state.dispatch("component_error", component, error)
                 else:
                     _state.dispatch("component_complete", component)
-                    active_component.append(component)
-
-        listeners = copy.copy(self._deferred_global_components)
-        listeners += copy.copy(self._deferred_components.get(component.custom_id, []))
-        detect_component_wait_for = []
-        if len(listeners) > 0:
-            removed = []
-            global_removed = []
-            for index, (future, check, global_component) in enumerate(listeners):
-                if future.cancelled():
-                    if global_component:
-                        global_removed.append(index)
-                    else:
-                        removed.append(index)
-                    continue
-
-                try:
-                    result = check(component)
-                except Exception as exc:
-                    future.set_exception(exc)
-                    if global_component:
-                        global_removed.append(index)
-                    else:
-                        removed.append(index)
-                else:
-                    if result:
-                        detect_component_wait_for.append(component)
-                        future.set_result(component)
-                        if global_component:
-                            global_removed.append(index)
-                        else:
-                            removed.append(index)
-
-            if len(removed) == len(listeners):
-                self._deferred_components.pop(component.custom_id)
-            else:
-                for idx in reversed(removed):
-                    self._deferred_components.get(component.custom_id, []).pop(idx)
-
-            for idx in reversed(global_removed):
-                self._deferred_global_components.pop(idx)
-        if len(detect_component_wait_for) == 0 and len(active_component) == 0:
-            _state.dispatch("components_cancelled", component)
+                    component._handled = True
         return
 
 
