@@ -31,7 +31,7 @@ import logging
 import os
 import sys
 import types
-from typing import Any
+from typing import Any, Collection
 
 import discord.http
 from discord.ext import commands
@@ -63,7 +63,7 @@ class ClientBase:
 
     # Bot owner(s) checked by is_owner(). Fetched from the application info when unset.
     owner_id: int | None = None
-    owner_ids: frozenset[int] | None = None
+    owner_ids: Collection[int] | None = None
 
     # Created on first use so that it belongs to the running event loop.
     _sync_lock: asyncio.Lock | None = None
@@ -322,7 +322,8 @@ class ClientBase:
         """
         if self.owner_id:
             return user.id == self.owner_id
-        if self.owner_ids is None:
+        # commands.Bot starts with an empty set, which also means "not fetched yet".
+        if not self.owner_ids:
             app: discord.AppInfo = await self.application_info()
             if not app.team:
                 self.owner_id = app.owner.id
@@ -414,6 +415,28 @@ class ClientBase:
             command_id = fetch_data[command.type.value - 1][command.name].id
             await self.delete_command(command, command_id=command_id)
         return
+
+    def _is_sync_wanted(self, command: command_types, registered: bool) -> bool:
+        """Whether a sync requested when the command was added or removed still applies."""
+        current = self._interactions[command.type.value - 1].get(command.name)
+        return current is command if registered else current is None
+
+    def _get_sync_lock(self) -> asyncio.Lock:
+        if self._sync_lock is None:
+            self._sync_lock = asyncio.Lock()
+        return self._sync_lock
+
+    async def _sync_command_scheduled(self, command: command_types, registered: bool):
+        """Sync a command added or removed while the client is ready."""
+        # Requests run one at a time: a second one must not read the cache
+        # while the first is still changing the command on Discord.
+        async with self._get_sync_lock():
+            if not self._is_sync_wanted(command, registered):
+                return
+            if registered:
+                await self._sync_command(command=command)
+            else:
+                await self._sync_command_popping(command=command)
 
     def _load_from_module_spec(
         self, spec: importlib.machinery.ModuleSpec, key: str, **kwargs
@@ -512,9 +535,7 @@ class ClientBase:
 
     async def _sync_command_task(self):
         # on_ready is dispatched again after a reconnect and may overlap with itself.
-        if self._sync_lock is None:
-            self._sync_lock = asyncio.Lock()
-        async with self._sync_lock:
+        async with self._get_sync_lock():
             error = None
             if len(self.__sync_command_before_ready_register) != 0:
                 log.info(
@@ -530,14 +551,9 @@ class ClientBase:
                 ),
             ):
                 for command in list(queue):
-                    current = self._interactions[command.type.value - 1]
                     # A command kept for a retry may have been removed or added again
                     # in the meantime, which makes the request obsolete.
-                    if registered:
-                        wanted = current.get(command.name) is command
-                    else:
-                        wanted = command.name not in current
-                    if wanted:
+                    if self._is_sync_wanted(command, registered):
                         try:
                             await sync(command=command)
                         except Exception as e:
@@ -560,6 +576,9 @@ class ClientBase:
                     if name not in self._interactions[index]
                 ]
                 for command in unregistered:
+                    # It may have been added while an earlier delete was in flight.
+                    if command.name in self._interactions[command.type.value - 1]:
+                        continue
                     await self.delete_command(command, command_id=command.id)
                 self._global_sync_done = True
 
@@ -672,7 +691,10 @@ class ClientBase:
         if sync_command:
             if self.is_ready():
                 self._schedule_event(
-                    self._sync_command, "sync_command", command=command
+                    self._sync_command_scheduled,
+                    "sync_command",
+                    command=command,
+                    registered=True,
                 )
             else:
                 self.__sync_command_before_ready_register.append(command)
@@ -721,7 +743,10 @@ class ClientBase:
         if sync_command:
             if self.is_ready():
                 self._schedule_event(
-                    self._sync_command_popping, "sync_command", command=command
+                    self._sync_command_scheduled,
+                    "sync_command",
+                    command=command,
+                    registered=False,
                 )
             else:
                 self.__sync_command_before_ready_popping.append(command)

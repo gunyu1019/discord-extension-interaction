@@ -2,13 +2,22 @@ import asyncio
 
 import discord
 import pytest
+from discord.ext import commands
 
 from discord.ext.interaction import checks
+from discord.ext.interaction.client import ClientBase
 from discord.ext.interaction.commands import SlashCommand
 from discord.ext.interaction.core import Command
 from discord.ext.interaction.enums import ApplicationCommandType
 
-from tests.helpers import APPLICATION_ID, USER_ID, make_user, run
+from tests.helpers import (
+    APPLICATION_ID,
+    USER_ID,
+    make_user,
+    raise_event_errors,
+    run,
+    settle,
+)
 
 
 def payload(command_id, name, type=1, description="No description."):
@@ -313,7 +322,6 @@ def test_is_owner_single_owner(client):
             [(11, "admin"), (12, "developer"), (13, "read_only")],
             [True, True, False, False],
         ),
-        ([(13, "read_only")], [False, False, False, False]),
     ],
 )
 def test_is_owner_team(client, members, expected):
@@ -324,6 +332,168 @@ def test_is_owner_team(client, members, expected):
 
     assert run(client, main()) == expected
     assert len(calls) == 1
+
+
+def test_is_owner_team_without_owners(client):
+    install_app_info(client, app_info([(13, "read_only")]))
+
+    async def main():
+        return [await client.is_owner(x) for x in users(13, USER_ID)]
+
+    assert run(client, main()) == [False, False]
+
+
+def test_is_owner_combined_with_commands_bot():
+    class Bot(ClientBase, commands.Bot):
+        pass
+
+    bot = Bot(command_prefix="!", intents=discord.Intents.default())
+    calls = install_app_info(bot, app_info())
+
+    async def main():
+        return [await bot.is_owner(x) for x in users(USER_ID, 1)]
+
+    assert run(bot, main()) == [True, False]
+    assert len(calls) == 1
+
+
+def slow_delete(client, fake):
+    """Keep DELETE in flight long enough for every other task to run."""
+
+    async def delete_global_command(application_id, command_id):
+        await asyncio.sleep(0.02)
+        await fake.delete_global_command(application_id, command_id)
+
+    client.http.delete_global_command = delete_global_command
+
+
+def remote(fake):
+    return {x["name"]: x["description"] for x in fake.commands.values()}
+
+
+def while_ready(client, action):
+    """Run ``action`` on a ready client with a loaded cache, then finish its syncs."""
+
+    async def main():
+        await ready(client)
+        await client.fetch_commands()
+        action()
+        await settle()
+        raise_event_errors(client)
+
+    run(client, main())
+
+
+@pytest.mark.parametrize("description", ["No description.", "changed"])
+def test_reload_keeps_command_on_discord(client, description):
+    fake = install(client, payload(1, "cmd"))
+    slow_delete(client, fake)
+    old = command("cmd")
+    client.add_interaction(old, sync_command=False)
+    client.global_sync_command = True
+
+    def reload():
+        client.delete_interaction(old)
+        client.add_interaction(command("cmd", description))
+
+    while_ready(client, reload)
+
+    assert remote(fake) == {"cmd": description}
+    assert fake.count("delete") == []
+
+
+def test_runtime_removal_deletes_command(client):
+    fake = install(client, payload(1, "cmd"))
+    slow_delete(client, fake)
+    old = command("cmd")
+    client.add_interaction(old, sync_command=False)
+
+    while_ready(client, lambda: client.delete_interaction(old, sync_command=True))
+
+    assert remote(fake) == {}
+
+
+def test_runtime_addition_registers_command(client):
+    fake = install(client)
+
+    while_ready(
+        client, lambda: client.add_interaction(command("cmd"), sync_command=True)
+    )
+
+    assert remote(fake) == {"cmd": "No description."}
+
+
+def test_addition_removed_at_once_is_absent(client):
+    fake = install(client)
+    client.global_sync_command = True
+    new = command("cmd")
+
+    def action():
+        client.add_interaction(new)
+        client.delete_interaction(new)
+
+    while_ready(client, action)
+
+    assert remote(fake) == {}
+
+
+@pytest.mark.parametrize("existing", [True, False])
+def test_delete_add_delete_is_absent(client, existing):
+    fake = install(client, *([payload(1, "cmd")] if existing else []))
+    slow_delete(client, fake)
+    old = command("cmd")
+    client.add_interaction(old, sync_command=False)
+    client.global_sync_command = True
+
+    def action():
+        client.delete_interaction(old)
+        new = command("cmd", "changed")
+        client.add_interaction(new)
+        client.delete_interaction(new)
+
+    while_ready(client, action)
+
+    assert remote(fake) == {}
+
+
+def test_addition_during_delete_is_registered(client):
+    fake = install(client, payload(1, "cmd"))
+    slow_delete(client, fake)
+    old = command("cmd")
+    client.add_interaction(old, sync_command=False)
+    client.global_sync_command = True
+
+    async def main():
+        await ready(client)
+        client.delete_interaction(old)
+        await asyncio.sleep(0.005)
+        client.add_interaction(command("cmd", "changed"))
+        await settle()
+        raise_event_errors(client)
+
+    run(client, main())
+
+    assert remote(fake) == {"cmd": "changed"}
+
+
+def test_command_added_during_global_deletion_is_kept(client):
+    fake = install(client, payload(1, "a"), payload(2, "b"))
+    slow_delete(client, fake)
+    client.global_sync_command = True
+
+    async def main():
+        await ready(client)
+        task = asyncio.ensure_future(client._sync_command_task())
+        await asyncio.sleep(0.005)
+        client.add_interaction(command("b"))
+        await task
+        await settle()
+        raise_event_errors(client)
+
+    run(client, main())
+
+    assert list(remote(fake)) == ["b"]
+    assert fake.count("delete") == ["1"]
 
 
 def test_is_owner_check(client):
