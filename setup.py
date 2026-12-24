@@ -9,9 +9,11 @@ if not version:
     raise RuntimeError('version is not set')
 
 
+# requirements.txt is not part of the sdist, so this list must not be read from a file.
+install_requires = ['discord.py>=2.7.1,<3']
+
 extras_require = {
-    'discordpy': ['discord.py'],
-    'pycord': ['py-cord'],
+    'discordpy': install_requires,
     "test": ["pytest", "pytest-cov"],
     "lint": ["pycodestyle", "black"]
 }
@@ -30,7 +32,7 @@ setup(
     long_description=open('README.md', encoding='UTF-8').read(),
     long_description_content_type='text/markdown',
     include_package_data=True,
-    install_requires=open('requirements.txt', encoding='UTF-8').read(),
+    install_requires=install_requires,
     classifiers=[
         'Development Status :: 4 - Beta',
         'License :: OSI Approved :: MIT License',
@@ -40,6 +42,8 @@ setup(
         'Programming Language :: Python',
         'Programming Language :: Python :: 3.10',
         'Programming Language :: Python :: 3.11',
+        'Programming Language :: Python :: 3.12',
+        'Programming Language :: Python :: 3.13',
         'Topic :: Internet',
         'Topic :: Software Development :: Libraries',
         'Topic :: Software Development :: Libraries :: Python Modules',
