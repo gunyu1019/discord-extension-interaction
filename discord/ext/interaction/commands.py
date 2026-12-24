@@ -21,7 +21,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 """
 
+import inspect
 import logging
+import types
+import typing
 
 import discord
 
@@ -35,6 +38,49 @@ log = logging.getLogger(__name__)
 # OptionType
 class Mentionable:
     pass
+
+
+def _normalize_type(option_type):
+    """Reduce ``Optional[X]`` to ``X`` and ``User | Member`` to ``User``.
+
+    Anything else is returned unchanged.
+    """
+    if typing.get_origin(option_type) not in (typing.Union, types.UnionType):
+        return option_type
+    args = [x for x in typing.get_args(option_type) if x is not type(None)]
+    if len(args) == 1:
+        return args[0]
+    if set(args) == {discord.User, discord.Member}:
+        return discord.User
+    return option_type
+
+
+def _type_id(option_type) -> int | None:
+    """The Discord option type number for a Python type, ``None`` if there is none."""
+    mro = getattr(option_type, "__mro__", ())
+    if ApplicationSubcommand in mro:
+        return 1
+    elif ApplicationSubcommandGroup in mro:
+        return 2
+    elif str == option_type:
+        return 3
+    elif int == option_type:
+        return 4
+    elif bool == option_type:
+        return 5
+    elif discord.User in mro or discord.Member in mro:
+        return 6
+    elif discord.abc.GuildChannel in mro or discord.Thread in mro:
+        return 7
+    elif discord.Role in mro:
+        return 8
+    elif Mentionable in mro:
+        return 9
+    elif float == option_type:
+        return 10
+    elif discord.Attachment == option_type:
+        return 11
+    return None
 
 
 # Option
@@ -80,9 +126,13 @@ class CommandOption:
         The description of the option; max 100 characters.
     choices: list[CommandOptionChoice]
         A list of choices for the command to choose from for this option.
-    min_value: Union[float, int]
+    min_value: Optional[Union[float, int]]
+        For option type ``integer`` and ``number``, the minimum allowed value.
+    max_value: Optional[Union[float, int]]
+        For option type ``integer`` and ``number``, the maximum allowed value.
+    min_length: Optional[int]
         For option type ``string``, the minimum allowed length; min 0, max 6000
-    max_value: Optional[int]
+    max_length: Optional[int]
         For option type ``string``, the maximum allowed length; min 1, max 6000
     required: bool
         Whether the option is required. (defaults to ``false``)
@@ -102,9 +152,13 @@ class CommandOption:
         max_value: float | int = None,
         required: bool = False,
         autocomplete: bool = False,
+        min_length: int = None,
+        max_length: int = None,
     ):
         if choices is None:
             choices = []
+        option_type = _normalize_type(option_type)
+        mro = getattr(option_type, "__mro__", ())
         self._name = name
         self._type = option_type
         self.description = description
@@ -116,9 +170,7 @@ class CommandOption:
 
         if option_type is not None:
             if (len(choices) > 0 or autocomplete) and not (
-                int in option_type.__mro__
-                or float in option_type.__mro__
-                or str in option_type.__mro__
+                int in mro or float in mro or str in mro
             ):
                 raise TypeError(
                     "choices or autocomplete should only be used in integer, string, and float."
@@ -130,7 +182,7 @@ class CommandOption:
         self._channel_type: list[int] | None = None
         if channel_type is not None or channel_types is not None:
             if option_type is not None:
-                if discord.abc.GuildChannel not in option_type.__mro__:
+                if _type_id(option_type) != 7:
                     raise TypeError(
                         "Channel options can be set only when they are set to a channel type."
                     )
@@ -151,20 +203,42 @@ class CommandOption:
                         self._channel_type.append(x)
 
         if option_type is not None:
-            if min_value is not None and (
-                int not in option_type.__mro__ and float not in option_type.__mro__
-            ):
+            if min_value is not None and (int not in mro and float not in mro):
                 raise TypeError(
                     "min_value can only be called when the parameter types are int and float."
                 )
-            if max_value is not None and (
-                int not in option_type.__mro__ and float not in option_type.__mro__
-            ):
+            if max_value is not None and (int not in mro and float not in mro):
                 raise TypeError(
                     "max_value can only be called when the parameter types are int and float."
                 )
         self.min_value: int | None = min_value
         self.max_value: int | None = max_value
+
+        if min_length is not None and not 0 <= min_length <= 6000:
+            raise ValueError("min_length must be between 0 and 6000.")
+        if max_length is not None and not 1 <= max_length <= 6000:
+            raise ValueError("max_length must be between 1 and 6000.")
+        if min_length is not None and max_length is not None:
+            if min_length > max_length:
+                raise ValueError("min_length must not be greater than max_length.")
+        self.min_length: int | None = min_length
+        self.max_length: int | None = max_length
+        self._check_length_type()
+
+    def _set_type(self, option_type) -> None:
+        """Set a type which was not given to the constructor."""
+        self._type = _normalize_type(option_type)
+        self._check_length_type()
+
+    def _check_length_type(self) -> None:
+        if self.min_length is None and self.max_length is None:
+            return
+        # Without an annotation the type is still unknown.
+        if self._type not in (None, inspect.Parameter.empty, str):
+            raise TypeError(
+                f"min_length and max_length of option {self._name!r} can only be used "
+                f"with str, not {self._type!r}."
+            )
 
     @classmethod
     def empty_option(cls):
@@ -191,7 +265,7 @@ class CommandOption:
     @property
     def channel_type(self) -> list[discord.ChannelType] | None:
         """A list of channel types that are allowed for this option."""
-        if discord.abc.GuildChannel not in self.type.__mro__:
+        if _type_id(self.type) != 7 or self._channel_type is None:
             return
         channel_type = []
         for x in self._channel_type:
@@ -200,31 +274,17 @@ class CommandOption:
 
     @property
     def _get_type_id(self) -> int:
-        if ApplicationSubcommand in self.type.__mro__:
-            return 1
-        elif ApplicationSubcommandGroup in self.type.__mro__:
-            return 2
-        elif str == self.type:
-            return 3
-        elif int == self.type:
-            return 4
-        elif bool == self.type:
-            return 5
-        elif discord.User in self.type.__mro__:
-            return 6
-        elif discord.abc.GuildChannel in self.type.__mro__:
-            return 7
-        elif discord.Role in self.type.__mro__:
-            return 8
-        elif Mentionable in self.type.__mro__:
-            return 9
-        elif float == self.type:
-            return 10
-        elif discord.Attachment == self.type:
-            return 11
-        raise TypeError(
-            "option type invalid (Subcommand and Subcommand Group, please use decorator)"
-        )
+        type_id = _type_id(self.type)
+        if type_id is None:
+            raise TypeError(
+                f"option type invalid: option {self._name!r} has type {self.type!r}. "
+                "Use str, int, bool, float, discord.User, discord.Member, "
+                "a discord.abc.GuildChannel subclass, discord.Thread, discord.Role, "
+                "Mentionable or discord.Attachment. The only unions allowed are with "
+                "None and discord.User | discord.Member. "
+                "(Subcommand and Subcommand Group, please use decorator)"
+            )
+        return type_id
 
     def to_dict(self) -> dict:
         data = {
@@ -241,29 +301,41 @@ class CommandOption:
             data["min_value"] = self.min_value
         if self.max_value is not None:
             data["max_value"] = self.max_value
+        if self.min_length is not None:
+            data["min_length"] = self.min_length
+        if self.max_length is not None:
+            data["max_length"] = self.max_length
         return data
 
     def __eq__(self, other):
+        if not isinstance(other, CommandOption):
+            return NotImplemented
+        # Discord only knows the type number: a fetched option has discord.User
+        # or GuildChannel where the local one may have any class sharing it.
+        type_id = _type_id(self._type) or self._type
         default_check = (
             self.name == other.name
-            and other._type in self._type.__mro__
+            and type_id == (_type_id(other._type) or other._type)
             and self.description == other.description
             and self.choices == other.choices
             and self.required == other.required
             and self.autocomplete == other.autocomplete
         )
-        if int in self._type.__mro__ or float in self._type.__mro__:
+        if type_id in (4, 5, 10):  # bool is an int and accepts min_value
             default_check = (
                 default_check
                 and self.min_value == other.min_value
                 and self.max_value == other.max_value
             )
-        elif discord.abc.GuildChannel in self._type.__mro__:
+        elif type_id == 3:
+            default_check = (
+                default_check
+                and self.min_length == other.min_length
+                and self.max_length == other.max_length
+            )
+        elif type_id == 7:
             default_check = default_check and self._channel_type == other._channel_type
         return default_check
-
-    def __ne__(self, other):
-        return not self.__eq__(other)
 
     @classmethod
     def from_payload(cls, data: dict):
@@ -303,6 +375,9 @@ class CommandOption:
             new_cls.type == int or new_cls.type == float
         ) and "max_value" in data.keys():
             new_cls.max_value = data.get("max_value")
+        if new_cls.type == str:
+            new_cls.min_length = data.get("min_length")
+            new_cls.max_length = data.get("max_length")
 
         new_cls.choices = []
         choices = data.get("choices", [])
@@ -345,15 +420,14 @@ class ApplicationSubcommand:
         }
 
     def __eq__(self, other):
+        if not isinstance(other, ApplicationSubcommand):
+            return NotImplemented
         default_check = (
             self.name == other.name
             and self.description == other.description
             and self.options == other.options
         )
         return default_check
-
-    def __ne__(self, other):
-        return not self.__eq__(other)
 
 
 class ApplicationSubcommandGroup:
@@ -388,15 +462,14 @@ class ApplicationSubcommandGroup:
         }
 
     def __eq__(self, other):
+        if not isinstance(other, ApplicationSubcommandGroup):
+            return NotImplemented
         default_check = (
             self.name == other.name
             and self.description == other.description
             and self.options == other.options
         )
         return default_check
-
-    def __ne__(self, other):
-        return not self.__eq__(other)
 
 
 class ApplicationCommand:
@@ -497,7 +570,7 @@ class SlashCommand(ApplicationCommand):
         options: list[
             CommandOption | ApplicationSubcommandGroup | ApplicationSubcommand
         ] = None,
-        **kwargs
+        **kwargs,
     ):
         if options is None:
             options = []
@@ -570,6 +643,8 @@ def option(
     max_value: float | int = None,
     required: bool = False,
     autocomplete: bool = False,
+    min_length: int = None,
+    max_length: int = None,
 ):
     options = CommandOption(
         name=name,
@@ -582,6 +657,8 @@ def option(
         max_value=max_value,
         required=required,
         autocomplete=autocomplete,
+        min_length=min_length,
+        max_length=max_length,
     )
 
     def decorator(func):
