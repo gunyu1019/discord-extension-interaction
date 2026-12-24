@@ -83,7 +83,6 @@ You can find more examples in the [examples](https://github.com/gunyu1019/discor
 * discord.py 2.7.1 or newer is required and installed automatically; uninstall forks that use the `discord` namespace.
 * Construct context classes from a `discord.Interaction` instead of a payload dict.
 * Remove `super().on_ready()` and `super().on_socket_raw_receive()` calls; the base client no longer defines these.
-* Fix option annotations that cannot be resolved; adding the command now raises `TypeError`.
 
 ### Changes behaviour silently
 > [!IMPORTANT]
@@ -97,6 +96,7 @@ You can find more examples in the [examples](https://github.com/gunyu1019/discor
 * `ctx.guild` is a partial guild, not `None`, where the bot is not a member: do not rely on `None` to detect that.
 * Mentionable options are objects, not id strings.
 * A channel option that is not cached is an `AppCommandChannel`: use `fetch()` to get the full channel.
+* In autocomplete, a user, role or channel option without data from Discord is a `discord.Object` instead of `None`.
 * `ctx.edit()` keeps the content: pass `content=None` to remove it.
 * `Message.edit()` without content no longer applies the client's default `allowed_mentions`, and it returns the edited message.
 * Failing built-in checks (`has_permissions`, ...) now dispatch `on_command_permission_error` or `on_component_permission_error`.
