@@ -22,16 +22,86 @@ SOFTWARE.
 """
 
 import asyncio
+import copy
 from typing import Any
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 
 import discord
 from discord.state import ConnectionState
-from discord.utils import MISSING
+from discord.utils import MISSING, get_slots
 
-from .components import ActionRow, Button, Selection, from_payload
+from .components import (
+    ActionRow,
+    Button,
+    Components,
+    Selection,
+    SelectOption,
+    from_payload,
+)
 from .errors import InvalidArgument, AlreadyDeferred
 from .http import handler_message_parameter
+
+
+def _convert_emoji(emoji: discord.PartialEmoji) -> dict[str, Any]:
+    # This package keeps emoji in the payload shape, where the id is a string.
+    data = {"name": emoji.name or None}
+    if emoji.id is not None:
+        data["id"] = str(emoji.id)
+    if emoji.animated:
+        data["animated"] = True
+    return data
+
+
+def _convert_action_row(component: discord.ActionRow) -> ActionRow:
+    return ActionRow(components=_convert_components(component.children))
+
+
+def _convert_button(component: discord.Button) -> Button:
+    return Button(
+        style=component.style.value,
+        label=component.label,
+        emoji=None if component.emoji is None else _convert_emoji(component.emoji),
+        custom_id=component.custom_id,
+        url=component.url,
+        disabled=component.disabled,
+    )
+
+
+def _convert_select_option(option: discord.SelectOption) -> SelectOption:
+    return SelectOption(
+        label=option.label,
+        value=option.value,
+        description=option.description,
+        emoji=None if option.emoji is None else _convert_emoji(option.emoji),
+        default=option.default,
+    )
+
+
+def _convert_selection(component: discord.SelectMenu) -> Selection:
+    return Selection(
+        custom_id=component.custom_id,
+        options=[_convert_select_option(x) for x in component.options],
+        disabled=component.disabled,
+        placeholder=component.placeholder,
+        min_values=component.min_values,
+        max_values=component.max_values,
+    )
+
+
+# Component types without a converter are dropped, as ``from_payload`` does.
+_COMPONENT_CONVERTERS: dict[discord.ComponentType, Callable[[Any], Components]] = {
+    discord.ComponentType.action_row: _convert_action_row,
+    discord.ComponentType.button: _convert_button,
+    discord.ComponentType.string_select: _convert_selection,
+}
+
+
+def _convert_components(components: Sequence[discord.Component]) -> list[Components]:
+    return [
+        _COMPONENT_CONVERTERS[x.type](x)
+        for x in components
+        if x.type in _COMPONENT_CONVERTERS
+    ]
 
 
 class Message(discord.Message):
@@ -57,6 +127,41 @@ class Message(discord.Message):
             data["message_reference"]["channel_id"] = channel.id
         super().__init__(state=state, channel=channel, data=data)
         self.components = from_payload(data.get("components", []))
+
+    @classmethod
+    def from_message(cls, message: discord.Message) -> "Message":
+        """Wraps a message that discord.py has already parsed.
+
+        ``message`` is not modified. The result is a snapshot: it is not put in
+        discord.py's message cache, so later gateway updates do not reach it.
+
+        Parameters
+        ----------
+        message: :class:`discord.Message`
+            The message to wrap, e.g. one received by ``on_message``.
+
+        Returns
+        -------
+        Message
+            ``message`` itself if it is already an instance of this class.
+        """
+        if isinstance(message, cls):
+            return message
+
+        # __init__ is not run again: parsing has side effects on discord.py's cache.
+        self = cls.__new__(cls)
+        for slot in get_slots(type(message)):
+            if hasattr(message, slot):
+                setattr(self, slot, getattr(message, slot))
+
+        self.components = _convert_components(getattr(message, "components", []))
+
+        reference = self.reference
+        if reference is not None and isinstance(reference.resolved, discord.Message):
+            # The source stays in discord.py's cache, so its reference is not touched.
+            self.reference = copy.copy(reference)
+            self.reference.resolved = cls.from_message(reference.resolved)
+        return self
 
     async def send(
         self,
