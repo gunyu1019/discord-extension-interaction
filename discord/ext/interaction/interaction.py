@@ -329,6 +329,7 @@ class InteractionContext:
             embeds=embeds,
             file=file,
             files=files,
+            previous_allowed_mentions=self._state.allowed_mentions,
             allowed_mentions=allowed_mentions,
             components=components,
             flags=flags,

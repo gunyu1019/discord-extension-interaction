@@ -98,6 +98,7 @@ You can find more examples in the [examples](https://github.com/gunyu1019/discor
 * A channel option that is not cached is an `AppCommandChannel`: use `fetch()` to get the full channel.
 * In autocomplete, a user, role or channel option without data from Discord is a `discord.Object` instead of `None`.
 * `ctx.edit()` keeps the content: pass `content=None` to remove it.
+* `ctx.send()` and `ctx.update()` apply the client's default `allowed_mentions`: pass `allowed_mentions` to allow more for one message.
 * `Message.edit()` without content no longer applies the client's default `allowed_mentions`, and it returns the edited message.
 * Failing built-in checks (`has_permissions`, ...) now dispatch `on_command_permission_error` or `on_component_permission_error`.
 * A component check returning `False` is reported as an error instead of being treated as completed.

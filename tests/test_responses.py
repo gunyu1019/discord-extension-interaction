@@ -341,6 +341,35 @@ def test_send_delete_after(client, path):
     assert state(ctx)[:2] == (False, True)
 
 
+@pytest.mark.parametrize("path", PATHS)
+@pytest.mark.parametrize(
+    "default, given, expected",
+    [
+        (None, None, None),
+        (discord.AllowedMentions.none(), None, {"parse": []}),
+        (
+            discord.AllowedMentions.none(),
+            discord.AllowedMentions(users=True),
+            {"parse": ["users"]},
+        ),
+    ],
+)
+def test_send_allowed_mentions(client, path, default, given, expected):
+    client._connection.allowed_mentions = default
+    ctx, recorder = make_context(client)
+
+    async def main():
+        await prepare(ctx, path)
+        await ctx.send("@everyone", allowed_mentions=given)
+
+    run(client, main())
+
+    payload = recorder.payload()
+    if path == "initial":
+        payload = payload["data"]
+    assert payload.get("allowed_mentions") == expected
+
+
 def test_delete_after_does_not_delay_the_call(client):
     ctx, recorder = make_context(client)
 
@@ -516,6 +545,15 @@ def test_update_direct(client, place):
     assert recorder.payload()["type"] == 7
     assert recorder.payload()["data"]["content"] == "content"
     assert state(ctx) == (False, True, ResponseType.message_update)
+
+
+def test_update_without_components_removes_them(client):
+    # Intended, unlike edit(): the buttons go away unless they are passed again.
+    ctx, recorder = make_components_context(client)
+
+    run(client, ctx.update("content"))
+
+    assert recorder.payload()["data"]["components"] == []
 
 
 @pytest.mark.parametrize("place", PLACES)
