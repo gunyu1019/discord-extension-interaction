@@ -62,6 +62,14 @@ class ClientBase:
     loop: asyncio.AbstractEventLoop
     http: discord.http.HTTPClient
 
+    # Bot owner(s) checked by is_owner(). Fetched from the application info when unset.
+    owner_id: int | None = None
+    owner_ids: frozenset[int] | None = None
+
+    # Created on first use so that it belongs to the running event loop.
+    _sync_lock: asyncio.Lock | None = None
+    _global_sync_done: bool = False
+
     def __init__(
         self,
         global_sync_command: bool = False,
@@ -134,14 +142,17 @@ class ClientBase:
         if command.name in command_ids[command.type.value - 1]:
             raise CommandRegistrationError(command.name)
 
-        return await self.http.upsert_global_command(
+        data = await self.http.upsert_global_command(
             await self._application_id(), payload=command.to_register_dict()
         )
+        self._store_command(data)
+        return data
 
     async def _find_command(
         self, command: ApplicationCommand, command_id: int
     ) -> int | None:
-        if command_id is None and command.id is None:
+        command_id = command_id or command.id
+        if not command_id:
             command_ids = await self._fetch_command_cached()
             if command.name not in command_ids[command.type.value - 1]:
                 raise CommandNotFound(f'Command "{command.name}" is not found')
@@ -162,11 +173,13 @@ class ClientBase:
             Edit application command's id
         """
         command_id = await self._find_command(command, command_id)
-        return await self.http.edit_global_command(
+        data = await self.http.edit_global_command(
             await self._application_id(),
-            command_id=command_id or command.id,
+            command_id=command_id,
             payload=command.to_register_dict(),
         )
+        self._store_command(data)
+        return data
 
     async def delete_command(self, command: ApplicationCommand, command_id: int = None):
         """Delete application commands with Discord Bot.
@@ -179,9 +192,26 @@ class ClientBase:
             Delete application command's id
         """
         command_id = await self._find_command(command, command_id)
-        return await self.http.delete_global_command(
-            await self._application_id(), command_id=command_id or command.id
+        data = await self.http.delete_global_command(
+            await self._application_id(), command_id=command_id
         )
+        self._discard_command(command_id)
+        return data
+
+    def _store_command(self, data: dict):
+        """Put a command received from Discord into the cache, if the cache is loaded."""
+        if self._fetch_interactions is None or data["type"] not in (1, 2, 3):
+            return
+        command = from_payload(data)
+        # The command may have been renamed, so the old entry has another name.
+        self._discard_command(command.id)
+        self._fetch_interactions[command.type.value - 1][command.name] = command
+
+    def _discard_command(self, command_id: int | str):
+        for commands in self._fetch_interactions or []:
+            for name, command in list(commands.items()):
+                if str(command.id) == str(command_id):
+                    del commands[name]
 
     # Listener
     def add_listener(self, func: CoroutineFunction, name: str = None):
@@ -195,7 +225,7 @@ class ClientBase:
         """
         name = name or func.__name__
 
-        if not asyncio.iscoroutinefunction(func):
+        if not inspect.iscoroutinefunction(func):
             raise TypeError("Listeners must be coroutines")
 
         if name in self.extra_events:
@@ -258,7 +288,7 @@ class ClientBase:
             Coroutine function to call when setting up the loop
         """
         try:
-            self._multiple_setup_hook.append(func)
+            self._multiple_setup_hook.remove(func)
         except ValueError:
             pass
         return
@@ -279,6 +309,38 @@ class ClientBase:
             self._application_id_value = application_info.id
         return self._application_id_value
 
+    async def is_owner(self, user: discord.abc.User) -> bool:
+        """Checks if a user or member is the owner of this bot.
+
+        If neither :attr:`owner_id` nor :attr:`owner_ids` is set, the owner is fetched from
+        the application info and remembered. For a team owned application,
+        the team members with the admin or developer role are the owners.
+
+        Parameters
+        ----------
+        user : discord.abc.User
+            The user to check for.
+
+        Returns
+        -------
+        bool
+            Whether the user is the owner.
+        """
+        if self.owner_id:
+            return user.id == self.owner_id
+        if self.owner_ids is None:
+            app: discord.AppInfo = await self.application_info()
+            if not app.team:
+                self.owner_id = app.owner.id
+                return user.id == self.owner_id
+            self.owner_ids = frozenset(
+                member.id
+                for member in app.team.members
+                if member.role
+                in (discord.TeamMemberRole.admin, discord.TeamMemberRole.developer)
+            )
+        return user.id in self.owner_ids
+
     async def fetch_commands(self) -> list[dict[str, command_types]]:
         """Fetch and update all application commands registered in discord to discord bot."""
         data = await self.http.get_global_commands(await self._application_id())
@@ -288,6 +350,10 @@ class ClientBase:
         #     ApplicationCommandType.MESSAGE
         # ]
         for x in data:
+            # Other types, such as the Activity entry point (4), are not supported.
+            # Leaving them out of the cache also keeps global sync from deleting them.
+            if x["type"] not in (1, 2, 3):
+                continue
             _x = from_payload(x)
             result[_x.type.value - 1][_x.name] = _x
         self._fetch_interactions = result
@@ -309,30 +375,25 @@ class ClientBase:
             Look for it in preloaded application command list.
             If application command list is not found in preloaded list, it is automatically updated.
         command_type : Optional[ApplicationCommandType]
-            Application Command Type. Default value is ``CHAT_INPUT``
+            Application Command Type to look for in the cache. All types if not given.
 
         Returns
         -------
             Retrieves application command data registered in discord.
         """
-        if command_type is None:
-            command_type = ApplicationCommandType.CHAT_INPUT
-
         if use_cached:
-            cached_command_list = await self._fetch_command_cached()
-            if command_id in cached_command_list[command_type.value - 1].keys():
-                return cached_command_list[command_type.value - 1][command_id]
+            cached = await self._fetch_command_cached()
+            if command_type is not None:
+                cached = [cached[command_type.value - 1]]
+            for commands in cached:
+                for command in commands.values():
+                    if str(command.id) == str(command_id):
+                        return command
         data = await self.http.get_global_command(
             application_id=await self._application_id(), command_id=command_id
         )
-        _result = from_payload(data)
-        if (
-            use_cached
-            and command_id
-            not in self._fetch_interactions[command_type.value - 1].keys()
-        ):
-            self._fetch_interactions[command_type.value - 1][_result.name] = _result
-        return _result
+        self._store_command(data)
+        return from_payload(data)
 
     async def _fetch_command_cached(self) -> list[dict[str, ApplicationCommand]]:
         if self._fetch_interactions is None:
@@ -456,30 +517,60 @@ class ClientBase:
         return
 
     async def _sync_command_task(self):
-        if len(self.__sync_command_before_ready_register) != 0:
-            log.info(
-                f"Register registered commands before bot is ready. List: "
-                f"{', '.join([x.name for x in self.__sync_command_before_ready_register])}"
-            )
-        while len(self.__sync_command_before_ready_register) != 0:
-            command = self.__sync_command_before_ready_register.pop()
-            await self._sync_command(command=command)
-        while len(self.__sync_command_before_ready_popping) != 0:
-            command = self.__sync_command_before_ready_popping.pop()
-            await self._sync_command_popping(command=command)
+        # on_ready is dispatched again after a reconnect and may overlap with itself.
+        if self._sync_lock is None:
+            self._sync_lock = asyncio.Lock()
+        async with self._sync_lock:
+            error = None
+            if len(self.__sync_command_before_ready_register) != 0:
+                log.info(
+                    f"Register registered commands before bot is ready. List: "
+                    f"{', '.join([x.name for x in self.__sync_command_before_ready_register])}"
+                )
+            for queue, sync, registered in (
+                (self.__sync_command_before_ready_register, self._sync_command, True),
+                (
+                    self.__sync_command_before_ready_popping,
+                    self._sync_command_popping,
+                    False,
+                ),
+            ):
+                for command in list(queue):
+                    current = self._interactions[command.type.value - 1]
+                    # A command kept for a retry may have been removed or added again
+                    # in the meantime, which makes the request obsolete.
+                    if registered:
+                        wanted = current.get(command.name) is command
+                    else:
+                        wanted = command.name not in current
+                    if wanted:
+                        try:
+                            await sync(command=command)
+                        except Exception as e:
+                            log.warning(f'Failed to sync command "{command.name}": {e}')
+                            error = error or e
+                            continue
+                    # Not list.remove(): commands with equal fields compare equal.
+                    del queue[next(i for i, x in enumerate(queue) if x is command)]
 
-        if self.global_sync_command:
-            log.info(
-                "global_sync_command is activated. Delete unregistered commands on client."
-            )
-            popping_data = await self._fetch_command_cached()
-            for index in range(3):
-                for already_cmd in self._interactions[index]:
-                    if already_cmd in popping_data[index]:
-                        del popping_data[index][already_cmd]
+            if self.global_sync_command and not self._global_sync_done:
+                log.info(
+                    "global_sync_command is activated. Delete unregistered commands on client."
+                )
+                # Fetched again so that a retry does not delete what is already gone.
+                fetched = await self.fetch_commands()
+                unregistered = [
+                    command
+                    for index in range(3)
+                    for name, command in fetched[index].items()
+                    if name not in self._interactions[index]
+                ]
+                for command in unregistered:
+                    await self.delete_command(command, command_id=command.id)
+                self._global_sync_done = True
 
-                for cmd in popping_data[index].values():
-                    await self.delete_command(cmd)
+            if error is not None:
+                raise error
 
     def add_detect_component(self, detect_component: DetectComponent, _parent=None):
         """Register for the detect_component event.
