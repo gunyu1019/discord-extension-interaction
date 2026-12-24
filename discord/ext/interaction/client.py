@@ -661,6 +661,9 @@ class ClientBase:
                     if not isinstance(sub_command, (SubCommand, SubCommandGroup)):
                         continue
                     command.options[index].cog = command.cog
+                    if isinstance(sub_command, SubCommandGroup):
+                        for grouped_command in sub_command.options:
+                            grouped_command.cog = command.cog
 
         if command.type == ApplicationCommandType.CHAT_INPUT:
             command.set_signature_option()

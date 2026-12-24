@@ -1,4 +1,4 @@
-"""Error events of commands and components."""
+"""Error events of commands and components, and calling subcommands of a cog."""
 
 import discord
 import pytest
@@ -140,3 +140,49 @@ def test_global_check_failure(client, errors, kind):
         expected = ["component_permission_error", "component_error"]
 
     assert [name for name, _ in errors] == expected
+
+
+# Cogs
+class Cog:
+    def __init__(self):
+        self.calls = []
+
+    @interaction.command(name="top")
+    async def top(self, ctx):
+        pass
+
+    @top.subcommand(name="sub")
+    async def sub(self, ctx, value: int):
+        self.calls.append(("sub", ctx, value))
+
+    @top.subcommand_group(name="group")
+    async def group(self, ctx):
+        pass
+
+    @group.subcommand(name="first")
+    async def first(self, ctx, value: int):
+        self.calls.append(("first", ctx, value))
+
+    @group.subcommand(name="second")
+    async def second(self, ctx, value: int):
+        self.calls.append(("second", ctx, value))
+
+
+@pytest.mark.parametrize("name", ["sub", "first", "second"])
+def test_subcommand_in_a_cog(client, name):
+    cog = Cog()
+    client.add_interaction_cog(cog)
+    option = {
+        "type": 1,
+        "name": name,
+        "options": [{"type": 4, "name": "value", "value": 1}],
+    }
+    if name != "sub":
+        option = {"type": 2, "name": "group", "options": [option]}
+    data = {"id": "1", "name": "top", "type": 1, "options": [option]}
+    run(client, receive(client, Type.application_command, data))
+
+    [(called, ctx, value)] = cog.calls
+    assert (called, value) == (name, 1)
+    assert ctx.parents is cog
+    assert ctx.function is getattr(cog, name)
