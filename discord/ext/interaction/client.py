@@ -101,19 +101,29 @@ class ClientBase:
 
         self.interaction_http = InteractionHTTPClient(self.http)
 
-        # Not public ``on_*`` methods: ``@client.event`` and subclasses would replace them.
-        self.extra_events["on_ready"] = [self._handle_ready_sync]
-        self.extra_events["on_interaction"] = [self._handle_interaction]
-        self.extra_events["on_message"] = [self._handle_message]
+        # Name-mangled and kept out of ``extra_events`` so that user code can not
+        # replace or remove them by accident.
+        self.__handlers: dict[str, CoroutineFunction] = {
+            "ready": self.__handle_ready,
+            "interaction": self.__handle_interaction,
+            "message": self.__handle_message,
+        }
 
     def dispatch(self, event_name: str, /, *args: Any, **kwargs: Any) -> None:
         # super() will resolve to Client
         super().dispatch(event_name, *args, **kwargs)  # type: ignore
         ev = "on_" + event_name
+        handler = self.__handlers.get(event_name)
+        if handler is not None:
+            self._schedule_event(handler, ev, *args, **kwargs)  # type: ignore
+
+        # The bots of discord.ext.commands dispatch ``extra_events`` themselves.
+        if isinstance(self, (commands.Bot, commands.AutoShardedBot)):
+            return
         for event in self.extra_events.get(ev, []):
             self._schedule_event(event, ev, *args, **kwargs)  # type: ignore
 
-    async def _handle_ready_sync(self):
+    async def __handle_ready(self):
         await self._sync_command_task()
 
     async def setup_hook(self):
@@ -779,7 +789,7 @@ class ClientBase:
         return
 
     # Gateway events
-    async def _handle_interaction(self, interaction: discord.Interaction):
+    async def __handle_interaction(self, interaction: discord.Interaction):
         state: ConnectionState = self._connection
         if interaction.type is discord.InteractionType.application_command:
             result = ApplicationContext(interaction, self)
@@ -800,7 +810,7 @@ class ClientBase:
         elif interaction.type is discord.InteractionType.modal_submit:
             state.dispatch("modal", ModalContext(interaction, self))
 
-    async def _handle_message(self, message: discord.Message):
+    async def __handle_message(self, message: discord.Message):
         # This runs for every message, so skip the conversion when nothing uses it.
         if (
             hasattr(self, "on_interaction_message")

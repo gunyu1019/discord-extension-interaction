@@ -532,6 +532,14 @@ class BaseApplicationContext(ModalPossible):
         for name, value in Namespace(self.interaction, self._resolved, values):
             self.options[name] = _prefer_cached_channel(value)
 
+        for option in values:
+            # Namespace leaves a number that is still being typed as a string.
+            if option["type"] == 10 and option.get("focused", False):
+                try:
+                    self.options[option["name"]] = float(option["value"])
+                except (TypeError, ValueError):
+                    pass
+
     def target(self, target_type, target_id: int = None):
         """Get an object that Discord sent along with this interaction.
 

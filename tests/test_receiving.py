@@ -1,11 +1,14 @@
 """Events that the client dispatches for what discord.py receives."""
 
 import asyncio
+import sys
 
 import discord
 import pytest
+from discord.ext import commands
 
 import discord.ext.interaction as interaction
+from discord.ext.interaction.client import ClientBase
 from discord.ext.interaction.message import Message
 from tests.helpers import (
     MESSAGE_ID,
@@ -35,6 +38,20 @@ MODAL = {
 def receive(client, type, data, **kwargs):
     payload = make_interaction(type, data, **kwargs)
     run(client, feed(client, "INTERACTION_CREATE", payload))
+
+
+def prepare(client):
+    """Make a client that was not built by the fixture usable with ``feed``."""
+    client.event_errors = []
+
+    async def on_error(event_method, *args, **kwargs):
+        client.event_errors.append(sys.exc_info()[1])
+
+    client.on_error = on_error
+    client._connection.user = discord.ClientUser(
+        state=client._connection, data=make_bot_user()
+    )
+    return client
 
 
 def record_events(client):
@@ -231,6 +248,104 @@ def test_user_events_do_not_replace_ours(client):
     assert seen == [discord.Interaction, discord.Message, Message]
 
 
+def test_changing_extra_events_does_not_stop_ours(client):
+    calls, received = [], []
+    add_ping(client, calls)
+    client.extra_events.pop("on_message", None)
+    client.extra_events.clear()
+
+    @client.listen()
+    async def on_interaction_message(message):
+        received.append(message.id)
+
+    receive(client, Type.application_command, SLASH)
+    run(client, feed(client, "MESSAGE_CREATE", make_message()))
+
+    assert len(calls) == 1
+    assert received == [MESSAGE_ID]
+
+
+def test_subclass_can_use_any_handler_name():
+    calls = []
+
+    class Subclass(interaction.Client):
+        async def _handle_interaction(self, value):
+            raise AssertionError
+
+        async def _handle_message(self, value):
+            raise AssertionError
+
+        _handle_ready = _handle_ready_sync = _handle_interaction
+        __handle_interaction = __handle_message = __handle_ready = _handle_interaction
+
+    client = prepare(Subclass(intents=discord.Intents.default()))
+    add_ping(client, calls)
+    receive(client, Type.application_command, SLASH)
+    run(client, feed(client, "MESSAGE_CREATE", make_message()))
+
+    assert len(calls) == 1
+
+
+# discord.ext.commands
+class MixedBot(ClientBase, commands.Bot):
+    pass
+
+
+class MixedAutoShardedBot(ClientBase, commands.AutoShardedBot):
+    pass
+
+
+class ReversedBot(commands.Bot, interaction.Client):
+    pass
+
+
+@pytest.mark.parametrize("cls", [MixedBot, MixedAutoShardedBot, ReversedBot])
+def test_commands_bot_runs_everything_once(cls):
+    calls = []
+
+    class TestBot(cls):
+        async def _sync_command_task(self):
+            calls.append("sync")
+
+    bot = prepare(
+        TestBot(
+            command_prefix="!", intents=discord.Intents.default(), help_command=None
+        )
+    )
+
+    @interaction.command(name="ping")
+    async def ping(ctx):
+        calls.append("command")
+
+    @interaction.detect_component(custom_id="button")
+    async def callback(ctx):
+        calls.append("component")
+
+    @bot.listen()
+    async def on_message(message):
+        calls.append("listener")
+
+    @bot.listen()
+    async def on_interaction_message(message):
+        calls.append("interaction_message")
+
+    bot.add_interaction(ping, sync_command=False)
+    bot.add_detect_component(callback)
+
+    receive(bot, Type.application_command, SLASH)
+    receive(bot, Type.component, BUTTON, message=make_message())
+    run(bot, feed(bot, "MESSAGE_CREATE", make_message()))
+    dispatch_ready(bot)
+
+    assert sorted(calls) == [
+        "command",
+        "component",
+        "interaction_message",
+        "listener",
+        "sync",
+    ]
+
+
 # Messages
 @pytest.fixture
 def built(monkeypatch):
@@ -340,12 +455,8 @@ def test_debug_events_follow_the_option(enabled):
 
 
 def test_auto_sharded_client():
-    client = interaction.AutoShardedClient(intents=discord.Intents.default())
-    client._connection.user = discord.ClientUser(
-        state=client._connection, data=make_bot_user()
-    )
+    client = prepare(interaction.AutoShardedClient(intents=discord.Intents.default()))
     calls = []
-    client.event_errors = []
     add_ping(client, calls)
     receive(client, Type.application_command, SLASH)
 

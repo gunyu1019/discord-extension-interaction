@@ -495,6 +495,17 @@ def test_autocomplete(client):
     assert ctx.options["user"] == discord.Object(USER_ID)
 
 
+@pytest.mark.parametrize(
+    "typed, expected", [("1.5", 1.5), ("2", 2.0), (0.5, 0.5), ("1.5x", "1.5x")]
+)
+def test_autocomplete_focused_number(client, typed, expected):
+    data = slash(option(10, "typing", typed, focused=True))
+    ctx = receive(client, "autocomplete", Type.autocomplete, data)
+
+    assert ctx.options["typing"] == expected
+    assert type(ctx.options["typing"]) is type(expected)
+
+
 def test_autocomplete_in_subcommand(client):
     ctx = receive(
         client,
