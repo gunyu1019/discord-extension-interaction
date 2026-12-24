@@ -200,16 +200,26 @@ class InteractionContext:
     def _to_message(self, data: dict) -> Message:
         return Message(state=self._state, channel=self.channel, data=data)
 
-    def _delete_after(self, delay: float | None, message_id) -> None:
-        """Delete a response in the background after ``delay`` seconds."""
+    def _delete_after(
+        self, delay: float | None, message_id, *, channel_id: int | None = None
+    ) -> None:
+        """Delete a message in the background after ``delay`` seconds.
+
+        ``channel_id`` is for a message the interaction's webhook can not reach.
+        """
         if delay is None:
             return
 
         async def delete():
             await asyncio.sleep(delay)
             try:
-                # The channel endpoint can not delete ephemeral messages.
-                await self.http.delete_followup(message_id=message_id, data=self.data)
+                if channel_id is None:
+                    # The channel endpoint can not delete ephemeral messages.
+                    await self.http.delete_followup(
+                        message_id=message_id, data=self.data
+                    )
+                else:
+                    await self.client.http.delete_message(channel_id, message_id)
             except discord.HTTPException:
                 pass
 
@@ -711,6 +721,12 @@ class ComponentsContext(ModalPossible):
         delete_after: Optional[float]
             If provided, the number of seconds to wait in the background before
             deleting the message. A failure to delete it is ignored.
+
+        Notes
+        -----
+        After :meth:`defer`, the component's message is edited through its channel,
+        which fails if it is ephemeral or the bot can not access the channel.
+        The deferred response stays pending until :meth:`send` or :meth:`edit`.
         """
         self._adopt_response()
         if suppress_embeds or hidden:
@@ -737,11 +753,22 @@ class ComponentsContext(ModalPossible):
         )
 
         message_id = "@original"
+        channel_id = None
         if not self.responded:
             if (files is not MISSING or file is not MISSING) and not self.deferred:
                 await self.defer_update()
 
-            if self.deferred:
+            if (
+                self.interaction.response.type
+                is discord.InteractionResponseType.deferred_channel_message
+            ):
+                # "@original" is now the pending reply, so the component's message
+                # is only reachable through its channel.
+                channel_id, message_id = self.channel_id, self.message.id
+                await self.client.http.edit_message(
+                    channel_id, message_id, params=params
+                )
+            elif self.deferred:
                 # Unlike the channel endpoint, this also reaches ephemeral messages
                 # and guilds the bot is not in.
                 await self.http.edit_initial_response(
@@ -766,7 +793,7 @@ class ComponentsContext(ModalPossible):
                 data=self.data,
             )
             message_id = resp["id"]
-        self._delete_after(delete_after, message_id)
+        self._delete_after(delete_after, message_id, channel_id=channel_id)
 
 
 class AutocompleteContext(ApplicationContext):

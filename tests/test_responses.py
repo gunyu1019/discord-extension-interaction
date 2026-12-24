@@ -575,6 +575,156 @@ def test_update_delete_after(client, path):
     )
 
 
+# update() after defer(): "@original" is the reply, not the component's message.
+def component_message_path(ctx):
+    return f"/channels/{ctx.channel_id}/messages/{ctx.message.id}"
+
+
+PENDING_REPLY = (True, False, ResponseType.deferred_channel_message)
+
+
+@pytest.mark.parametrize("place", PLACES)
+def test_defer_update_message_then_send(client, place):
+    ctx, recorder = make_components_context(client, place)
+
+    async def main():
+        await ctx.defer()
+        await ctx.update(content="updated", components=[])
+        assert state(ctx) == PENDING_REPLY
+        return await ctx.send("done")
+
+    message = run(client, main())
+
+    assert recorder.requests == [
+        ("POST", CALLBACK),
+        ("PATCH", component_message_path(ctx)),
+        ("PATCH", ORIGINAL),
+    ]
+    assert recorder.payload(0) == {"type": 5}
+    assert recorder.payload(1) == {"tts": False, "content": "updated", "components": []}
+    assert recorder.payload()["content"] == "done"
+    assert_message(ctx, message, ORIGINAL_ID)
+    assert state(ctx) == (False, True, ResponseType.deferred_channel_message)
+
+
+def test_defer_update_message_twice(client):
+    ctx, recorder = make_components_context(client)
+
+    async def main():
+        await ctx.defer(hidden=True)
+        await ctx.update("working")
+        await ctx.update("done")
+
+    run(client, main())
+
+    path = component_message_path(ctx)
+    assert recorder.requests == [("POST", CALLBACK), ("PATCH", path), ("PATCH", path)]
+    assert recorder.payload()["content"] == "done"
+    assert state(ctx) == PENDING_REPLY
+
+
+def test_defer_update_message_with_files_then_send(client):
+    ctx, recorder = make_components_context(client)
+
+    async def main():
+        await ctx.defer()
+        await ctx.update(file=make_file())
+        assert state(ctx) == PENDING_REPLY
+        await ctx.send("done")
+
+    run(client, main())
+
+    assert recorder.requests == [
+        ("POST", CALLBACK),
+        ("PATCH", component_message_path(ctx)),
+        ("PATCH", ORIGINAL),
+    ]
+    assert recorder.payload(1)["attachments"] == [{"id": 0, "filename": "new.txt"}]
+    form = recorder.calls[1][2]["form"]
+    assert [x["name"] for x in form] == ["payload_json", "files[0]"]
+
+
+def test_defer_update_update_then_send(client):
+    ctx, recorder = make_components_context(client)
+
+    async def main():
+        await ctx.defer_update()
+        await ctx.update("updated")
+        await ctx.send("done")
+
+    run(client, main())
+
+    assert recorder.requests == [
+        ("POST", CALLBACK),
+        ("PATCH", ORIGINAL),
+        ("POST", FOLLOWUP),
+    ]
+    assert state(ctx) == (False, True, ResponseType.deferred_message_update)
+
+
+@pytest.mark.parametrize("call", ["edit", "delete"])
+def test_pending_reply_after_updating_the_message(client, call):
+    ctx, recorder = make_components_context(client)
+
+    async def main():
+        await ctx.defer()
+        await ctx.update("updated")
+        await getattr(ctx, call)()
+
+    run(client, main())
+
+    method = {"edit": "PATCH", "delete": "DELETE"}[call]
+    assert recorder.requests[-1] == (method, ORIGINAL)
+    assert state(ctx) == (False, True, ResponseType.deferred_channel_message)
+
+
+def test_update_message_after_interaction_response_thinking(client, webhook):
+    ctx, recorder = make_components_context(client)
+
+    async def main():
+        await ctx.interaction.response.defer(thinking=True)
+        await ctx.update("updated")
+
+    run(client, main())
+
+    assert recorder.requests == [("PATCH", component_message_path(ctx))]
+    assert state(ctx) == PENDING_REPLY
+
+
+def test_defer_update_message_delete_after(client):
+    ctx, recorder = make_components_context(client)
+
+    async def main():
+        await ctx.defer()
+        await ctx.update("updated", delete_after=0.01)
+        assert "DELETE" not in [method for method, _ in recorder.requests]
+        await settle()
+
+    run(client, main())
+
+    assert recorder.requests[-1] == ("DELETE", component_message_path(ctx))
+    assert state(ctx) == PENDING_REPLY
+
+
+def test_defer_update_message_without_access(client):
+    ctx, recorder = make_components_context(client)
+
+    async def main():
+        await ctx.defer(hidden=True)
+        recorder.errors["PATCH"] = http_error(discord.Forbidden, 403)
+        with pytest.raises(discord.Forbidden):
+            await ctx.update("updated", delete_after=0)
+        await settle()
+        assert state(ctx) == PENDING_REPLY
+        recorder.errors.clear()
+        await ctx.send("failed")
+
+    run(client, main())
+
+    assert recorder.requests[-1] == ("PATCH", ORIGINAL)
+    assert "DELETE" not in [method for method, _ in recorder.requests]
+
+
 def test_update_after_responded_is_a_followup(client):
     ctx, recorder = make_components_context(client)
 
