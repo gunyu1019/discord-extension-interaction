@@ -21,6 +21,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 """
 
+import functools
 import inspect
 import sys
 import types
@@ -398,7 +399,15 @@ def get_signature_option(func, options, skipping_argument: int = 1):
         if opt.required or arguments[index].default == arguments[index].empty:
             options[index].required = True
         if getattr(opt, "_type") is None:
-            opt._set_type(_resolve_annotation(func, arguments[index]))
+            evaluate = functools.partial(_resolve_annotation, func, arguments[index])
+            try:
+                option_type = evaluate()
+            except TypeError:
+                # The command runs without the type, since Discord sends the values.
+                # Only registering it needs the type, so report the error then.
+                opt._defer_type(arguments[index].annotation, evaluate)
+            else:
+                opt._set_type(option_type)
 
         # Check Empty Option
         if arguments[index].annotation in (None, "None"):

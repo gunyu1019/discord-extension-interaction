@@ -223,21 +223,34 @@ class CommandOption:
                 raise ValueError("min_length must not be greater than max_length.")
         self.min_length: int | None = min_length
         self.max_length: int | None = max_length
-        self._check_length_type()
+        self._evaluate_type = None
+        self._check_length_type(option_type)
 
     def _set_type(self, option_type) -> None:
         """Set a type which was not given to the constructor."""
-        self._type = _normalize_type(option_type)
-        self._check_length_type()
+        option_type = _normalize_type(option_type)
+        self._check_length_type(option_type)
+        self._type = option_type
 
-    def _check_length_type(self) -> None:
+    def _defer_type(self, annotation, evaluate) -> None:
+        """Keep an annotation which cannot be evaluated until the type is needed."""
+        self._type = annotation
+        self._evaluate_type = evaluate
+
+    def _resolve_type(self) -> None:
+        if self._evaluate_type is None:
+            return
+        self._set_type(self._evaluate_type())
+        self._evaluate_type = None
+
+    def _check_length_type(self, option_type) -> None:
         if self.min_length is None and self.max_length is None:
             return
         # Without an annotation the type is still unknown.
-        if self._type not in (None, inspect.Parameter.empty, str):
+        if option_type not in (None, inspect.Parameter.empty, str):
             raise TypeError(
                 f"min_length and max_length of option {self._name!r} can only be used "
-                f"with str, not {self._type!r}."
+                f"with str, not {option_type!r}."
             )
 
     @classmethod
@@ -274,6 +287,7 @@ class CommandOption:
 
     @property
     def _get_type_id(self) -> int:
+        self._resolve_type()
         type_id = _type_id(self.type)
         if type_id is None:
             raise TypeError(
@@ -310,17 +324,22 @@ class CommandOption:
     def __eq__(self, other):
         if not isinstance(other, CommandOption):
             return NotImplemented
-        # Discord only knows the type number: a fetched option has discord.User
-        # or GuildChannel where the local one may have any class sharing it.
-        type_id = _type_id(self._type) or self._type
-        default_check = (
+        if self is other:
+            return True
+        if not (
             self.name == other.name
-            and type_id == (_type_id(other._type) or other._type)
             and self.description == other.description
             and self.choices == other.choices
             and self.required == other.required
             and self.autocomplete == other.autocomplete
-        )
+        ):
+            return False
+        self._resolve_type()
+        other._resolve_type()
+        # Discord only knows the type number: a fetched option has discord.User
+        # or GuildChannel where the local one may have any class sharing it.
+        type_id = _type_id(self._type) or self._type
+        default_check = type_id == (_type_id(other._type) or other._type)
         if type_id in (4, 5, 10):  # bool is an int and accepts min_value
             default_check = (
                 default_check

@@ -12,6 +12,7 @@ import pytest
 
 import discord.ext.interaction as interaction
 from discord.ext.interaction import commands
+from tests.helpers import feed, make_interaction, run
 
 USER, CHANNEL = 6, 7
 
@@ -335,29 +336,119 @@ def test_lazy_annotations(client):
     assert [x["type"] for x in options] == [4, 8, USER, CHANNEL, 10]
 
 
-@pytest.mark.parametrize("header", ["from __future__ import annotations", ""])
-@pytest.mark.parametrize(
-    "annotation", ["Missing", "Optional[Missing]", "Missing | None", "discord.Nope"]
-)
-def test_unresolvable_option_annotation(client, header, annotation):
-    if not header:
+UNRESOLVABLE = "parameter 'value' of function 'broken'"
+
+
+def compile_broken(style: str, annotation: str, decorator: str = "") -> dict:
+    """A command whose option annotation names something that does not exist."""
+    header = "from __future__ import annotations" if style == "future" else ""
+    if style == "quoted":
         annotation = f'"{annotation}"'
-    namespace = compile_module(f"""
+    return compile_module(f"""
         {header}
         from typing import Optional
 
         import discord
         from discord.ext import interaction
 
+        received = []
+
 
         @interaction.command()
+        {decorator}
         async def broken(ctx, value: {annotation}):
-            pass
+            received.append(value)
         """)
 
-    with pytest.raises(TypeError, match="parameter 'value' of function 'broken'"):
-        client.add_interaction(namespace["broken"], sync_command=False)
-    assert client.get_interaction() == []
+
+STYLES = [
+    "future",
+    "quoted",
+    pytest.param(
+        "lazy",
+        marks=pytest.mark.skipif(
+            sys.version_info < (3, 14), reason="annotations are eager"
+        ),
+    ),
+]
+
+
+@pytest.mark.parametrize("style", STYLES)
+@pytest.mark.parametrize(
+    "annotation", ["Missing", "Optional[Missing]", "Missing | None", "discord.Nope"]
+)
+def test_unresolvable_option_annotation(client, style, annotation):
+    namespace = compile_broken(style, annotation)
+    command = namespace["broken"]
+    data = {
+        "id": "1",
+        "name": "broken",
+        "type": 1,
+        "options": [{"name": "value", "type": 3, "value": "text"}],
+    }
+
+    client.add_interaction(command)
+    run(client, feed(client, "INTERACTION_CREATE", make_interaction(2, data)))
+
+    assert namespace["received"] == ["text"]
+    for _ in range(2):
+        with pytest.raises(TypeError, match=f"{UNRESOLVABLE}.*(Missing|Nope)"):
+            command.to_register_dict()
+
+
+@pytest.mark.parametrize("style", STYLES)
+def test_unresolvable_option_compared_with_fetched_command(client, style):
+    command = compile_broken(style, "Missing")["broken"]
+    client.add_interaction(command)
+    (local,) = command.options
+    fetched = commands.from_payload(
+        {
+            "name": "broken",
+            "type": 1,
+            "description": "No description.",
+            "options": [option(str, required=True).to_dict()],
+        }
+    )
+
+    assert local.type is not None and local.channel_type is None
+    assert local == local
+    assert local != option(str)  # differs without looking at the type
+    assert repr(local)
+    with pytest.raises(TypeError, match=UNRESOLVABLE):
+        fetched != command
+    with pytest.raises(TypeError, match=UNRESOLVABLE):
+        command != fetched
+
+
+@pytest.mark.parametrize("style", STYLES)
+def test_annotation_defined_after_the_command_was_added(client, style):
+    namespace = compile_broken(style, "Later")
+    command = namespace["broken"]
+    client.add_interaction(command)
+
+    namespace["Later"] = discord.Member
+
+    (data,) = command.to_register_dict()["options"]
+    assert data["type"] == USER
+
+
+@pytest.mark.parametrize("style", STYLES)
+def test_length_limit_on_unresolved_annotation(client, style):
+    namespace = compile_broken(style, "Later", "@interaction.option(max_length=5)")
+    command = namespace["broken"]
+    client.add_interaction(command)
+
+    with pytest.raises(TypeError, match=UNRESOLVABLE):
+        command.to_register_dict()
+
+    namespace["Later"] = int
+    for _ in range(2):
+        with pytest.raises(TypeError, match="can only be used with str"):
+            command.to_register_dict()
+
+    namespace["Later"] = str
+    (data,) = command.to_register_dict()["options"]
+    assert (data["type"], data["max_length"]) == (3, 5)
 
 
 def test_explicit_option_type_skips_annotation(client):
