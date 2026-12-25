@@ -23,6 +23,8 @@ SOFTWARE.
 
 import inspect
 
+__all__ = ["listener"]
+
 
 def listener(name: str = None):
     def decorator(func):

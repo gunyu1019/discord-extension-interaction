@@ -29,51 +29,35 @@ __version__ = "0.7.0"  # version_info.to_string()
 
 from typing import NamedTuple, Literal, Optional
 
-from .client import Client, AutoShardedClient
-from ._component_events import DetectComponent, detect_component
+from . import permission
+from .client import *
+from ._command_limits import *
+from ._component_events import *
+from ._component_validation import *
+from ._dispatch import *
+from ._extension import *
+from ._response import *
+from ._sync import *
+from .activity import *
 from .checks import *
-from .commands import (
-    CommandOption,
-    CommandOptionChoice,
-    ContextMenu,
-    UserCommand,
-    SlashCommand,
-    ApplicationSubcommandGroup,
-    ApplicationSubcommand,
-    ApplicationCommand,
-    ApplicationCommandType,
-    Mentionable,
-    option,
-)
-from .core import (
-    Command,
-    ContextMenuCommand,
-    SubCommandGroup,
-    SubCommand,
-    MemberCommand,
-    command,
-    user,
-    context,
-)
-from .components import (
-    Components,
-    ActionRow,
-    Button,
-    Selection,
-    TextInput,
-    SelectOption,
-)
-from .errors import InvalidArgument, AlreadyDeferred
-from .interaction import (
-    InteractionContext,
-    ApplicationContext,
-    SubcommandContext,
-    ComponentsContext,
-    AutocompleteContext,
-    ModalContext,
-)
-from .message import Message, MessageTransferable, MessageEditable
-from .listener import listener
+from .command_permissions import *
+from .commands import *
+from .components import *
+from .components_v2 import *
+from .enums import *
+from .errors import *
+from .guild_scope import *
+from .http import *
+from .interaction import *
+from .listener import *
+from .localization import *
+from .modal_components import *
+
+# Keep .message above .core. Importing the submodule binds the attribute "message",
+# so a "message" in core.__all__ only wins if it is bound afterwards.
+from .message import *
+from .core import *
+from .utils import *
 
 
 class VersionInfo(NamedTuple):

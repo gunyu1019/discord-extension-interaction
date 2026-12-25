@@ -27,9 +27,34 @@ from typing import Callable
 
 import discord.utils
 from discord.ext.commands.errors import *
+from discord.ext.commands.errors import __all__ as _command_error_names
 
 from .core import BaseCommand
 from .interaction import InteractionContext
+
+__all__ = [
+    *_command_error_names,
+    "check",
+    "check_any",
+    "has_role",
+    "has_any_role",
+    "bot_has_role",
+    "bot_has_any_role",
+    "has_permissions",
+    "bot_has_permissions",
+    "has_guild_permissions",
+    "bot_has_guild_permissions",
+    "dm_only",
+    "guild_only",
+    "is_owner",
+    "is_nsfw",
+    "BaseCommand",
+    "InteractionContext",
+    "Callable",
+    "discord",
+    "functools",
+    "inspect",
+]
 
 
 def check(predicate):

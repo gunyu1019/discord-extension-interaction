@@ -38,6 +38,17 @@ from .commands import (
 )
 from .utils import async_all
 
+__all__ = [
+    "Command",
+    "ContextMenuCommand",
+    "SubCommandGroup",
+    "SubCommand",
+    "MemberCommand",
+    "command",
+    "user",
+    "context",
+]
+
 if sys.version_info >= (3, 14):
     import annotationlib
 

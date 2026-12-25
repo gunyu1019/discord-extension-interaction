@@ -21,8 +21,22 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 """
 
+from typing import Any
+
 import discord
 from discord.ext import commands
+
+__all__ = [
+    "InvalidArgument",
+    "AlreadyDeferred",
+    "ComponentError",
+    "ComponentPlacementError",
+    "ComponentLimitError",
+    "ComponentFieldError",
+    "DuplicateComponentError",
+    "MissingAttachmentError",
+    "CommandLimitError",
+]
 
 
 def load_extension_consider_inheritance(name: str):
@@ -62,6 +76,10 @@ class ExtensionAlreadyLoaded(
     pass
 
 
+class ExtensionNotLoaded(load_extension_consider_inheritance("ExtensionNotLoaded")):
+    pass
+
+
 class AlreadyDeferred(Exception):
     """Occurs when a defer is called while a defer is already called."""
 
@@ -98,3 +116,57 @@ class CommandNotFound(commands.CommandNotFound):
     """
 
     pass
+
+
+class ComponentError(discord.DiscordException, ValueError):
+    """The base exception for components that Discord would reject.
+
+    It is also a :exc:`ValueError`.
+
+    Parameters
+    ----------
+    message: str
+        What is wrong.
+    path: str | None
+        Where the component is, for example ``components[0].components[2]``.
+    component: Any
+        The component that caused the error.
+    """
+
+    def __init__(self, message: str, *, path: str | None = None, component: Any = None):
+        super().__init__(message)
+        self.message: str = message
+        self.path: str | None = path
+        self.component: Any = component
+
+    def __str__(self) -> str:
+        if self.path is None:
+            return self.message
+        return f"{self.path}: {self.message}"
+
+
+class ComponentPlacementError(ComponentError):
+    """A component is in a place where it is not allowed."""
+
+
+class ComponentLimitError(ComponentError):
+    """There are too many components, or a value is too long."""
+
+
+class ComponentFieldError(ComponentError):
+    """A value is invalid, or cannot be used together with another one."""
+
+
+class DuplicateComponentError(ComponentError):
+    """A ``custom_id`` or ``id`` is used more than once."""
+
+
+class MissingAttachmentError(ComponentError):
+    """No file matches an ``attachment://`` reference."""
+
+
+class CommandLimitError(discord.DiscordException, ValueError):
+    """An application command exceeds a limit of Discord.
+
+    It is also a :exc:`ValueError`.
+    """

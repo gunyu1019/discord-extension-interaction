@@ -42,6 +42,8 @@ from .components import (
 from .errors import InvalidArgument, AlreadyDeferred
 from .http import handler_message_parameter
 
+__all__ = ["Message", "MessageTransferable", "MessageEditable"]
+
 
 def _convert_emoji(emoji: discord.PartialEmoji) -> dict[str, Any]:
     # This package keeps emoji in the payload shape, where the id is a string.

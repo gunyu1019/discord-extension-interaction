@@ -28,6 +28,15 @@ import discord
 
 from .utils import get_enum
 
+__all__ = [
+    "Components",
+    "ActionRow",
+    "Button",
+    "Selection",
+    "TextInput",
+    "SelectOption",
+]
+
 # Component type number -> class that is built for it. Filled by ``Components``.
 _COMPONENT_TYPES: dict[int, type["Components"]] = {}
 

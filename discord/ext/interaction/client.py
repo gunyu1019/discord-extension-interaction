@@ -39,6 +39,8 @@ from .enums import ApplicationCommandType
 from .errors import CommandNotFound, CommandRegistrationError
 from .http import InteractionHTTPClient
 
+__all__ = ["Client", "AutoShardedClient"]
+
 
 class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
     _connection: discord.state.ConnectionState

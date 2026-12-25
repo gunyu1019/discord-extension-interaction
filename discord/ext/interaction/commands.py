@@ -32,6 +32,20 @@ from .enums import ApplicationCommandType
 from .errors import InvalidArgument
 from .utils import get_enum
 
+__all__ = [
+    "CommandOption",
+    "CommandOptionChoice",
+    "ContextMenu",
+    "UserCommand",
+    "SlashCommand",
+    "ApplicationSubcommandGroup",
+    "ApplicationSubcommand",
+    "ApplicationCommand",
+    "ApplicationCommandType",
+    "Mentionable",
+    "option",
+]
+
 log = logging.getLogger(__name__)
 
 

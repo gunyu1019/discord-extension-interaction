@@ -38,6 +38,15 @@ from .components import TextInput, from_payload
 from .enums import Locale
 from .message import Message
 
+__all__ = [
+    "InteractionContext",
+    "ApplicationContext",
+    "SubcommandContext",
+    "ComponentsContext",
+    "AutocompleteContext",
+    "ModalContext",
+]
+
 log = logging.getLogger()
 
 
