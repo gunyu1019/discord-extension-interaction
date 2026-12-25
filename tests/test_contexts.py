@@ -126,13 +126,13 @@ def receive_payload(client, event, payload):
     client.add_listener(listener, "on_" + event)
     if event == "interaction_command" and not any(client._interactions):
         # The event is only dispatched when a command of the type is registered.
-        for decorator in (interaction.command, interaction.user, interaction.context):
+        for decorator in (interaction.command, interaction.user, interaction.message):
 
             @decorator(name="placeholder")
             async def placeholder(ctx):
                 pass
 
-            client.add_interaction(placeholder, sync_command=False)
+            client.add_interaction_command(placeholder, sync_command=False)
     run(client, feed(client, "INTERACTION_CREATE", payload))
     client.remove_listener(listener, "on_" + event)
     assert len(received) == 1
@@ -706,7 +706,7 @@ def test_b13_command_receives_a_user(client):
     async def command(ctx, who: discord.Member):
         received.append((ctx.guild, ctx.author, who))
 
-    client.add_interaction(command, sync_command=False)
+    client.add_interaction_command(command, sync_command=False)
     data = slash(option(6, "who", str(USER_ID)), resolved=make_resolved())
     payload = make_user_installed_interaction(data=data)
 

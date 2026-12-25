@@ -62,7 +62,7 @@ def make_command(annotation, default=inspect.Parameter.empty, **option_kwargs):
 
 
 def register(client, command) -> dict:
-    client.add_interaction(command, sync_command=False)
+    client.add_interaction_command(command, sync_command=False)
     return command.to_register_dict()
 
 
@@ -238,7 +238,7 @@ def test_subcommands(client, in_cog):
         parent = cog.parent
     else:
         parent = namespace["build"](None)
-        client.add_interaction(parent, sync_command=False)
+        client.add_interaction_command(parent, sync_command=False)
 
     data = parent.to_register_dict()
 
@@ -406,7 +406,7 @@ def test_unresolvable_option_annotation(client, style, annotation):
         "options": [{"name": "value", "type": 3, "value": "text"}],
     }
 
-    client.add_interaction(command)
+    client.add_interaction_command(command)
     run(client, feed(client, "INTERACTION_CREATE", make_interaction(2, data)))
 
     assert namespace["received"] == ["text"]
@@ -418,7 +418,7 @@ def test_unresolvable_option_annotation(client, style, annotation):
 @pytest.mark.parametrize("style", STYLES)
 def test_unresolvable_option_compared_with_fetched_command(client, style):
     command = compile_broken(style, "Missing")["broken"]
-    client.add_interaction(command)
+    client.add_interaction_command(command)
     (local,) = command.options
     fetched = commands.from_payload(
         {
@@ -443,7 +443,7 @@ def test_unresolvable_option_compared_with_fetched_command(client, style):
 def test_annotation_defined_after_the_command_was_added(client, style):
     namespace = compile_broken(style, "Later")
     command = namespace["broken"]
-    client.add_interaction(command)
+    client.add_interaction_command(command)
 
     namespace["Later"] = discord.Member
 
@@ -455,7 +455,7 @@ def test_annotation_defined_after_the_command_was_added(client, style):
 def test_length_limit_on_unresolved_annotation(client, style):
     namespace = compile_broken(style, "Later", "@interaction.option(max_length=5)")
     command = namespace["broken"]
-    client.add_interaction(command)
+    client.add_interaction_command(command)
 
     with pytest.raises(TypeError, match=UNRESOLVABLE):
         command.to_register_dict()
@@ -589,7 +589,7 @@ def test_length_on_non_string_annotation(client, annotation):
     command = make_command(annotation, max_length=1)
 
     with pytest.raises(TypeError, match="can only be used with str"):
-        client.add_interaction(command, sync_command=False)
+        client.add_interaction_command(command, sync_command=False)
 
 
 @pytest.mark.parametrize("annotation", [str, "str", Optional[str]])

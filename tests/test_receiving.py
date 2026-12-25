@@ -72,7 +72,7 @@ def add_ping(client, calls):
     async def ping(ctx):
         calls.append(ctx)
 
-    client.add_interaction(ping, sync_command=False)
+    client.add_interaction_command(ping, sync_command=False)
 
 
 # Commands
@@ -116,7 +116,7 @@ def test_other_interaction_types_are_ignored(client, kind):
     assert events == ["interaction"]
 
 
-@pytest.mark.parametrize("decorator, kind", [("user", 2), ("context", 3)])
+@pytest.mark.parametrize("decorator, kind", [("user", 2), ("message", 3)])
 def test_context_menu_command(client, decorator, kind):
     calls = []
 
@@ -124,7 +124,7 @@ def test_context_menu_command(client, decorator, kind):
     async def menu(ctx):
         calls.append(ctx.target_id)
 
-    client.add_interaction(menu, sync_command=False)
+    client.add_interaction_command(menu, sync_command=False)
     data = {"id": "1", "name": "menu", "type": kind, "target_id": "5"}
     receive(client, Type.application_command, data)
 
@@ -139,7 +139,7 @@ def test_renamed_option(client):
     async def ping(ctx, parameter: str):
         calls.append(parameter)
 
-    client.add_interaction(ping, sync_command=False)
+    client.add_interaction_command(ping, sync_command=False)
     options = [{"type": 3, "name": "shown-name", "value": "text"}]
     receive(client, Type.application_command, {**SLASH, "options": options})
 
@@ -166,7 +166,7 @@ def test_subcommand_and_subcommand_group(client):
     async def group_sub(ctx, value: int):
         calls.append(("group sub", value))
 
-    client.add_interaction(top, sync_command=False)
+    client.add_interaction_command(top, sync_command=False)
     selected = {
         "type": 1,
         "name": "sub",
@@ -237,7 +237,7 @@ def test_user_events_do_not_replace_ours(client):
     async def on_message(value):
         seen.append(type(value))
 
-    @client.listen()
+    @client.listener()
     async def on_interaction_message(value):
         seen.append(type(value))
 
@@ -254,7 +254,7 @@ def test_changing_extra_events_does_not_stop_ours(client):
     client.extra_events.pop("on_message", None)
     client.extra_events.clear()
 
-    @client.listen()
+    @client.listener()
     async def on_interaction_message(message):
         received.append(message.id)
 
@@ -321,15 +321,15 @@ def test_commands_bot_runs_everything_once(cls):
     async def callback(ctx):
         calls.append("component")
 
-    @bot.listen()
+    @bot.listener("on_message")
     async def on_message(message):
         calls.append("listener")
 
-    @bot.listen()
+    @bot.listener("on_interaction_message")
     async def on_interaction_message(message):
         calls.append("interaction_message")
 
-    bot.add_interaction(ping, sync_command=False)
+    bot.add_interaction_command(ping, sync_command=False)
     bot.add_detect_component(callback)
 
     receive(bot, Type.application_command, SLASH)

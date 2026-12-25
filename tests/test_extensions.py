@@ -94,7 +94,7 @@ EVERYTHING = """
 
     def register(client, sync_command=False):
         client.add_interaction_cog(Cog())
-        client.add_interaction(plain_command, sync_command=sync_command)
+        client.add_interaction_command(plain_command, sync_command=sync_command)
         client.add_detect_component(plain_button)
         client.add_listener(on_modal)
         client.add_setup_hook(on_modal)
@@ -341,7 +341,7 @@ def test_failing_cog_item_undoes_the_others(client):
     async def taken(ctx):
         pass
 
-    client.add_interaction(taken, sync_command=False)
+    client.add_interaction_command(taken, sync_command=False)
 
     class Cog:
         @interaction.command(name="a")
@@ -546,7 +546,7 @@ async def trigger(client, event):
             raise ValueError
 
     if "command" in event:
-        client.add_interaction(
+        client.add_interaction_command(
             interaction.command(name="ping")(callback), sync_command=False
         )
         type, data, extra = (
@@ -594,7 +594,7 @@ def test_every_event_is_received_every_way(client, event, how):
     async def main():
         waiting = None
         if how == "listen":
-            client.listen()(listener)
+            client.listener()(listener)
         elif how == "event":
             client.event(listener)
         elif how == "cog":

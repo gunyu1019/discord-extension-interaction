@@ -545,7 +545,7 @@ class SubCommand(_Autocompletable, _LocalizedCommand, BaseCore, ApplicationSubco
         self.parents.options.append(self)
 
     def set_signature_option(self) -> None:
-        """Since add_interaction is called and cog information is entered in parents,
+        """Since add_interaction_command is called and cog information is entered in parents,
         parents value is reflected and skipping_argument value is determined.
         """
         self.options = get_signature_option(
@@ -631,7 +631,7 @@ class SubCommandGroup(_Localizable, BaseCore, ApplicationSubcommandGroup):
         return decorator
 
     def set_signature_option(self) -> None:
-        """Since add_interaction is called and cog information is entered in parents,
+        """Since add_interaction_command is called and cog information is entered in parents,
         parents value is reflected and skipping_argument value is determined.
         """
         for opt in self.options:
@@ -680,7 +680,7 @@ class Command(_Autocompletable, _LocalizedCommand, BaseCommand, SlashCommand):
         )
 
     def set_signature_option(self) -> None:
-        """Since add_interaction is called and cog information is entered in parents,
+        """Since add_interaction_command is called and cog information is entered in parents,
         parents value is reflected and skipping_argument value is determined.
         """
         if self.is_subcommand:

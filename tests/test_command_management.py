@@ -43,7 +43,7 @@ def cached_names(client):
 def test_global_sync_deletes_once(client, concurrent):
     fake = install(client, payload(1, "keep"), payload(2, "drop"))
     client.global_sync_command = True
-    client.add_interaction(command("keep"), sync_command=False)
+    client.add_interaction_command(command("keep"), sync_command=False)
 
     sync(client, times=2, concurrent=concurrent)
 
@@ -241,12 +241,12 @@ def test_reload_keeps_command_on_discord(client, description):
     fake = install(client, payload(1, "cmd"))
     fake.delays["delete"] = 0.02
     old = command("cmd")
-    client.add_interaction(old, sync_command=False)
+    client.add_interaction_command(old, sync_command=False)
     client.global_sync_command = True
 
     def reload():
         client.delete_interaction(old)
-        client.add_interaction(command("cmd", description))
+        client.add_interaction_command(command("cmd", description))
 
     while_ready(client, reload)
 
@@ -258,7 +258,7 @@ def test_runtime_removal_deletes_command(client):
     fake = install(client, payload(1, "cmd"))
     fake.delays["delete"] = 0.02
     old = command("cmd")
-    client.add_interaction(old, sync_command=False)
+    client.add_interaction_command(old, sync_command=False)
 
     while_ready(client, lambda: client.delete_interaction(old, sync_command=True))
 
@@ -269,7 +269,8 @@ def test_runtime_addition_registers_command(client):
     fake = install(client)
 
     while_ready(
-        client, lambda: client.add_interaction(command("cmd"), sync_command=True)
+        client,
+        lambda: client.add_interaction_command(command("cmd"), sync_command=True),
     )
 
     assert remote(fake) == {"cmd": "No description."}
@@ -281,7 +282,7 @@ def test_addition_removed_at_once_is_absent(client):
     new = command("cmd")
 
     def action():
-        client.add_interaction(new)
+        client.add_interaction_command(new)
         client.delete_interaction(new)
 
     while_ready(client, action)
@@ -294,13 +295,13 @@ def test_delete_add_delete_is_absent(client, existing):
     fake = install(client, *([payload(1, "cmd")] if existing else []))
     fake.delays["delete"] = 0.02
     old = command("cmd")
-    client.add_interaction(old, sync_command=False)
+    client.add_interaction_command(old, sync_command=False)
     client.global_sync_command = True
 
     def action():
         client.delete_interaction(old)
         new = command("cmd", "changed")
-        client.add_interaction(new)
+        client.add_interaction_command(new)
         client.delete_interaction(new)
 
     while_ready(client, action)
@@ -312,14 +313,14 @@ def test_addition_during_delete_is_registered(client):
     fake = install(client, payload(1, "cmd"))
     fake.delays["delete"] = 0.02
     old = command("cmd")
-    client.add_interaction(old, sync_command=False)
+    client.add_interaction_command(old, sync_command=False)
     client.global_sync_command = True
 
     async def main():
         await ready(client)
         client.delete_interaction(old)
         await asyncio.sleep(0.005)
-        client.add_interaction(command("cmd", "changed"))
+        client.add_interaction_command(command("cmd", "changed"))
         await settle()
         raise_event_errors(client)
 
@@ -337,7 +338,7 @@ def test_command_added_during_global_deletion_is_kept(client):
         await ready(client)
         task = asyncio.ensure_future(client._sync_command_task())
         await asyncio.sleep(0.005)
-        client.add_interaction(command("b"))
+        client.add_interaction_command(command("b"))
         await task
         await settle()
         raise_event_errors(client)

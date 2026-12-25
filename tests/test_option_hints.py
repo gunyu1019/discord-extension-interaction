@@ -28,7 +28,7 @@ def build(hint, *decorators, name="value", command_name="cmd"):
 
 def sent(client, command) -> dict:
     """The only option of ``command`` as it is sent to Discord."""
-    client.add_interaction(command, sync_command=False)
+    client.add_interaction_command(command, sync_command=False)
     (option,) = command.to_register_dict()["options"]
     return option
 
@@ -116,7 +116,7 @@ def test_annotated_in_conflict_with_the_decorator(client, decorator, annotated):
     command = build(hint, interaction.option(**decorator))
 
     with pytest.raises(TypeError, match="given twice.*") as info:
-        client.add_interaction(command)
+        client.add_interaction_command(command)
 
     assert "'cmd'" in str(info.value) and "'value'" in str(info.value)
 
@@ -206,7 +206,7 @@ def test_future_annotations_with_annotated(client):
             pass
         """)
     command = namespace["func"]
-    client.add_interaction(command, sync_command=False)
+    client.add_interaction_command(command, sync_command=False)
     # Not known yet when the command was added.
     namespace["Later"] = int
 
@@ -233,7 +233,7 @@ def test_late_hint_with_another_option_name(client):
         ):
             calls.append(value)
         """)
-    client.add_interaction(namespace["func"], sync_command=False)
+    client.add_interaction_command(namespace["func"], sync_command=False)
     namespace["Later"] = str
 
     for options in ([{"name": "x", "type": 3, "value": "text"}], []):
@@ -281,7 +281,7 @@ def test_error_names_the_command_and_the_parameter(client, hint):
 
     func.__annotations__ = {"value": hint}
     top.subcommand(name="sub")(func)
-    client.add_interaction(top, sync_command=False)
+    client.add_interaction_command(top, sync_command=False)
 
     with pytest.raises(TypeError, match="parameter 'value' of .*command 'top sub'"):
         top.to_register_dict()
@@ -383,7 +383,7 @@ def test_choices_and_autocomplete(client):
     with pytest.raises(TypeError, match="cannot be used together"):
         interaction.option(choices=CHOICES, autocomplete=True)
     with pytest.raises(TypeError, match="cannot be used together"):
-        client.add_interaction(
+        client.add_interaction_command(
             build(Literal["a"], interaction.option(autocomplete=True))
         )
 
@@ -522,7 +522,7 @@ def test_every_kind_of_option_equals_discords_copy(client):
         pass
 
     command = interaction.command()(func)
-    client.add_interaction(command, sync_command=False)
+    client.add_interaction_command(command, sync_command=False)
     data = command.to_register_dict()
     data["options"] = [
         fetched_payload(CommandOption.from_payload(x)) for x in data["options"]

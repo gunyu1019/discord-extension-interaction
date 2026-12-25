@@ -55,7 +55,7 @@ def test_b33_one_failure_does_not_stop_the_others(client, caplog):
     received = listen_errors(client)
     local = [command(x) for x in ("a", "b", "c")]
     for x in local:
-        client.add_interaction(x)
+        client.add_interaction_command(x)
     fake.errors["create", "a"] = make_http_error(400, message="a is invalid")
     fake.errors["delete", "1"] = make_http_error(500, message="no delete")
 
@@ -75,8 +75,8 @@ def test_b33_one_failure_does_not_stop_the_others(client, caplog):
 def test_b34_reconnect_does_not_repeat_the_synchronization(client):
     fake = install(client, payload(1, "old"), payload(2, "stuck"))
     client.global_sync_command = True
-    client.add_interaction(command("new"))
-    client.add_interaction(command("bad"))
+    client.add_interaction_command(command("new"))
+    client.add_interaction_command(command("bad"))
     fake.errors["create", "bad"] = make_http_error()
     fake.errors["delete", "2"] = make_http_error()
     received = listen_errors(client)
@@ -112,8 +112,8 @@ def test_edit_sends_every_field(client):
     fake = install(client, payload(1, "cmd"), payload(2, "open"))
     fake.commands["2"]["default_member_permissions"] = "8"
     client.global_sync_command = True
-    client.add_interaction(command("cmd", default_member_permissions="32"))
-    client.add_interaction(command("open"))
+    client.add_interaction_command(command("cmd", default_member_permissions="32"))
+    client.add_interaction_command(command("open"))
 
     go_ready(client)
 
@@ -125,10 +125,10 @@ def test_edit_sends_every_field(client):
 def test_command_sync_works_without_global_sync(client):
     fake = install(client, payload(1, "old"), payload(2, "other"))
     old, new = command("old"), command("new")
-    client.add_interaction(old, sync_command=False)
+    client.add_interaction_command(old, sync_command=False)
     client.delete_interaction(old, sync_command=True)
-    client.add_interaction(new, sync_command=True)
-    client.add_interaction(command("local"))
+    client.add_interaction_command(new, sync_command=True)
+    client.add_interaction_command(command("local"))
 
     go_ready(client)
 
@@ -139,7 +139,7 @@ def test_command_sync_works_without_global_sync(client):
 def test_excluded_command_is_neither_synced_nor_deleted(client):
     fake = install(client, payload(1, "cmd"))
     client.global_sync_command = True
-    client.add_interaction(command("cmd", "changed"), sync_command=False)
+    client.add_interaction_command(command("cmd", "changed"), sync_command=False)
 
     go_ready(client)
 
@@ -152,7 +152,7 @@ def test_failed_fetch_is_reported_for_every_command(client, caplog):
     received = listen_errors(client)
     local = [command("a"), command("b")]
     for x in local:
-        client.add_interaction(x)
+        client.add_interaction_command(x)
     fake.errors["list"] = error = make_http_error(503)
 
     go_ready(client, times=2)
@@ -180,8 +180,8 @@ def test_policy_takes_precedence_on_ready(client):
         guilds={GUILD_ID: [payload(3, "guild")]},
     )
     client.global_sync_command = True
-    client.add_interaction(command("cmd", "changed"), sync_command=False)
-    client.add_interaction(command("new"))
+    client.add_interaction_command(command("cmd", "changed"), sync_command=False)
+    client.add_interaction_command(command("new"))
     client.set_sync_command(interaction.SyncCommand(edit=True, delete=False))
     client.set_sync_command(interaction.SyncCommand(), scope=GUILD_ID)
 
@@ -197,13 +197,13 @@ def test_policy_also_limits_runtime_changes(client):
     fake = install(client, payload(1, "cmd"))
     client.global_sync_command = True
     old = command("cmd")
-    client.add_interaction(old)
+    client.add_interaction_command(old)
     client.set_sync_command(interaction.SyncCommand(delete=False))
 
     async def main():
         client._ready.set()
         client.delete_interaction(old)
-        client.add_interaction(command("new"))
+        client.add_interaction_command(command("new"))
         await settle()
 
     run(client, main())
@@ -219,8 +219,8 @@ def test_runtime_failure_is_reported_and_not_retried(client):
 
     async def main():
         client._ready.set()
-        client.add_interaction(bad)
-        client.add_interaction(command("good"))
+        client.add_interaction_command(bad)
+        client.add_interaction_command(command("good"))
         await settle()
 
     run(client, main())
@@ -269,7 +269,7 @@ def test_plan_changes_nothing(client):
         payload(4, "Launch", type=4),
     )
     for name in ("same", "changed", "new"):
-        client.add_interaction(
+        client.add_interaction_command(
             command(name, "New." if name == "changed" else "No description.")
         )
     client.set_sync_command(interaction.SyncCommand(delete=False))
@@ -301,8 +301,8 @@ def test_plan_raises_if_the_list_cannot_be_fetched(client):
 def test_apply_before_ready(client):
     fake = install(client, payload(1, "old"), payload(2, "cmd"))
     cmd, bad = command("cmd"), command("bad")
-    client.add_interaction(cmd)
-    client.add_interaction(bad)
+    client.add_interaction_command(cmd)
+    client.add_interaction_command(bad)
     fake.errors["create"] = error = make_http_error()
 
     result = run(
@@ -322,7 +322,7 @@ def test_apply_before_ready(client):
 
 def test_apply_in_setup_hook_does_not_wait_for_ready(client):
     fake = install(client)
-    client.add_interaction(command("cmd"))
+    client.add_interaction_command(command("cmd"))
 
     @client.multiple_setup_hook()
     async def hook():
@@ -334,7 +334,7 @@ def test_apply_in_setup_hook_does_not_wait_for_ready(client):
 
 def test_apply_reports_a_failed_fetch(client):
     install(client).errors["list"] = error = make_http_error(500)
-    client.add_interaction(command("cmd"))
+    client.add_interaction_command(command("cmd"))
 
     result = run(client, client.apply_sync_commands())
 
@@ -348,8 +348,8 @@ def test_command_that_cannot_be_sent_does_not_stop_the_others(client):
     async def callback(ctx, option: dict = None):
         pass
 
-    client.add_interaction(interaction.command(name="bad")(callback))
-    client.add_interaction(command("good"))
+    client.add_interaction_command(interaction.command(name="bad")(callback))
+    client.add_interaction_command(command("good"))
 
     async def main():
         plan = await client.plan_sync_commands()
@@ -365,7 +365,7 @@ def test_command_that_cannot_be_sent_does_not_stop_the_others(client):
 
 def test_equal_commands_are_not_sent(client):
     fake = install(client, payload(1, "User", type=2, description=""))
-    client.add_interaction(interaction.user(name="User")(command("x").func))
+    client.add_interaction_command(interaction.user(name="User")(command("x").func))
 
     result = run(client, client.apply_sync_commands())
 
@@ -386,7 +386,7 @@ def test_already_deleted_command_is_no_failure(client):
 
 def test_concurrent_calls_serialize_in_every_loop(client):
     fake = install(client)
-    client.add_interaction(command("cmd"))
+    client.add_interaction_command(command("cmd"))
 
     async def main():
         return await asyncio.gather(*(client.apply_sync_commands() for _ in range(3)))
@@ -519,7 +519,7 @@ def test_b36_id_of_another_application_is_not_used(client):
 def test_overwrite_commands(client):
     fake = install(client, payload(1, "a"), payload(2, "b"))
     a, b = command("a"), command("b")
-    client.add_interaction(b)
+    client.add_interaction_command(b)
     b.id = 2
     items = [a, UserCommand(name="Who"), ContextMenu(name="What")]
 

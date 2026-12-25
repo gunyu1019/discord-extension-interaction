@@ -50,7 +50,7 @@ def test_command_error_events(client, errors, raised):
         called.append(ctx)
         raise raised
 
-    client.add_interaction(ping, sync_command=False)
+    client.add_interaction_command(ping, sync_command=False)
     data = {"id": "1", "name": "ping", "type": 1}
     # process_interaction() raises the error again after the event.
     with pytest.raises(type(raised)):
@@ -70,7 +70,7 @@ def test_component_error_events(client, errors, raised):
     async def button(ctx):
         raise raised
 
-    @client.listen()
+    @client.listener()
     async def on_components_cancelled(ctx):
         cancelled.append(ctx)
 
@@ -93,7 +93,7 @@ def test_global_check_failure(client, errors, kind):
         raise AssertionError("The check rejected this")
 
     if kind == "command":
-        client.add_interaction(
+        client.add_interaction_command(
             interaction.command(name="ping")(callback), sync_command=False
         )
         data = {"id": "1", "name": "ping", "type": 1}

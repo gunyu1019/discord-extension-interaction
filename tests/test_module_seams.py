@@ -174,7 +174,7 @@ def test_payload_is_what_discord_sent(client):
     async def cmd(ctx, who: discord.Member):
         pass
 
-    client.add_interaction(cmd, sync_command=False)
+    client.add_interaction_command(cmd, sync_command=False)
     received = collect(client, "command")
     payload = make_interaction(2, data, guild=make_guild())
     run(client, feed(client, "INTERACTION_CREATE", payload))
@@ -420,7 +420,7 @@ def undo_log(client):
 
 
 REGISTER = {
-    "command": lambda client: client.add_interaction(
+    "command": lambda client: client.add_interaction_command(
         make_command(), sync_command=False
     ),
     "component": lambda client: client.add_detect_component(make_detect_component()),
@@ -459,9 +459,9 @@ def test_undo_keeps_other_registrations_of_the_same_name(client, undo_log, kind)
 def test_undo_keeps_an_equal_command(client, undo_log):
     first, second = make_command(), make_command()
     assert first == second
-    client.add_interaction(first, sync_command=False)
+    client.add_interaction_command(first, sync_command=False)
     client.delete_interaction(first, sync_command=False)
-    client.add_interaction(second, sync_command=False)
+    client.add_interaction_command(second, sync_command=False)
     undo_log[0]()
 
     assert client.get_interaction() == [second]
@@ -492,7 +492,7 @@ def test_undoing_a_cog_in_reverse_order(client, undo_log):
 
 def test_undone_command_is_not_synced(client, undo_log):
     # The ``client`` fixture fails on every HTTP request.
-    client.add_interaction(make_command(), sync_command=True)
+    client.add_interaction_command(make_command(), sync_command=True)
     undo_log[0]()
 
     async def main():

@@ -32,7 +32,7 @@ def invoke(client, values: dict, name: str = "cmd", path: tuple = ()):
 
 
 def add(client, command):
-    client.add_interaction(command, sync_command=False)
+    client.add_interaction_command(command, sync_command=False)
     return command
 
 
@@ -143,7 +143,7 @@ def test_b26_too_many_options(client):
         pass
 
     with pytest.raises(TypeError) as info:
-        client.add_interaction(handler)
+        client.add_interaction_command(handler)
 
     message = str(info.value)
     for word in ("'extra'", "'more'", "'cmd'", "handler"):
@@ -167,7 +167,7 @@ def test_too_many_options_in_a_nested_subcommand(client):
         pass
 
     with pytest.raises(TypeError, match="'extra'.*'top group sub'"):
-        client.add_interaction(top)
+        client.add_interaction_command(top)
 
 
 def test_two_options_with_one_name(client):
@@ -177,7 +177,7 @@ def test_two_options_with_one_name(client):
         pass
 
     with pytest.raises(TypeError, match="'b'.*more than once"):
-        client.add_interaction(interaction.command()(func))
+        client.add_interaction_command(interaction.command()(func))
 
 
 def test_options_above_and_below_the_command_decorator(client):
@@ -314,7 +314,7 @@ def test_missing_required_value_is_an_error(client):
 
     errors = []
 
-    @client.listen()
+    @client.listener()
     async def on_interaction_command_error(ctx, error):
         errors.append(error)
 
@@ -396,7 +396,7 @@ def test_declared_options_next_to_subcommands(client):
         pass
 
     with pytest.raises(TypeError, match="'top'.*subcommands.*'value'"):
-        client.add_interaction(top)
+        client.add_interaction_command(top)
 
 
 def test_command_events(client):
