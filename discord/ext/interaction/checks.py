@@ -431,7 +431,7 @@ def dm_only() -> Callable:
     """
 
     def predicate(ctx: InteractionContext) -> bool:
-        if ctx.guild is not None:
+        if ctx.guild_id is not None:
             raise PrivateMessageOnly()
         return True
 
@@ -448,7 +448,7 @@ def guild_only() -> Callable:
     """
 
     def predicate(ctx: InteractionContext) -> bool:
-        if ctx.guild is None:
+        if ctx.guild_id is None:
             raise NoPrivateMessage()
         return True
 
@@ -483,7 +483,7 @@ def is_nsfw() -> Callable:
     def pred(ctx: InteractionContext) -> bool:
         ch = ctx.channel
         # ``ch`` may be None for a channel type unknown to discord.py.
-        if ctx.guild is None or (hasattr(ch, "is_nsfw") and ch.is_nsfw()):
+        if ctx.guild_id is None or (hasattr(ch, "is_nsfw") and ch.is_nsfw()):
             return True
         raise NSFWChannelRequired(ch)  # type: ignore
 

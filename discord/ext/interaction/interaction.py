@@ -26,6 +26,7 @@ from typing import Any
 
 import discord
 from discord.app_commands import AppCommandChannel, AppCommandThread, Namespace
+from discord.enums import try_enum
 from discord.state import ConnectionState
 
 from ._response import (
@@ -74,7 +75,9 @@ class InteractionContext(ResponseMixin):
     channel_id: Optional[int]
         The ID of the channel the interaction was sent from.
     author: Union[discord.Member, discord.User]
-        The user or member that sent the interaction.
+        Who sent the interaction. A :class:`discord.Member` in a guild that is in the
+        client's cache, otherwise a :class:`discord.User`, also in a guild the bot
+        is not a member of.
     created_at: datetime.datetime
         When the interaction was created.
     locale: Locale
@@ -112,36 +115,79 @@ class InteractionContext(ResponseMixin):
         self._state: ConnectionState = getattr(client, "_connection")
 
         self.guild_id: int | None = interaction.guild_id
-        self.channel_id: int | None = interaction.channel_id
+        # Looked up once, so that ``guild`` and ``author`` always agree.
+        self._guild: discord.Guild | None = (
+            None if self.guild_id is None else self._state._get_guild(self.guild_id)
+        )
 
-        self.author: discord.Member | discord.User = interaction.user
+        self._channel = interaction.channel or self._partial_channel(payload)
+        self.channel_id: int | None = (
+            None if self._channel is None else self._channel.id
+        )
+
+        user = interaction.user
+        if self._guild is None and isinstance(user, discord.Member):
+            # discord.py builds a member of a partial guild from the payload.
+            user = user._user
+        self.author: discord.Member | discord.User = user
         self.created_at = interaction.created_at
         self.locale: Locale = interaction.locale
         self.guild_locale: Locale | None = interaction.guild_locale
 
         self._init_response()
 
+    def _partial_channel(
+        self, payload: dict[str, Any] | None
+    ) -> discord.PartialMessageable | None:
+        """A stand-in for a channel that discord.py could not build.
+
+        ``None`` if the payload has no channel ID or there is no payload.
+        """
+        if payload is None:
+            return None
+        data = payload.get("channel") or {}
+        channel_id = data.get("id") or payload.get("channel_id")
+        if channel_id is None:
+            return None
+        channel_type = data.get("type")
+        if channel_type is not None:
+            channel_type = try_enum(discord.ChannelType, channel_type)
+        return self.client.get_partial_messageable(
+            int(channel_id), guild_id=self.guild_id, type=channel_type
+        )
+
     @property
     def guild(self) -> discord.Guild | None:
         """The guild the interaction was sent from.
 
-        If the bot is not a member of the guild, e.g. when the app is installed to a user,
-        this is a partial guild that only has the data sent with the interaction.
+        ``None`` outside a guild, and also in a guild that is not in the client's
+        cache, e.g. when the app is installed to a user. :attr:`guild_id` is set in
+        the latter case.
         """
-        return self.interaction.guild
+        return self._guild
 
     @property
     def channel(
         self,
-    ) -> discord.abc.GuildChannel | discord.Thread | discord.abc.PrivateChannel | None:
-        """The channel the interaction was sent from."""
-        return self.interaction.channel
+    ) -> (
+        discord.abc.GuildChannel
+        | discord.Thread
+        | discord.abc.PrivateChannel
+        | discord.PartialMessageable
+        | None
+    ):
+        """The channel the interaction was sent from.
+
+        A :class:`discord.PartialMessageable` if discord.py can not tell what the
+        channel is. ``None`` only if Discord sent no channel.
+        """
+        return self._channel
 
     @property
     def me(self) -> discord.Member | discord.ClientUser:
-        """The bot as a member of the guild, or the bot's user outside a guild.
+        """The bot as a member of the guild.
 
-        In a guild the bot is not a member of, the member has no roles.
+        The bot's user if :attr:`guild` is ``None``.
         """
         if self.guild is None:
             return self.client.user
@@ -185,6 +231,11 @@ class BaseApplicationContext(ModalPossible):
         super().__init__(interaction, client, payload)
         self.target_id = interaction.data.get("target_id")
         self._resolved = interaction.data.get("resolved", {})
+        if self.guild is None:
+            # discord.py would make members of a partial guild out of them.
+            self._resolved = {
+                key: value for key, value in self._resolved.items() if key != "members"
+            }
 
     def _set_options(self, options: list[dict]) -> None:
         self.options = {}
@@ -195,14 +246,13 @@ class BaseApplicationContext(ModalPossible):
             if option.get("focused", False):
                 self.option_focused.append(option["name"])
 
-            if option["type"] == 1:
-                self.options["subcommand"] = SubcommandContext(
+            if option["type"] in (1, 2):
+                key = "subcommand" if option["type"] == 1 else "subcommand_group"
+                subcommand = SubcommandContext(
                     self.interaction, option, self.client, self._payload
                 )
-            elif option["type"] == 2:
-                self.options["subcommand_group"] = SubcommandContext(
-                    self.interaction, option, self.client, self._payload
-                )
+                self.options[key] = subcommand
+                self.option_focused.extend(subcommand.option_focused)
             else:
                 values.append(option)
 
@@ -211,12 +261,10 @@ class BaseApplicationContext(ModalPossible):
             self.options[name] = _prefer_cached_channel(value)
 
         for option in values:
-            # Namespace leaves a number that is still being typed as a string.
-            if option["type"] == 10 and option.get("focused", False):
-                try:
-                    self.options[option["name"]] = float(option["value"])
-                except (TypeError, ValueError):
-                    pass
+            # What the user is typing may not be a number yet, and Namespace turns
+            # an empty number into NaN.
+            if option.get("focused", False):
+                self.options[option["name"]] = str(option.get("value", ""))
 
     def target(self, target_type, target_id: int = None):
         """Get an object that Discord sent along with this interaction.
@@ -231,6 +279,7 @@ class BaseApplicationContext(ModalPossible):
         Returns
         -------
             The object, or ``None`` if the interaction does not have it.
+            ``members`` is always ``None`` if :attr:`guild` is ``None``.
         """
         if target_id is None:
             target_id = self.target_id
@@ -262,7 +311,7 @@ class SubcommandContext(BaseApplicationContext):
     name: str
         The name of the interaction.
     options: dict[str, Any]
-        All response options
+        All response options. See :class:`ApplicationContext` for the types.
     option_focused: list[str]
         The names of the options the user is typing in. Only filled for autocomplete.
     """
@@ -287,10 +336,24 @@ class ApplicationContext(BaseApplicationContext):
     name: str
         The name of the interaction.
     options: dict[str, Any]
-        All response options
+        The options the user filled in, by the name Discord knows them by.
+
+        * A user is a :class:`discord.Member`, or a :class:`discord.User` if the
+          user is not in the guild or :attr:`guild` is ``None``.
+        * A role is a :class:`discord.Role`. If :attr:`guild` is ``None``, the
+          ``guild`` of the role is a partial one.
+        * A mentionable is one of the above.
+        * A channel or thread is the cached one, otherwise a
+          :class:`discord.app_commands.AppCommandChannel` or
+          :class:`discord.app_commands.AppCommandThread`.
+        * An attachment is a :class:`discord.Attachment`.
+
+        During autocomplete, the option the user is typing in is the ``str`` as
+        Discord sent it, whatever its type, and required options may be missing.
+        An object that Discord did not send along is a :class:`discord.Object`.
     option_focused: list[str]
-        The names of the options the user is typing in. Only filled for autocomplete.
-        For a subcommand, use the attribute of the :class:`SubcommandContext`.
+        The names of the options the user is typing in, also those of a
+        subcommand. Only filled for autocomplete.
     """
 
     def __init__(
@@ -358,6 +421,9 @@ class ComponentsContext(ComponentResponseMixin, ModalPossible):
         self.message = Message.from_message(
             interaction.message, None if payload is None else payload.get("message")
         )
+        # discord.py gives it the channel of the interaction, which it may not have.
+        if self.message.channel is None:
+            self.message.channel = self.channel
 
 
 class AutocompleteContext(AutocompleteResponseMixin, ApplicationContext):

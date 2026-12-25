@@ -191,6 +191,14 @@ def test_guild_only_and_dm_only(client):
         run_check(checks.dm_only(), guild_ctx)
 
 
+def test_guild_only_and_dm_only_in_an_uncached_guild(client):
+    ctx = make_context(client, make_guild())
+    assert ctx.guild is None
+    assert run_check(checks.guild_only(), ctx) is True
+    with pytest.raises(errors.PrivateMessageOnly):
+        run_check(checks.dm_only(), ctx)
+
+
 def nsfw_channel(kind, nsfw):
     if kind == "text":
         return make_text_channel(nsfw=nsfw)
