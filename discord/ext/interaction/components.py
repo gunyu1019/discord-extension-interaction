@@ -21,6 +21,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 """
 
+import copy
 from abc import *
 from collections.abc import Iterable, Mapping
 from typing import Any
@@ -30,6 +31,7 @@ from .utils import get_enum
 
 __all__ = [
     "Components",
+    "UnknownComponent",
     "ActionRow",
     "Button",
     "BaseSelection",
@@ -82,6 +84,12 @@ def _emoji_from_payload(emoji: dict | None) -> dict | None:
     return data
 
 
+def _to_list(values: Any) -> Any:
+    # A list stays the same object. Anything else may only be iterable once, but is
+    # read more than once.
+    return values if values is None or isinstance(values, list) else list(values)
+
+
 def _is_id(value: Any) -> bool:
     if isinstance(value, str):
         return value.isdigit()
@@ -113,6 +121,9 @@ class Components(metaclass=ABCMeta):
     AUTO_ROW: bool = False
 
     id: int | None = None
+
+    # The JSON the component was built from, if it was received. Only read.
+    _received: dict[str, Any] | None = None
 
     def __init_subclass__(cls, **kwargs):
         super().__init_subclass__(**kwargs)
@@ -159,6 +170,55 @@ class Components(metaclass=ABCMeta):
         if not isinstance(other, Components):
             return NotImplemented
         return self.type == other.type
+
+
+class UnknownComponent(Components):
+    """A component of a type that this package does not know.
+
+    It takes the place of such a component in what was received, at any depth, and
+    is sent back as it was received. Where it is put is not checked.
+
+    Parameters
+    ----------
+    data : dict
+        The complete JSON of the component. It is copied.
+
+    Attributes
+    ----------
+    data : dict
+        The JSON that is sent, including everything nested in the component.
+    type : discord.ComponentType
+        The type. ``type.value`` is the number that Discord sent.
+    """
+
+    def __init__(self, data: dict[str, Any]):
+        super().__init__(
+            components_type=discord.enums.try_enum(
+                discord.ComponentType, data.get("type")
+            ),
+            id=data.get("id"),
+        )
+        self.data: dict[str, Any] = copy.deepcopy(data)
+
+    def __repr__(self) -> str:
+        return f"<UnknownComponent data={self.data!r}>"
+
+    @property
+    def custom_id(self) -> str | None:
+        """The ``custom_id`` of the component, if it has one."""
+        return self.data.get("custom_id")
+
+    def to_dict(self) -> dict:
+        return copy.deepcopy(self.data)
+
+    @classmethod
+    def from_dict(cls, payload: dict) -> "UnknownComponent":
+        return cls(payload)
+
+    def __eq__(self, other):
+        if not isinstance(other, UnknownComponent):
+            return NotImplemented
+        return self.data == other.data
 
 
 class SelectOption:
@@ -305,7 +365,7 @@ class ActionRow(Components):
     def __init__(self, components: list[Components] = None, id: int | None = None):
         super().__init__(components_type=discord.ComponentType.action_row, id=id)
 
-        self.components: list = components
+        self.components: list = _to_list(components)
 
     def to_dict(self) -> dict:
         return self._with_id({"type": 1, "components": self.components})
@@ -395,11 +455,14 @@ class Button(Components):
         if self.emoji is not None:
             base["emoji"] = _emoji_to_payload(self.emoji)
 
-        if 0 < int(self.style) < 5 and self.custom_id is not None:
+        style = int(self.style)
+        # A received button may have a style that is not known yet; it keeps all.
+        is_new = not 1 <= style <= 6
+        if (style < 5 or is_new) and self.custom_id is not None:
             base["custom_id"] = self.custom_id
-        if int(self.style) == 5 and self.url is not None:
+        if (style == 5 or is_new) and self.url is not None:
             base["url"] = self.url
-        if int(self.style) == 6 and self.sku_id is not None:
+        if (style == 6 or is_new) and self.sku_id is not None:
             base["sku_id"] = str(self.sku_id)
 
         if self.disabled is not None:
@@ -548,7 +611,7 @@ class Selection(BaseSelection):
             required=required,
             id=id,
         )
-        self.options = options
+        self.options = _to_list(options)
 
     def to_dict(self) -> dict:
         base = super().to_dict()
@@ -897,18 +960,21 @@ class TextInput(Components):
         )
 
 
-def component_from_payload(data: dict[str, Any]) -> Components | None:
-    """Build one component from its JSON, or ``None`` if its type is not known."""
-    component_type = _COMPONENT_TYPES.get(data.get("type"))
-    if component_type is None:
-        return None
-    return component_type.from_payload(data)
+def component_from_payload(data: dict[str, Any]) -> Components:
+    """Build one received component from its JSON.
+
+    A type that is not known becomes an :class:`UnknownComponent`. ``data`` is kept to
+    tell later whether the component was changed, and must not be modified.
+    """
+    component_type = _COMPONENT_TYPES.get(data.get("type"), UnknownComponent)
+    component = component_type.from_payload(data)
+    component._received = data
+    return component
 
 
 def from_payload(payload: Iterable[dict[str, Any]]) -> list[Components]:
-    """Build components from their JSON. Unknown types are left out."""
-    components = [component_from_payload(x) for x in payload]
-    return [x for x in components if x is not None]
+    """Build received components from their JSON. See :func:`component_from_payload`."""
+    return [component_from_payload(x) for x in payload]
 
 
 def component_to_payload(component: Components) -> dict[str, Any]:

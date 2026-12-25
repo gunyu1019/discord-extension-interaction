@@ -467,7 +467,11 @@ def test_envelope_without_payload(client):
     [
         (command(), lambda ctx: ctx.send("content"), 4),
         (command(), lambda ctx: ctx.defer(), 5),
-        (command(), lambda ctx: ctx.modal("id", "title", []), 9),
+        (
+            command(),
+            lambda ctx: ctx.modal("id", "title", [interaction.TextDisplay("a")]),
+            9,
+        ),
         (make_component_interaction(), lambda ctx: ctx.defer_update(), 6),
         (make_component_interaction(), lambda ctx: ctx.update("content"), 7),
         (

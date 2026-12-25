@@ -78,9 +78,13 @@ def build_both(client, raw: dict) -> tuple[Message, Message]:
 
 
 def dump(value):
-    """Turns components into plain data, so every attribute takes part in ``==``."""
+    """Turns components into plain data, so every attribute takes part in ``==``.
+
+    Except for the JSON they were built from, which discord.py completes.
+    """
     if isinstance(value, (interaction.Components, interaction.SelectOption)):
-        return type(value).__name__, {k: dump(v) for k, v in vars(value).items()}
+        attributes = {k: v for k, v in vars(value).items() if k != "_received"}
+        return type(value).__name__, {k: dump(v) for k, v in attributes.items()}
     if isinstance(value, list):
         return [dump(x) for x in value]
     return value

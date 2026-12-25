@@ -37,6 +37,7 @@ from .components import (
     Selection,
     components_to_payload,
 )
+from ._component_validation import validate_modal
 from .errors import AlreadyDeferred, CommandLimitError
 from .http import (
     InteractionData,
@@ -499,6 +500,7 @@ class ResponseMixin:
             allowed_mentions=allowed_mentions,
             components=components,
             poll=poll,
+            edited_message=None,
         ) as params:
 
             async def request():
@@ -580,7 +582,9 @@ class ModalResponseMixin:
         data = {
             "custom_id": custom_id,
             "title": title,
-            "components": components_to_payload(components),
+            "components": components_to_payload(
+                validate_modal(custom_id, title, components)
+            ),
         }
         async with self._response_lock:
             self._check_unanswered()
@@ -720,6 +724,7 @@ class ComponentResponseMixin:
                 components=components,
                 flags=flags,
                 response_type=response_type,
+                edited_message=self.message,
             )
 
         async with self._response_lock:

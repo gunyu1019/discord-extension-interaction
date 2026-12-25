@@ -109,7 +109,7 @@ def _component_payload(component: discord.Component) -> dict[str, Any]:
 
 
 def _convert_components(components: Sequence[discord.Component]) -> list[Components]:
-    # Types this package has no class for are dropped, as by ``from_payload``.
+    # Types that discord.py does not know are missing here.
     return from_payload([_component_payload(x) for x in components])
 
 
@@ -290,6 +290,7 @@ class Message(discord.Message):
         delete_after: float = None
     ) -> "Message":
         message = MessageEditable(self.channel, self.id)
+        message._message = self
         return await message.edit(
             content=content,
             embed=embed,
@@ -557,6 +558,8 @@ class MessageEditable:
         self.id = message_id
         self.channel = channel
         self._state = getattr(channel, "_state")
+        # Set by Message.edit, as the flags of the message matter for components.
+        self._message: Message | None = None
 
     async def edit(
         self,
@@ -601,6 +604,7 @@ class MessageEditable:
             allowed_mentions=allowed_mentions,
             components=components,
             stickers=stickers,
+            edited_message=self._message,
         ) as params:
             resp = await self._state.http.edit_message(
                 channel_id=self.channel.id, message_id=self.id, params=params

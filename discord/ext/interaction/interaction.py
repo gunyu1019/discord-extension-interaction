@@ -459,7 +459,7 @@ def _submitted_inputs(components: list[dict]) -> list[Components]:
             continue
         holder = component_from_payload(data)
         if not isinstance(holder, Label):
-            # An action row. ``None`` for a type this package does not know.
+            # An action row, or a type this package does not know.
             inputs.extend(getattr(holder, "components", []))
         elif holder.component is not None:
             inputs.append(holder.component)

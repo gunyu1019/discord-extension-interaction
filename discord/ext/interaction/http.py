@@ -28,6 +28,7 @@ from typing import Any, NamedTuple
 from collections.abc import Sequence
 
 
+from ._component_validation import Target, validate_components
 from .components import ActionRow, Button, Selection, message_components_to_payload
 from .utils import to_json
 
@@ -46,6 +47,40 @@ class MultipartParameters(NamedTuple):
         if self.files:
             for file in self.files:
                 file.close()
+
+
+def _validate(
+    components: list[Any],
+    *,
+    edited_message: discord.Message | None,
+    flags: discord.MessageFlags,
+    fields: dict[str, Any],
+    attachments: Sequence[discord.Attachment | discord.File],
+) -> bool:
+    """Validate a message, and return whether to set the ``IS_COMPONENTS_V2`` flag."""
+    is_edit = edited_message is not MISSING
+    is_v2 = flags is not MISSING and flags.components_v2
+    # A message without the flag may have been converted since it was received, but
+    # the flag can not be removed.
+    if is_edit and edited_message is not None and edited_message.flags.components_v2:
+        is_v2 = True
+
+    if attachments is not MISSING:
+        names = [getattr(x, "filename", None) for x in attachments or ()]
+        if None in names:
+            names = None
+    else:
+        # An edit without attachments keeps those of the message.
+        names = None if is_edit else []
+
+    needs_flag = validate_components(
+        [] if components is MISSING else components,
+        Target.edit if is_edit else Target.message,
+        is_v2=is_v2,
+        fields={k: v for k, v in fields.items() if v is not MISSING},
+        attachments=names,
+    )
+    return needs_flag and components is not MISSING
 
 
 def handler_message_parameter(
@@ -67,16 +102,27 @@ def handler_message_parameter(
     stickers: list[discord.Sticker | discord.StickerItem | int] = MISSING,
     poll: discord.Poll = MISSING,
     response_type: discord.InteractionResponseType = MISSING,
+    edited_message: discord.Message | None = MISSING,
 ) -> MultipartParameters:
     """Build the body of a request that sends or edits a message.
 
-    Only what was passed is included, except for the default allowed mentions.
+    Only what was passed is included, except for the default allowed mentions and the
+    ``IS_COMPONENTS_V2`` flag, which is added if the components need it.
 
     Parameters
     ----------
+    edited_message: discord.Message | None
+        The message that is edited, or ``None`` if only its ID is known. By default
+        the body is for a new message.
     response_type: discord.InteractionResponseType
         Makes the body an initial interaction response of this type, with the
         message as its data. By default the body is the message itself.
+
+    Raises
+    ------
+    ComponentError
+        Discord would reject the components, or a field can not be used with them.
+        Nothing has been opened, closed or changed yet.
     """
     if files is not MISSING and file is not MISSING:
         raise TypeError("Cannot mix file and files keyword arguments.")
@@ -85,6 +131,31 @@ def handler_message_parameter(
 
     if file is not MISSING:
         files = [file]
+
+    if components is not MISSING:
+        components = [] if components is None else list(components)
+    needs_v2_flag = _validate(
+        components,
+        edited_message=edited_message,
+        flags=flags,
+        fields={
+            "content": content,
+            "embed": embed,
+            "embeds": embeds,
+            "poll": poll,
+            "stickers": stickers,
+        },
+        attachments=files if attachments is MISSING else attachments,
+    )
+    if needs_v2_flag:
+        value = discord.MessageFlags.components_v2.flag
+        # A new object: the flags of the caller are not changed.
+        flags = discord.MessageFlags._from_value(
+            value if flags is MISSING else flags.value | value
+        )
+        if edited_message is MISSING:
+            # A new message has nothing to clear, and may not have the fields at all.
+            content = embed = embeds = poll = stickers = MISSING
 
     payload = {}
     if tts is not MISSING:
@@ -110,10 +181,7 @@ def handler_message_parameter(
             payload["content"] = None
 
     if components is not MISSING:
-        if components is not None:
-            payload["components"] = message_components_to_payload(components)
-        else:
-            payload["components"] = []
+        payload["components"] = message_components_to_payload(components)
 
     if nonce is not None:
         payload["nonce"] = str(nonce)

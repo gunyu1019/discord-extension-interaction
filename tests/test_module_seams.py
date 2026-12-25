@@ -553,12 +553,11 @@ def test_inheriting_a_type_does_not_replace_the_class(registry):
     assert type(component_from_payload(data)) is interaction.Button
 
 
-def test_unknown_types_are_dropped():
-    assert component_from_payload(UNKNOWN) is None
-    assert component_from_payload({}) is None
+def test_unknown_types_are_kept():
     row = {"type": 1, "components": [UNKNOWN]}
-    [built] = from_payload([UNKNOWN, row])
-    assert built.components == []
+    for raw in (UNKNOWN, {}, row):
+        assert components_to_payload([component_from_payload(raw)]) == [raw]
+    assert type(component_from_payload(UNKNOWN)) is interaction.UnknownComponent
 
 
 def test_containers_build_and_serialize_registered_children(future_component):

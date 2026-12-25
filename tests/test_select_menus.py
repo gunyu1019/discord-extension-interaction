@@ -452,9 +452,13 @@ def test_modal_is_sent_without_rows(client):
     recorder = record_http(client)
     menu = string_selection()
 
-    run(client, ctx.modal("modal", "title", [menu]))
+    label = interaction.Label(menu, label="Menu")
 
-    assert recorder.calls[0].payload["data"]["components"] == [menu.to_dict()]
+    run(client, ctx.modal("modal", "title", [label]))
+
+    assert recorder.calls[0].payload["data"]["components"] == [
+        {"type": 18, "label": "Menu", "component": menu.to_dict()}
+    ]
 
 
 # Reading a message and sending its components again

@@ -370,7 +370,7 @@ class Section(_ComponentV2):
     ):
         super().__init__(id)
         self.components = _check_list("components", components, Components)
-        # None is what a received accessory of an unknown type becomes.
+        # None if discord.py parsed the message and did not know the accessory's type.
         self.accessory = _check_type("accessory", accessory, Components, optional=True)
 
     def to_dict(self) -> dict:

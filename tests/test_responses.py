@@ -842,7 +842,7 @@ def test_b01_update_after_a_reply_edits_the_component_message(client, first, kwa
 
     async def main():
         if first == "modal":
-            await ctx.modal("id", "title", [])
+            await ctx.modal("id", "title", [interaction.TextDisplay("a")])
         else:
             for name in first.split(" and "):
                 await getattr(ctx, name)()
@@ -930,7 +930,7 @@ def test_already_deferred(client, first, second):
 INITIAL_ONLY = {
     "defer": lambda ctx: ctx.defer(),
     "defer_update": lambda ctx: ctx.defer_update(),
-    "modal": lambda ctx: ctx.modal("id", "title", []),
+    "modal": lambda ctx: ctx.modal("id", "title", [interaction.TextDisplay("a")]),
 }
 
 
@@ -941,7 +941,7 @@ def test_b08_initial_response_after_responding(client, first, name):
 
     async def main():
         if first == "modal":
-            await ctx.modal("id", "title", [])
+            await ctx.modal("id", "title", [interaction.TextDisplay("a")])
         else:
             for method in first.split(" and "):
                 await getattr(ctx, method)()
@@ -960,7 +960,7 @@ def test_b08_modal_after_deferring(client, first):
     async def main():
         await getattr(ctx, first)()
         with pytest.raises(RuntimeError):
-            await ctx.modal("id", "title", [])
+            await ctx.modal("id", "title", [interaction.TextDisplay("a")])
         assert state(ctx)[:2] == (True, False)
 
     run(client, main())
@@ -1155,7 +1155,10 @@ def test_autocomplete(client):
     [
         (interaction.ApplicationContext, lambda ctx: ctx.defer()),
         (interaction.ApplicationContext, lambda ctx: ctx.send("content")),
-        (interaction.ApplicationContext, lambda ctx: ctx.modal("id", "title", [])),
+        (
+            interaction.ApplicationContext,
+            lambda ctx: ctx.modal("id", "title", [interaction.TextDisplay("a")]),
+        ),
         (interaction.AutocompleteContext, lambda ctx: ctx.autocomplete([])),
         (interaction.ComponentsContext, lambda ctx: ctx.defer_update()),
         (interaction.ComponentsContext, lambda ctx: ctx.update("content")),
@@ -1254,7 +1257,7 @@ def webhook(monkeypatch):
     [
         lambda ctx: ctx.defer(),
         lambda ctx: ctx.send("content"),
-        lambda ctx: ctx.modal("id", "title", []),
+        lambda ctx: ctx.modal("id", "title", [interaction.TextDisplay("a")]),
     ],
 )
 def test_interaction_response_sees_our_response(client, webhook, call):

@@ -93,7 +93,7 @@ class Label(_ModalComponent):
     component: Components | None
         The input. For a submitted label it has what the user chose: ``value`` or
         ``values``, also a select menu has ``values`` (the strings Discord sent).
-        ``None`` if the package does not know the type of a received input.
+        An :class:`.UnknownComponent` if the package does not know its type.
     """
 
     TYPE = 18

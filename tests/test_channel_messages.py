@@ -268,11 +268,15 @@ LAYOUT = [
 
 
 def attributes(value):
-    """Every attribute of this package's objects, including the read-only ones."""
+    """Every attribute of this package's objects, including the read-only ones.
+
+    Except for the JSON they were built from, which discord.py completes.
+    """
     if isinstance(value, list):
         return [attributes(x) for x in value]
     if type(value).__module__.startswith("discord.ext.interaction.components"):
-        return type(value).__name__, {k: attributes(v) for k, v in vars(value).items()}
+        data = {k: attributes(v) for k, v in vars(value).items() if k != "_received"}
+        return type(value).__name__, data
     return value
 
 
