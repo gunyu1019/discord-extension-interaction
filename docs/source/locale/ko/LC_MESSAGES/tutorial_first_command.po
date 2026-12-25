@@ -1,0 +1,535 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2021-present, gunyu1019
+# This file is distributed under the same license as the
+# discord-extension-interaction package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: discord-extension-interaction \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-26 03:54+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ko\n"
+"Language-Team: ko <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/tutorial_first_command.rst:2
+msgid "Your first command"
+msgstr "첫 명령어 만들기"
+
+#: ../../source/tutorial_first_command.rst:6
+msgid ""
+"In this chapter you write a bot with the slash command ``/hello``. "
+"Whoever uses the command gets the answer \"Hello!\"."
+msgstr "이번 장에서는 슬래시 명령어 ``/hello``\\ 가 있는 봇을 만듭니다. 명령어를 사용하면 봇이 \"안녕하세요!\"라고 답합니다."
+
+#: ../../source/tutorial_first_command.rst:10
+msgid "The code"
+msgstr "코드"
+
+#: ../../source/tutorial_first_command.rst:12
+msgid "Create the file ``bot.py`` in the folder of the previous chapter."
+msgstr "앞 장에서 만든 폴더에 ``bot.py`` 파일을 만듭니다."
+
+#: ../../source/tutorial_first_command.rst:14
+#: ../../source/tutorial_first_command.rst:170
+msgid "bot.py"
+msgstr "bot.py"
+
+#: ../../source/tutorial_first_command.rst:14
+msgid ""
+"import os\n"
+"\n"
+"import discord\n"
+"from discord.ext import interaction\n"
+"\n"
+"intents = discord.Intents.default()\n"
+"client = interaction.Client(global_sync_command=True, intents=intents)\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Say hello to the bot\")\n"
+"async def hello(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(\"Hello!\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(hello)\n"
+"client.run(os.environ[\"DISCORD_TOKEN\"])"
+msgstr ""
+"import os\n"
+"\n"
+"import discord\n"
+"from discord.ext import interaction\n"
+"\n"
+"intents = discord.Intents.default()\n"
+"client = interaction.Client(global_sync_command=True, intents=intents)\n"
+"\n"
+"\n"
+"@interaction.command(description=\"봇에게 인사합니다\")\n"
+"async def hello(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(\"안녕하세요!\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(hello)\n"
+"client.run(os.environ[\"DISCORD_TOKEN\"])"
+
+#: ../../source/tutorial_first_command.rst:36
+msgid ""
+"``global_sync_command=True`` **deletes** the global commands of your "
+"application that are not in this code. Do not run it with the token of a "
+"bot that is already in use."
+msgstr ""
+"``global_sync_command=True``\\ 는 이 코드에 없는 전역 명령어를 애플리케이션에서 **삭제합니다.** 이미 "
+"운영 중인 봇의 토큰으로 실행하지 마세요."
+
+#: ../../source/tutorial_first_command.rst:40
+msgid "Run it"
+msgstr "실행하기"
+
+#: ../../source/tutorial_first_command.rst:42
+msgid ""
+"Run the file in the terminal where the virtual environment is active and "
+"``DISCORD_TOKEN`` is set."
+msgstr "가상환경을 활성화하고 ``DISCORD_TOKEN``\\ 을 설정한 터미널에서 실행합니다."
+
+#: ../../source/tutorial_first_command.rst:44
+msgid "python bot.py"
+msgstr "python bot.py"
+
+#: ../../source/tutorial_first_command.rst:48
+msgid "The second line below means that the bot is connected."
+msgstr "아래의 둘째 줄이 나오면 봇이 디스코드에 연결된 것입니다."
+
+#: ../../source/tutorial_first_command.rst:50
+msgid ""
+"2026-12-26 12:00:00 INFO     discord.client logging in using static token"
+"\n"
+"2026-12-26 12:00:01 INFO     discord.gateway Shard ID None has connected "
+"to Gateway (Session ID: ...)."
+msgstr ""
+"2026-12-26 12:00:00 INFO     discord.client logging in using static token"
+"\n"
+"2026-12-26 12:00:01 INFO     discord.gateway Shard ID None has connected "
+"to Gateway (Session ID: ...)."
+
+#: ../../source/tutorial_first_command.rst:55
+msgid ""
+"In your server, the bot is online now. Type ``/hello`` in a channel, "
+"choose the command of your bot from the list and press Enter. The bot "
+"answers \"Hello!\"."
+msgstr ""
+"서버를 보면 봇이 온라인으로 바뀌어 있습니다. 채널에 ``/hello``\\ 를 입력하고 목록에서 봇의 명령어를 고른 뒤 "
+"Enter를 누르세요. 봇이 \"안녕하세요!\"라고 답합니다."
+
+#: ../../source/tutorial_first_command.rst:58
+msgid ""
+"If the command is not in the list, reload Discord with :kbd:`Ctrl+R`, or "
+":kbd:`Cmd+R` on a Mac."
+msgstr "목록에 명령어가 없다면 :kbd:`Ctrl+R`\\ (Mac은 :kbd:`Cmd+R`)로 디스코드를 새로 고치세요."
+
+#: ../../source/tutorial_first_command.rst:60
+msgid ""
+"The bot answers as long as the program runs. Press :kbd:`Ctrl+C` in the "
+"terminal to stop it."
+msgstr "봇은 프로그램이 실행되는 동안에만 답합니다. 멈추려면 터미널에서 :kbd:`Ctrl+C`\\ 를 누르세요."
+
+#: ../../source/tutorial_first_command.rst:63
+msgid "How it works"
+msgstr "코드 살펴보기"
+
+#: ../../source/tutorial_first_command.rst:66
+msgid "The client"
+msgstr "클라이언트"
+
+#: ../../source/tutorial_first_command.rst:68
+msgid ""
+"intents = discord.Intents.default()\n"
+"client = interaction.Client(global_sync_command=True, intents=intents)"
+msgstr ""
+"intents = discord.Intents.default()\n"
+"client = interaction.Client(global_sync_command=True, intents=intents)"
+
+#: ../../source/tutorial_first_command.rst:73
+msgid ""
+":class:`Client` is your bot. It connects to Discord and calls your "
+"functions."
+msgstr ":class:`Client`\\ 가 봇입니다. 디스코드에 연결하고, 우리가 만든 함수를 불러 줍니다."
+
+#: ../../source/tutorial_first_command.rst:75
+msgid ""
+"*Intents* are the groups of events that Discord sends to the bot, such as"
+" new messages or changes to a server. Commands are always sent, whatever "
+"the intents are, so the default ones are enough for the whole tutorial."
+msgstr ""
+"*인텐트*\\ 는 디스코드가 봇에게 보내 줄 이벤트의 묶음입니다. 새 메시지나 서버의 변경 같은 것이 이벤트입니다. 명령어는 "
+"인텐트와 관계없이 항상 전달되므로, 튜토리얼 전체에서 기본 인텐트면 충분합니다."
+
+#: ../../source/tutorial_first_command.rst:79
+msgid "Synchronization"
+msgstr "동기화"
+
+#: ../../source/tutorial_first_command.rst:81
+msgid ""
+"Discord keeps a list of your bot's commands, and that list is what users "
+"see after typing ``/``. With ``global_sync_command=True``, the client "
+"compares it with your code when the bot starts and changes what is "
+"different."
+msgstr ""
+"디스코드는 봇의 명령어 목록을 따로 가지고 있으며, 사용자가 ``/``\\ 를 입력하면 그 목록을 보여 줍니다. "
+"``global_sync_command=True``\\ 를 쓰면 봇이 켜질 때 이 목록을 코드와 비교해서 다른 부분을 고칩니다."
+
+#: ../../source/tutorial_first_command.rst:88
+msgid "In your code"
+msgstr "코드"
+
+#: ../../source/tutorial_first_command.rst:89
+msgid "At Discord"
+msgstr "디스코드"
+
+#: ../../source/tutorial_first_command.rst:90
+msgid "What happens"
+msgstr "동작"
+
+#: ../../source/tutorial_first_command.rst:91
+#: ../../source/tutorial_first_command.rst:95
+#: ../../source/tutorial_first_command.rst:98
+msgid "Yes"
+msgstr "있음"
+
+#: ../../source/tutorial_first_command.rst:92
+#: ../../source/tutorial_first_command.rst:97
+msgid "No"
+msgstr "없음"
+
+#: ../../source/tutorial_first_command.rst:93
+msgid "The command is registered."
+msgstr "명령어를 등록합니다."
+
+#: ../../source/tutorial_first_command.rst:94
+msgid "Yes, but changed"
+msgstr "있지만 내용이 바뀜"
+
+#: ../../source/tutorial_first_command.rst:96
+msgid "The command is edited."
+msgstr "명령어를 수정합니다."
+
+#: ../../source/tutorial_first_command.rst:99
+msgid "The command is **deleted**."
+msgstr "명령어를 **삭제합니다.**"
+
+#: ../../source/tutorial_first_command.rst:101
+msgid ""
+":doc:`guide_synchronization` explains how to look at the changes first, "
+"or to forbid deleting."
+msgstr "무엇이 바뀌는지 미리 보거나 삭제를 막는 방법은 :doc:`guide_synchronization`\\ 에서 설명합니다."
+
+#: ../../source/tutorial_first_command.rst:104
+msgid "The command"
+msgstr "명령어"
+
+#: ../../source/tutorial_first_command.rst:106
+msgid ""
+"@interaction.command(description=\"Say hello to the bot\")\n"
+"async def hello(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(\"Hello!\")"
+msgstr ""
+"@interaction.command(description=\"봇에게 인사합니다\")\n"
+"async def hello(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(\"안녕하세요!\")"
+
+#: ../../source/tutorial_first_command.rst:112
+msgid ""
+"The decorator :func:`@interaction.command <command>` turns a function "
+"into a slash command."
+msgstr ":func:`@interaction.command <command>` 데코레이터가 함수를 슬래시 명령어로 바꿉니다."
+
+#: ../../source/tutorial_first_command.rst:118
+msgid "Part"
+msgstr "항목"
+
+#: ../../source/tutorial_first_command.rst:119
+msgid "Where it comes from"
+msgstr "정하는 곳"
+
+#: ../../source/tutorial_first_command.rst:120
+msgid "Rules"
+msgstr "규칙"
+
+#: ../../source/tutorial_first_command.rst:121
+msgid "Name"
+msgstr "이름"
+
+#: ../../source/tutorial_first_command.rst:122
+msgid "The name of the function, or ``name=\"...\"`` in the decorator"
+msgstr "함수 이름, 또는 데코레이터의 ``name=\"...\"``"
+
+#: ../../source/tutorial_first_command.rst:123
+msgid ""
+"1 to 32 characters: lowercase letters of any language, digits, ``-`` and "
+"``_``"
+msgstr "1~32자. 한글을 포함한 모든 언어의 글자와 숫자, ``-``, ``_``\\ 를 쓸 수 있고 영문은 소문자만 됩니다"
+
+#: ../../source/tutorial_first_command.rst:124
+msgid "Description"
+msgstr "설명"
+
+#: ../../source/tutorial_first_command.rst:125
+msgid "``description=\"...\"`` in the decorator"
+msgstr "데코레이터의 ``description=\"...\"``"
+
+#: ../../source/tutorial_first_command.rst:126
+msgid "1 to 100 characters"
+msgstr "1~100자"
+
+#: ../../source/tutorial_first_command.rst:128
+msgid ""
+"``async def`` defines a function that can pause. A bot spends most of its"
+" time waiting, for example until Discord has received an answer. At "
+"``await``, the function pauses until that is done, and the bot takes care"
+" of other commands in the meantime. For now, two rules are enough: a "
+"command starts with ``async def``, and ``ctx.send()`` needs an ``await``."
+msgstr ""
+"``async def``\\ 는 중간에 잠시 멈출 수 있는 함수를 만듭니다. 봇은 대부분의 시간을 기다리며 보냅니다. 예를 들어 "
+"답을 보내면 디스코드가 받을 때까지 기다려야 합니다. 함수는 ``await``\\ 에서 그 일이 끝날 때까지 멈추고, 그동안 봇은 "
+"다른 명령어를 처리합니다. 지금은 두 가지만 기억하세요. 명령어는 ``async def``\\ 로 시작하고, "
+"``ctx.send()`` 앞에는 ``await``\\ 를 붙입니다."
+
+#: ../../source/tutorial_first_command.rst:133
+msgid ""
+"``ctx`` is short for *context*. The client passes it to every command as "
+"the first argument. It knows who used the command and where, and it has "
+"the methods for answering. ``ctx.send()`` sends a message as the answer."
+msgstr ""
+"``ctx``\\ 는 *context*\\ 의 줄임말이며, 모든 명령어가 첫 번째 인수로 받습니다. 누가 어디에서 명령어를 "
+"사용했는지 담고 있고, 답을 보내는 메서드도 가지고 있습니다. ``ctx.send()``\\ 는 메시지로 답합니다."
+
+#: ../../source/tutorial_first_command.rst:137
+msgid "Adding and running"
+msgstr "추가하고 실행하기"
+
+#: ../../source/tutorial_first_command.rst:139
+msgid ""
+"client.add_interaction_command(hello)\n"
+"client.run(os.environ[\"DISCORD_TOKEN\"])"
+msgstr ""
+"client.add_interaction_command(hello)\n"
+"client.run(os.environ[\"DISCORD_TOKEN\"])"
+
+#: ../../source/tutorial_first_command.rst:144
+msgid ""
+"The decorator only creates the command. "
+":meth:`Client.add_interaction_command` adds it to your bot."
+msgstr ""
+"데코레이터는 명령어를 만들기만 합니다. 만든 명령어는 :meth:`Client.add_interaction_command`\\ 로 "
+"봇에 추가합니다."
+
+#: ../../source/tutorial_first_command.rst:146
+msgid ""
+"``client.run()`` logs in with the token and keeps the bot running until "
+"you stop it. Lines below it are not reached before that, so it always "
+"comes last."
+msgstr ""
+"``client.run()``\\ 은 토큰으로 로그인하고, 봇을 멈출 때까지 계속 실행합니다. 그 아래에 적은 코드는 봇이 멈춘 "
+"뒤에야 실행되므로 항상 파일의 맨 끝에 둡니다."
+
+#: ../../source/tutorial_first_command.rst:150
+msgid "Add another command"
+msgstr "명령어 하나 더 추가하기"
+
+#: ../../source/tutorial_first_command.rst:152
+msgid ""
+"A bot can have many commands. This one shows the name of whoever uses it."
+" ``ctx.author`` is the user, and ``display_name`` the name that is shown "
+"in the server."
+msgstr ""
+"봇에는 명령어를 여러 개 둘 수 있습니다. 이번에는 명령어를 사용한 사람의 이름을 보여 줍니다. ``ctx.author``\\ 는 "
+"명령어를 사용한 사람이고, ``display_name``\\ 은 서버에서 보이는 이름입니다."
+
+#: ../../source/tutorial_first_command.rst:155
+#, python-brace-format
+msgid ""
+"@interaction.command(description=\"Show who used the command\")\n"
+"async def whoami(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(f\"You are {ctx.author.display_name}.\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(whoami)"
+msgstr ""
+"@interaction.command(description=\"명령어를 사용한 사람을 보여 줍니다\")\n"
+"async def whoami(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(f\"{ctx.author.display_name}님이 사용했습니다.\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(whoami)"
+
+#: ../../source/tutorial_first_command.rst:164
+msgid ""
+"A running bot does not notice that the file has changed. Stop it with "
+":kbd:`Ctrl+C` and start it again. After that, both ``/hello`` and "
+"``/whoami`` are in the list."
+msgstr ""
+"실행 중인 봇은 파일이 바뀐 것을 알지 못합니다. :kbd:`Ctrl+C`\\ 로 멈추고 다시 실행하세요. 이제 목록에 "
+"``/hello``\\ 와 ``/whoami``\\ 가 모두 보입니다."
+
+#: ../../source/tutorial_first_command.rst:168
+msgid "Complete code"
+msgstr "전체 코드"
+
+#: ../../source/tutorial_first_command.rst:170
+#, python-brace-format
+msgid ""
+"import os\n"
+"\n"
+"import discord\n"
+"from discord.ext import interaction\n"
+"\n"
+"intents = discord.Intents.default()\n"
+"client = interaction.Client(global_sync_command=True, intents=intents)\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Say hello to the bot\")\n"
+"async def hello(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(\"Hello!\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Show who used the command\")\n"
+"async def whoami(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(f\"You are {ctx.author.display_name}.\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(hello)\n"
+"client.add_interaction_command(whoami)\n"
+"client.run(os.environ[\"DISCORD_TOKEN\"])"
+msgstr ""
+"import os\n"
+"\n"
+"import discord\n"
+"from discord.ext import interaction\n"
+"\n"
+"intents = discord.Intents.default()\n"
+"client = interaction.Client(global_sync_command=True, intents=intents)\n"
+"\n"
+"\n"
+"@interaction.command(description=\"봇에게 인사합니다\")\n"
+"async def hello(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(\"안녕하세요!\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"명령어를 사용한 사람을 보여 줍니다\")\n"
+"async def whoami(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(f\"{ctx.author.display_name}님이 사용했습니다.\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(hello)\n"
+"client.add_interaction_command(whoami)\n"
+"client.run(os.environ[\"DISCORD_TOKEN\"])"
+
+#: ../../source/tutorial_first_command.rst:197
+msgid "Common mistakes"
+msgstr "자주 하는 실수"
+
+#: ../../source/tutorial_first_command.rst:203
+msgid "What you see"
+msgstr "증상"
+
+#: ../../source/tutorial_first_command.rst:204
+msgid "What to do"
+msgstr "해결 방법"
+
+#: ../../source/tutorial_first_command.rst:205
+msgid "``KeyError: 'DISCORD_TOKEN'``"
+msgstr "``KeyError: 'DISCORD_TOKEN'``"
+
+#: ../../source/tutorial_first_command.rst:206
+msgid ""
+"The environment variable is not set in this terminal. Set it as in "
+":doc:`tutorial_setup`."
+msgstr "이 터미널에 환경 변수가 없습니다. :doc:`tutorial_setup`\\ 의 방법대로 설정하세요."
+
+#: ../../source/tutorial_first_command.rst:207
+msgid "``LoginFailure: Improper token has been passed.``"
+msgstr "``LoginFailure: Improper token has been passed.``"
+
+#: ../../source/tutorial_first_command.rst:208
+msgid ""
+"The token is wrong or was reset. Copy a new one and set the variable "
+"again."
+msgstr "토큰이 틀렸거나 그사이에 재설정되었습니다. 새 토큰을 복사해서 환경 변수를 다시 설정하세요."
+
+#: ../../source/tutorial_first_command.rst:209
+msgid "The command is not in the list"
+msgstr "목록에 명령어가 없습니다"
+
+#: ../../source/tutorial_first_command.rst:210
+msgid ""
+"Check that the code calls ``client.add_interaction_command()`` for it. "
+"Then restart the bot and reload Discord."
+msgstr ""
+"코드에서 그 명령어를 ``client.add_interaction_command()``\\ 로 추가했는지 확인하세요. 그런 다음 "
+"봇을 다시 실행하고 디스코드를 새로 고칩니다."
+
+#: ../../source/tutorial_first_command.rst:211
+msgid "\"The application did not respond\" in Discord"
+msgstr "디스코드에 \"애플리케이션이 응답하지 않습니다\"가 나옵니다"
+
+#: ../../source/tutorial_first_command.rst:212
+msgid ""
+"The bot is not running, or your function failed. In that case the error "
+"is in the terminal."
+msgstr "봇이 꺼져 있거나 함수에서 오류가 났습니다. 함수에서 난 오류는 터미널에 나옵니다."
+
+#: ../../source/tutorial_first_command.rst:213
+msgid "``RuntimeWarning: coroutine ... was never awaited``"
+msgstr "``RuntimeWarning: coroutine ... was never awaited``"
+
+#: ../../source/tutorial_first_command.rst:214
+msgid "The ``await`` before ``ctx.send()`` is missing."
+msgstr "``ctx.send()`` 앞에 ``await``\\ 가 빠졌습니다."
+
+#: ../../source/tutorial_first_command.rst:215
+msgid "``SyntaxError: 'await' outside async function``"
+msgstr "``SyntaxError: 'await' outside async function``"
+
+#: ../../source/tutorial_first_command.rst:216
+msgid "The ``async`` before ``def`` is missing."
+msgstr "``def`` 앞에 ``async``\\ 가 빠졌습니다."
+
+#: ../../source/tutorial_first_command.rst:217
+msgid "``CommandLimitError: ... name must be in lowercase``"
+msgstr "``CommandLimitError: ... name must be in lowercase``"
+
+#: ../../source/tutorial_first_command.rst:218
+msgid "The name of the function has a capital letter. Use lowercase letters only."
+msgstr "함수 이름에 대문자가 있습니다. 소문자로만 적으세요."
+
+#: ../../source/tutorial_first_command.rst:219
+msgid "``No module named 'discord.ext'; 'discord' is not a package``"
+msgstr "``No module named 'discord.ext'; 'discord' is not a package``"
+
+#: ../../source/tutorial_first_command.rst:220
+msgid ""
+"Your own file is called ``discord.py``, so Python imports that one. Give "
+"it another name, like ``bot.py``."
+msgstr ""
+"직접 만든 파일의 이름이 ``discord.py``\\ 라서 파이썬이 그 파일을 불러왔습니다. ``bot.py``\\ 처럼 다른 "
+"이름으로 바꾸세요."
+
+#: ../../source/tutorial_first_command.rst:223
+msgid "Next chapter"
+msgstr "다음 장"
+
+#: ../../source/tutorial_first_command.rst:225
+msgid ""
+"The answer of ``/hello`` is there at once. What if a command needs "
+"longer, or only the user should see the answer? :doc:`tutorial_responses`"
+" is about that."
+msgstr ""
+"``/hello``\\ 는 바로 답합니다. 시간이 오래 걸리는 명령어나 본인에게만 보이는 답은 어떻게 만들까요? "
+":doc:`tutorial_responses`\\ 에서 알아봅니다."
+
