@@ -607,9 +607,32 @@ class ComponentEventMixin:
         if not handled:
             self._connection.dispatch("components_cancelled", ctx)
 
-    async def _receive_modal(self, ctx: ModalSubmitContext) -> None:
-        """Everything that happens for a modal the client received."""
+    def _inspect_modal(self, interaction: discord.Interaction) -> bool:
+        """Whether a ``discord.ui.Modal`` handles the submission.
+
+        The same as :meth:`_inspect_component` for ``ViewStore.dispatch_modal``: the
+        modal is unregistered once its ``on_submit`` is done.
+        """
+        try:
+            return interaction.data["custom_id"] in self._connection._view_store._modals
+        except Exception:
+            log.warning(
+                "Could not find out if a discord.ui.Modal handles a submission. "
+                "This version of discord.py may not be supported.",
+                exc_info=True,
+            )
+            return False
+
+    async def _receive_modal(
+        self, ctx: ModalSubmitContext, inspected: bool | None = None
+    ) -> None:
+        """Everything that happens for a modal the client received.
+
+        ``inspected`` is the result of :meth:`_inspect_modal`, or ``None`` if the
+        interaction was not received through ``dispatch()``.
+        """
         router = self._modal_router
         if router.give_to_waiter(ctx) or await router.run_handlers(ctx):
             return
-        self._connection.dispatch("modal", ctx)
+        if not inspected:
+            self._connection.dispatch("modal", ctx)

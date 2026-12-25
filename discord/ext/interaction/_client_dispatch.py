@@ -203,10 +203,11 @@ class DispatchMixin:
             self._forget_guild(args[0].id)
         if event_name == "interaction":
             inspected = None
-            if args and (
-                getattr(args[0], "type", None) is discord.InteractionType.component
-            ):
+            interaction_type = getattr(args[0], "type", None) if args else None
+            if interaction_type is discord.InteractionType.component:
                 inspected = self._inspect_component(args[0])
+            elif interaction_type is discord.InteractionType.modal_submit:
+                inspected = self._inspect_modal(args[0])
             return functools.partial(
                 handler,
                 payload=self._take_payload(event_name, args),
@@ -237,7 +238,7 @@ class DispatchMixin:
         elif interaction.type is discord.InteractionType.autocomplete:
             await self._receive_autocomplete(ctx)
         elif interaction.type is discord.InteractionType.modal_submit:
-            await self._receive_modal(ctx)
+            await self._receive_modal(ctx, inspected)
 
     async def __handle_message(
         self, message: discord.Message, *, payload: dict[str, Any] | None = None
