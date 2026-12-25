@@ -31,17 +31,15 @@ from typing import NamedTuple, Literal, Optional
 
 from . import permission
 from .client import *
-from ._command_limits import *
 from ._component_events import *
 from ._component_validation import *
 from ._dispatch import *
 from ._extension import *
 from ._response import *
 from ._sync import *
-from .activity import *
+from .application_command import *
 from .base import *
-from .command_permissions import *
-from .commands import *
+from .command_option import *
 from .components import *
 from .enums import *
 from .errors import *
@@ -51,14 +49,17 @@ from .interaction import *
 from .interactive_component import *
 from .layout_component import *
 from .listener import *
-from .localization import *
 from .modal_component import *
+from .permission_api import *
 
-# Keep .message above .core. Importing the submodule binds the attribute "message",
-# so a "message" in core.__all__ only wins if it is bound afterwards.
+# Keep .message above .decorator_command. Importing the submodule binds the attribute "message",
+# so the "message" in its __all__ only wins if it is bound afterwards.
 from .message import *
-from .core import *
+from .decorator_command import *
 from .utils import *
+
+# The import paths of 0.6.2, kept for 1.x.
+from . import commands, core
 
 __getattr__ = utils.deprecated_class_getattr(
     __name__, {"ModalContext": "ModalSubmitContext"}

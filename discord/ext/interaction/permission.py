@@ -34,8 +34,12 @@ from typing import TypeVar
 
 import discord
 
-from .commands import _convert_contexts, _convert_integration_types, _convert_nsfw
-from .core import _set_command_permission
+from .application_command import (
+    _convert_contexts,
+    _convert_integration_types,
+    _convert_nsfw,
+)
+from .decorator_command import _set_command_permission
 from .enums import ApplicationContextType, ApplicationIntegrationType
 
 __all__ = ["nsfw", "has_permission", "context", "guild_only", "install"]

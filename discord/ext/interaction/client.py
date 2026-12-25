@@ -38,9 +38,8 @@ from ._dispatch import DispatchMixin
 from ._extension import ExtensionMixin, remove_registration
 from ._sync import CommandKey, SyncMixin, _command_key
 from ._types import CoroutineFunction, T
-from .activity import ActivityCommand
-from .commands import command_types
-from .core import (
+from .application_command import ActivityCommand, command_types
+from .decorator_command import (
     _FOREIGN_PROTECTIONS,
     BaseCommand,
     BaseCore,

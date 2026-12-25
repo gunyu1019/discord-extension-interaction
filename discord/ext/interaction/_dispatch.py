@@ -32,8 +32,8 @@ from discord.ext import commands
 from discord.state import ConnectionState
 
 from ._types import CoroutineFunction
-from .commands import CommandOptionChoice
-from .core import (
+from .command_option import CommandOptionChoice
+from .decorator_command import (
     SubCommand,
     SubCommandGroup,
     _Autocompletable,

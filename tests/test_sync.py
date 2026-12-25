@@ -6,7 +6,11 @@ import pytest
 
 import discord.ext.interaction as interaction
 from discord.ext.interaction import ApplicationCommandType, SyncOperation, SyncStatus
-from discord.ext.interaction.commands import ContextMenu, SlashCommand, UserCommand
+from discord.ext.interaction.application_command import (
+    ContextMenu,
+    SlashCommand,
+    UserCommand,
+)
 
 from tests.fake_commands import command, install, payload
 from tests.helpers import (

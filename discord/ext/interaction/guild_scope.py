@@ -30,7 +30,7 @@ import discord
 
 from ._extension import remove_registration
 from ._sync import SyncResult, _scope_id
-from .commands import ApplicationCommand
+from .application_command import ApplicationCommand
 from .enums import ApplicationCommandType
 from .errors import CommandNotFound, CommandRegistrationError
 

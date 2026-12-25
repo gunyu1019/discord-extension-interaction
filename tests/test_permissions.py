@@ -7,7 +7,7 @@ from discord.ext import commands
 
 import discord.ext.interaction as interaction
 from discord.ext.interaction import permission
-from discord.ext.interaction.commands import from_payload
+from discord.ext.interaction.application_command import from_payload
 from discord.ext.interaction.enums import (
     ApplicationContextType as Context,
     ApplicationIntegrationType as Install,

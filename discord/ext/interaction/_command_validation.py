@@ -23,9 +23,9 @@ SOFTWARE.
 
 from collections import Counter
 
+from ._localization import _is_name_character
 from .enums import ApplicationCommandType
 from .errors import CommandLimitError
-from .localization import _is_name_character
 
 __all__ = []
 

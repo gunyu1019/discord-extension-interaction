@@ -29,9 +29,9 @@ from typing import Any
 import discord
 from discord.utils import MISSING
 
-from .base import Components, components_to_payload
-from .commands import CommandOptionChoice
 from ._component_validation import validate_modal
+from .base import Components, components_to_payload
+from .command_option import CommandOptionChoice
 from .errors import AlreadyDeferred, CommandLimitError
 from .http import (
     InteractionData,

@@ -32,10 +32,10 @@ from typing import Any
 import discord
 from discord.ext import commands
 
+from ._extension import remove_registration
 from ._types import _Coroutine
 from .base import Components
-from ._extension import remove_registration
-from .core import BaseCore
+from .decorator_command import BaseCore
 from .interaction import ComponentsContext, InteractionContext, ModalSubmitContext
 
 __all__ = ["DetectComponent", "detect_component", "DetectModal", "detect_modal"]

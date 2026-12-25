@@ -21,6 +21,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 """
 
+# The permissions that the members of a guild set for its commands, edited over the REST
+# API of Discord. The module permission declares who sees a command in the first place.
+
 from __future__ import annotations
 
 import asyncio

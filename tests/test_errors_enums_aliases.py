@@ -14,7 +14,7 @@ from discord.ext import commands
 
 from discord.ext import interaction
 from discord.ext.interaction import errors, utils
-from discord.ext.interaction.commands import from_payload
+from discord.ext.interaction.application_command import from_payload
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -211,9 +211,10 @@ def test_deprecated_class(monkeypatch, is_package):
 
 
 EMPTY_MODULES = [
-    "_command_limits",
+    "_command_validation",
     "_component_validation",
-    "localization",
+    "_localization",
+    "_signature",
 ]
 
 

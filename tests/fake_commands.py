@@ -4,7 +4,7 @@ import asyncio
 import copy
 import re
 
-from discord.ext.interaction.core import Command
+from discord.ext.interaction.decorator_command import Command
 
 from tests.helpers import APPLICATION_ID, make_http_error
 

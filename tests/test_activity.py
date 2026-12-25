@@ -6,7 +6,7 @@ from discord.ext import commands as ext_commands
 
 import discord.ext.interaction as interaction
 from discord.ext.interaction import ActivityCommand, ActivityHandler
-from discord.ext.interaction.commands import from_payload
+from discord.ext.interaction.application_command import from_payload
 from discord.ext.interaction.interaction import create_context
 
 from tests.fake_commands import install, payload

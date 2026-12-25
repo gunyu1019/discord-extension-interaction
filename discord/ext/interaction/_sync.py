@@ -31,8 +31,12 @@ from typing import Any
 import discord
 from discord.http import Route
 
-from ._command_limits import check_command, check_command_count, check_command_counts
-from .commands import ApplicationCommand, command_types, from_payload
+from ._command_validation import (
+    check_command,
+    check_command_count,
+    check_command_counts,
+)
+from .application_command import ApplicationCommand, command_types, from_payload
 from .enums import ApplicationCommandType, SyncOperation, SyncStatus
 from .errors import CommandLimitError, CommandNotFound, CommandRegistrationError
 

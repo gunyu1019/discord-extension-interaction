@@ -29,7 +29,10 @@ import types
 import unicodedata
 from collections.abc import Callable, Mapping
 
+import discord
+
 __all__ = []
+
 
 # The language Discord shows if a text is not translated to the first one.
 _FALLBACKS = {"en-US": "en-GB", "en-GB": "en-US", "es-419": "es-ES"}
@@ -68,6 +71,53 @@ def _same_localizations(
         _displayed_text(first, x, default) == _displayed_text(second, x, default)
         for x in {*first, *second, *_FALLBACKS}
     )
+
+
+def _same_translations(first, second) -> bool:
+    """Compare the translations of two objects with the same name and description."""
+    return _same_localizations(
+        first.name_localizations, second.name_localizations, first.name
+    ) and _same_localizations(
+        first.description_localizations,
+        second.description_localizations,
+        first.description,
+    )
+
+
+def _convert_localizations(
+    localizations: Mapping[discord.Locale | str, str] | None,
+    check: Callable[[str], None],
+) -> dict[str, str] | None:
+    """Turn the keys into the strings Discord uses, such as ``"ko"``.
+
+    ``check`` is called with each text and raises if Discord does not allow it.
+
+    Raises
+    ------
+    ValueError
+        A key is not a language of :class:`discord.Locale`, or a text is not allowed.
+    """
+    if localizations is None:
+        return None
+    known = {locale.value for locale in discord.Locale}
+    result = {}
+    for locale, text in localizations.items():
+        key = locale.value if isinstance(locale, discord.Locale) else locale
+        if key not in known:
+            raise ValueError(f"{locale!r} is not a locale of Discord.")
+        check(text)
+        if key in result:
+            raise ValueError(f"{key!r} has two translations.")
+        result[key] = text
+    return result
+
+
+def _add_localizations(data: dict, source) -> None:
+    """Add the translations of a command, subcommand or group to its JSON."""
+    if source.name_localizations:
+        data["name_localizations"] = source.name_localizations
+    if source.description_localizations:
+        data["description_localizations"] = source.description_localizations
 
 
 # Rules for the texts

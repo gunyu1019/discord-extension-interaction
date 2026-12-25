@@ -5,7 +5,7 @@ import pytest
 from discord.ext import commands
 
 from discord.ext.interaction.client import ClientBase
-from discord.ext.interaction.commands import SlashCommand
+from discord.ext.interaction.application_command import SlashCommand
 from discord.ext.interaction.enums import ApplicationCommandType
 
 from tests.fake_commands import command, install, payload
