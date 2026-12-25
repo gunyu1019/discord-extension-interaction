@@ -22,6 +22,7 @@ SOFTWARE.
 """
 
 import asyncio
+import collections
 import dataclasses
 import logging
 from collections.abc import Iterable, Sequence
@@ -30,9 +31,10 @@ from typing import Any
 import discord
 from discord.http import Route
 
+from ._command_limits import check_command, check_command_count, check_command_counts
 from .commands import ApplicationCommand, command_types, from_payload
 from .enums import ApplicationCommandType, SyncOperation, SyncStatus
-from .errors import CommandNotFound, CommandRegistrationError
+from .errors import CommandLimitError, CommandNotFound, CommandRegistrationError
 
 __all__ = [
     "CommandKey",
@@ -283,10 +285,17 @@ class SyncMixin:
     def _command_payload(
         self, command: ApplicationCommand, guild_id: int | None
     ) -> dict[str, Any]:
-        """The JSON that registers a command in a scope."""
+        """The JSON that registers a command in a scope.
+
+        Raises :exc:`CommandLimitError` if Discord would refuse it. Commands are only
+        checked here, so one that is never sent can break the limits.
+        """
         if guild_id is None:
-            return command.to_register_dict()
-        return command.to_guild_register_dict()
+            data = command.to_register_dict()
+        else:
+            data = command.to_guild_register_dict()
+        check_command(data)
+        return data
 
     async def _create_remote(
         self, command: ApplicationCommand, guild_id: int | None
@@ -610,6 +619,7 @@ class SyncMixin:
                     for x in await self._request_command_list(None)
                     if x["type"] == entry_point
                 ]
+            check_command_counts(payload, guild_id)
             data = await self._request_commands("PUT", guild_id, json=payload)
             result = self._store_scope(data, guild_id)
 
@@ -759,6 +769,7 @@ class SyncMixin:
         commands: Iterable[ApplicationCommand],
         delete: Iterable[ApplicationCommand] = (),
         delete_missing: bool = False,
+        policy: SyncCommand | None = None,
     ) -> SyncPlan:
         """Compare local commands with the registered ones, see _synchronize_commands()."""
         wanted = {_command_key(x, guild_id): x for x in commands}
@@ -776,7 +787,12 @@ class SyncMixin:
             error = None
             try:
                 # Both may raise, for example because of an invalid type of an option.
-                self._command_payload(command, guild_id)
+                try:
+                    self._command_payload(command, guild_id)
+                except CommandLimitError:
+                    # What Discord already has is not sent again.
+                    if remote is None or command != remote:
+                        raise
                 if remote is not None and command == remote:
                     operation = SyncOperation.unchanged
             except Exception as e:
@@ -804,6 +820,21 @@ class SyncMixin:
                 )
             else:
                 deletions.append(item)
+
+        # What stays at Discord and what is created before must leave room.
+        counts = collections.Counter(key.type for key in registered)
+        if policy is None or policy.delete:
+            counts.subtract(item.key.type for item in deletions)
+        for index, item in enumerate(changes):
+            if item.operation is not SyncOperation.create or item.error is not None:
+                continue
+            count = counts[item.key.type] + 1
+            try:
+                check_command_count(item.key.type, count, item.key.name, guild_id)
+            except CommandLimitError as e:
+                changes[index] = dataclasses.replace(item, error=e)
+            else:
+                counts[item.key.type] = count
         return SyncPlan(guild_id, (*deletions, *changes, *kept))
 
     async def _synchronize_commands(
@@ -858,7 +889,9 @@ class SyncMixin:
                 )
                 return self._fail_all(guild_id, commands, delete, e)
 
-            plan = self._make_plan(guild_id, fetched, commands, delete, delete_missing)
+            plan = self._make_plan(
+                guild_id, fetched, commands, delete, delete_missing, policy
+            )
             return SyncResult(
                 guild_id, tuple([await self._apply_item(x, policy) for x in plan.items])
             )
