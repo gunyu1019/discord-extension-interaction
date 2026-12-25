@@ -346,6 +346,59 @@ def test_commands_bot_runs_everything_once(cls):
     ]
 
 
+@pytest.mark.parametrize("kind", [Type.application_command, Type.autocomplete])
+@pytest.mark.parametrize("cls", [MixedBot, MixedAutoShardedBot, ReversedBot])
+def test_command_tree_does_not_get_our_commands(cls, kind):
+    failed, ran = [], []
+
+    class Tree(discord.app_commands.CommandTree):
+        async def on_error(self, value, error):
+            failed.append(error.name)
+
+    bot = prepare(
+        cls(
+            command_prefix="!",
+            intents=discord.Intents.default(),
+            help_command=None,
+            tree_cls=Tree,
+        )
+    )
+    add_ping(bot, ran)
+
+    @bot.tree.command(name="theirs")
+    async def theirs(value: discord.Interaction):
+        ran.append("theirs")
+
+    receive(bot, kind, SLASH)
+    assert failed == []
+
+    receive(bot, kind, {**SLASH, "name": "nobody"})
+    assert failed == ["nobody"]
+
+    if kind is Type.application_command:
+        receive(bot, kind, {**SLASH, "name": "theirs"})
+        assert len(ran) == 2 and ran[1] == "theirs"
+    assert bot._connection._command_tree is bot.tree
+
+
+def test_command_tree_keeps_a_command_of_the_same_name():
+    ran = []
+    bot = prepare(
+        MixedBot(
+            command_prefix="!", intents=discord.Intents.default(), help_command=None
+        )
+    )
+    add_ping(bot, ran)
+
+    @bot.tree.command(name="ping")
+    async def ping(value: discord.Interaction):
+        ran.append("tree")
+
+    receive(bot, Type.application_command, SLASH)
+
+    assert len(ran) == 2 and "tree" in ran
+
+
 # Messages
 @pytest.fixture
 def built(monkeypatch):

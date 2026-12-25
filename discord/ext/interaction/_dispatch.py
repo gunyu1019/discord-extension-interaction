@@ -122,12 +122,54 @@ class DispatchMixin:
                 payload = copy.deepcopy(data)
             previous = self._payload_in_parsing
             self._payload_in_parsing = (event_name, payload)
+            state = self._connection
+            tree = getattr(state, "_command_tree", None)
+            leave_out = event_name == "interaction" and self._is_unknown_to(
+                tree, payload
+            )
+            if leave_out:
+                state._command_tree = None
             try:
                 parser(data)
             finally:
                 self._payload_in_parsing = previous
+                if leave_out:
+                    state._command_tree = tree
 
         return parse
+
+    def _is_unknown_to(
+        self, tree: discord.app_commands.CommandTree | None, payload: dict[str, Any]
+    ) -> bool:
+        """Whether an interaction is for a command of this client that the tree lacks.
+
+        A ``commands.Bot`` has a :class:`~discord.app_commands.CommandTree`, which would
+        report every such command as an error, and whose ``on_error`` may respond to it.
+        """
+        if tree is None or payload.get("type") not in (2, 4):
+            return False
+        data = payload.get("data") or {}
+        name, type_number = data.get("name"), data.get("type", 1)
+        guild_id = data.get("guild_id")
+        if guild_id is not None:
+            command = self._find_guild_command(int(guild_id), type_number, name)
+        elif type_number == ApplicationCommandType.PRIMARY_ENTRY_POINT:
+            command = next(iter(self._interactions[type_number - 1].values()), None)
+        elif type_number <= len(self._interactions):
+            command = self._interactions[type_number - 1].get(name)
+        else:
+            command = None
+        if command is None:
+            return False
+        if type_number == ApplicationCommandType.PRIMARY_ENTRY_POINT:
+            return True  # A tree has no such commands.
+        guilds = [None] if guild_id is None else [discord.Object(guild_id), None]
+        return not any(
+            tree.get_command(
+                name, guild=guild, type=discord.AppCommandType(type_number)
+            )
+            for guild in guilds
+        )
 
     def _take_payload(self, event_name: str, args: tuple) -> dict[str, Any] | None:
         """The raw payload of an event that is being dispatched.
