@@ -27,7 +27,7 @@ import inspect
 import sys
 import types
 import typing
-from typing import Callable, Coroutine, Any, Iterable
+from typing import Callable, Coroutine, Any, Iterable, Mapping
 
 import discord
 
@@ -109,8 +109,121 @@ class BaseCore:
         return self.func(self.cog, *args, **kwargs)
 
 
+class _Autocompletable:
+    """The autocomplete handlers of a command or subcommand."""
+
+    # By the option name they were declared with. Replaced and never changed in place,
+    # because the copy made for each instance of a cog shares it.
+    _autocomplete_handlers: Mapping[str, Callable] = types.MappingProxyType({})
+    # Whether ``options`` include those of the parameters, so names can be checked.
+    _options_bound = False
+
+    def autocomplete(self, option_name: str):
+        """A decorator that sets the autocomplete handler of an option.
+
+        The handler is called with the :class:`AutocompleteContext`, after ``self``
+        for a command of a cog. While the user types in that option, only this handler
+        runs: ``on_autocomplete`` is not dispatched.
+
+        It responds with :meth:`AutocompleteContext.autocomplete`, or returns the
+        choices: a list or other iterable of :class:`CommandOptionChoice`, or of
+        :class:`str`, :class:`int` and :class:`float`, which are both the name and the
+        value of a choice. The return value is ignored if the handler has already
+        responded. If it returns ``None`` without responding, nothing is sent and
+        Discord tells the user that loading the options failed; return ``[]`` to show
+        that there are none.
+
+        Errors, including more than 25 choices and a response Discord
+        rejects, are dispatched as ``on_autocomplete_error(ctx, error)``, and logged
+        if nothing listens to it. :meth:`Client.can_run` is not asked.
+
+        The function is returned unchanged, so it can handle several options. A
+        decorator that wraps it has to be written below this one to take effect.
+
+        Parameters
+        ----------
+        option_name: str
+            The name of the option in Discord, or the name of its parameter if no
+            option has that name in Discord.
+
+        Raises
+        ------
+        TypeError
+            The option already has a handler, or the function is not a coroutine
+            function. When the command is added to a client, or here if that has
+            happened already: it has no such option, or the option does not have
+            ``autocomplete=True``.
+        """
+        if not isinstance(option_name, str):
+            raise TypeError(
+                "autocomplete() needs the name of an option: "
+                '@command.autocomplete(option_name="...")'
+            )
+
+        def decorator(func):
+            _check_autocomplete_handler(func)
+            if option_name in self._autocomplete_handlers:
+                raise TypeError(
+                    f"Option {option_name!r} of command {_full_name(self)!r} already "
+                    "has an autocomplete handler."
+                )
+            handlers = {**self._autocomplete_handlers, option_name: func}
+            if self._options_bound:
+                self._check_autocomplete_handlers(handlers)
+            self._autocomplete_handlers = handlers
+            return func
+
+        return decorator
+
+    def _check_autocomplete_handlers(self, handlers: Mapping[str, Callable]) -> None:
+        """Raise if a handler does not fit the options of the command."""
+        command_name = _full_name(self)
+        handled = set()
+        for option_name, func in handlers.items():
+            # A decorator written above ``autocomplete`` has marked it since.
+            _check_autocomplete_handler(func)
+            opt = _find_option(self.options, option_name)
+            if opt is None:
+                raise TypeError(
+                    f"Command {command_name!r} has an autocomplete handler for "
+                    f"{option_name!r}, but no such option."
+                )
+            try:
+                opt._resolve_type()  # Annotated can set autocomplete.
+            except TypeError:
+                pass
+            # With a type hint that cannot be resolved yet, this is not known.
+            if not opt.autocomplete and opt._evaluate_hint is None:
+                raise TypeError(
+                    f"Option {option_name!r} of command {command_name!r} has an "
+                    "autocomplete handler, but not autocomplete=True."
+                )
+            if opt in handled:
+                raise TypeError(
+                    f"Option {opt.name!r} of command {command_name!r} has two "
+                    "autocomplete handlers, by its name and its parameter name."
+                )
+            handled.add(opt)
+
+    def _bind_autocomplete_handlers(self) -> None:
+        """Call when ``options`` include those of the parameters."""
+        self._check_autocomplete_handlers(self._autocomplete_handlers)
+        self._options_bound = True
+
+    def _get_autocomplete_handler(self, focused: str) -> Callable | None:
+        """The handler of the option with this name in Discord, ready to call."""
+        for option_name, func in self._autocomplete_handlers.items():
+            opt = _find_option(self.options, option_name)
+            if opt is None or opt.name != focused:
+                continue
+            if self.cog is None or inspect.ismethod(func):
+                return func
+            return functools.partial(func, self.cog)
+        return None
+
+
 # Subcommand
-class SubCommand(BaseCore, ApplicationSubcommand):
+class SubCommand(_Autocompletable, BaseCore, ApplicationSubcommand):
     def __init__(self, func: Callable, parents, *args, **kwargs):
         if kwargs.get("name") is None:
             kwargs["name"] = func.__name__
@@ -132,6 +245,7 @@ class SubCommand(BaseCore, ApplicationSubcommand):
             skipping_argument=1 if self.top_parents.cog is None else 2,
             command_name=_full_name(self),
         )
+        self._bind_autocomplete_handlers()
 
 
 class SubCommandGroup(BaseCore, ApplicationSubcommandGroup):
@@ -187,7 +301,7 @@ class BaseCommand(BaseCore):
         self.sync_command: bool = sync_command
 
 
-class Command(BaseCommand, SlashCommand):
+class Command(_Autocompletable, BaseCommand, SlashCommand):
     def __init__(
         self,
         func: Callable,
@@ -227,6 +341,7 @@ class Command(BaseCommand, SlashCommand):
                 skipping_argument=1 if self.cog is None else 2,
                 command_name=self.name,
             )
+        self._bind_autocomplete_handlers()
 
     def subcommand(
         self,
@@ -300,6 +415,27 @@ def _not_a_command_error(target) -> TypeError:
 def _set_twice_error(target, field: str) -> TypeError:
     name = getattr(target, "__qualname__", target)
     return TypeError(f"{name!s}: {field} is set more than once.")
+
+
+def _check_autocomplete_handler(func) -> None:
+    if any(hasattr(func, x) for x in _FOREIGN_PROTECTIONS):
+        raise _foreign_protection_error(func)
+    if hasattr(func, "__command_permissions__"):
+        raise _not_a_command_error(func)
+    if not inspect.iscoroutinefunction(inspect.unwrap(func)):
+        raise TypeError(
+            f"The autocomplete handler {getattr(func, '__qualname__', func)!s} must "
+            "be a coroutine function."
+        )
+
+
+def _find_option(options: list, name: str) -> CommandOption | None:
+    """The option with that name in Discord, otherwise that with that parameter name."""
+    options = [x for x in options if isinstance(x, CommandOption)]
+    for opt in options:
+        if (opt._name or opt.parameter_name) == name:
+            return opt
+    return next((x for x in options if x.parameter_name == name), None)
 
 
 def _set_command_permission(target, field: str, value):

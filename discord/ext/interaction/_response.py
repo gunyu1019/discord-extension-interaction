@@ -37,7 +37,7 @@ from .components import (
     Selection,
     components_to_payload,
 )
-from .errors import AlreadyDeferred
+from .errors import AlreadyDeferred, CommandLimitError
 from .http import (
     InteractionData,
     InteractionHTTPClient,
@@ -722,8 +722,14 @@ class AutocompleteResponseMixin:
         ------
         RuntimeError
             The interaction has already been responded to.
+        CommandLimitError
+            There are more than 25 choices. Nothing is sent.
         """
         data = {"choices": [choice.to_dict() for choice in choices]}
+        if len(data["choices"]) > 25:
+            raise CommandLimitError(
+                f"Discord shows at most 25 choices, not {len(data['choices'])}."
+            )
         async with self._response_lock:
             self._check_unanswered()
             return await self._send_initial_response(

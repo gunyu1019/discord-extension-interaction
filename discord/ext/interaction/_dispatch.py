@@ -23,7 +23,8 @@ SOFTWARE.
 
 import copy
 import functools
-from collections.abc import Callable
+import logging
+from collections.abc import Callable, Iterable, Mapping
 from typing import Any
 
 import discord
@@ -31,9 +32,11 @@ from discord.ext import commands
 from discord.state import ConnectionState
 
 from ._types import CoroutineFunction
+from .commands import CommandOptionChoice
 from .core import (
     SubCommand,
     SubCommandGroup,
+    _Autocompletable,
     decorator_command_types,
     get_call_arguments,
 )
@@ -48,11 +51,34 @@ from .message import Message
 
 __all__ = []
 
+log = logging.getLogger(__name__)
+
 # Gateway event -> the event discord.py dispatches while it parses the payload.
 _CAPTURED_EVENTS = {
     "INTERACTION_CREATE": "interaction",
     "MESSAGE_CREATE": "message",
 }
+
+
+def _to_choices(result: Any) -> list[CommandOptionChoice]:
+    """The choices an autocomplete handler returned."""
+    # A string or a dict is iterable, but is not meant as its characters or keys.
+    if isinstance(result, (str, bytes, Mapping)) or not isinstance(result, Iterable):
+        raise TypeError(
+            f"An autocomplete handler must return a list of choices, not {result!r}."
+        )
+    choices = []
+    for item in result:
+        if isinstance(item, (str, int, float)) and not isinstance(item, bool):
+            name = item if isinstance(item, str) else str(item)
+            item = CommandOptionChoice(name, item)
+        elif not isinstance(item, CommandOptionChoice):
+            raise TypeError(
+                f"A choice must be a CommandOptionChoice, str, int or float, "
+                f"not {item!r}."
+            )
+        choices.append(item)
+    return choices
 
 
 class DispatchMixin:
@@ -189,8 +215,46 @@ class DispatchMixin:
             self._connection.dispatch("interaction_command", ctx)
 
     async def _receive_autocomplete(self, ctx: AutocompleteContext) -> None:
-        """Everything that happens for an autocomplete request the client received."""
+        """Everything that happens for an autocomplete request the client received.
+
+        The handler of the focused option runs if there is one, otherwise
+        ``on_autocomplete`` is dispatched.
+        """
+        found = self._find_invoked_command(ctx)
+        if found is not None and isinstance(found[0], _Autocompletable):
+            command = found[0]
+            for focused in ctx.option_focused:
+                handler = command._get_autocomplete_handler(focused)
+                if handler is None:
+                    continue
+                ctx.function = command
+                if command.cog is not None:
+                    ctx.parents = command.cog
+                await self._run_autocomplete_handler(handler, ctx)
+                return
         self._connection.dispatch("autocomplete", ctx)
+
+    async def _run_autocomplete_handler(
+        self, handler: CoroutineFunction, ctx: AutocompleteContext
+    ) -> None:
+        """Run a handler, respond with what it returns and report its errors."""
+        try:
+            result = await handler(ctx)
+            # ``is_done()`` also covers a response sent through ``interaction``.
+            if result is None or ctx.interaction.response.is_done():
+                return
+            await ctx.autocomplete(_to_choices(result))
+        except Exception as error:
+            if not (
+                hasattr(self, "on_autocomplete_error")
+                or self.extra_events.get("on_autocomplete_error")
+            ):
+                log.error(
+                    "Ignoring exception while handling the autocomplete of %r",
+                    ctx.name,
+                    exc_info=error,
+                )
+            self._connection.dispatch("autocomplete_error", ctx, error)
 
     # Application Context
     def _find_invoked_command(
