@@ -123,8 +123,19 @@ def test_example_hooks(name, monkeypatch, client):
 
 
 def test_documents_link_the_migration_guide():
-    for name in ("README.md", "CHANGELOG.md"):
-        assert "(MIGRATION.md)" in (ROOT / name).read_text(encoding="utf-8")
+    assert "(MIGRATION.md)" in (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+
+
+def test_readme_links_work_on_pypi():
+    # It is the description on PyPI too, where relative links lead nowhere.
+    links = re.findall(
+        r"\]\(([^)]*)\)", (ROOT / "README.md").read_text(encoding="utf-8")
+    )
+    assert all(x.startswith("https://") for x in links)
+
+    files = [x.split("/main/", 1)[1] for x in links if "/main/" in x]
+    assert {"MIGRATION.md", "CHANGELOG.md", "examples"} < set(files)
+    assert all((ROOT / x).exists() for x in files)
 
 
 def test_version():

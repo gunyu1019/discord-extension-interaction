@@ -76,55 +76,55 @@ client.run("TOKEN")
 > With `global_sync_command=True`, global commands that are not registered in your code are **deleted**.
 
 # Features
-Every file in [examples](examples) runs on its own with `DISCORD_TOKEN` set.
+Every file in [examples](https://github.com/gunyu1019/discord-extension-interaction/tree/main/examples) runs on its own with `DISCORD_TOKEN` set.
 
 ### Commands
-Slash commands, and user and message commands of the context menu. [base_command.py](examples/base_command.py)
+Slash commands, and user and message commands of the context menu. [base_command.py](https://github.com/gunyu1019/discord-extension-interaction/blob/main/examples/base_command.py)
 
 ### Options
-Options follow the type hints: `Optional`, `Literal`, `Annotated`, channel types, choices and ranges. [command_option.py](examples/command_option.py)
+Options follow the type hints: `Optional`, `Literal`, `Annotated`, channel types, choices and ranges. [command_option.py](https://github.com/gunyu1019/discord-extension-interaction/blob/main/examples/command_option.py)
 
 ### Subcommands
-Subcommands and one level of subcommand groups. [subcommand.py](examples/subcommand.py)
+Subcommands and one level of subcommand groups. [subcommand.py](https://github.com/gunyu1019/discord-extension-interaction/blob/main/examples/subcommand.py)
 
 ### Autocomplete
-A handler per option, or the `on_autocomplete` event. [autocomplete.py](examples/autocomplete.py)
+A handler per option, or the `on_autocomplete` event. [autocomplete.py](https://github.com/gunyu1019/discord-extension-interaction/blob/main/examples/autocomplete.py)
 
 ### Localization
-Translated names and descriptions, and a function per language. [localization.py](examples/localization.py)
+Translated names and descriptions, and a function per language. [localization.py](https://github.com/gunyu1019/discord-extension-interaction/blob/main/examples/localization.py)
 
 ### Permissions
-`interaction.permission` registers who sees a command and where. `CommandPermissionsAPI` edits the settings of one guild with a user's OAuth2 token. [permission.py](examples/permission.py)
+`interaction.permission` registers who sees a command and where. `CommandPermissionsAPI` edits the settings of one guild with a user's OAuth2 token. [permission.py](https://github.com/gunyu1019/discord-extension-interaction/blob/main/examples/permission.py)
 
 ### Guild commands and Cogs
-Commands of particular guilds, `GuildScope` and Cog classes. [guild_scope.py](examples/guild_scope.py), [base_interaction_cog.py](examples/base_interaction_cog.py)
+Commands of particular guilds, `GuildScope` and Cog classes. [guild_scope.py](https://github.com/gunyu1019/discord-extension-interaction/blob/main/examples/guild_scope.py), [base_interaction_cog.py](https://github.com/gunyu1019/discord-extension-interaction/blob/main/examples/base_interaction_cog.py)
 
 ### Responses
-`send`, `defer`, `edit`, `delete`, `fetch`, polls and silent messages. [responses.py](examples/responses.py)
+`send`, `defer`, `edit`, `delete`, `fetch`, polls and silent messages. [responses.py](https://github.com/gunyu1019/discord-extension-interaction/blob/main/examples/responses.py)
 
 ### Components
-Buttons and select menus, `detect_component`, `wait_for_component`. [base_component.py](examples/base_component.py)
+Buttons and select menus, `detect_component`, `wait_for_component`. [base_component.py](https://github.com/gunyu1019/discord-extension-interaction/blob/main/examples/base_component.py)
 
 ### Components V2
-Containers, sections, media, collapsibles and overflow menus, checked before they are sent. [components_v2.py](examples/components_v2.py)
+Containers, sections, media, collapsibles and overflow menus, checked before they are sent. [components_v2.py](https://github.com/gunyu1019/discord-extension-interaction/blob/main/examples/components_v2.py)
 
 ### Modals
-Text, select, radio, checkbox, file and color inputs, with `detect_modal`. [modal_submit.py](examples/modal_submit.py)
+Text, select, radio, checkbox, file and color inputs, with `detect_modal`. [modal_submit.py](https://github.com/gunyu1019/discord-extension-interaction/blob/main/examples/modal_submit.py)
 
 ### Channel messages
-This package's components on ordinary messages. [message_transferable.py](examples/message_transferable.py)
+This package's components on ordinary messages. [message_transferable.py](https://github.com/gunyu1019/discord-extension-interaction/blob/main/examples/message_transferable.py)
 
 ### Extensions
-`load_extension`, `unload_extension` and `reload_extension`. [extensions.py](examples/extensions.py)
+`load_extension`, `unload_extension` and `reload_extension`. [extensions.py](https://github.com/gunyu1019/discord-extension-interaction/blob/main/examples/extensions.py)
 
 ### Command synchronization
-Preview, apply and limit what is changed on Discord. [synchronization.py](examples/synchronization.py)
+Preview, apply and limit what is changed on Discord. [synchronization.py](https://github.com/gunyu1019/discord-extension-interaction/blob/main/examples/synchronization.py)
 
 ### Activities
-The entry point command of an Activity. [activity.py](examples/activity.py)
+The entry point command of an Activity. [activity.py](https://github.com/gunyu1019/discord-extension-interaction/blob/main/examples/activity.py)
 
 ### HTTP interactions
-An aiohttp endpoint with signature verification. [http_receiver.py](examples/http_receiver.py)
+An aiohttp endpoint with signature verification. [http_receiver.py](https://github.com/gunyu1019/discord-extension-interaction/blob/main/examples/http_receiver.py)
 
 # Upgrading
-Coming from 0.6.x or 0.7.0? Read the [migration guide](MIGRATION.md). All changes are listed in the [changelog](CHANGELOG.md).
+Coming from 0.6.x or 0.7.0? Read the [migration guide](https://github.com/gunyu1019/discord-extension-interaction/blob/main/MIGRATION.md). All changes are listed in the [changelog](https://github.com/gunyu1019/discord-extension-interaction/blob/main/CHANGELOG.md).
