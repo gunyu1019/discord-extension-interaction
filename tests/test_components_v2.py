@@ -12,8 +12,11 @@ from discord.ext.interaction.components import (
     components_to_payload,
     from_payload,
 )
-from discord.ext.interaction.components_v2 import component_children, walk_components
 from discord.ext.interaction.interaction import create_context
+from discord.ext.interaction.layout_component import (
+    component_children,
+    walk_components,
+)
 from discord.ext.interaction.message import Message
 from tests.helpers import (
     DM_CHANNEL_ID,
@@ -306,7 +309,7 @@ def test_only_the_overflow_menu_is_wrapped_into_a_row_automatically():
 
 
 def test_file_is_this_packages_class():
-    assert interaction.File is interaction.components_v2.File
+    assert interaction.File is interaction.layout_component.File
     assert interaction.File is not discord.File
 
 

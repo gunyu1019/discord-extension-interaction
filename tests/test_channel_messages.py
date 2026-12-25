@@ -7,7 +7,7 @@ import discord
 import pytest
 
 import discord.ext.interaction as interaction
-from discord.ext.interaction.components import _COMPONENT_TYPES
+from discord.ext.interaction.base import _COMPONENT_TYPES
 from discord.ext.interaction.message import Message, _component_payload
 from tests.helpers import DM_CHANNEL_ID, MESSAGE_ID, make_message, run
 from tests.test_message_sending import button, message, record, transferable

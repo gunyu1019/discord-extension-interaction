@@ -31,9 +31,11 @@ import discord
 from discord.state import ConnectionState
 from discord.utils import MISSING, get_slots
 
-from .components import ActionRow, Button, Components, Selection, from_payload
+from .base import Components, from_payload
 from .errors import InvalidArgument, AlreadyDeferred
 from .http import handler_message_parameter
+from .interactive_component import Button, Selection
+from .layout_component import ActionRow
 
 __all__ = ["Message", "MessageTransferable", "MessageEditable"]
 

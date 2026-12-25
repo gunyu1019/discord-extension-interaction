@@ -78,35 +78,7 @@ from collections.abc import Iterable, Mapping
 from typing import Any
 from urllib.parse import unquote
 
-from .components import (
-    ActionRow,
-    BaseSelection,
-    Button,
-    ChannelSelection,
-    Components,
-    MentionableSelection,
-    RoleSelection,
-    Selection,
-    TextInput,
-    UserSelection,
-    component_to_payload,
-)
-from .components_v2 import (
-    Collapsible,
-    CollapsibleItem,
-    Container,
-    File,
-    MediaGallery,
-    MediaGalleryItem,
-    MenuActionItem,
-    OverflowMenu,
-    OverflowMenuGroup,
-    Section,
-    Separator,
-    TextDisplay,
-    Thumbnail,
-    component_children,
-)
+from .base import Components, component_to_payload
 from .errors import (
     ComponentFieldError,
     ComponentLimitError,
@@ -114,13 +86,40 @@ from .errors import (
     DuplicateComponentError,
     MissingAttachmentError,
 )
-from .modal_components import (
+from .interactive_component import (
+    BaseSelection,
+    Button,
+    ChannelSelection,
+    MentionableSelection,
+    MenuActionItem,
+    OverflowMenu,
+    OverflowMenuGroup,
+    RoleSelection,
+    Selection,
+    UserSelection,
+)
+from .layout_component import (
+    ActionRow,
+    Collapsible,
+    CollapsibleItem,
+    Container,
+    File,
+    MediaGallery,
+    MediaGalleryItem,
+    Section,
+    Separator,
+    TextDisplay,
+    Thumbnail,
+    component_children,
+)
+from .modal_component import (
     Checkbox,
     CheckboxGroup,
     ColorPicker,
     FileUpload,
     Label,
     RadioGroup,
+    TextInput,
 )
 
 __all__ = []

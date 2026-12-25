@@ -33,7 +33,7 @@ import discord
 from discord.ext import commands
 
 from ._types import _Coroutine
-from .components import Components
+from .base import Components
 from ._extension import remove_registration
 from .core import BaseCore
 from .interaction import ComponentsContext, InteractionContext, ModalSubmitContext

@@ -8,7 +8,7 @@ import pytest
 from discord.ext import commands
 
 import discord.ext.interaction as interaction
-from discord.ext.interaction import components as components_module
+from discord.ext.interaction import base as base_module
 from discord.ext.interaction.client import ClientBase
 from discord.ext.interaction.components import (
     Components,
@@ -73,8 +73,8 @@ def make_client(cls):
 @pytest.fixture
 def registry(monkeypatch):
     """Undo the registration of component classes a test defines."""
-    types = dict(components_module._COMPONENT_TYPES)
-    monkeypatch.setattr(components_module, "_COMPONENT_TYPES", types)
+    types = dict(base_module._COMPONENT_TYPES)
+    monkeypatch.setattr(base_module, "_COMPONENT_TYPES", types)
     return types
 
 

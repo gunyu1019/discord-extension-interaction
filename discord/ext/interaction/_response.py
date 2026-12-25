@@ -29,14 +29,8 @@ from typing import Any
 import discord
 from discord.utils import MISSING
 
+from .base import Components, components_to_payload
 from .commands import CommandOptionChoice
-from .components import (
-    ActionRow,
-    Button,
-    Components,
-    Selection,
-    components_to_payload,
-)
 from ._component_validation import validate_modal
 from .errors import AlreadyDeferred, CommandLimitError
 from .http import (
@@ -45,6 +39,8 @@ from .http import (
     MultipartParameters,
     handler_message_parameter,
 )
+from .interactive_component import Button, Selection
+from .layout_component import ActionRow
 from .message import Message
 
 __all__ = []

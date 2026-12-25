@@ -38,11 +38,12 @@ from ._response import (
     ModalResponseMixin,
     ResponseMixin,
 )
-from .components import BaseSelection, Components, component_from_payload
-from .components_v2 import TextDisplay
+from .base import Components, component_from_payload
 from .enums import ApplicationContextType, ApplicationIntegrationType
+from .interactive_component import BaseSelection
+from .layout_component import TextDisplay
 from .message import Message
-from .modal_components import FileUpload, Label
+from .modal_component import FileUpload, Label
 from .utils import deprecated_class_getattr, get_enum
 
 __all__ = [

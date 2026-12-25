@@ -22,7 +22,7 @@ SOFTWARE.
 """
 
 # The components of modals: https://docs.discord.com/developers/components/reference
-# As in components_v2, only arguments of an obviously wrong type are rejected;
+# As in layout_component, only arguments of an obviously wrong type are rejected;
 # placement and limits are checked when the modal is sent.
 # An object also stands for a submitted input, for which Discord only sends the
 # type, the id, the custom_id and what the user chose.
@@ -32,11 +32,20 @@ from typing import Any
 
 import discord
 
-from .components import Components, component_from_payload, component_to_payload
-from .components_v2 import _check_list, _check_type, _ComparesByPayload, _without_none
+from .base import (
+    Components,
+    _check_list,
+    _check_type,
+    _ComparesByPayload,
+    _Component,
+    _without_none,
+    component_from_payload,
+    component_to_payload,
+)
 
 __all__ = [
     "Label",
+    "TextInput",
     "RadioGroupOption",
     "RadioGroup",
     "CheckboxGroupOption",
@@ -50,18 +59,7 @@ __all__ = [
 _SELECT_TYPES = frozenset((3, 5, 6, 7, 8))
 
 
-class _ModalComponent(_ComparesByPayload, Components):
-    def __init__(self, id: int | None = None):
-        super().__init__(
-            components_type=discord.enums.try_enum(discord.ComponentType, self.TYPE)
-        )
-        self.id: int | None = _check_type("id", id, int, optional=True)
-
-    def _base_payload(self) -> dict[str, Any]:
-        return _without_none(type=self.TYPE, id=self.id)
-
-
-class _Input(_ModalComponent):
+class _Input(_Component):
     def __init__(self, custom_id: str, id: int | None = None):
         super().__init__(id)
         self.custom_id: str = _check_type("custom_id", custom_id, str)
@@ -70,7 +68,7 @@ class _Input(_ModalComponent):
         return {**super()._base_payload(), "custom_id": self.custom_id}
 
 
-class Label(_ModalComponent):
+class Label(_Component):
     """A title and a description around one input of a modal.
 
     Every input of a modal is put directly into a label.
@@ -138,6 +136,108 @@ class Label(_ModalComponent):
         )
 
 
+class TextInput(Components):
+    """Represents a TextInput.
+
+    Notes
+    -----
+    Text inputs are an interactive component that render on modals.
+
+    Attributes
+    ----------
+    custom_id: str
+        The custom_id of text input. This is not visible to the user; max 100 characters.
+    style : Union[:class:`discord.TextStyle`, int]
+        The style of the text input.
+    label: Optional[str]
+        The label of text input. This is visible to the user; max 45 characters.
+        Leave it out inside a ``Label``, which has a label of its own.
+    placeholder : Optional[str]
+        The placeholder of the text input.
+    min_length : Optional[int]
+        Minimum input length for a text input; min 0, max 4000
+    max_length: Optional[int]
+        Maximum input length for a text input; min 1, max 4000
+    required: Optional[bool]
+        Whether this input text is required to be filled (defaults to ``true``)
+    value: Optional[str]
+        Pre-filled value for this component; max 4000 characters
+    """
+
+    TYPE = 4
+
+    def __init__(
+        self,
+        custom_id: str,
+        style: int | discord.TextStyle,
+        label: str | None = None,
+        min_length: int | None = None,
+        max_length: int | None = None,
+        required: bool = True,
+        value: str | None = None,
+        placeholder: str | None = None,
+        id: int | None = None,
+    ):
+        super().__init__(components_type=discord.ComponentType.text_input, id=id)
+
+        self.custom_id = custom_id
+        self.style = style
+        self.label = label
+        self.placeholder = placeholder
+        self.min_length = min_length
+        self.max_length = max_length
+        self.required = required
+        self.value = value
+
+    def __eq__(self, other):
+        if not isinstance(other, TextInput):
+            return NotImplemented
+        return self.custom_id == other.custom_id and super().__eq__(other)
+
+    def to_dict(self) -> dict:
+        base = {
+            "type": 4,
+            "custom_id": self.custom_id,
+            # A submitted input has no style; discord.TextStyle is not JSON.
+            "style": None if self.style is None else int(self.style),
+            "required": self.required,
+        }
+        if self.label is not None:
+            base["label"] = self.label
+        if self.placeholder is not None:
+            base["placeholder"] = self.placeholder
+        if self.min_length is not None:
+            base["min_length"] = self.min_length
+        if self.max_length is not None:
+            base["max_length"] = self.max_length
+        if self.value is not None:
+            base["value"] = self.value
+
+        return self._with_id(base)
+
+    @classmethod
+    def from_dict(cls, payload: dict):
+        custom_id = payload["custom_id"]
+        style = payload.get("style")
+        label = payload.get("label")
+        placeholder = payload.get("placeholder")
+        min_length = payload.get("min_length")
+        max_length = payload.get("max_length")
+        required = payload.get("required", True)
+        value = payload.get("value")
+        return cls(
+            custom_id=custom_id,
+            style=style,
+            label=label,
+            placeholder=placeholder,
+            min_length=min_length,
+            max_length=max_length,
+            required=required,
+            value=value,
+            id=payload.get("id"),
+        )
+
+
 class _GroupOption(_ComparesByPayload):
     def __init__(
         self,
@@ -189,24 +289,6 @@ class RadioGroupOption(_GroupOption):
         A further text; max 100 characters.
     default: bool
         Whether the option is selected when the modal opens.
-    """
-
-
-class CheckboxGroupOption(_GroupOption):
-    """One choice of a :class:`CheckboxGroup`.
-
-    Unlike :class:`.SelectOption`, the value comes first.
-
-    Parameters
-    ----------
-    value: str
-        What is submitted; max 100 characters.
-    label: str
-        What the user sees; max 100 characters.
-    description: str | None
-        A further text; max 100 characters.
-    default: bool
-        Whether the option is checked when the modal opens.
     """
 
 
@@ -264,6 +346,24 @@ class RadioGroup(_Input):
         )
         group.value = payload.get("value")
         return group
+
+
+class CheckboxGroupOption(_GroupOption):
+    """One choice of a :class:`CheckboxGroup`.
+
+    Unlike :class:`.SelectOption`, the value comes first.
+
+    Parameters
+    ----------
+    value: str
+        What is submitted; max 100 characters.
+    label: str
+        What the user sees; max 100 characters.
+    description: str | None
+        A further text; max 100 characters.
+    default: bool
+        Whether the option is checked when the modal opens.
+    """
 
 
 class CheckboxGroup(_Input):

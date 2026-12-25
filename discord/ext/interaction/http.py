@@ -29,7 +29,8 @@ from collections.abc import Sequence
 
 
 from ._component_validation import Target, validate_components
-from .components import ActionRow, Button, Selection, message_components_to_payload
+from .interactive_component import Button, Selection
+from .layout_component import ActionRow, message_components_to_payload
 from .utils import to_json
 
 __all__ = []

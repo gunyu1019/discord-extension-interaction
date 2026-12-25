@@ -39,18 +39,20 @@ from ._extension import *
 from ._response import *
 from ._sync import *
 from .activity import *
+from .base import *
 from .command_permissions import *
 from .commands import *
 from .components import *
-from .components_v2 import *
 from .enums import *
 from .errors import *
 from .guild_scope import *
 from .http import *
 from .interaction import *
+from .interactive_component import *
+from .layout_component import *
 from .listener import *
 from .localization import *
-from .modal_components import *
+from .modal_component import *
 
 # Keep .message above .core. Importing the submodule binds the attribute "message",
 # so a "message" in core.__all__ only wins if it is bound afterwards.

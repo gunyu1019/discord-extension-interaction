@@ -21,12 +21,13 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 """
 
-# Layout and media components (Components V2), following
+# Layout and media components, following
 # https://docs.discord.com/developers/components/reference
-# They only reject arguments of an obviously wrong type; placement, limits and field
-# rules are checked when the components are sent.
-# CollapsibleItem, OverflowMenuGroup and MediaGalleryItem are parts of a component,
-# not components: they do not derive from Components.
+# Except for ActionRow they belong to Components V2. Those only reject arguments of an
+# obviously wrong type; placement, limits and field rules are checked when the
+# components are sent.
+# CollapsibleItem and MediaGalleryItem are parts of a component, not components: they do
+# not derive from Components.
 
 from collections.abc import Iterable, Iterator
 from typing import Any
@@ -34,19 +35,27 @@ from urllib.parse import unquote, urlsplit
 
 import discord
 
-from .components import (
-    ActionRow,
+from .base import (
     Components,
+    _check_list,
+    _check_type,
+    _ComparesByPayload,
+    _ComponentV2,
+    _to_list,
+    _without_none,
     component_from_payload,
     component_to_payload,
     components_to_payload,
     from_payload,
 )
-from .enums import MenuActionItemStyle, ThumbnailSize
+from .enums import ThumbnailSize
 from .utils import get_enum
 
 __all__ = [
+    "component_children",
+    "walk_components",
     "UnfurledMediaItem",
+    "ActionRow",
     "TextDisplay",
     "Thumbnail",
     "Section",
@@ -57,11 +66,6 @@ __all__ = [
     "Container",
     "CollapsibleItem",
     "Collapsible",
-    "MenuActionItem",
-    "OverflowMenuGroup",
-    "OverflowMenu",
-    "component_children",
-    "walk_components",
 ]
 
 
@@ -126,37 +130,6 @@ def _walk(path: str, value: Any) -> Iterator[tuple[str, Any]]:
     yield path, value
     for relative_path, child in component_children(value):
         yield from _walk(f"{path}.{relative_path}", child)
-
-
-def _check_type(name: str, value: Any, kind: type, optional: bool = False) -> Any:
-    if isinstance(value, kind) or (optional and value is None):
-        return value
-    expected = f"{kind.__name__} or None" if optional else kind.__name__
-    raise TypeError(f"{name} must be {expected}, not {type(value).__name__}")
-
-
-def _check_list(name: str, values: Iterable[Any], kind: type) -> list:
-    values = list(values)
-    for index, value in enumerate(values):
-        _check_type(f"{name}[{index}]", value, kind)
-    return values
-
-
-def _without_none(**fields) -> dict[str, Any]:
-    return {key: value for key, value in fields.items() if value is not None}
-
-
-class _ComparesByPayload:
-    # Equal when the same JSON would be sent. Read-only fields are not compared.
-    def __eq__(self, other):
-        if type(other) is type(self):
-            return self.to_dict() == other.to_dict()
-        # Components.__eq__ only looks at the type and fails for other objects.
-        return False if isinstance(other, Components) else NotImplemented
-
-    def __ne__(self, other):
-        result = self.__eq__(other)
-        return result if result is NotImplemented else not result
 
 
 class UnfurledMediaItem(_ComparesByPayload):
@@ -249,23 +222,48 @@ class _MediaAttribute:
         setattr(instance, self.private_name, value)
 
 
-class _ComponentV2(_ComparesByPayload, Components):
-    """A component that needs the ``IS_COMPONENTS_V2`` message flag."""
+class ActionRow(Components):
+    """Represents an Action Row.
 
-    IS_V2 = True
+    An Action Row is a non-interactive container component for other types of components.
+    This can contain up to five other Components.
+    And, It cannot contain an Action Row.
 
-    def __init__(self, id: int | None = None):
-        super().__init__(
-            components_type=discord.enums.try_enum(discord.ComponentType, self.TYPE)
+    Attributes
+    ----------
+    components : list[Components]
+        Contains up to five Components.
+    """
+
+    TYPE = 1
+
+    def __init__(self, components: list[Components] = None, id: int | None = None):
+        super().__init__(components_type=discord.ComponentType.action_row, id=id)
+
+        self.components: list = _to_list(components)
+
+    def to_dict(self) -> dict:
+        return self._with_id({"type": 1, "components": self.components})
+
+    def to_all_dict(self) -> dict:
+        return self._with_id(
+            {"type": 1, "components": components_to_payload(self.components)}
         )
-        self.id: int | None = _check_type("id", id, int, optional=True)
 
-    def __repr__(self) -> str:
-        fields = ", ".join(f"{k}={v!r}" for k, v in self.to_dict().items())
-        return f"<{type(self).__name__} {fields}>"
+    @classmethod
+    def from_dict(cls, payload: dict):
+        components = payload.get("components")
+        return cls(components=components, id=payload.get("id"))
 
-    def _base_payload(self) -> dict[str, Any]:
-        return _without_none(type=self.TYPE, id=self.id)
+    @classmethod
+    def from_payload(cls, payload: dict):
+        components = from_payload(payload.get("components"))
+        return cls(components=components, id=payload.get("id"))
+
+    def __eq__(self, other):
+        if not isinstance(other, ActionRow):
+            return NotImplemented
+        return self.components == other.components and super().__eq__(other)
 
 
 class TextDisplay(_ComponentV2):
@@ -734,170 +732,21 @@ class Collapsible(_ComponentV2):
         )
 
 
-class MenuActionItem(_ComponentV2):
-    """An action of an :class:`OverflowMenu`.
+def wrap_components(components: Iterable[Components]) -> list[Components]:
+    """The top-level components of a message as Discord takes them.
 
-    Clicking it sends a component interaction with the ``custom_id``, unless it
-    is a link.
+    Every button and select menu that is not in an :class:`ActionRow` gets a row
+    of its own; neighbours are not put into one row, so pass an ``ActionRow`` for
+    buttons that belong side by side. Only the given level is wrapped, not the
+    children of containers. The list and its objects are not changed.
 
-    Parameters
-    ----------
-    label: str
-        The text of the item; 1-80 characters.
-    custom_id: str | None
-        The ID sent with the interaction; 1-100 characters. Not for links.
-    style: MenuActionItemStyle | int | None
-        ``link`` if ``url`` is given, else ``default``.
-    description: str | None
-        Text below the label; 1-100 characters.
-    url: str | None
-        Where a link item leads; max 512 characters.
-    emoji: discord.PartialEmoji | discord.Emoji | str | dict | None
-        A unicode emoji, ``<:name:id>``, or an emoji object.
-    disabled: bool
-        Whether the item cannot be clicked.
-    id: int | None
-        The identifier of the component.
+    Messages only: a modal holds its inputs in other containers.
     """
-
-    TYPE = 26
-
-    def __init__(
-        self,
-        label: str,
-        custom_id: str | None = None,
-        style: MenuActionItemStyle | int | None = None,
-        description: str | None = None,
-        url: str | None = None,
-        emoji: discord.PartialEmoji | discord.Emoji | str | dict | None = None,
-        disabled: bool = False,
-        id: int | None = None,
-    ):
-        super().__init__(id)
-        if style is None:
-            style = (
-                MenuActionItemStyle.default if url is None else MenuActionItemStyle.link
-            )
-        if emoji is not None and not isinstance(
-            emoji, (str, dict, discord.PartialEmoji, discord.Emoji)
-        ):
-            raise TypeError(f"emoji cannot be {type(emoji).__name__}")
-        self.label = _check_type("label", label, str)
-        self.custom_id = _check_type("custom_id", custom_id, str, optional=True)
-        self.style = get_enum(MenuActionItemStyle, _check_type("style", style, int))
-        self.description = _check_type("description", description, str, optional=True)
-        self.url = _check_type("url", url, str, optional=True)
-        self.emoji = emoji
-        self.disabled = disabled
-
-    def to_dict(self) -> dict:
-        emoji = self.emoji
-        if isinstance(emoji, str):
-            emoji = discord.PartialEmoji.from_str(emoji)
-        elif isinstance(emoji, discord.Emoji):
-            emoji = discord.PartialEmoji(
-                name=emoji.name, id=emoji.id, animated=emoji.animated
-            )
-        if isinstance(emoji, discord.PartialEmoji):
-            emoji = _without_none(**emoji.to_dict())
-
-        # custom_id and url are both sent if both are set, so that the mistake is
-        # reported instead of one of them being dropped.
-        return {
-            **self._base_payload(),
-            "label": self.label,
-            "style": int(self.style),
-            **_without_none(
-                custom_id=self.custom_id,
-                description=self.description,
-                url=self.url,
-                emoji=emoji,
-            ),
-            "disabled": self.disabled,
-        }
-
-    @classmethod
-    def from_dict(cls, payload: dict) -> "MenuActionItem":
-        emoji = payload.get("emoji")
-        if emoji is not None:
-            emoji = discord.PartialEmoji.from_dict(emoji)
-        return cls(
-            payload["label"],
-            custom_id=payload.get("custom_id"),
-            style=payload.get("style", MenuActionItemStyle.default),
-            description=payload.get("description"),
-            url=payload.get("url"),
-            emoji=emoji,
-            disabled=payload.get("disabled", False),
-            id=payload.get("id"),
-        )
+    return [ActionRow([x]) if getattr(x, "AUTO_ROW", False) else x for x in components]
 
 
-class OverflowMenuGroup(_ComparesByPayload):
-    """A group of items of an :class:`OverflowMenu`.
-
-    Parameters
-    ----------
-    components: list[MenuActionItem]
-        One to eight items; a menu holds at most eight across all its groups.
-    label: str | None
-        The header of the group; 1-80 characters.
-    """
-
-    CHILD_ATTRIBUTES = ("components",)
-
-    def __init__(self, components: list[MenuActionItem], label: str | None = None):
-        self.components = _check_list("components", components, Components)
-        self.label = _check_type("label", label, str, optional=True)
-
-    def __repr__(self) -> str:
-        return f"<OverflowMenuGroup label={self.label!r}>"
-
-    def to_dict(self) -> dict:
-        return {
-            **_without_none(label=self.label),
-            "components": components_to_payload(self.components),
-        }
-
-    @classmethod
-    def from_dict(cls, payload: dict) -> "OverflowMenuGroup":
-        return cls(
-            from_payload(payload.get("components", [])),
-            label=payload.get("label"),
-        )
-
-
-class OverflowMenu(_ComponentV2):
-    """A button that opens a menu of actions.
-
-    It belongs in an action row or is the accessory of a :class:`Section`.
-    At the top level of a message it is put in an action row automatically.
-
-    Parameters
-    ----------
-    groups: list[OverflowMenuGroup]
-        One to eight groups.
-    id: int | None
-        The identifier of the component.
-    """
-
-    TYPE = 25
-    AUTO_ROW = True
-    CHILD_ATTRIBUTES = ("groups",)
-
-    def __init__(self, groups: list[OverflowMenuGroup], id: int | None = None):
-        super().__init__(id)
-        self.groups = _check_list("groups", groups, OverflowMenuGroup)
-
-    def to_dict(self) -> dict:
-        return {
-            **self._base_payload(),
-            "groups": [group.to_dict() for group in self.groups],
-        }
-
-    @classmethod
-    def from_dict(cls, payload: dict) -> "OverflowMenu":
-        return cls(
-            [OverflowMenuGroup.from_dict(x) for x in payload.get("groups", [])],
-            id=payload.get("id"),
-        )
+def message_components_to_payload(
+    components: Iterable[Components],
+) -> list[dict[str, Any]]:
+    """Serialize the components of a message. Everything that sends a message calls this."""
+    return components_to_payload(wrap_components(components))
