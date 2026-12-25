@@ -564,7 +564,7 @@ async def trigger(client, event):
             async def deny(ctx):
                 return False
 
-            client._checks.append(deny)
+            client.can_run = deny
         type, data = Type.component, {"custom_id": "button", "component_type": 2}
         extra = {"message": make_message()}
     elif event == "autocomplete":

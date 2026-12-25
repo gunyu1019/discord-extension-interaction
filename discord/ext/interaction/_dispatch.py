@@ -30,7 +30,7 @@ import discord
 from discord.ext import commands
 from discord.state import ConnectionState
 
-from ._types import CoroutineFunction, UserCheck
+from ._types import CoroutineFunction
 from .core import (
     SubCommand,
     SubCommandGroup,
@@ -38,7 +38,6 @@ from .core import (
     get_call_arguments,
 )
 from .enums import ApplicationCommandType
-from .errors import CheckFailure
 from .interaction import (
     ApplicationContext,
     AutocompleteContext,
@@ -46,7 +45,6 @@ from .interaction import (
     create_context,
 )
 from .message import Message
-from .utils import async_all
 
 __all__ = []
 
@@ -61,8 +59,6 @@ class DispatchMixin:
     """Handles the gateway events this package needs and runs the commands."""
 
     def _init_dispatch(self) -> None:
-        self._checks: list[UserCheck] = []
-
         # Name-mangled and kept out of ``extra_events`` so that user code can not
         # replace or remove them by accident.
         self.__handlers: dict[str, CoroutineFunction] = {
@@ -246,16 +242,12 @@ class DispatchMixin:
                 ctx.parents = func.cog
 
             if not await self.can_run(ctx):
-                raise CheckFailure("The global check once functions failed.")
-            if not await func.can_run(ctx):
-                raise CheckFailure("The check functions for command failed.")
+                raise commands.CheckFailure("The global check functions failed.")
             if ctx.application_type == ApplicationCommandType.CHAT_INPUT.value:
                 await func.callback(ctx, **get_call_arguments(func, values))
             else:
                 await func.callback(ctx)
         except Exception as error:
-            if isinstance(error, commands.CheckFailure):
-                _state.dispatch("command_permission_error", ctx, error)
             _state.dispatch("interaction_command_error", ctx, error)
             raise error
         else:
@@ -267,8 +259,9 @@ class DispatchMixin:
         return
 
     async def can_run(self, ctx: ApplicationContext | ComponentsContext) -> bool:
-        data = self._checks
-        if len(data) == 0:
-            return True
+        """The condition for every command and component. Override it to add one.
 
-        return await async_all(f(ctx) for f in data)  # type: ignore
+        ``False``, or a raised :exc:`discord.ext.commands.CheckFailure`, stops the
+        handler. The default allows everything.
+        """
+        return True

@@ -27,7 +27,9 @@ import inspect
 import sys
 import types
 import typing
-from typing import Callable, Coroutine, Any
+from typing import Callable, Coroutine, Any, Iterable
+
+import discord
 
 from .commands import (
     DEFAULT_DESCRIPTION,
@@ -40,7 +42,8 @@ from .commands import (
     _parse_hint,
     _TypeHint,
 )
-from .utils import async_all, deprecated_function
+from .enums import ApplicationContextType, ApplicationIntegrationType
+from .utils import deprecated_function
 
 __all__ = [
     "Command",
@@ -58,20 +61,44 @@ if sys.version_info >= (3, 14):
     import annotationlib
 
 
+# What the check and permission decorators of discord.py set on a function. This
+# package applies none of them, so ignoring them would leave a handler unprotected.
+_FOREIGN_PROTECTIONS = (
+    "__commands_checks__",
+    "__discord_app_commands_checks__",
+    "__discord_app_commands_default_permissions__",
+    "__discord_app_commands_guild_only__",
+    "__discord_app_commands_contexts__",
+    "__discord_app_commands_installation_types__",
+)
+
+
+def _foreign_protection_error(func) -> TypeError:
+    return TypeError(
+        f"{getattr(func, '__qualname__', func)!s} has a check or permission decorator "
+        "of discord.py, which is not applied here: use interaction.permission, check "
+        "in the function, or override Client.can_run."
+    )
+
+
 class BaseCore:
-    def __init__(self, func: Callable, checks=None, *args, **kwargs):
+    def __init__(self, func: Callable, *args, **kwargs):
+        if any(hasattr(func, x) for x in _FOREIGN_PROTECTIONS):
+            raise _foreign_protection_error(func)
+        if not isinstance(self, BaseCommand) and hasattr(
+            func, "__command_permissions__"
+        ):
+            raise _not_a_command_error(func)
         super().__init__(*args, **kwargs)
 
         self.func = func
-
-        if checks is None:
-            checks = []
-        if hasattr(func, "__commands_checks__"):
-            decorator_checks = getattr(func, "__commands_checks__")
-            decorator_checks.reverse()
-            checks += decorator_checks
-        self.checks: list = checks
         self.cog = None
+
+    def __setattr__(self, name: str, value) -> None:
+        # A decorator of discord.py that is written above ours sets these.
+        if name in _FOREIGN_PROTECTIONS:
+            raise _foreign_protection_error(self.func)
+        super().__setattr__(name, value)
 
     def __call__(self, *args, **kwargs):
         return self.callback(*args, **kwargs)
@@ -81,18 +108,10 @@ class BaseCore:
             return self.func(*args, **kwargs)
         return self.func(self.cog, *args, **kwargs)
 
-    async def can_run(self, ctx):
-        predicates = self.checks
-        if len(predicates) == 0:
-            # since we have no checks, then we just return True.
-            return True
-
-        return await async_all(predicate(ctx) for predicate in predicates)
-
 
 # Subcommand
 class SubCommand(BaseCore, ApplicationSubcommand):
-    def __init__(self, func: Callable, parents, checks=None, *args, **kwargs):
+    def __init__(self, func: Callable, parents, *args, **kwargs):
         if kwargs.get("name") is None:
             kwargs["name"] = func.__name__
         self.parents: Command | SubCommandGroup = parents
@@ -100,7 +119,7 @@ class SubCommand(BaseCore, ApplicationSubcommand):
 
         self.base_options = _declared_options(func, kwargs.get("options"))
         kwargs["options"] = self.base_options
-        super().__init__(func=func, checks=checks, *args, **kwargs)
+        super().__init__(func, *args, **kwargs)
         self.parents.options.append(self)
 
     def set_signature_option(self) -> None:
@@ -118,12 +137,12 @@ class SubCommand(BaseCore, ApplicationSubcommand):
 class SubCommandGroup(BaseCore, ApplicationSubcommandGroup):
     options: list[SubCommand]
 
-    def __init__(self, func: Callable, parents, checks=None, *args, **kwargs):
+    def __init__(self, func: Callable, parents, *args, **kwargs):
         if kwargs.get("name") is None:
             kwargs["name"] = func.__name__
         self.parents: Command = parents
         kwargs["options"] = list(kwargs.get("options") or [])
-        super().__init__(func=func, checks=checks, *args, **kwargs)
+        super().__init__(func, *args, **kwargs)
         self.parents.options.append(self)
 
     def subcommand(
@@ -131,7 +150,6 @@ class SubCommandGroup(BaseCore, ApplicationSubcommandGroup):
         name: str = None,
         description: str = DEFAULT_DESCRIPTION,
         cls: classmethod = None,
-        checks=None,
         options: list[CommandOption] | None = None,
     ):
         if cls is None:
@@ -142,7 +160,6 @@ class SubCommandGroup(BaseCore, ApplicationSubcommandGroup):
                 func,
                 name=name,
                 description=description,
-                checks=checks,
                 options=options,
                 top_parents=self.parents,
                 parents=self,
@@ -159,12 +176,14 @@ class SubCommandGroup(BaseCore, ApplicationSubcommandGroup):
 
 
 class BaseCommand(BaseCore):
-    def __init__(
-        self, func: Callable, checks=None, sync_command: bool = None, *args, **kwargs
-    ):
+    def __init__(self, func: Callable, sync_command: bool = None, *args, **kwargs):
         if kwargs.get("name") is None:
             kwargs["name"] = func.__name__
-        super().__init__(func=func, checks=checks, *args, **kwargs)
+        for field, value in getattr(func, "__command_permissions__", {}).items():
+            if kwargs.get(field) is not None:
+                raise _set_twice_error(func, field)
+            kwargs[field] = value
+        super().__init__(func, *args, **kwargs)
         self.sync_command: bool = sync_command
 
 
@@ -172,7 +191,6 @@ class Command(BaseCommand, SlashCommand):
     def __init__(
         self,
         func: Callable,
-        checks=None,
         options: list[CommandOption | SubCommand | SubCommandGroup] = None,
         sync_command: bool = None,
         **kwargs,
@@ -182,7 +200,6 @@ class Command(BaseCommand, SlashCommand):
         self.base_options = _declared_options(func, options)
         super().__init__(
             func=func,
-            checks=checks,
             sync_command=sync_command,
             options=self.base_options,
             **kwargs,
@@ -216,7 +233,6 @@ class Command(BaseCommand, SlashCommand):
         name: str = None,
         description: str = DEFAULT_DESCRIPTION,
         cls: classmethod = None,
-        checks=None,
         options: list[CommandOption] = None,
     ):
         if cls is None:
@@ -227,7 +243,6 @@ class Command(BaseCommand, SlashCommand):
                 func,
                 name=name,
                 description=description,
-                checks=checks,
                 options=options,
                 top_parents=self,
                 parents=self,
@@ -275,14 +290,55 @@ class ContextMenuCommand(BaseCommand, ContextMenu):
 decorator_command_types = Command | MemberCommand | ContextMenuCommand
 
 
+def _not_a_command_error(target) -> TypeError:
+    return TypeError(
+        f"{getattr(target, '__qualname__', target)!s}: permissions can only be set on "
+        "a top-level command, not on a subcommand, group or component handler."
+    )
+
+
+def _set_twice_error(target, field: str) -> TypeError:
+    name = getattr(target, "__qualname__", target)
+    return TypeError(f"{name!s}: {field} is set more than once.")
+
+
+def _set_command_permission(target, field: str, value):
+    """Set a permission field of a command, or of the function that will become one."""
+    if isinstance(target, BaseCore):
+        if not isinstance(target, BaseCommand):
+            raise _not_a_command_error(target.func)
+        if getattr(target, field) is not None:
+            raise _set_twice_error(target.func, field)
+        setattr(target, field, value)
+        return target
+    # Not on other objects, such as a command of discord.py, which would ignore it.
+    if not inspect.isfunction(target):
+        raise TypeError(f"Permissions can only be set on a command, not {target!r}.")
+    declared = getattr(target, "__command_permissions__", {})
+    if field in declared:
+        raise _set_twice_error(target, field)
+    target.__command_permissions__ = {**declared, field: value}
+    return target
+
+
 def command(
     name: str = None,
     description: str = DEFAULT_DESCRIPTION,
     cls: classmethod = None,
-    checks=None,
     options: list[CommandOption] = None,
     sync_command: bool = None,
+    *,
+    nsfw: bool = None,
+    default_member_permissions: discord.Permissions | int | str = None,
+    contexts: Iterable[ApplicationContextType | int] = None,
+    integration_types: Iterable[ApplicationIntegrationType | int] = None,
 ):
+    """A decorator that creates a slash command.
+
+    ``nsfw``, ``default_member_permissions``, ``contexts`` and ``integration_types``
+    can be given here or with the decorators of
+    :mod:`~discord.ext.interaction.permission`, but not both for the same field.
+    """
     if cls is None:
         cls = Command
 
@@ -291,9 +347,12 @@ def command(
             func,
             name=name,
             description=description,
-            checks=checks,
             options=options,
             sync_command=sync_command,
+            nsfw=nsfw,
+            default_member_permissions=default_member_permissions,
+            contexts=contexts,
+            integration_types=integration_types,
         )
 
     return decorator
@@ -302,8 +361,12 @@ def command(
 def user(
     name: str = None,
     cls: classmethod = None,
-    checks=None,
     sync_command: bool = None,
+    *,
+    nsfw: bool = None,
+    default_member_permissions: discord.Permissions | int | str = None,
+    contexts: Iterable[ApplicationContextType | int] = None,
+    integration_types: Iterable[ApplicationIntegrationType | int] = None,
 ):
     """A decorator that creates a command for the context menu of a user.
 
@@ -313,7 +376,15 @@ def user(
         cls = MemberCommand
 
     def decorator(func):
-        return cls(func, name=name, checks=checks, sync_command=sync_command)
+        return cls(
+            func,
+            name=name,
+            sync_command=sync_command,
+            nsfw=nsfw,
+            default_member_permissions=default_member_permissions,
+            contexts=contexts,
+            integration_types=integration_types,
+        )
 
     return decorator
 
@@ -321,8 +392,12 @@ def user(
 def message(
     name: str = None,
     cls: classmethod = None,
-    checks=None,
     sync_command: bool = None,
+    *,
+    nsfw: bool = None,
+    default_member_permissions: discord.Permissions | int | str = None,
+    contexts: Iterable[ApplicationContextType | int] = None,
+    integration_types: Iterable[ApplicationIntegrationType | int] = None,
 ):
     """A decorator that creates a command for the context menu of a message.
 
@@ -332,7 +407,15 @@ def message(
         cls = ContextMenuCommand
 
     def decorator(func):
-        return cls(func, name=name, checks=checks, sync_command=sync_command)
+        return cls(
+            func,
+            name=name,
+            sync_command=sync_command,
+            nsfw=nsfw,
+            default_member_permissions=default_member_permissions,
+            contexts=contexts,
+            integration_types=integration_types,
+        )
 
     return decorator
 

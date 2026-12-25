@@ -62,10 +62,8 @@ def test_command_limit_error():
 def test_extension_not_loaded():
     error = errors.ExtensionNotLoaded("cogs.general")
 
-    # interaction.ExtensionNotLoaded stays the class of discord.ext.commands,
-    # which also catches what commands.Bot raises.
-    assert interaction.ExtensionNotLoaded is commands.ExtensionNotLoaded
-    assert isinstance(error, interaction.ExtensionNotLoaded)
+    assert interaction.ExtensionNotLoaded is errors.ExtensionNotLoaded
+    assert isinstance(error, commands.ExtensionNotLoaded)
     assert error.name == "cogs.general"
 
 
@@ -219,7 +217,6 @@ EMPTY_MODULES = [
     "aiohttp_interactions",
     "guild_scope",
     "localization",
-    "permission",
 ]
 
 

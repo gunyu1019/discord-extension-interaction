@@ -282,7 +282,9 @@ class SyncMixin:
         self, command: ApplicationCommand, guild_id: int | None
     ) -> dict[str, Any]:
         """The JSON that registers a command in a scope."""
-        return command.to_register_dict()
+        if guild_id is None:
+            return command.to_register_dict()
+        return command.to_guild_register_dict()
 
     async def _create_remote(
         self, command: ApplicationCommand, guild_id: int | None

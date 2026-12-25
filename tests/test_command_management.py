@@ -4,7 +4,6 @@ import discord
 import pytest
 from discord.ext import commands
 
-from discord.ext.interaction import checks
 from discord.ext.interaction.client import ClientBase
 from discord.ext.interaction.commands import SlashCommand
 from discord.ext.interaction.enums import ApplicationCommandType
@@ -347,18 +346,3 @@ def test_command_added_during_global_deletion_is_kept(client):
 
     assert list(remote(fake)) == ["b"]
     assert fake.count("delete") == ["1"]
-
-
-def test_is_owner_check(client):
-    install_app_info(client, app_info())
-
-    class Context:
-        def __init__(self):
-            self.client = client
-            self.author = users(USER_ID)[0]
-
-    async def target(ctx):
-        pass
-
-    predicate = checks.is_owner().predicate
-    assert run(client, predicate(Context())) is True

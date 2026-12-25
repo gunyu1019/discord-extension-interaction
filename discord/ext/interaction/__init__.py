@@ -39,7 +39,6 @@ from ._extension import *
 from ._response import *
 from ._sync import *
 from .activity import *
-from .checks import *
 from .command_permissions import *
 from .commands import *
 from .components import *

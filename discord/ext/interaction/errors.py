@@ -36,6 +36,13 @@ __all__ = [
     "DuplicateComponentError",
     "MissingAttachmentError",
     "CommandLimitError",
+    "CommandRegistrationError",
+    "CommandNotFound",
+    "ExtensionFailed",
+    "ExtensionNotLoaded",
+    "ExtensionNotFound",
+    "ExtensionAlreadyLoaded",
+    "NoEntryPointError",
 ]
 
 
@@ -82,15 +89,6 @@ class ExtensionNotLoaded(load_extension_consider_inheritance("ExtensionNotLoaded
 
 class AlreadyDeferred(Exception):
     """Occurs when a defer is called while a defer is already called."""
-
-    pass
-
-
-class CheckFailure(commands.CheckFailure):
-    """Exception raised when the predicates in :attr:`.Command.checks` have failed.
-
-    This inherits from :exc:`CommandError`
-    """
 
     pass
 

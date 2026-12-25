@@ -6,7 +6,7 @@ import discord
 import pytest
 
 import discord.ext.interaction as interaction
-from discord.ext.interaction import checks, enums
+from discord.ext.interaction import enums
 from discord.ext.interaction.interaction import create_context
 from tests.helpers import (
     APPLICATION_ID,
@@ -208,15 +208,6 @@ def test_thread(client, cached):
     assert ctx.channel.parent_id == CHANNEL_ID
     if cached:
         assert ctx.channel is ctx.guild.get_thread(THREAD_ID)
-
-
-def test_bot_checks_use_me(client):
-    ctx = receive_command(client, slash(), place_guild(client, "cached guild"))
-
-    with pytest.raises(checks.BotMissingRole):
-        run(client, checks.bot_has_role(ROLE_ID).predicate(ctx))
-    with pytest.raises(checks.BotMissingPermissions):
-        run(client, checks.bot_has_guild_permissions(ban_members=True).predicate(ctx))
 
 
 def test_locale_keeps_unknown_value(client):

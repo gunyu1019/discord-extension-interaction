@@ -5,9 +5,6 @@ import pytest
 from discord.ext import commands
 
 import discord.ext.interaction as interaction
-
-# ``interaction.CheckFailure`` is the class of discord.ext.commands.
-from discord.ext.interaction.errors import CheckFailure
 from tests.helpers import (
     add_guild,
     feed,
@@ -18,18 +15,6 @@ from tests.helpers import (
 )
 
 Type = discord.InteractionType
-
-
-def built_in(func):
-    return interaction.has_permissions(administrator=True)(func)
-
-
-def returns_false(func):
-    return interaction.check(lambda ctx: False)(func)
-
-
-def no_check(func):
-    return func
 
 
 @pytest.fixture
@@ -54,40 +39,29 @@ async def receive(client, type, data, **kwargs):
     await feed(client, "INTERACTION_CREATE", payload)
 
 
-CASES = [
-    # decorator, error raised by the callback, expected exception, permission event
-    (built_in, None, commands.MissingPermissions, True),
-    (returns_false, None, CheckFailure, True),
-    (no_check, CheckFailure(), CheckFailure, True),
-    (no_check, ValueError(), ValueError, False),
-    (no_check, commands.CommandError(), commands.CommandError, False),
-]
-
-
-@pytest.mark.parametrize("decorator, raised, expected, permission", CASES)
-def test_command_error_events(client, errors, decorator, raised, expected, permission):
+@pytest.mark.parametrize(
+    "raised", [commands.CheckFailure(), ValueError(), commands.CommandError()]
+)
+def test_command_error_events(client, errors, raised):
     called = []
 
     @interaction.command(name="ping")
-    @decorator
     async def ping(ctx):
         called.append(ctx)
         raise raised
 
     client.add_interaction(ping, sync_command=False)
     data = {"id": "1", "name": "ping", "type": 1}
-    # process_interaction() raises the error again after the events.
-    with pytest.raises(expected):
+    # process_interaction() raises the error again after the event.
+    with pytest.raises(type(raised)):
         run(client, receive(client, Type.application_command, data))
 
-    names = ["command_permission_error"] if permission else []
-    assert [name for name, _ in errors] == names + ["interaction_command_error"]
-    assert all(type(error) is expected for _, error in errors)
-    assert bool(called) is (raised is not None)
+    assert errors == [("interaction_command_error", raised)]
+    assert len(called) == 1
 
 
 @pytest.mark.parametrize(
-    "raised", [CheckFailure(), ValueError(), commands.CommandError()]
+    "raised", [commands.CheckFailure(), ValueError(), commands.CommandError()]
 )
 def test_component_error_events(client, errors, raised):
     cancelled = []
@@ -113,7 +87,7 @@ def test_global_check_failure(client, errors, kind):
     async def reject(ctx):
         return False
 
-    client._checks.append(reject)
+    client.can_run = reject
 
     async def callback(ctx):
         raise AssertionError("The check rejected this")
@@ -123,9 +97,9 @@ def test_global_check_failure(client, errors, kind):
             interaction.command(name="ping")(callback), sync_command=False
         )
         data = {"id": "1", "name": "ping", "type": 1}
-        with pytest.raises(CheckFailure):
+        with pytest.raises(commands.CheckFailure):
             run(client, receive(client, Type.application_command, data))
-        expected = ["command_permission_error", "interaction_command_error"]
+        expected = ["interaction_command_error"]
     else:
         client.add_detect_component(
             interaction.detect_component(custom_id="button")(callback)
