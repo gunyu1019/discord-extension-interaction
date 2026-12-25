@@ -117,3 +117,14 @@ def get_enum(cls, val):
 
 def to_json(obj):
     return json.dumps(obj, separators=(",", ":"), ensure_ascii=False)
+
+
+def remove_registration(registered: list, item: Any) -> None:
+    """Remove the last occurrence of the object ``item`` itself, if there is one.
+
+    ``list.remove()`` would also take an object that only compares equal.
+    """
+    for index in reversed(range(len(registered))):
+        if registered[index] is item:
+            del registered[index]
+            return

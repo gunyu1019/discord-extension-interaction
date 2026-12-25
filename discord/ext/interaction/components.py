@@ -25,7 +25,6 @@ SOFTWARE.
 # interactive_component, layout_component and modal_component; this package itself
 # imports them from there.
 
-from ._component_events import DetectComponent, detect_component
 from .base import (
     Components,
     UnknownComponent,
@@ -34,6 +33,7 @@ from .base import (
     components_to_payload,
     from_payload,
 )
+from .component_events import DetectComponent, detect_component
 from .interactive_component import (
     BaseSelection,
     Button,
@@ -47,11 +47,7 @@ from .interactive_component import (
     SelectOption,
     UserSelection,
 )
-from .layout_component import (
-    ActionRow,
-    message_components_to_payload,
-    wrap_components,
-)
+from .layout_component import ActionRow, message_components_to_payload, wrap_components
 from .modal_component import TextInput
 
 __all__ = [

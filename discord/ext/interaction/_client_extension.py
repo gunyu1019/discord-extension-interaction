@@ -23,8 +23,6 @@ SOFTWARE.
 
 import contextlib
 import dataclasses
-import importlib
-import importlib.machinery
 import importlib.util
 import logging
 import os
@@ -43,18 +41,8 @@ from .errors import (
 
 __all__ = []
 
+
 log = logging.getLogger(__name__)
-
-
-def remove_registration(registered: list, item: Any) -> None:
-    """Remove the last occurrence of the object ``item`` itself, if there is one.
-
-    ``list.remove()`` would also take an object that only compares equal.
-    """
-    for index in reversed(range(len(registered))):
-        if registered[index] is item:
-            del registered[index]
-            return
 
 
 class _SourceLoader(importlib.machinery.SourceFileLoader):

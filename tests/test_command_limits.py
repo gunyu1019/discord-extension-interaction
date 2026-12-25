@@ -3,7 +3,7 @@ import asyncio
 import pytest
 
 from discord.ext import interaction
-from discord.ext.interaction._sync import SyncCommand
+from discord.ext.interaction.sync import SyncCommand
 from discord.ext.interaction.enums import SyncStatus
 
 from tests.fake_commands import command, install, payload
