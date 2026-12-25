@@ -58,6 +58,10 @@ from .message import *
 from .core import *
 from .utils import *
 
+__getattr__ = utils.deprecated_class_getattr(
+    __name__, {"ModalContext": "ModalSubmitContext"}
+)
+
 
 class VersionInfo(NamedTuple):
     major: int

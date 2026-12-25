@@ -6,7 +6,6 @@ import discord
 import pytest
 
 import discord.ext.interaction as interaction
-from discord.ext.interaction import enums
 from discord.ext.interaction.interaction import create_context
 from tests.helpers import (
     APPLICATION_ID,
@@ -162,7 +161,7 @@ def test_common_attributes(client, place):
     assert ctx.application == APPLICATION_ID
     assert ctx.created_at == discord.utils.snowflake_time(INTERACTION_ID)
     assert isinstance(ctx.created_at, datetime.datetime)
-    assert ctx.locale is enums.Locale.american_english
+    assert ctx.locale is discord.Locale.american_english
     assert ctx.author.id == USER_ID
     assert ctx.voice_client is None
     assert (ctx.deferred, ctx.responded) == (False, False)
@@ -369,7 +368,7 @@ def test_subcommand_group_options(client):
     assert isinstance(sub.options["who"], discord.Member)
 
 
-# target()
+# resolve_target()
 @pytest.mark.parametrize("place", ["cached guild", "uncached guild"])
 def test_user_command_target(client, place):
     data = {
@@ -383,20 +382,20 @@ def test_user_command_target(client, place):
 
     assert ctx.application_type == 2
     assert int(ctx.target_id) == USER_ID
-    assert type(ctx.target("users")) is discord.User
-    assert ctx.target("users").id == USER_ID
-    member = ctx.target("members")
+    assert type(ctx.resolve_target("users")) is discord.User
+    assert ctx.resolve_target("users").id == USER_ID
+    member = ctx.resolve_target("members")
     if place == "cached guild":
         assert isinstance(member, discord.Member)
         assert member.id == USER_ID and member.guild.id == GUILD_ID
     else:
         assert member is None
 
-    assert ctx.target("users", OTHER_ID).id == OTHER_ID
-    assert ctx.target("members", OTHER_ID) is None
-    role = ctx.target("roles", ROLE_ID)
+    assert ctx.resolve_target("users", OTHER_ID).id == OTHER_ID
+    assert ctx.resolve_target("members", OTHER_ID) is None
+    role = ctx.resolve_target("roles", ROLE_ID)
     assert isinstance(role, discord.Role) and role.id == ROLE_ID
-    channel = ctx.target("channels", CHANNEL_ID)
+    channel = ctx.resolve_target("channels", CHANNEL_ID)
     assert channel.id == CHANNEL_ID
     if place == "cached guild":
         assert channel is ctx.guild.get_channel(CHANNEL_ID)
@@ -418,7 +417,7 @@ def test_message_command_target(client, place):
         "resolved": {"messages": {str(MESSAGE_ID): message}},
     }
     ctx = receive_command(client, data, guild)
-    target = ctx.target("message")
+    target = ctx.resolve_target("message")
 
     assert isinstance(target, interaction.Message)
     assert target.id == MESSAGE_ID
@@ -434,8 +433,8 @@ def test_message_command_target(client, place):
 def test_target_not_found(client, target_type):
     ctx = receive_command(client, slash(resolved=make_resolved()), make_guild())
 
-    assert ctx.target(target_type) is None
-    assert ctx.target(target_type, 1) is None
+    assert ctx.resolve_target(target_type) is None
+    assert ctx.resolve_target(target_type, 1) is None
 
 
 # Components
@@ -597,7 +596,7 @@ def test_modal(client):
         },
     )
 
-    assert isinstance(ctx, interaction.ModalContext)
+    assert isinstance(ctx, interaction.ModalSubmitContext)
     assert ctx.type is Type.modal_submit
     assert ctx.custom_id == "modal"
     assert [(x.custom_id, x.value) for x in ctx.components] == [("text", "value")]

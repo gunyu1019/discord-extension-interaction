@@ -138,7 +138,6 @@ def test_context_alias_is_reachable_from_the_package(recwarn):
     assert not deprecations(recwarn)
 
 
-@pytest.mark.skip(reason="ModalContext alias comes with T24 (ModalSubmitContext)")
 def test_modal_context_alias_is_reachable_from_the_package():
     with pytest.warns(DeprecationWarning, match="ModalContext is deprecated"):
         assert interaction.ModalContext is interaction.ModalSubmitContext

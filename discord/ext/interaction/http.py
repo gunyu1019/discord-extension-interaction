@@ -285,6 +285,16 @@ class InteractionHTTPClient:
         )
         return await self._request(r, payload, form, files)
 
+    async def get_followup(self, data: InteractionData, message_id):
+        r = Route(
+            "GET",
+            "/webhooks/{webhook_id}/{webhook_token}/messages/{message_id}",
+            webhook_id=data.application_id,
+            webhook_token=data.token,
+            message_id=message_id,
+        )
+        return await self.http.request(r)
+
     async def edit_followup(
         self,
         data: InteractionData,

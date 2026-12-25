@@ -23,8 +23,6 @@ SOFTWARE.
 
 from enum import Enum, IntEnum
 
-import discord
-
 __all__ = [
     "ApplicationCommandType",
     "ApplicationContextType",
@@ -111,6 +109,3 @@ class SyncStatus(Enum):
     skipped = "skipped"
     unchanged = "unchanged"
     failed = "failed"
-
-
-Locale = discord.Locale

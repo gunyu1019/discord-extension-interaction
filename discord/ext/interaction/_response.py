@@ -22,6 +22,7 @@ SOFTWARE.
 """
 
 import asyncio
+import copy
 from collections.abc import Awaitable, Callable, Sequence
 from typing import Any
 
@@ -58,18 +59,52 @@ _MESSAGE_UPDATES = (
 )
 
 
-class ResponseMixin:
-    """Responses that every context can send, and the state of the response."""
+class _ResponseState:
+    """What is known about the responses to one interaction.
 
-    def _init_response(self) -> None:
+    The context of a subcommand shares it with the context of its command.
+    """
+
+    def __init__(self) -> None:
         self.deferred = False
         self.responded = False
         # Whether a deferred reply is ephemeral. ``None`` if it is not known, as when
         # it was deferred through ``interaction.response``.
-        self._deferred_hidden: bool | None = None
+        self.deferred_hidden: bool | None = None
         # Held while a request decides which response this interaction gets, so that
         # concurrent calls can not both send an initial one.
-        self._response_lock = asyncio.Lock()
+        self.lock = asyncio.Lock()
+        self.followups_sent = 0
+        # What Discord returned for the initial response, as sent and as parsed.
+        self.callback: tuple[discord.InteractionResponseType, dict] | None = None
+        self.callback_response: discord.InteractionCallbackResponse | None = None
+
+
+class _StateAttribute:
+    """An attribute of a context that is kept in its :class:`_ResponseState`."""
+
+    def __init__(self, name: str) -> None:
+        self.name = name
+
+    def __get__(self, instance, owner=None):
+        if instance is None:
+            return self
+        return getattr(instance._response_state, self.name)
+
+    def __set__(self, instance, value) -> None:
+        setattr(instance._response_state, self.name, value)
+
+
+class ResponseMixin:
+    """Responses that every context can send, and the state of the response."""
+
+    deferred = _StateAttribute("deferred")
+    responded = _StateAttribute("responded")
+    _deferred_hidden = _StateAttribute("deferred_hidden")
+    _response_lock = _StateAttribute("lock")
+
+    def _init_response(self) -> None:
+        self._response_state = _ResponseState()
 
         self.data = InteractionData(
             token=self.token, id=self.id, application_id=self.application
@@ -126,7 +161,7 @@ class ResponseMixin:
         data: dict[str, Any] | None = None,
         *,
         params: MultipartParameters | None = None,
-        with_response: bool = False,
+        with_response: bool = True,
     ) -> dict[str, Any] | None:
         """Send the initial response and record it once Discord has accepted it.
 
@@ -141,7 +176,8 @@ class ResponseMixin:
         params: Optional[MultipartParameters]
             The whole response, built with the same ``response_type``. Replaces ``data``.
         with_response: bool
-            Whether to request the interaction callback response.
+            Whether to request the interaction callback response, which
+            :attr:`callback_response` is made of.
 
         Returns
         -------
@@ -161,7 +197,28 @@ class ResponseMixin:
             with_response=with_response,
         )
         self._set_initial_response(response_type)
+        if isinstance(resp, dict):
+            # The message in it is parsed again later, which changes the dicts.
+            self._response_state.callback = (response_type, copy.deepcopy(resp))
         return resp
+
+    @property
+    def callback_response(self) -> discord.InteractionCallbackResponse | None:
+        """What Discord returned for the initial response.
+
+        ``None`` if this context has not sent an initial response, also when it was
+        sent through ``interaction.response``, whose methods return it themselves.
+        """
+        state = self._response_state
+        if state.callback_response is None and state.callback is not None:
+            response_type, data = state.callback
+            state.callback_response = discord.InteractionCallbackResponse(
+                data=data,
+                parent=self.interaction,
+                state=self._state,
+                type=response_type,
+            )
+        return state.callback_response
 
     async def _request_original(self, request: Callable[[], Awaitable[Any]]) -> Any:
         """Run a request on ``@original``, which completes a deferred response."""
@@ -344,7 +401,7 @@ class ResponseMixin:
                 response_type = discord.InteractionResponseType.channel_message
                 with parameters(response_type) as params:
                     callback = await self._send_initial_response(
-                        response_type, params=params, with_response=True
+                        response_type, params=params
                     )
                 resp = callback["resource"]["message"]
 
@@ -356,6 +413,7 @@ class ResponseMixin:
                     files=params.files,
                     data=self.data,
                 )
+            self._response_state.followups_sent += 1
             self._set_deferred_completed()
             message_id = resp["id"]
         self._delete_after(delete_after, message_id)
@@ -433,6 +491,28 @@ class ResponseMixin:
             else:
                 resp = await request()
         self._delete_after(delete_after, message_id)
+        return self._to_message(resp)
+
+    async def fetch(self, message_id="@original") -> Message:
+        """Gets the original response or a followup message.
+
+        Parameters
+        ----------
+        message_id: str
+            The id of message to get.
+            Default message id is ``@original``, which after
+            :meth:`defer_update <ComponentsContext.defer_update>` or
+            :meth:`update <ComponentsContext.update>` is the component's message.
+
+        Returns
+        -------
+        Message
+            The message as it is now.
+        """
+        if message_id == "@original":
+            resp = await self.http.get_initial_response(data=self.data)
+        else:
+            resp = await self.http.get_followup(message_id=message_id, data=self.data)
         return self._to_message(resp)
 
     async def delete(self, message_id="@original"):

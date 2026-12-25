@@ -21,7 +21,11 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 """
 
+import functools
 import logging
+import re
+from collections.abc import Iterator, Mapping
+from types import MappingProxyType
 from typing import Any
 
 import discord
@@ -36,19 +40,91 @@ from ._response import (
     ResponseMixin,
 )
 from .components import TextInput, from_payload
-from .enums import Locale
+from .enums import ApplicationContextType, ApplicationIntegrationType
 from .message import Message
+from .utils import deprecated_class_getattr, get_enum
 
 __all__ = [
+    "Envelope",
     "InteractionContext",
     "ApplicationContext",
+    "UserCommandContext",
+    "MessageCommandContext",
     "SubcommandContext",
     "ComponentsContext",
     "AutocompleteContext",
-    "ModalContext",
+    "ModalSubmitContext",
 ]
 
 log = logging.getLogger()
+
+# Followup messages of an interaction that only a user installation authorized.
+_FOLLOWUP_LIMIT = 5
+
+
+def _freeze(value: Any) -> Any:
+    """A read-only copy of a value that came from JSON."""
+    if isinstance(value, Mapping):
+        return Envelope(value)
+    if isinstance(value, (list, tuple)):
+        return tuple(_freeze(x) for x in value)
+    return value
+
+
+class Envelope:
+    """A read-only copy of a JSON object that Discord sent.
+
+    A key is read as an attribute or an item: ``envelope.member.nick`` or
+    ``envelope["member"]["nick"]``. A missing key is ``None`` as an attribute and
+    raises :class:`KeyError` as an item. ``in``, ``len`` and iteration work on the
+    keys. There are no methods, so that no key is hidden by one.
+
+    Objects are :class:`Envelope` and arrays are :class:`tuple`. Other values are as
+    Discord sent them, e.g. IDs are :class:`str`. ``token`` is left out of ``repr``.
+    """
+
+    __slots__ = ("_data",)
+
+    def __init__(self, data: Mapping[str, Any]):
+        frozen = {key: _freeze(value) for key, value in data.items()}
+        object.__setattr__(self, "_data", MappingProxyType(frozen))
+
+    def __getattr__(self, name: str) -> Any:
+        if name.startswith("_"):
+            raise AttributeError(name)
+        return self._data.get(name)
+
+    def __setattr__(self, name: str, value: Any) -> None:
+        raise AttributeError("An Envelope is read-only.")
+
+    def __delattr__(self, name: str) -> None:
+        raise AttributeError("An Envelope is read-only.")
+
+    def __getitem__(self, key: str) -> Any:
+        return self._data[key]
+
+    def __contains__(self, key: object) -> bool:
+        return key in self._data
+
+    def __iter__(self) -> Iterator[str]:
+        return iter(self._data)
+
+    def __len__(self) -> int:
+        return len(self._data)
+
+    # Nothing can change, so a copy is not needed.
+    def __copy__(self) -> "Envelope":
+        return self
+
+    def __deepcopy__(self, memo: dict) -> "Envelope":
+        return self
+
+    def __repr__(self) -> str:
+        items = ", ".join(
+            f"{key!r}: {'<hidden>' if key == 'token' else repr(value)}"
+            for key, value in self._data.items()
+        )
+        return f"Envelope({{{items}}})"
 
 
 class InteractionContext(ResponseMixin):
@@ -80,10 +156,10 @@ class InteractionContext(ResponseMixin):
         is not a member of.
     created_at: datetime.datetime
         When the interaction was created.
-    locale: Locale
+    locale: discord.Locale
         Selected language of the invoking user
-    guild_locale: Optional[Locale]
-        Selected language of the invoking guild
+    guild_locale: Optional[discord.Locale]
+        Selected language of the invoking guild. ``None`` outside a guild.
     deferred: bool
         When ``defer`` called, deferred becomes ``True``
     responded: bool
@@ -106,6 +182,7 @@ class InteractionContext(ResponseMixin):
         # The interaction as Discord sent it. ``None`` if it was not received through
         # the gateway, e.g. when a ``discord.Interaction`` is wrapped by hand.
         self._payload = payload
+        self._envelope: Envelope | None = None
         self.id: int = interaction.id
         self.version: int = interaction.version
         self.type: discord.InteractionType = interaction.type
@@ -131,8 +208,8 @@ class InteractionContext(ResponseMixin):
             user = user._user
         self.author: discord.Member | discord.User = user
         self.created_at = interaction.created_at
-        self.locale: Locale = interaction.locale
-        self.guild_locale: Locale | None = interaction.guild_locale
+        self.locale: discord.Locale = interaction.locale
+        self.guild_locale: discord.Locale | None = interaction.guild_locale
 
         self._init_response()
 
@@ -199,6 +276,100 @@ class InteractionContext(ResponseMixin):
             return None
         return self.guild.voice_client
 
+    @property
+    def permissions(self) -> discord.Permissions:
+        """The permissions of the user in the channel, as Discord sent them.
+
+        No permission outside a guild.
+        """
+        return self.interaction.permissions
+
+    @property
+    def app_permissions(self) -> discord.Permissions | None:
+        """The permissions of the app in the channel, as Discord sent them.
+
+        ``None`` if Discord sent none.
+        """
+        if self._payload is not None and "app_permissions" not in self._payload:
+            return None
+        return self.interaction.app_permissions
+
+    @property
+    def context(self) -> ApplicationContextType | int | None:
+        """Where the interaction was triggered.
+
+        An :class:`int` for a place this package does not know, and ``None`` if
+        Discord did not tell.
+        """
+        if self._payload is not None:
+            value = self._payload.get("context")
+        else:
+            # discord.py only keeps a flag for each place it knows.
+            value = next(iter(self.interaction.context.to_array()), None)
+        return None if value is None else get_enum(ApplicationContextType, value)
+
+    @property
+    def authorizing_integration_owners(
+        self,
+    ) -> dict[ApplicationIntegrationType | int, int]:
+        """The installations that authorized the interaction.
+
+        The ID of the guild or user for each installation type. The guild install
+        has the ID ``0`` in a DM with the bot. A type this package does not know is
+        an :class:`int`.
+        """
+        # discord.py keeps this but has no public way to read it.
+        owners = getattr(self.interaction, "_integration_owners", {})
+        return {
+            get_enum(ApplicationIntegrationType, key): value
+            for key, value in owners.items()
+        }
+
+    @property
+    def entitlements(self) -> list[discord.Entitlement]:
+        """The subscriptions and purchases of the user and the guild."""
+        return list(self.interaction.entitlements)
+
+    @property
+    def attachment_size_limit(self) -> int:
+        """The largest file in bytes that a response can upload."""
+        return self.interaction.filesize_limit
+
+    @property
+    def envelope(self) -> Envelope:
+        """The interaction as Discord sent it, read-only.
+
+        Empty if the context was not built from a payload, e.g. when a
+        ``discord.Interaction`` is wrapped by hand, so every attribute is ``None``.
+        It includes the ``token``.
+        """
+        if self._envelope is None:
+            self._envelope = Envelope(self._payload or {})
+        return self._envelope
+
+    @property
+    def command_guild_id(self) -> int | None:
+        """The ID of the guild the command is registered to.
+
+        ``None`` for a global command, and if there is no command, as for a component.
+        Unlike :attr:`guild_id`, it is not where the command was used.
+        """
+        value = (self.interaction.data or {}).get("guild_id")
+        return None if value is None else int(value)
+
+    @property
+    def followup_remaining(self) -> int | None:
+        """How many more followup messages this interaction can send.
+
+        Discord allows five if only a user installation authorized the interaction.
+        ``None`` if there is no limit. Followups sent through
+        ``interaction.followup`` are not counted.
+        """
+        owners = set(self.authorizing_integration_owners)
+        if owners != {ApplicationIntegrationType.USER_INSTALL}:
+            return None
+        return max(_FOLLOWUP_LIMIT - self._response_state.followups_sent, 0)
+
 
 class ModalPossible(ModalResponseMixin, InteractionContext):
     pass
@@ -249,7 +420,11 @@ class BaseApplicationContext(ModalPossible):
             if option["type"] in (1, 2):
                 key = "subcommand" if option["type"] == 1 else "subcommand_group"
                 subcommand = SubcommandContext(
-                    self.interaction, option, self.client, self._payload
+                    self.interaction,
+                    option,
+                    self.client,
+                    self._payload,
+                    parent=self,
                 )
                 self.options[key] = subcommand
                 self.option_focused.extend(subcommand.option_focused)
@@ -266,12 +441,12 @@ class BaseApplicationContext(ModalPossible):
             if option.get("focused", False):
                 self.options[option["name"]] = str(option.get("value", ""))
 
-    def target(self, target_type, target_id: int = None):
+    def resolve_target(self, type: str, target_id: int = None):
         """Get an object that Discord sent along with this interaction.
 
         Parameters
         ----------
-        target_type: str
+        type: str
             One of ``message``, ``members``, ``users``, ``roles`` or ``channels``.
         target_id: Optional[int]
             The ID of the object. Defaults to the target of the context menu command.
@@ -283,11 +458,11 @@ class BaseApplicationContext(ModalPossible):
         """
         if target_id is None:
             target_id = self.target_id
-        if target_id is None or target_type not in _TARGETS:
+        if target_id is None or type not in _TARGETS:
             return None
 
         # Namespace only gives resolved objects by option name, so look it up as an option.
-        option_type, keys = _TARGETS[target_type]
+        option_type, keys = _TARGETS[type]
         value = Namespace(
             self.interaction,
             {key: self._resolved.get(key, {}) for key in keys},
@@ -296,11 +471,18 @@ class BaseApplicationContext(ModalPossible):
 
         if isinstance(value, discord.Object):
             return None
-        if target_type == "members" and not isinstance(value, discord.Member):
+        if type == "members" and not isinstance(value, discord.Member):
             return None
-        if target_type == "message":
-            return Message.from_message(value)
+        if type == "message":
+            return Message.from_message(value, self._resolved_message(target_id))
         return _prefer_cached_channel(value)
+
+    def _resolved_message(self, message_id) -> dict[str, Any] | None:
+        """The raw message, which has the components that discord.py drops."""
+        if self._payload is None:
+            return None
+        resolved = self._payload["data"].get("resolved", {})
+        return resolved.get("messages", {}).get(str(message_id))
 
 
 class SubcommandContext(BaseApplicationContext):
@@ -322,8 +504,13 @@ class SubcommandContext(BaseApplicationContext):
         option: dict,
         client,
         payload: dict[str, Any] | None = None,
+        *,
+        parent: BaseApplicationContext | None = None,
     ):
         super().__init__(interaction, client, payload)
+        if parent is not None:
+            # One interaction, one response, whichever of its contexts sends it.
+            self._response_state = parent._response_state
         self.name = option.get("name")
         self._set_options(option.get("options", []))
 
@@ -387,6 +574,39 @@ class ApplicationContext(BaseApplicationContext):
         return self.function is not None
 
 
+class UserCommandContext(ApplicationContext):
+    """Represents the use of a user command."""
+
+    @functools.cached_property
+    def target(self) -> discord.Member | discord.User | None:
+        """The user the command was used on.
+
+        A :class:`discord.Member` if the user is in the guild and :attr:`guild` is
+        not ``None``, otherwise a :class:`discord.User`.
+        """
+        member = self.resolve_target("members")
+        return self.resolve_target("users") if member is None else member
+
+    @property
+    def user(self) -> discord.Member | discord.User | None:
+        """The same object as :attr:`target`. :attr:`author` used the command."""
+        return self.target
+
+
+class MessageCommandContext(ApplicationContext):
+    """Represents the use of a message command."""
+
+    @functools.cached_property
+    def target(self) -> Message | None:
+        """The message the command was used on."""
+        return self.resolve_target("message")
+
+    @property
+    def message(self) -> Message | None:
+        """The same object as :attr:`target`."""
+        return self.target
+
+
 class ComponentsContext(ComponentResponseMixin, ModalPossible):
     """A responded context consisting of a modal.
 
@@ -400,6 +620,8 @@ class ComponentsContext(ComponentResponseMixin, ModalPossible):
         If the component type is select menu, it will contain the items selected by the user.
     message: Message
         The original message of component.
+    custom_id_match: Optional[re.Match]
+        The match, if the handler or waiter was found by a pattern.
     """
 
     def __init__(
@@ -412,6 +634,7 @@ class ComponentsContext(ComponentResponseMixin, ModalPossible):
         data = interaction.data
 
         self.custom_id = data.get("custom_id")
+        self.custom_id_match: re.Match | None = None
         self.component_type = data.get("component_type")
         if self.component_type == 3:
             self.values: list[str] = data.get("values")
@@ -425,12 +648,17 @@ class ComponentsContext(ComponentResponseMixin, ModalPossible):
         if self.message.channel is None:
             self.message.channel = self.channel
 
+    @property
+    def component_id(self) -> int | None:
+        """The numeric ``id`` of the component that was used."""
+        return self.interaction.data.get("id")
+
 
 class AutocompleteContext(AutocompleteResponseMixin, ApplicationContext):
     """A responded context consisting of an auto complete."""
 
 
-class ModalContext(InteractionContext):
+class ModalSubmitContext(InteractionContext):
     """A responded context consisting of a modal.
 
     Attributes
@@ -439,6 +667,8 @@ class ModalContext(InteractionContext):
         The ID of modal.
     components: list[TextInput]
         All components that were in the modal
+    custom_id_match: Optional[re.Match]
+        The match, if the handler or waiter was found by a pattern.
     """
 
     def __init__(
@@ -457,14 +687,23 @@ class ModalContext(InteractionContext):
         else:
             _components = components
         self.custom_id = data.get("custom_id")
+        self.custom_id_match: re.Match | None = None
         self.components: list[TextInput] = _components
+
+
+__getattr__ = deprecated_class_getattr(__name__, {"ModalContext": "ModalSubmitContext"})
 
 
 _CONTEXT_TYPES: dict[discord.InteractionType, type[InteractionContext]] = {
     discord.InteractionType.application_command: ApplicationContext,
     discord.InteractionType.component: ComponentsContext,
     discord.InteractionType.autocomplete: AutocompleteContext,
-    discord.InteractionType.modal_submit: ModalContext,
+    discord.InteractionType.modal_submit: ModalSubmitContext,
+}
+# By ``data.type``. Other application commands get an ``ApplicationContext``.
+_COMMAND_CONTEXT_TYPES: dict[int, type[ApplicationContext]] = {
+    2: UserCommandContext,
+    3: MessageCommandContext,
 }
 
 
@@ -491,4 +730,7 @@ def create_context(
     context_type = _CONTEXT_TYPES.get(interaction.type)
     if context_type is None:
         return None
+    if context_type is ApplicationContext:
+        command_type = interaction.data.get("type")
+        context_type = _COMMAND_CONTEXT_TYPES.get(command_type, ApplicationContext)
     return context_type(interaction, client, payload)

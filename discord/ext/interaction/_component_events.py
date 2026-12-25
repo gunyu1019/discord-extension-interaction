@@ -36,7 +36,7 @@ from ._types import _Coroutine
 from .components import Components
 from ._extension import remove_registration
 from .core import BaseCore
-from .interaction import ComponentsContext, InteractionContext, ModalContext
+from .interaction import ComponentsContext, InteractionContext, ModalSubmitContext
 
 __all__ = ["DetectComponent", "detect_component", "DetectModal", "detect_modal"]
 
@@ -585,7 +585,7 @@ class ComponentEventMixin:
 
     def wait_for_modal(
         self, custom_id: CustomId | Collection[CustomId], check=None, timeout=None
-    ) -> _Coroutine[ModalContext]:
+    ) -> _Coroutine[ModalSubmitContext]:
         """Wait for the modal with the specified custom_id to be submitted.
 
         Waiting starts with this call. A submission this waiter takes is not passed
@@ -599,7 +599,7 @@ class ComponentEventMixin:
             The custom ID to wait for, or a list, tuple or set of them. It is case
             sensitive. A pattern has to match the whole custom ID; the result has
             the match object as ``custom_id_match``.
-        check : Optional[Callable[[ModalContext], bool]]
+        check : Optional[Callable[[ModalSubmitContext], bool]]
             A predicate to check what to wait for. It must not be a coroutine
             function. If it returns ``False``, the submission is passed on.
         timeout : Optional[float]
@@ -719,7 +719,7 @@ class ComponentEventMixin:
         if not handled:
             self._connection.dispatch("components_cancelled", ctx)
 
-    async def _receive_modal(self, ctx: ModalContext) -> None:
+    async def _receive_modal(self, ctx: ModalSubmitContext) -> None:
         """Everything that happens for a modal the client received."""
         router = self._modal_router
         if router.give_to_waiter(ctx) or await router.run_handlers(ctx):

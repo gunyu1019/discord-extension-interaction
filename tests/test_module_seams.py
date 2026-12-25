@@ -361,7 +361,7 @@ def test_message_without_a_payload(client, future_component):
         ),
         (make_component_interaction(), interaction.ComponentsContext),
         (make_autocomplete_interaction(), interaction.AutocompleteContext),
-        (make_modal_interaction(), interaction.ModalContext),
+        (make_modal_interaction(), interaction.ModalSubmitContext),
         (make_interaction(1, {}), None),
         (make_interaction(99, {}), None),
     ],
