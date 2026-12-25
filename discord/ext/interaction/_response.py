@@ -76,6 +76,8 @@ class _ResponseState:
         # concurrent calls can not both send an initial one.
         self.lock = asyncio.Lock()
         self.followups_sent = 0
+        # IDs of the messages that were sent with, or changed to, Components V2.
+        self.v2_messages: set[str] = set()
         # What Discord returned for the initial response, as sent and as parsed.
         self.callback: tuple[discord.InteractionResponseType, dict] | None = None
         self.callback_response: discord.InteractionCallbackResponse | None = None
@@ -244,8 +246,35 @@ class ResponseMixin:
             )
             self._deferred_hidden = hidden
 
-    def _to_message(self, data: dict) -> Message:
+    def _to_message(self, data: dict, message_id: int | str) -> Message:
+        self._remember_v2(data, message_id)
         return Message(state=self._state, channel=self.channel, data=data)
+
+    def _message_key(self, message_id: int | str) -> str:
+        """Tell the messages of this interaction apart, whatever they are called."""
+        if message_id == "@original" and self._initial_response_type in (
+            _MESSAGE_UPDATES
+        ):
+            message_id = self.message.id
+        return str(message_id)
+
+    def _remember_v2(self, data: dict | None, message_id: int | str) -> None:
+        """Remember if a message that Discord returned uses Components V2."""
+        flags = discord.MessageFlags._from_value((data or {}).get("flags") or 0)
+        if flags.components_v2:
+            self._response_state.v2_messages.add(self._message_key(message_id))
+
+    def _is_v2_message(self, message_id: int | str) -> bool:
+        """Whether a message is known to use Components V2, which is permanent."""
+        key = self._message_key(message_id)
+        if key in self._response_state.v2_messages:
+            return True
+        message = getattr(self, "message", None)
+        return (
+            message is not None
+            and key == str(message.id)
+            and message.flags.components_v2
+        )
 
     def _delete_after(self, delay: float | None, message_id) -> None:
         """Delete a message in the background after ``delay`` seconds."""
@@ -442,7 +471,7 @@ class ResponseMixin:
             self._set_deferred_completed()
             message_id = resp["id"]
         self._delete_after(delete_after, message_id)
-        return self._to_message(resp)
+        return self._to_message(resp, message_id)
 
     async def edit(
         self,
@@ -501,6 +530,7 @@ class ResponseMixin:
             components=components,
             poll=poll,
             edited_message=None,
+            is_v2=self._is_v2_message(message_id),
         ) as params:
 
             async def request():
@@ -517,7 +547,7 @@ class ResponseMixin:
             else:
                 resp = await request()
         self._delete_after(delete_after, message_id)
-        return self._to_message(resp)
+        return self._to_message(resp, message_id)
 
     async def fetch(self, message_id="@original") -> Message:
         """Gets the original response or a followup message.
@@ -539,7 +569,7 @@ class ResponseMixin:
             resp = await self.http.get_initial_response(data=self.data)
         else:
             resp = await self.http.get_followup(message_id=message_id, data=self.data)
-        return self._to_message(resp)
+        return self._to_message(resp, message_id)
 
     async def delete(self, message_id="@original"):
         """Deletes the original response or a followup message.
@@ -637,13 +667,14 @@ class ComponentResponseMixin:
         else:
             # "@original" is the reply, or does not exist after a modal.
             message_id = self.message.id
-        await self.http.edit_followup(
+        resp = await self.http.edit_followup(
             message_id=message_id,
             payload=params.payload,
             form=params.multipart,
             files=params.files,
             data=self.data,
         )
+        self._remember_v2(resp, message_id)
         return message_id
 
     async def update(
@@ -725,6 +756,7 @@ class ComponentResponseMixin:
                 flags=flags,
                 response_type=response_type,
                 edited_message=self.message,
+                is_v2=self._is_v2_message(self.message.id),
             )
 
         async with self._response_lock:
@@ -733,8 +765,12 @@ class ComponentResponseMixin:
             if not answered:
                 response_type = discord.InteractionResponseType.message_update
                 with parameters(response_type) as params:
-                    await self._send_initial_response(response_type, params=params)
+                    resp = await self._send_initial_response(
+                        response_type, params=params
+                    )
                 message_id = "@original"
+                resource = (resp or {}).get("resource") or {}
+                self._remember_v2(resource.get("message"), message_id)
             elif self.deferred and self._initial_response_type not in _MESSAGE_UPDATES:
                 raise RuntimeError(
                     "The message can not be updated while a reply is deferred. "

@@ -53,13 +53,14 @@ def _validate(
     components: list[Any],
     *,
     edited_message: discord.Message | None,
+    is_v2: bool,
     flags: discord.MessageFlags,
     fields: dict[str, Any],
     attachments: Sequence[discord.Attachment | discord.File],
 ) -> bool:
     """Validate a message, and return whether to set the ``IS_COMPONENTS_V2`` flag."""
     is_edit = edited_message is not MISSING
-    is_v2 = flags is not MISSING and flags.components_v2
+    is_v2 = is_v2 or (flags is not MISSING and flags.components_v2)
     # A message without the flag may have been converted since it was received, but
     # the flag can not be removed.
     if is_edit and edited_message is not None and edited_message.flags.components_v2:
@@ -103,6 +104,7 @@ def handler_message_parameter(
     poll: discord.Poll = MISSING,
     response_type: discord.InteractionResponseType = MISSING,
     edited_message: discord.Message | None = MISSING,
+    is_v2: bool = False,
 ) -> MultipartParameters:
     """Build the body of a request that sends or edits a message.
 
@@ -114,6 +116,9 @@ def handler_message_parameter(
     edited_message: discord.Message | None
         The message that is edited, or ``None`` if only its ID is known. By default
         the body is for a new message.
+    is_v2: bool
+        Whether the edited message is known to use Components V2, although
+        ``edited_message`` does not say so.
     response_type: discord.InteractionResponseType
         Makes the body an initial interaction response of this type, with the
         message as its data. By default the body is the message itself.
@@ -137,6 +142,7 @@ def handler_message_parameter(
     needs_v2_flag = _validate(
         components,
         edited_message=edited_message,
+        is_v2=is_v2,
         flags=flags,
         fields={
             "content": content,
