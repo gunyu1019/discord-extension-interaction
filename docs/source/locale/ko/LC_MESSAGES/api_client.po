@@ -1,0 +1,1544 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2021-present, gunyu1019
+# This file is distributed under the same license as the
+# discord-extension-interaction package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: discord-extension-interaction \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-26 03:54+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ko\n"
+"Language-Team: ko <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/api_client.rst:2
+msgid "Client"
+msgstr "클라이언트"
+
+#: ../../source/api_client.rst:6
+msgid ""
+"A client is the bot itself. It connects to Discord, receives commands, "
+"components and modals, and passes them to your functions. The methods "
+"below are those that this package adds to :class:`discord.Client`, "
+"grouped by what they are for."
+msgstr ""
+"클라이언트는 봇 그 자체입니다. 디스코드에 연결해서 명령어, 컴포넌트, 모달을 받고, 직접 만든 함수에 전달합니다. 아래에는 이 "
+"패키지가 :class:`discord.Client`\\ 에 더한 메서드를 용도별로 모았습니다."
+
+#: discord.ext.interaction.client.Client:1 of
+msgid "A Discord bot with application commands, components and modals."
+msgstr "애플리케이션 명령어, 컴포넌트, 모달을 쓸 수 있는 디스코드 봇입니다."
+
+#: discord.ext.interaction.client.Client:3 of
+msgid ""
+"It is a :class:`discord.Client`, so the events, methods and attributes of"
+" that class are available too."
+msgstr ":class:`discord.Client`\\ 를 상속하므로 그 클래스의 이벤트, 메서드, 속성도 모두 쓸 수 있습니다."
+
+#: ../../source/api_client.rst
+msgid "Parameters"
+msgstr "매개변수"
+
+#: discord.ext.interaction.client.Client:6 of
+msgid ""
+"Whether to make the global commands at Discord match the code when the "
+"bot is ready for the first time. New commands are registered, changed "
+"ones edited, and those that are not in the code **deleted**."
+msgstr ""
+"봇이 처음 준비되었을 때 디스코드의 전역 명령어를 코드와 똑같이 맞출지 정합니다. 새 명령어는 등록하고, 바뀐 명령어는 수정하고, "
+"코드에 없는 명령어는 **삭제합니다.**"
+
+#: discord.ext.interaction.client.Client:10 of
+msgid ""
+"The groups of events the bot receives. Commands, components and modals "
+"are received with any intents."
+msgstr "봇이 받을 이벤트의 묶음입니다. 명령어, 컴포넌트, 모달은 인텐트와 관계없이 받습니다."
+
+#: discord.ext.interaction.client.Client:13 of
+msgid "Any other argument of :class:`discord.Client`."
+msgstr ":class:`discord.Client`\\ 의 다른 인수입니다."
+
+#: discord.ext.interaction.client.Client:17 of
+msgid ""
+"The value of the argument. It is also the default of ``sync_command`` for"
+" global commands that are added or deleted."
+msgstr "인수로 전달한 값입니다. 전역 명령어를 추가하거나 삭제할 때 ``sync_command``\\ 의 기본값으로도 쓰입니다."
+
+#: discord.ext.interaction.client.Client of
+msgid "type"
+msgstr "유형"
+
+#: discord.ext.interaction.client.Client:20 of
+msgid "bool"
+msgstr "bool"
+
+#: discord.ext.interaction.client.Client:24 of
+msgid ""
+"The ``custom_id`` of components that are handled in another way: "
+"``on_components_cancelled`` is not dispatched for them. A pattern has to "
+"match the whole ``custom_id``."
+msgstr ""
+"다른 방법으로 처리하는 컴포넌트의 ``custom_id``\\ 입니다. 이 컴포넌트에는 "
+"``on_components_cancelled`` 이벤트가 발생하지 않습니다. 정규식은 ``custom_id`` 전체와 일치해야 "
+"합니다."
+
+#: discord.ext.interaction.client.Client:28 of
+msgid "list[str | re.Pattern]"
+msgstr "list[str | re.Pattern]"
+
+#: discord.ext.interaction.client.Client:32 of
+msgid "The ID of the user that :meth:`is_owner` accepts."
+msgstr ":meth:`is_owner`\\ 가 봇의 소유자로 인정할 사용자의 ID입니다."
+
+#: discord.ext.interaction.client.Client:34 of
+msgid "int | None"
+msgstr "int | None"
+
+#: discord.ext.interaction.client.Client:38 of
+msgid "The IDs of the users that :meth:`is_owner` accepts, if there are several."
+msgstr "소유자가 여러 명일 때 :meth:`is_owner`\\ 가 인정할 사용자들의 ID입니다."
+
+#: discord.ext.interaction.client.Client:40 of
+msgid "Collection[int] | None"
+msgstr "Collection[int] | None"
+
+#: ../../source/api_client.rst:13
+msgid "Commands"
+msgstr "명령어"
+
+#: ../../source/api_client.rst:15
+msgid ""
+"Adds the commands that you defined with :func:`command`, :func:`user` or "
+":func:`message` to the client. :doc:`guide_commands` shows how they are "
+"used."
+msgstr ""
+":func:`command`, :func:`user`, :func:`message`\\ 로 정의한 명령어를 클라이언트에 추가합니다."
+" 사용 방법은 :doc:`guide_commands` 가이드에서 설명합니다."
+
+#: discord.ext.interaction._client_command.CommandMixin.add_interaction_command:1
+#: of
+msgid "Add a command to the client, so that the client runs it."
+msgstr "명령어를 클라이언트에 추가합니다. 추가한 명령어만 클라이언트가 실행합니다."
+
+#: discord.ext.interaction._client_command.CommandMixin.add_interaction_command:3
+#: of
+msgid ""
+"If it is synchronized, it is also registered at Discord, or edited there "
+"if it is different: right away, or once the client is ready. A failure "
+"dispatches ``on_command_sync_error(command, error)``."
+msgstr ""
+"동기화하는 명령어라면 디스코드에도 등록하고, 이미 등록된 내용과 다르면 수정합니다. 바로 처리하거나, 클라이언트가 준비된 뒤에 "
+"처리합니다. 실패하면 ``on_command_sync_error(command, error)`` 이벤트가 발생합니다."
+
+#: discord.ext.interaction._client_command.CommandMixin.add_interaction_command:7
+#: of
+msgid ""
+"A command whose ``scope`` is a :class:`GuildScope` is added to that scope"
+" and registered in its guilds, now and whenever a guild is added."
+msgstr ""
+"``scope``\\ 가 :class:`GuildScope`\\ 인 명령어는 그 범위에 추가되고, 범위에 속한 서버에 등록됩니다. "
+"나중에 범위에 서버를 추가하면 그 서버에도 등록됩니다."
+
+#: discord.ext.interaction._client_command.CommandMixin.add_interaction_command:10
+#: of
+msgid "The command to add."
+msgstr "추가할 명령어입니다."
+
+#: discord.ext.interaction._client_command.CommandMixin.add_interaction_command:12
+#: of
+msgid ""
+"Whether to synchronize the command.  If it is None, the ``sync_command`` "
+"the command was declared with is used. If that is None too, it is "
+":attr:`global_sync_command`, except that a command with a "
+":class:`GuildScope` is synchronized."
+msgstr ""
+"명령어를 동기화할지 정합니다. None이면 명령어를 정의할 때 지정한 ``sync_command``\\ 를 따릅니다. 그것도 "
+"None이면 :attr:`global_sync_command`\\ 를 따르지만, :class:`GuildScope`\\ 가 있는 "
+"명령어는 동기화합니다."
+
+#: discord.ext.interaction._client_command.CommandMixin.add_interaction_command:12
+#: of
+msgid "Whether to synchronize the command."
+msgstr "명령어를 동기화할지 정합니다."
+
+#: discord.ext.interaction._client_command.CommandMixin.add_interaction_command:14
+#: of
+msgid ""
+"If it is None, the ``sync_command`` the command was declared with is "
+"used. If that is None too, it is :attr:`global_sync_command`, except that"
+" a command with a :class:`GuildScope` is synchronized."
+msgstr ""
+"None이면 명령어를 정의할 때 지정한 ``sync_command``\\ 를 따릅니다. 그것도 None이면 "
+":attr:`global_sync_command`\\ 를 따르지만, :class:`GuildScope`\\ 가 있는 명령어는 "
+"동기화합니다."
+
+#: ../../source/api_client.rst
+msgid "Raises"
+msgstr "예외"
+
+#: discord.ext.interaction._client_command.CommandMixin.add_interaction_command:19
+#: of
+msgid ""
+"The name is already taken, for a command with a :class:`GuildScope` in "
+"the     scope or in one of its guilds. The same name globally and in a "
+"guild is     allowed."
+msgstr ""
+"같은 이름의 명령어가 이미 있습니다. :class:`GuildScope`\\ 가 있는 명령어라면 그 범위나 범위에 속한 서버에 이미"
+" 있습니다. 전역 명령어와 서버 명령어의 이름이 같은 것은 괜찮습니다."
+
+#: discord.ext.interaction._client_command.CommandMixin.add_interaction_command:20
+#: of
+msgid ""
+"A command with a :class:`GuildScope` has permissions that a guild command"
+"     can not have, or the command is an :class:`ActivityCommand`."
+msgstr ""
+":class:`GuildScope`\\ 가 있는 명령어에 서버 명령어가 가질 수 없는 권한이 있거나, 명령어가 "
+":class:`ActivityCommand`\\ 입니다."
+
+#: discord.ext.interaction._client_command.CommandMixin.delete_interaction:1 of
+msgid ""
+"Remove a command from the client, so that the client does not run it any "
+"more."
+msgstr "명령어를 클라이언트에서 제거합니다. 제거한 명령어는 더 이상 실행하지 않습니다."
+
+#: discord.ext.interaction._client_command.CommandMixin.delete_interaction:3 of
+msgid ""
+"If it is synchronized, it is also deleted at Discord: right away, or once"
+" the client is ready."
+msgstr "동기화하는 명령어라면 디스코드에서도 삭제합니다. 바로 삭제하거나, 클라이언트가 준비된 뒤에 삭제합니다."
+
+#: discord.ext.interaction._client_command.CommandMixin.delete_interaction:6 of
+msgid ""
+"A command that was added for guilds is removed from all of them. A "
+"command that is both global and in guilds is only removed as a global "
+"command."
+msgstr "서버에 추가한 명령어는 모든 서버에서 제거합니다. 전역 명령어이면서 서버에도 있는 명령어는 전역 명령어만 제거합니다."
+
+#: discord.ext.interaction._client_command.CommandMixin.delete_interaction:9 of
+msgid "The command to remove."
+msgstr "제거할 명령어입니다."
+
+#: discord.ext.interaction._client_command.CommandMixin.delete_interaction:11
+#: of
+msgid ""
+"Whether to delete the command at Discord too.  If it is None, the "
+"``sync_command`` the command was declared with is used. If that is None "
+"too, it is :attr:`global_sync_command`, except that a command of guilds "
+"is deleted."
+msgstr ""
+"디스코드에서도 명령어를 삭제할지 정합니다. None이면 명령어를 정의할 때 지정한 ``sync_command``\\ 를 따릅니다. "
+"그것도 None이면 :attr:`global_sync_command`\\ 를 따르지만, 서버 명령어는 삭제합니다."
+
+#: discord.ext.interaction._client_command.CommandMixin.delete_interaction:11
+#: of
+msgid "Whether to delete the command at Discord too."
+msgstr "디스코드에서도 명령어를 삭제할지 정합니다."
+
+#: discord.ext.interaction._client_command.CommandMixin.delete_interaction:13
+#: of
+msgid ""
+"If it is None, the ``sync_command`` the command was declared with is "
+"used. If that is None too, it is :attr:`global_sync_command`, except that"
+" a command of guilds is deleted."
+msgstr ""
+"None이면 명령어를 정의할 때 지정한 ``sync_command``\\ 를 따릅니다. 그것도 None이면 "
+":attr:`global_sync_command`\\ 를 따르지만, 서버 명령어는 삭제합니다."
+
+#: discord.ext.interaction._client_command.CommandMixin.delete_interaction:18
+#: of
+msgid "The client does not have the command."
+msgstr "클라이언트에 없는 명령어입니다."
+
+#: discord.ext.interaction._client_command.CommandMixin.get_interaction:1 of
+msgid "Get all commands that were added to the client."
+msgstr "클라이언트에 추가한 모든 명령어를 가져옵니다."
+
+#: ../../source/api_client.rst
+msgid "Returns"
+msgstr "반환"
+
+#: discord.ext.interaction._client_command.CommandMixin.get_interaction:3 of
+msgid "The commands of guilds are included, each of them once."
+msgstr "서버 명령어도 한 번씩 포함됩니다."
+
+#: ../../source/api_client.rst
+msgid "Return type"
+msgstr "반환 형식"
+
+#: discord.ext.interaction._client_guild.GuildCommandMixin.add_interaction_guild_command:1
+#: of
+msgid "Add a command to one guild."
+msgstr "명령어를 서버 하나에 추가합니다."
+
+#: discord.ext.interaction._client_guild.GuildCommandMixin.add_interaction_guild_command:3
+#: of
+msgid ""
+"It is registered at Discord right away, or once the client is ready. A "
+"failure dispatches ``on_command_sync_error(command, error)``. A client "
+"that only receives interactions over HTTP is never ready: call "
+"``apply_sync_commands(scope=guild)`` there."
+msgstr ""
+"디스코드에 바로 등록하거나, 클라이언트가 준비된 뒤에 등록합니다. 실패하면 "
+"``on_command_sync_error(command, error)`` 이벤트가 발생합니다. HTTP로만 인터랙션을 받는 "
+"클라이언트는 준비 상태가 되지 않으므로 ``apply_sync_commands(scope=guild)``\\ 를 호출하세요."
+
+#: discord.ext.interaction._client_guild.GuildCommandMixin.add_interaction_guild_command:8
+#: of
+msgid ""
+"The command is removed again when the bot leaves the guild. Use a "
+":class:`GuildScope` for guilds that change while the bot is running."
+msgstr ""
+"봇이 서버에서 나가면 명령어도 제거됩니다. 봇이 실행되는 동안 대상 서버가 바뀐다면 :class:`GuildScope`\\ 를 "
+"쓰세요."
+
+#: discord.ext.interaction._client_guild.GuildCommandMixin.add_interaction_guild_command:11
+#: of
+msgid "The command. It can be added to several guilds, and also be global."
+msgstr "추가할 명령어입니다. 여러 서버에 추가할 수 있고, 전역 명령어로도 함께 쓸 수 있습니다."
+
+#: discord.ext.interaction._client_guild.GuildCommandMixin.add_interaction_guild_command:13
+#: discord.ext.interaction._client_guild.GuildCommandMixin.remove_interaction_guild_command:9
+#: discord.ext.interaction._client_sync.SyncMixin.fetch_guild_commands:3 of
+msgid "The guild."
+msgstr "대상 서버입니다."
+
+#: discord.ext.interaction._client_guild.GuildCommandMixin.add_interaction_guild_command:16
+#: of
+msgid ""
+"The guild already has a command of this client with the same type and "
+"name."
+msgstr "서버에 유형과 이름이 같은 명령어가 이미 있습니다."
+
+#: discord.ext.interaction._client_guild.GuildCommandMixin.add_interaction_guild_command:17
+#: of
+msgid ""
+"The command has a :class:`GuildScope`, can only be a global command, or "
+"has     permissions that a guild command can not have."
+msgstr ""
+"명령어에 :class:`GuildScope`\\ 가 있거나, 전역으로만 쓸 수 있는 명령어이거나, 서버 명령어가 가질 수 없는 "
+"권한이 있습니다."
+
+#: discord.ext.interaction._client_guild.GuildCommandMixin.remove_interaction_guild_command:1
+#: of
+msgid ""
+"Remove a command from a guild it was added to with "
+":meth:`add_interaction_guild_command`."
+msgstr ":meth:`add_interaction_guild_command`\\ 로 서버에 추가한 명령어를 제거합니다."
+
+#: discord.ext.interaction._client_guild.GuildCommandMixin.remove_interaction_guild_command:4
+#: of
+msgid ""
+"It can not be used any more at once. It is deleted at Discord right away,"
+" or once the client is ready."
+msgstr "제거하는 즉시 사용할 수 없게 됩니다. 디스코드에서는 바로 삭제하거나, 클라이언트가 준비된 뒤에 삭제합니다."
+
+#: discord.ext.interaction._client_guild.GuildCommandMixin.remove_interaction_guild_command:7
+#: of
+msgid "The command, identified by its type and name."
+msgstr "제거할 명령어입니다. 유형과 이름으로 찾습니다."
+
+#: discord.ext.interaction._client_guild.GuildCommandMixin.remove_interaction_guild_command:12
+#: of
+msgid "It was not added to the guild, or the bot has left the guild."
+msgstr "서버에 추가한 적이 없는 명령어이거나, 봇이 서버에서 나갔습니다."
+
+#: discord.ext.interaction._client_command.CommandMixin.add_activity_command:1
+#: of
+msgid "Add the entry point command of an Activity."
+msgstr "Activity의 진입점 명령어를 추가합니다."
+
+#: discord.ext.interaction._client_command.CommandMixin.add_activity_command:3
+#: of
+msgid ""
+"A client can have only one. It is removed with "
+":meth:`delete_interaction`, which never deletes it at Discord."
+msgstr ""
+"클라이언트마다 하나만 추가할 수 있습니다. :meth:`delete_interaction`\\ 으로 제거하며, 이때 디스코드에서는 "
+"삭제되지 않습니다."
+
+#: discord.ext.interaction._client_command.CommandMixin.add_activity_command:6
+#: discord.ext.interaction._client_sync.SyncMixin.register_command:6 of
+msgid "The command to register."
+msgstr "등록할 명령어입니다."
+
+#: discord.ext.interaction._client_command.CommandMixin.add_activity_command:8
+#: of
+msgid ""
+"The coroutine function that receives the :class:`ApplicationContext`. "
+"Required with ``ActivityHandler.APP_HANDLER``, not allowed with "
+"``ActivityHandler.DISCORD_LAUNCH_ACTIVITY``. The decorators of "
+":mod:`~discord.ext.interaction.permission` can be used on it."
+msgstr ""
+":class:`ApplicationContext`\\ 를 받는 코루틴 함수입니다. "
+"``ActivityHandler.APP_HANDLER``\\ 에는 꼭 필요하고, "
+"``ActivityHandler.DISCORD_LAUNCH_ACTIVITY``\\ 에는 쓸 수 없습니다. "
+":mod:`~discord.ext.interaction.permission`\\ 의 데코레이터를 함께 쓸 수 있습니다."
+
+#: discord.ext.interaction._client_command.CommandMixin.add_activity_command:12
+#: of
+msgid "The same as for :meth:`add_interaction_command`."
+msgstr ":meth:`add_interaction_command`\\ 와 같습니다."
+
+#: discord.ext.interaction._client_command.CommandMixin.add_activity_command:15
+#: of
+msgid "The callback does not fit the handler of the command."
+msgstr "콜백이 명령어의 처리 방식과 맞지 않습니다."
+
+#: discord.ext.interaction._client_command.CommandMixin.add_activity_command:16
+#: of
+msgid "The client already has an entry point command."
+msgstr "클라이언트에 진입점 명령어가 이미 있습니다."
+
+#: ../../source/api_client.rst:26
+msgid "Running commands"
+msgstr "명령어 실행"
+
+#: ../../source/api_client.rst:28
+msgid ""
+"The client runs commands on its own. Override these methods in a subclass"
+" to set a condition for every command, or to change how commands are run."
+msgstr "명령어는 클라이언트가 알아서 실행합니다. 모든 명령어에 조건을 걸거나 실행 방식을 바꾸려면 하위 클래스에서 이 메서드를 재정의하세요."
+
+#: discord.ext.interaction._client_dispatch.DispatchMixin.can_run:1 of
+msgid "The condition for every command and component. Override it to add one."
+msgstr "모든 명령어와 컴포넌트에 적용하는 조건입니다. 조건을 추가하려면 재정의하세요."
+
+#: discord.ext.interaction._client_dispatch.DispatchMixin.can_run:3 of
+msgid ""
+"``False``, or a raised :exc:`CheckFailure`, stops the handler: "
+"``on_interaction_command_error`` or ``on_component_permission_error`` is "
+"dispatched instead. The default allows everything. Modals are not "
+"checked."
+msgstr ""
+"``False``\\ 를 반환하거나 :exc:`CheckFailure`\\ 를 발생시키면 함수를 실행하지 않고, 대신 "
+"``on_interaction_command_error``\\ 나 ``on_component_permission_error`` "
+"이벤트가 발생합니다. 기본 동작은 모두 허용하는 것입니다. 모달에는 적용되지 않습니다."
+
+#: discord.ext.interaction._client_dispatch.DispatchMixin.can_run:7 of
+msgid "The context of the command or component."
+msgstr "명령어나 컴포넌트의 컨텍스트입니다."
+
+#: discord.ext.interaction._client_dispatch.DispatchMixin.can_run:10 of
+msgid "Whether the command or component may be handled."
+msgstr "명령어나 컴포넌트를 처리해도 되는지를 나타냅니다."
+
+#: discord.ext.interaction.client.ClientBase.is_owner:1 of
+msgid "Checks if a user or member is the owner of this bot."
+msgstr "사용자가 이 봇의 소유자인지 확인합니다."
+
+#: discord.ext.interaction.client.ClientBase.is_owner:3 of
+msgid ""
+"If neither :attr:`owner_id` nor :attr:`owner_ids` is set, the owner is "
+"fetched from the application info and remembered. For a team owned "
+"application, the team members with the admin or developer role are the "
+"owners."
+msgstr ""
+":attr:`owner_id`\\ 와 :attr:`owner_ids`\\ 를 모두 지정하지 않았다면 애플리케이션 정보에서 소유자를 "
+"가져와 기억합니다. 팀이 소유한 애플리케이션이라면 관리자 또는 개발자 역할의 팀원이 소유자입니다."
+
+#: discord.ext.interaction.client.ClientBase.is_owner:7 of
+msgid "The user to check for."
+msgstr "확인할 사용자입니다."
+
+#: discord.ext.interaction.client.ClientBase.is_owner:10 of
+msgid "Whether the user is the owner."
+msgstr "소유자인지를 나타냅니다."
+
+#: discord.ext.interaction._client_dispatch.DispatchMixin.on_interaction_command:1
+#: of
+msgid "Dispatched for every application command that is received."
+msgstr "애플리케이션 명령어를 받을 때마다 발생하는 이벤트입니다."
+
+#: discord.ext.interaction._client_dispatch.DispatchMixin.on_interaction_command:3
+#: of
+msgid ""
+"That includes a command this client does not have, for which "
+"``ctx.is_context`` is ``False``. Nothing is dispatched while the client "
+"has no command of the received type at all."
+msgstr ""
+"클라이언트에 없는 명령어를 받아도 발생하며, 이때 ``ctx.is_context``\\ 는 ``False``\\ 입니다. 받은 "
+"명령어와 같은 유형의 명령어가 클라이언트에 하나도 없으면 발생하지 않습니다."
+
+#: discord.ext.interaction._client_dispatch.DispatchMixin.on_interaction_command:7
+#: of
+msgid ""
+"To observe the event, add a listener with ``@client.listener()``. This "
+"method is what runs the command: if you override it or replace it with "
+"``@client.event``, call :meth:`process_interaction` there."
+msgstr ""
+"이벤트를 지켜보기만 하려면 ``@client.listener()``\\ 로 리스너를 추가하세요. 명령어는 이 메서드가 실행합니다. "
+"재정의하거나 ``@client.event``\\ 로 바꾼다면 그 안에서 :meth:`process_interaction`\\ 을 "
+"호출해야 합니다."
+
+#: discord.ext.interaction._client_dispatch.DispatchMixin.process_interaction:1
+#: of
+msgid "Run the command that was used."
+msgstr "사용된 명령어를 실행합니다."
+
+#: discord.ext.interaction._client_dispatch.DispatchMixin.process_interaction:3
+#: of
+msgid ""
+":meth:`on_interaction_command` does this for every command the client "
+"receives. :meth:`can_run` is asked first. ``on_command_complete`` or "
+"``on_interaction_command_error`` follows. An error of the command is "
+"raised here as well. Nothing happens if the client does not have the "
+"command."
+msgstr ""
+"클라이언트가 명령어를 받을 때마다 :meth:`on_interaction_command`\\ 가 호출합니다. 먼저 "
+":meth:`can_run`\\ 을 확인하고, 실행이 끝나면 ``on_command_complete``\\ 나 "
+"``on_interaction_command_error`` 이벤트가 발생합니다. 명령어에서 난 오류는 여기에서도 발생합니다. "
+"클라이언트에 없는 명령어라면 아무 일도 하지 않습니다."
+
+#: discord.ext.interaction._client_dispatch.DispatchMixin.process_interaction:8
+#: of
+msgid "The context of the command."
+msgstr "명령어의 컨텍스트입니다."
+
+#: discord.ext.interaction._client_dispatch.DispatchMixin.process_interaction:11
+#: of
+msgid ":meth:`can_run` rejected the command."
+msgstr ":meth:`can_run`\\ 이 명령어를 거부했습니다."
+
+#: ../../source/api_client.rst:37
+msgid "Components"
+msgstr "컴포넌트"
+
+#: ../../source/api_client.rst:39
+msgid ""
+"There are two ways to receive a button or select menu: a function that is"
+" registered once and always answers, or waiting for it in the middle of "
+"another function."
+msgstr ""
+"버튼과 선택 메뉴를 받는 방법은 두 가지입니다. 한 번 등록해 두고 언제든 응답하는 함수를 만들거나, 다른 함수를 실행하는 도중에 "
+"기다립니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.add_detect_component:1
+#: of
+msgid "Register a :func:`detect_component` function."
+msgstr ":func:`detect_component`\\ 로 만든 함수를 등록합니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.add_detect_component:3
+#: of
+msgid ""
+"It handles the buttons and select menus with its ``custom_id`` that no "
+":meth:`wait_for_component` takes."
+msgstr ""
+"``custom_id``\\ 가 같은 버튼과 선택 메뉴 가운데 :meth:`wait_for_component`\\ 가 받지 않은 "
+"것을 처리합니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.add_detect_component:6
+#: of
+msgid "The function to call when the component is used."
+msgstr "컴포넌트를 사용했을 때 호출할 함수입니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.remove_detect_component:1
+#: of
+msgid "Remove a :func:`detect_component` function."
+msgstr ":func:`detect_component`\\ 로 만든 함수를 제거합니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.remove_detect_component:3
+#: discord.ext.interaction._client_component.ComponentEventMixin.remove_detect_modal:3
+#: of
+msgid "The ``custom_id`` the function was registered with."
+msgstr "함수를 등록할 때 쓴 ``custom_id``\\ 입니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.remove_detect_component:5
+#: discord.ext.interaction._client_component.ComponentEventMixin.remove_detect_modal:5
+#: of
+msgid "The function to remove. All functions of the ``custom_id`` if not given."
+msgstr "제거할 함수입니다. 지정하지 않으면 ``custom_id``\\ 의 모든 함수를 제거합니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.remove_detect_component:8
+#: discord.ext.interaction._client_component.ComponentEventMixin.remove_detect_modal:8
+#: of
+msgid "Nothing is registered for the ``custom_id``."
+msgstr "``custom_id``\\ 에 등록된 함수가 없습니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.get_detect_component:1
+#: of
+msgid "Get all registered :func:`detect_component` functions."
+msgstr "등록된 :func:`detect_component` 함수를 모두 가져옵니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.get_detect_component:3
+#: discord.ext.interaction._client_component.ComponentEventMixin.get_detect_modal:3
+#: of
+msgid "The functions by ``custom_id``. Changing the dictionary has no effect."
+msgstr "``custom_id``\\ 별로 모은 함수입니다. 이 딕셔너리를 바꾸어도 등록에는 영향이 없습니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.wait_for_component:1
+#: of
+msgid "Wait until a component with the given ``custom_id`` is used."
+msgstr "지정한 ``custom_id``\\ 의 컴포넌트를 사용할 때까지 기다립니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.wait_for_component:3
+#: of
+msgid ""
+"``await`` the result. Waiting starts with the call, not with the "
+"``await``. The component is not passed on to a :func:`detect_component` "
+"function or another waiter once this waiter got it."
+msgstr ""
+"반환값을 ``await``\\ 하세요. 기다리는 시점은 ``await``\\ 가 아니라 메서드를 호출할 때부터입니다. 여기에서 받은"
+" 컴포넌트는 :func:`detect_component` 함수나 다른 대기에 전달되지 않습니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.wait_for_component:7
+#: of
+msgid ""
+"The ``custom_id`` to wait for, or a list, tuple or set of them, of which "
+"the first component that is used is returned. It is case sensitive. A "
+"pattern has to match the whole ``custom_id``; the result has the match "
+"object as ``custom_id_match``."
+msgstr ""
+"기다릴 ``custom_id``\\ 입니다. 리스트, 튜플, 집합으로 여러 개를 지정하면 그중 가장 먼저 사용한 컴포넌트를 "
+"반환합니다. 대소문자를 구분합니다. 정규식은 ``custom_id`` 전체와 일치해야 하며, 일치한 결과는 반환된 컨텍스트의 "
+"``custom_id_match``\\ 에 있습니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.wait_for_component:12
+#: discord.ext.interaction._client_component.ComponentEventMixin.wait_for_global_component:5
+#: of
+msgid ""
+"A predicate to check what to wait for. It must not be a coroutine "
+"function. If it returns ``False``, the component goes to the next one who"
+" waits for it."
+msgstr ""
+"기다릴 대상인지 확인하는 함수입니다. 코루틴 함수는 쓸 수 없습니다. ``False``\\ 를 반환하면 컴포넌트는 다음 순서로 "
+"넘어갑니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.wait_for_component:15
+#: discord.ext.interaction._client_component.ComponentEventMixin.wait_for_global_component:8
+#: discord.ext.interaction._client_component.ComponentEventMixin.wait_for_modal:16
+#: of
+msgid "The number of seconds to wait. There is no limit if not given."
+msgstr "기다릴 시간(초)입니다. 지정하지 않으면 끝없이 기다립니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.process_components:6
+#: discord.ext.interaction._client_component.ComponentEventMixin.wait_for_component:18
+#: discord.ext.interaction._client_component.ComponentEventMixin.wait_for_global_component:11
+#: of
+msgid "The context of the component."
+msgstr "컴포넌트의 컨텍스트입니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.wait_for_component:21
+#: of
+msgid "The component was not used in time."
+msgstr "시간 안에 컴포넌트를 사용하지 않았습니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.wait_for_component:22
+#: discord.ext.interaction._client_component.ComponentEventMixin.wait_for_modal:23
+#: of
+msgid ""
+"``custom_id`` is neither a string nor a pattern, or ``check`` is a "
+"coroutine     function."
+msgstr "``custom_id``\\ 가 문자열도 정규식도 아니거나, ``check``\\ 가 코루틴 함수입니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.wait_for_global_component:1
+#: of
+msgid "Wait until any component is used, whatever its ``custom_id`` is."
+msgstr "``custom_id``\\ 와 관계없이 어떤 컴포넌트든 사용할 때까지 기다립니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.wait_for_global_component:3
+#: of
+msgid ""
+"``await`` the result. The waiters of :meth:`wait_for_component` are asked"
+" first."
+msgstr ""
+"반환값을 ``await``\\ 하세요. :meth:`wait_for_component`\\ 로 기다리는 쪽이 먼저 컴포넌트를 "
+"받습니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.wait_for_global_component:14
+#: of
+msgid "No component was used in time."
+msgstr "시간 안에 아무 컴포넌트도 사용하지 않았습니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.wait_for_global_component:15
+#: of
+msgid "``check`` is a coroutine function."
+msgstr "``check``\\ 가 코루틴 함수입니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.process_components:1
+#: of
+msgid "Run the :func:`detect_component` functions registered for the component."
+msgstr "컴포넌트에 등록된 :func:`detect_component` 함수를 실행합니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.process_components:3
+#: of
+msgid ""
+"The client does this on its own for every component it receives, unless a"
+" waiter got the component. :meth:`can_run` is asked first."
+msgstr "기다리던 쪽에서 받아 간 컴포넌트가 아니라면 클라이언트가 알아서 호출합니다. 먼저 :meth:`can_run`\\ 을 확인합니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.process_components:9
+#: of
+msgid ""
+"Whether the component was handled, which includes a rejection and an "
+"error."
+msgstr "컴포넌트를 처리했는지를 나타냅니다. 거부되었거나 오류가 난 경우도 처리한 것으로 봅니다."
+
+#: ../../source/api_client.rst:50
+msgid "Modals"
+msgstr "모달"
+
+#: ../../source/api_client.rst:52
+msgid "Modals are received in the same two ways as components."
+msgstr "모달도 컴포넌트와 같은 두 가지 방법으로 받습니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.add_detect_modal:1
+#: of
+msgid "Register a :func:`detect_modal` function."
+msgstr ":func:`detect_modal`\\ 로 만든 함수를 등록합니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.add_detect_modal:3
+#: of
+msgid ""
+"It handles the submitted modals with its ``custom_id`` that no "
+":meth:`wait_for_modal` takes."
+msgstr "``custom_id``\\ 가 같은 모달 가운데 :meth:`wait_for_modal`\\ 이 받지 않은 제출을 처리합니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.add_detect_modal:6
+#: of
+msgid "The function to call when the modal is submitted."
+msgstr "모달을 제출했을 때 호출할 함수입니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.remove_detect_modal:1
+#: of
+msgid "Remove a :func:`detect_modal` function."
+msgstr ":func:`detect_modal`\\ 로 만든 함수를 제거합니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.get_detect_modal:1
+#: of
+msgid "Get all registered :func:`detect_modal` functions."
+msgstr "등록된 :func:`detect_modal` 함수를 모두 가져옵니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.wait_for_modal:1
+#: of
+msgid "Wait until a modal with the given ``custom_id`` is submitted."
+msgstr "지정한 ``custom_id``\\ 의 모달을 제출할 때까지 기다립니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.wait_for_modal:3
+#: of
+msgid ""
+"``await`` the result. Waiting starts with the call, not with the "
+"``await``. A submission this waiter takes is not passed on to a "
+":func:`detect_modal` function or ``on_modal``. A submission goes, in this"
+" order, to a waiter, to the functions with exactly its ``custom_id``, to "
+"the first registered function whose pattern matches, and to ``on_modal``."
+msgstr ""
+"반환값을 ``await``\\ 하세요. 기다리는 시점은 ``await``\\ 가 아니라 메서드를 호출할 때부터입니다. 여기에서 받은"
+" 제출은 :func:`detect_modal` 함수나 ``on_modal`` 이벤트에 전달되지 않습니다. 제출된 모달은 기다리는 "
+"쪽, ``custom_id``\\ 가 정확히 같은 함수, 정규식이 일치하는 함수 중 먼저 등록한 것, ``on_modal`` "
+"이벤트의 순서로 전달됩니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.wait_for_modal:9
+#: of
+msgid ""
+"The ``custom_id`` to wait for, or a list, tuple or set of them. It is "
+"case sensitive. A pattern has to match the whole ``custom_id``; the "
+"result has the match object as ``custom_id_match``."
+msgstr ""
+"기다릴 ``custom_id``\\ 입니다. 리스트, 튜플, 집합으로 여러 개를 지정할 수 있습니다. 대소문자를 구분합니다. "
+"정규식은 ``custom_id`` 전체와 일치해야 하며, 일치한 결과는 반환된 컨텍스트의 ``custom_id_match``\\ 에"
+" 있습니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.wait_for_modal:13
+#: of
+msgid ""
+"A predicate to check what to wait for. It must not be a coroutine "
+"function. If it returns ``False``, the submission is passed on."
+msgstr ""
+"기다릴 대상인지 확인하는 함수입니다. 코루틴 함수는 쓸 수 없습니다. ``False``\\ 를 반환하면 제출된 모달은 다음 순서로 "
+"넘어갑니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.wait_for_modal:19
+#: of
+msgid "The context of the submission."
+msgstr "제출된 모달의 컨텍스트입니다."
+
+#: discord.ext.interaction._client_component.ComponentEventMixin.wait_for_modal:22
+#: of
+msgid ""
+"The modal was not submitted in time, for example because the user closed "
+"it."
+msgstr "시간 안에 모달을 제출하지 않았습니다. 사용자가 모달을 닫은 경우도 여기에 해당합니다."
+
+#: ../../source/api_client.rst:60
+msgid "Cogs"
+msgstr "Cog"
+
+#: ../../source/api_client.rst:62
+msgid ""
+"A cog is a class that keeps related commands, components and listeners "
+"together."
+msgstr "Cog는 관련 있는 명령어, 컴포넌트, 리스너를 한데 묶는 클래스입니다."
+
+#: discord.ext.interaction._client_cog.CogMixin.add_interaction_cog:1 of
+msgid "Add a cog to the client."
+msgstr "Cog를 클라이언트에 추가합니다."
+
+#: discord.ext.interaction._client_cog.CogMixin.add_interaction_cog:3 of
+msgid ""
+"A cog is an instance of a class that has commands, listeners, and "
+":func:`detect_component` and :func:`detect_modal` functions as its "
+"methods."
+msgstr ""
+"Cog는 명령어, 리스너, :func:`detect_component` 함수, :func:`detect_modal` 함수를 메서드로"
+" 가진 클래스의 인스턴스입니다."
+
+#: discord.ext.interaction._client_cog.CogMixin.add_interaction_cog:6 of
+msgid ""
+"The commands and components of the class are copied for the instance, and"
+" the attributes of the instance are set to the copies which are "
+"registered."
+msgstr "클래스의 명령어와 컴포넌트는 인스턴스마다 복사됩니다. 등록되는 것은 복사본이며, 인스턴스의 속성도 복사본으로 바뀝니다."
+
+#: discord.ext.interaction._client_cog.CogMixin.add_interaction_cog:9 of
+msgid ""
+"They are registered in the order they are written, those of base classes "
+"first. If the patterns of several handlers match a ``custom_id``, the "
+"first one wins."
+msgstr ""
+"코드에 적힌 순서대로 등록되며, 상위 클래스의 것이 먼저입니다. 여러 함수의 정규식이 같은 ``custom_id``\\ 와 일치하면"
+" 먼저 등록한 함수가 실행됩니다."
+
+#: discord.ext.interaction._client_cog.CogMixin.add_interaction_cog:12 of
+msgid ""
+"If the cog has a :class:`GuildScope` in its attribute ``scope``, its "
+"commands belong to that scope, except those declared with a ``scope`` of "
+"their own. Without the attribute they are global, and ``scope`` of the "
+"instance is set to a :class:`GlobalScope`. Assigning another scope later "
+"has no effect."
+msgstr ""
+"Cog의 ``scope`` 속성이 :class:`GuildScope`\\ 이면 Cog의 명령어는 그 범위에 속합니다. 단, 자신의 "
+"``scope``\\ 를 따로 지정한 명령어는 제외합니다. 이 속성이 없으면 전역 명령어가 되고, 인스턴스의 ``scope``\\ "
+"는 :class:`GlobalScope`\\ 로 설정됩니다. 나중에 다른 범위를 대입해도 바뀌지 않습니다."
+
+#: discord.ext.interaction._client_cog.CogMixin.add_interaction_cog:17 of
+msgid "The cog to add."
+msgstr "추가할 Cog입니다."
+
+#: discord.ext.interaction._client_cog.CogMixin.add_interaction_cog:19 of
+msgid "The key in :attr:`cog`. The name of the class if not given."
+msgstr ":attr:`cog`\\ 에서 쓸 이름입니다. 지정하지 않으면 클래스 이름을 씁니다."
+
+#: discord.ext.interaction._client_cog.CogMixin.add_interaction_cog:22 of
+msgid "A class was passed instead of an instance, or ``scope`` is not a scope."
+msgstr "인스턴스가 아니라 클래스를 전달했거나, ``scope``\\ 가 올바른 범위가 아닙니다."
+
+#: discord.ext.interaction._client_cog.CogMixin.add_interaction_cog:23 of
+msgid "There is already a cog with this name."
+msgstr "같은 이름의 Cog가 이미 있습니다."
+
+#: discord.ext.interaction._client_cog.CogMixin.add_interaction_cog:24 of
+msgid "A command name is already taken. Nothing of the cog stays registered."
+msgstr "이름이 같은 명령어가 이미 있습니다. 이 Cog에서 등록하던 것은 모두 취소됩니다."
+
+#: discord.ext.interaction._client_cog.CogMixin.remove_interaction_cog:1 of
+msgid "Remove a cog with its commands, components, modals and listeners."
+msgstr "Cog를 명령어, 컴포넌트, 모달, 리스너와 함께 제거합니다."
+
+#: discord.ext.interaction._client_cog.CogMixin.remove_interaction_cog:3
+#: discord.ext.interaction._client_extension.ExtensionMixin.unload_extension:11
+#: of
+msgid "Functions that are running and :meth:`wait_for_component` are not stopped."
+msgstr "이미 실행 중인 함수와 :meth:`wait_for_component`\\ 는 멈추지 않습니다."
+
+#: discord.ext.interaction._client_cog.CogMixin.remove_interaction_cog:5 of
+msgid ""
+"The name of the cog in :attr:`cog`: the name of its class, unless another"
+" one was given to :meth:`add_interaction_cog`."
+msgstr ""
+":attr:`cog`\\ 에 있는 이름입니다. :meth:`add_interaction_cog`\\ 에서 따로 지정하지 않았다면 "
+"클래스 이름입니다."
+
+#: discord.ext.interaction._client_cog.CogMixin.remove_interaction_cog:8 of
+msgid ""
+"Whether to delete its commands at Discord, right away or once the client "
+"is ready. The same as for :meth:`unload_extension`."
+msgstr ""
+"디스코드에서 Cog의 명령어를 삭제할지 정합니다. 바로 삭제하거나, 클라이언트가 준비된 뒤에 삭제합니다. "
+":meth:`unload_extension`\\ 과 같습니다."
+
+#: discord.ext.interaction._client_cog.CogMixin.remove_interaction_cog:12 of
+msgid "There is no cog with this name."
+msgstr "이 이름의 Cog가 없습니다."
+
+#: discord.ext.interaction.Client.cog:1 of
+msgid "The registered cogs by name, read-only."
+msgstr "등록된 Cog를 이름별로 모은 읽기 전용 딕셔너리입니다."
+
+#: discord.ext.interaction.Client.cog:3 of
+msgid ""
+"The values are the instances given to :meth:`add_interaction_cog`. Each "
+"has a ``scope``: the :class:`GuildScope` it declares, otherwise a "
+":class:`GlobalScope`."
+msgstr ""
+"값은 :meth:`add_interaction_cog`\\ 에 전달한 인스턴스입니다. 각 인스턴스에는 ``scope``\\ 가 "
+"있으며, 직접 선언한 :class:`GuildScope`\\ 이거나 :class:`GlobalScope`\\ 입니다."
+
+#: ../../source/api_client.rst:69
+msgid "Extensions"
+msgstr "확장"
+
+#: ../../source/api_client.rst:71
+msgid ""
+"An extension is a file that adds its commands and cogs to the client. It "
+"can be loaded again while the bot is running."
+msgstr "확장은 자신의 명령어와 Cog를 클라이언트에 추가하는 파일입니다. 봇을 끄지 않고 다시 불러올 수 있습니다."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.load_extension:1 of
+msgid "Loads an extension."
+msgstr "확장을 불러옵니다."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.load_extension:3 of
+msgid ""
+"An extension is a Python module that contains commands, cogs or "
+"listeners. It needs a function ``setup``, which is called with the client"
+" and adds them to it. ``setup`` is not a coroutine function."
+msgstr ""
+"확장은 명령어, Cog, 리스너가 들어 있는 파이썬 모듈입니다. ``setup`` 함수가 꼭 있어야 하며, 이 함수가 클라이언트를 "
+"받아 필요한 것을 추가합니다. ``setup``\\ 은 코루틴 함수가 아닙니다."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.load_extension:7 of
+msgid "If ``setup`` fails, everything it registered is removed again."
+msgstr "``setup``\\ 이 실패하면 그때까지 등록한 것을 모두 제거합니다."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.load_extension:9 of
+msgid ""
+"An optional function ``teardown``, with the client as its only argument, "
+"is called when the extension is unloaded. It is not a coroutine function "
+"either."
+msgstr ""
+"``teardown`` 함수를 만들어 두면 확장을 내릴 때 클라이언트를 인수로 호출합니다. ``teardown``\\ 도 코루틴 "
+"함수가 아니며, 없어도 됩니다."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.load_extension:12
+#: of
+msgid ""
+"The name of the module, with dots as in an import: ``foo.test`` for the "
+"file ``foo/test.py``."
+msgstr "모듈의 이름입니다. import처럼 점으로 구분합니다. ``foo/test.py`` 파일이라면 ``foo.test``\\ 입니다."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.load_extension:15
+#: of
+msgid ""
+"The package that a relative name belongs to. It is required for a name "
+"like ``.foo.test``."
+msgstr "상대 이름의 기준이 되는 패키지입니다. ``.foo.test``\\ 처럼 점으로 시작하는 이름에 필요합니다."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.load_extension:18
+#: of
+msgid "More arguments for ``setup``."
+msgstr "``setup``\\ 에 추가로 전달할 인수입니다."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.load_extension:20
+#: of
+msgid "The module does not exist."
+msgstr "모듈이 없습니다."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.load_extension:21
+#: of
+msgid "The extension is loaded or being loaded."
+msgstr "이미 불러왔거나 불러오는 중인 확장입니다."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.load_extension:22
+#: of
+msgid "The module has no ``setup`` function."
+msgstr "모듈에 ``setup`` 함수가 없습니다."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.load_extension:23
+#: of
+msgid "Importing the module or ``setup`` raised. The error is its ``__cause__``."
+msgstr "모듈을 불러오거나 ``setup``\\ 을 실행하다가 오류가 났습니다. 원래 오류는 ``__cause__``\\ 에 있습니다."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.load_extensions:1
+#: of
+msgid ""
+"Loads every ``.py`` file of a folder as an extension, except "
+"``__init__.py``."
+msgstr "폴더에 있는 모든 ``.py`` 파일을 확장으로 불러옵니다. ``__init__.py``\\ 는 제외합니다."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.load_extensions:3
+#: of
+msgid ""
+"The files are loaded in the order of their names. Loading stops at the "
+"first file that fails and its error is raised: that file leaves nothing "
+"behind, the extensions loaded before it stay loaded, the rest are not "
+"tried."
+msgstr ""
+"파일 이름순으로 불러옵니다. 실패한 파일이 있으면 그 자리에서 멈추고 오류를 발생시킵니다. 실패한 파일이 등록한 것은 남지 않고, "
+"앞서 불러온 확장은 그대로 유지되며, 나머지 파일은 불러오지 않습니다."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.load_extensions:7
+#: of
+msgid "The dot separated name of the package that contains the extensions."
+msgstr "확장이 들어 있는 패키지의 이름입니다. 점으로 구분합니다."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.load_extensions:9
+#: of
+msgid ""
+"The folder that contains ``package``, usually an absolute path. It does "
+"not have to be on ``sys.path``. If not given, ``package`` is searched for"
+" like an import."
+msgstr ""
+"``package``\\ 가 들어 있는 폴더이며, 보통 절대 경로를 씁니다. ``sys.path``\\ 에 없어도 됩니다. 지정하지"
+" 않으면 import할 때처럼 ``package``\\ 를 찾습니다."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.load_extensions:13
+#: of
+msgid "More arguments for each ``setup``."
+msgstr "각 확장의 ``setup``\\ 에 추가로 전달할 인수입니다."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.load_extensions:15
+#: of
+msgid "There is no such package."
+msgstr "패키지가 없습니다."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.unload_extension:1
+#: of
+msgid "Unloads an extension."
+msgstr "확장을 내립니다."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.unload_extension:3
+#: of
+msgid ""
+"Everything that its ``setup`` registered is removed in reverse order, "
+"including the extensions it loaded. Then its ``teardown(client)`` is "
+"called, if there is one, and the module and its submodules are forgotten,"
+" so that loading it again reads the files again."
+msgstr ""
+"``setup``\\ 이 등록한 것을 등록한 순서의 반대로 모두 제거합니다. ``setup``\\ 이 불러온 다른 확장도 함께 "
+"내립니다. 그다음 ``teardown(client)``\\ 가 있으면 호출하고, 모듈과 하위 모듈을 잊습니다. 그래서 다시 불러오면"
+" 파일을 새로 읽습니다."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.unload_extension:8
+#: of
+msgid ""
+"What was registered after ``setup`` is not removed; ``teardown`` can do "
+"that. An exception in ``teardown`` is logged and the extension is "
+"unloaded nevertheless."
+msgstr ""
+"``setup``\\ 이 끝난 뒤에 등록한 것은 제거하지 않으므로 ``teardown``\\ 에서 직접 제거하세요. "
+"``teardown``\\ 에서 예외가 나면 로그를 남기고 확장은 그대로 내립니다."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.reload_extension:22
+#: discord.ext.interaction._client_extension.ExtensionMixin.unload_extension:13
+#: of
+msgid "The name of the extension, as for :meth:`load_extension`."
+msgstr "확장의 이름입니다. :meth:`load_extension`\\ 과 같습니다."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.reload_extension:24
+#: discord.ext.interaction._client_extension.ExtensionMixin.unload_extension:15
+#: of
+msgid "The package name to resolve relative imports with."
+msgstr "상대 이름의 기준이 되는 패키지입니다."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.unload_extension:17
+#: of
+msgid ""
+"Whether to delete the commands of the extension at Discord, right away or"
+" once the client is ready. If it is None, the commands that were "
+"synchronized when they were added are deleted: global commands depending "
+"on their ``sync_command`` and ``global_sync_command``, commands of guilds"
+" in all of their guilds.  ``False`` does not protect a global command "
+"from a later synchronization that deletes everything that is not in the "
+"code, like the one of ``global_sync_command`` when the client becomes "
+"ready."
+msgstr ""
+"디스코드에서 확장의 명령어를 삭제할지 정합니다. 바로 삭제하거나, 클라이언트가 준비된 뒤에 삭제합니다. None이면 추가할 때 "
+"동기화한 명령어를 삭제합니다. 전역 명령어는 ``sync_command``\\ 와 ``global_sync_command``\\ 에"
+" 따라, 서버 명령어는 등록된 모든 서버에서 삭제합니다. ``False``\\ 로 지정해도 나중의 동기화까지 막지는 못합니다. "
+"클라이언트가 준비되었을 때 ``global_sync_command``\\ 가 하는 것처럼 코드에 없는 명령어를 모두 삭제하는 "
+"동기화에서는 전역 명령어가 삭제됩니다."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.unload_extension:17
+#: of
+msgid ""
+"Whether to delete the commands of the extension at Discord, right away or"
+" once the client is ready. If it is None, the commands that were "
+"synchronized when they were added are deleted: global commands depending "
+"on their ``sync_command`` and ``global_sync_command``, commands of guilds"
+" in all of their guilds."
+msgstr ""
+"디스코드에서 확장의 명령어를 삭제할지 정합니다. 바로 삭제하거나, 클라이언트가 준비된 뒤에 삭제합니다. None이면 추가할 때 "
+"동기화한 명령어를 삭제합니다. 전역 명령어는 ``sync_command``\\ 와 ``global_sync_command``\\ 에"
+" 따라, 서버 명령어는 등록된 모든 서버에서 삭제합니다."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.unload_extension:23
+#: of
+msgid ""
+"``False`` does not protect a global command from a later synchronization "
+"that deletes everything that is not in the code, like the one of "
+"``global_sync_command`` when the client becomes ready."
+msgstr ""
+"``False``\\ 로 지정해도 나중의 동기화까지 막지는 못합니다. 클라이언트가 준비되었을 때 "
+"``global_sync_command``\\ 가 하는 것처럼 코드에 없는 명령어를 모두 삭제하는 동기화에서는 전역 명령어가 "
+"삭제됩니다."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.reload_extension:27
+#: discord.ext.interaction._client_extension.ExtensionMixin.unload_extension:28
+#: of
+msgid "The extension is not loaded."
+msgstr "불러오지 않은 확장입니다."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.reload_extension:1
+#: of
+msgid "Loads the changed code of an extension without restarting the bot."
+msgstr "봇을 다시 시작하지 않고 확장의 바뀐 코드를 불러옵니다."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.reload_extension:3
+#: of
+msgid ""
+"The new file is executed first. If that works, the extension is unloaded "
+"as in :meth:`unload_extension` and the new ``setup`` is called with the "
+"arguments the extension was loaded with. If it fails, the previous "
+"``setup`` is called again. In both cases of a failure nothing is sent to "
+"Discord."
+msgstr ""
+"먼저 새 파일을 실행합니다. 문제가 없으면 :meth:`unload_extension`\\ 처럼 확장을 내린 뒤, 처음 불러올 때와"
+" 같은 인수로 새 ``setup``\\ 을 호출합니다. 새 ``setup``\\ 이 실패하면 이전 ``setup``\\ 을 다시 "
+"호출합니다. 어느 쪽에서 실패하든 디스코드에는 아무것도 보내지 않습니다."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.reload_extension:8
+#: of
+msgid ""
+"Only the differences are sent to Discord: changed commands are edited, "
+"missing ones deleted and new ones created, for the commands that are "
+"synchronized. The permissions that were set in a guild are kept, unless a"
+" command is renamed."
+msgstr ""
+"디스코드에는 달라진 부분만 보냅니다. 동기화하는 명령어 가운데 바뀐 것은 수정하고, 없어진 것은 삭제하고, 새로 생긴 것은 "
+"등록합니다. 명령어의 이름이 바뀌지 않았다면 서버에서 설정한 권한도 유지됩니다."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.reload_extension:12
+#: of
+msgid ""
+"The guilds of a :class:`GuildScope` are kept. The scope of a cog is "
+"recognized by the name of the cog, any other scope by the type and name "
+"of its commands."
+msgstr ""
+":class:`GuildScope`\\ 의 서버도 유지됩니다. Cog의 범위는 Cog의 이름으로, 그 밖의 범위는 명령어의 유형과 "
+"이름으로 같은 것인지 판단합니다."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.reload_extension:15
+#: of
+msgid ""
+"The extension and its submodules are read again, other modules it imports"
+" are not. An autocomplete handler or a translation that the extension "
+"adds to a command of such a module stays on that command. Adding it again"
+" fails, and so does the reload; define it next to the command instead."
+msgstr ""
+"확장과 그 하위 모듈은 다시 읽지만, 확장이 import한 다른 모듈은 다시 읽지 않습니다. 다른 모듈의 명령어에 자동완성 핸들러나"
+" 번역을 추가했다면 그 명령어에 그대로 남습니다. 이것을 다시 추가하면 오류가 나서 다시 불러오기도 실패하므로, 명령어를 정의한 "
+"곳에 함께 적으세요."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.reload_extension:20
+#: of
+msgid ""
+"Functions added with :meth:`add_setup_hook` are only called when the bot "
+"starts."
+msgstr ":meth:`add_setup_hook`\\ 으로 추가한 함수는 봇을 시작할 때만 호출됩니다."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.reload_extension:28
+#: of
+msgid "The file does not exist any more. Nothing was changed."
+msgstr "파일이 더 이상 없습니다. 바뀐 것은 없습니다."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.reload_extension:29
+#: of
+msgid "The new code has no ``setup`` function. Nothing was changed."
+msgstr "새 코드에 ``setup`` 함수가 없습니다. 바뀐 것은 없습니다."
+
+#: discord.ext.interaction._client_extension.ExtensionMixin.reload_extension:30
+#: of
+msgid ""
+"The new code or its ``setup`` raised. The error is its ``__cause__``. The"
+"     previous version is active again. If its ``setup`` fails too, that "
+"is logged     and the extension is not loaded any more."
+msgstr ""
+"새 코드나 새 ``setup``\\ 에서 오류가 났습니다. 원래 오류는 ``__cause__``\\ 에 있습니다. 확장은 이전 "
+"버전으로 되돌아갑니다. 이전 ``setup``\\ 마저 실패하면 로그를 남기고 확장은 내려간 상태가 됩니다."
+
+#: ../../source/api_client.rst:80
+msgid "Events and startup"
+msgstr "이벤트와 시작 준비"
+
+#: discord.ext.interaction.client.ClientBase.listener:1 of
+msgid "A decorator that adds a listener, as :meth:`add_listener` does."
+msgstr ":meth:`add_listener`\\ 처럼 리스너를 추가하는 데코레이터입니다."
+
+#: discord.ext.interaction.client.ClientBase.listener:3 of
+msgid "It needs the parentheses: ``@client.listener()``."
+msgstr "``@client.listener()``\\ 처럼 괄호를 꼭 붙여야 합니다."
+
+#: discord.ext.interaction.client.ClientBase.listener:5 of
+msgid ""
+"The name of the event, e.g. ``on_ready``. The name of the function if not"
+" given."
+msgstr "``on_ready`` 같은 이벤트의 이름입니다. 지정하지 않으면 함수 이름을 씁니다."
+
+#: discord.ext.interaction.client.ClientBase.add_listener:1 of
+msgid "Add a function that is called when an event happens."
+msgstr "이벤트가 발생했을 때 호출할 함수를 추가합니다."
+
+#: discord.ext.interaction.client.ClientBase.add_listener:3 of
+msgid ""
+"An event can have any number of listeners. They are called in addition to"
+" the function of ``@client.event`` and to the method of a subclass."
+msgstr ""
+"이벤트 하나에 리스너를 여러 개 추가할 수 있습니다. ``@client.event``\\ 로 등록한 함수나 하위 클래스의 메서드가 "
+"있어도 함께 호출됩니다."
+
+#: discord.ext.interaction.client.ClientBase.add_listener:6 of
+msgid "The coroutine function to call, with the arguments of the event."
+msgstr "호출할 코루틴 함수입니다. 이벤트의 인수를 받습니다."
+
+#: discord.ext.interaction.client.ClientBase.add_listener:7 of
+msgid ""
+"The name of the event, e.g. ``on_ready``. The name of ``func`` if not "
+"given."
+msgstr "``on_ready`` 같은 이벤트의 이름입니다. 지정하지 않으면 ``func``\\ 의 이름을 씁니다."
+
+#: discord.ext.interaction.client.ClientBase.add_listener:11 of
+msgid "``func`` is not a coroutine function."
+msgstr "``func``\\ 가 코루틴 함수가 아닙니다."
+
+#: discord.ext.interaction.client.ClientBase.remove_listener:1 of
+msgid "Remove a listener. Nothing happens if there is no such listener."
+msgstr "리스너를 제거합니다. 해당하는 리스너가 없으면 아무 일도 하지 않습니다."
+
+#: discord.ext.interaction.client.ClientBase.remove_listener:3
+#: discord.ext.interaction.client.ClientBase.remove_setup_hook:5 of
+msgid "The function that was added."
+msgstr "추가했던 함수입니다."
+
+#: discord.ext.interaction.client.ClientBase.remove_listener:4 of
+msgid "The name of the event it was added for. The name of ``func`` if not given."
+msgstr "추가할 때 쓴 이벤트의 이름입니다. 지정하지 않으면 ``func``\\ 의 이름을 씁니다."
+
+#: discord.ext.interaction.client.ClientBase.multiple_setup_hook:1 of
+msgid "A decorator that adds a function, as :meth:`add_setup_hook` does."
+msgstr ":meth:`add_setup_hook`\\ 처럼 함수를 추가하는 데코레이터입니다."
+
+#: discord.ext.interaction.client.ClientBase.multiple_setup_hook:3 of
+msgid "It needs the parentheses: ``@client.multiple_setup_hook()``."
+msgstr "``@client.multiple_setup_hook()``\\ 처럼 괄호를 꼭 붙여야 합니다."
+
+#: discord.ext.interaction.client.ClientBase.add_setup_hook:1 of
+msgid "Add a function that is called once when the bot starts."
+msgstr "봇을 시작할 때 한 번 호출할 함수를 추가합니다."
+
+#: discord.ext.interaction.client.ClientBase.add_setup_hook:3 of
+msgid ""
+"The functions are awaited one after another in the order they were added,"
+" after the login and before the bot connects to Discord. If one raises an"
+" exception, the rest are not called and the bot does not start."
+msgstr ""
+"로그인한 뒤 디스코드에 연결하기 전에, 추가한 순서대로 하나씩 실행하고 끝나기를 기다립니다. 예외가 발생하면 나머지는 호출하지 "
+"않으며 봇도 시작되지 않습니다."
+
+#: discord.ext.interaction.client.ClientBase.add_setup_hook:7 of
+msgid "The coroutine function to call, without arguments."
+msgstr "호출할 코루틴 함수입니다. 인수는 없습니다."
+
+#: discord.ext.interaction.client.ClientBase.remove_setup_hook:1 of
+msgid "Remove a function that was added with :meth:`add_setup_hook`."
+msgstr ":meth:`add_setup_hook`\\ 으로 추가한 함수를 제거합니다."
+
+#: discord.ext.interaction.client.ClientBase.remove_setup_hook:3 of
+msgid "Nothing happens if there is no such function."
+msgstr "해당하는 함수가 없으면 아무 일도 하지 않습니다."
+
+#: discord.ext.interaction.client.ClientBase.setup_hook:1 of
+msgid "Called once when the bot starts, after the login and before it connects."
+msgstr "봇을 시작할 때 한 번 호출됩니다. 로그인한 뒤, 디스코드에 연결하기 전입니다."
+
+#: discord.ext.interaction.client.ClientBase.setup_hook:3 of
+msgid ""
+"It awaits the functions of :meth:`add_setup_hook`. A subclass that "
+"overrides it has to call ``await super().setup_hook()``, or these "
+"functions are not called."
+msgstr ""
+":meth:`add_setup_hook`\\ 으로 추가한 함수를 실행합니다. 하위 클래스에서 재정의한다면 ``await "
+"super().setup_hook()``\\ 을 호출해야 이 함수들이 실행됩니다."
+
+#: ../../source/api_client.rst:91
+msgid "Synchronization"
+msgstr "동기화"
+
+#: ../../source/api_client.rst:93
+msgid ""
+"Synchronization makes the commands at Discord match those of the client. "
+":doc:`guide_synchronization` explains when it happens and how to limit "
+"it."
+msgstr ""
+"동기화는 디스코드에 등록된 명령어를 클라이언트의 명령어와 똑같이 맞추는 일입니다. 언제 동기화하는지, 어떻게 제한하는지는 "
+":doc:`guide_synchronization` 가이드에서 설명합니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.set_sync_command:1 of
+msgid "Set what may be changed when the commands are synchronized."
+msgstr "명령어를 동기화할 때 무엇을 바꿔도 되는지 정합니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.set_sync_command:3 of
+msgid ""
+"All commands of the scope are synchronized under this policy once the "
+"client is ready. It takes precedence over ``global_sync_command`` and "
+"``sync_command``. It also limits what is changed when a command is added "
+"or removed later, and it is the default of :meth:`apply_sync_commands`."
+msgstr ""
+"클라이언트가 준비되면 범위의 모든 명령어를 이 정책에 따라 동기화합니다. ``global_sync_command``\\ 와 "
+"``sync_command``\\ 보다 우선합니다. 나중에 명령어를 추가하거나 제거할 때도 적용되며, "
+":meth:`apply_sync_commands`\\ 의 기본 정책이 됩니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.set_sync_command:8 of
+msgid "The changes that are allowed."
+msgstr "허용할 변경입니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.set_sync_command:10 of
+msgid "The guild the policy is for. The global commands if not given."
+msgstr "정책을 적용할 서버입니다. 지정하지 않으면 전역 명령어에 적용합니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.get_sync_command:1 of
+msgid "The policy set by :meth:`set_sync_command`, ``None`` if there is none."
+msgstr ":meth:`set_sync_command`\\ 로 정한 정책입니다. 없으면 ``None``\\ 입니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.remove_sync_command:1 of
+msgid "Remove the policy set by :meth:`set_sync_command`, if there is one."
+msgstr ":meth:`set_sync_command`\\ 로 정한 정책이 있으면 제거합니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.plan_sync_commands:1 of
+msgid "Compare the commands of a scope with Discord without changing anything."
+msgstr "범위의 명령어를 디스코드와 비교합니다. 아무것도 바꾸지 않습니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.plan_sync_commands:3 of
+msgid ""
+"The plan does not consider policies: it contains everything that is "
+"different."
+msgstr "정책은 고려하지 않으며, 서로 다른 부분을 모두 담습니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.plan_sync_commands:5 of
+msgid "The guild to compare. The global commands if not given."
+msgstr "비교할 서버입니다. 지정하지 않으면 전역 명령어를 비교합니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.plan_sync_commands:8 of
+msgid "What synchronization would do."
+msgstr "동기화하면 일어날 일입니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.apply_sync_commands:1 of
+msgid "Make the commands of a scope at Discord match the code now."
+msgstr "디스코드에 등록된 범위의 명령어를 지금 코드와 똑같이 맞춥니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.apply_sync_commands:3 of
+msgid ""
+"The client has to be logged in, but it does not have to be ready. All "
+"commands that were added to the client are included, whatever their "
+"``sync_command`` is. The entry point command of an Activity is never "
+"deleted."
+msgstr ""
+"클라이언트가 로그인한 상태여야 하지만, 준비될 때까지 기다릴 필요는 없습니다. ``sync_command``\\ 의 값과 관계없이 "
+"클라이언트에 추가한 모든 명령어를 동기화합니다. Activity의 진입점 명령어는 삭제하지 않습니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.apply_sync_commands:7 of
+msgid ""
+"A failure does not raise an exception and does not stop the other "
+"commands. It is in :attr:`SyncResult.failures`, is logged and dispatches "
+"``on_command_sync_error(command, error)``. If the registered commands "
+"cannot be fetched, nothing is changed and :attr:`SyncResult.error` is set"
+" as well."
+msgstr ""
+"실패한 명령어가 있어도 예외를 발생시키지 않고 나머지를 계속 처리합니다. 실패한 명령어는 "
+":attr:`SyncResult.failures`\\ 에 담기고, 로그가 남으며, "
+"``on_command_sync_error(command, error)`` 이벤트가 발생합니다. 등록된 명령어를 가져오지 못하면 "
+"아무것도 바꾸지 않고 :attr:`SyncResult.error`\\ 도 설정합니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.apply_sync_commands:12 of
+msgid "The guild to synchronize. The global commands if not given."
+msgstr "동기화할 서버입니다. 지정하지 않으면 전역 명령어를 동기화합니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.apply_sync_commands:14 of
+msgid ""
+"The changes that are allowed. If not given, the policy that was set by "
+":meth:`set_sync_command`; without one, all changes are allowed."
+msgstr ""
+"허용할 변경입니다. 지정하지 않으면 :meth:`set_sync_command`\\ 로 정한 정책을 따르고, 그것도 없으면 모든 "
+"변경을 허용합니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.apply_sync_commands:18 of
+msgid "What happened to each command."
+msgstr "명령어마다 일어난 일입니다."
+
+#: ../../source/api_client.rst:103
+msgid "Commands at Discord"
+msgstr "디스코드에 등록된 명령어"
+
+#: ../../source/api_client.rst:105
+msgid ""
+"These methods read and change the commands registered at Discord "
+"directly. You do not need them if the commands are synchronized."
+msgstr "디스코드에 등록된 명령어를 직접 읽고 바꾸는 메서드입니다. 명령어를 동기화한다면 쓸 필요가 없습니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.fetch_commands:1 of
+msgid "Fetch all global commands that are registered at Discord."
+msgstr "디스코드에 등록된 전역 명령어를 모두 가져옵니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.fetch_commands:3 of
+msgid ""
+"One dictionary of names and commands for each command type: slash, user "
+"and message commands, and the entry point of an Activity."
+msgstr ""
+"명령어 유형마다 이름과 명령어를 담은 딕셔너리가 하나씩 있습니다. 슬래시 명령어, 사용자 명령어, 메시지 명령어, Activity의"
+" 진입점 순서입니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.fetch_guild_commands:1 of
+msgid ""
+"Fetch all commands registered in a guild. Global commands are not "
+"included."
+msgstr "서버에 등록된 명령어를 모두 가져옵니다. 전역 명령어는 포함하지 않습니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.fetch_guild_commands:6 of
+msgid "The same as :meth:`fetch_commands`."
+msgstr ":meth:`fetch_commands`\\ 와 같습니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.fetch_command:1 of
+msgid "Fetch one registered command by its ID."
+msgstr "등록된 명령어 하나를 ID로 가져옵니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.fetch_command:3 of
+msgid "The ID of the command."
+msgstr "명령어의 ID입니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.fetch_command:5 of
+msgid ""
+"Whether to look among the commands that were fetched before. They are "
+"fetched if there are none. A command that is not among them is requested "
+"on its own."
+msgstr "전에 가져온 명령어에서 먼저 찾을지 정합니다. 가져온 적이 없으면 목록을 가져옵니다. 목록에 없는 명령어는 따로 요청합니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.fetch_command:8 of
+msgid "The type to look for among the fetched commands. All types if not given."
+msgstr "가져온 명령어에서 찾을 유형입니다. 지정하지 않으면 모든 유형에서 찾습니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.delete_command:10
+#: discord.ext.interaction._client_sync.SyncMixin.edit_command:8
+#: discord.ext.interaction._client_sync.SyncMixin.fetch_command:10 of
+msgid "The guild the command is registered in. A global command if not given."
+msgstr "명령어가 등록된 서버입니다. 지정하지 않으면 전역 명령어입니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.fetch_command:13 of
+msgid "The command as it is registered at Discord."
+msgstr "디스코드에 등록된 그대로의 명령어입니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.register_command:1 of
+msgid "Register a command at Discord."
+msgstr "명령어를 디스코드에 등록합니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.register_command:3 of
+msgid ""
+"This does not add it to the client, which only runs the commands of "
+":meth:`add_interaction_command` and "
+":meth:`add_interaction_guild_command`."
+msgstr ""
+"클라이언트에는 추가하지 않습니다. 클라이언트는 :meth:`add_interaction_command`\\ 와 "
+":meth:`add_interaction_guild_command`\\ 로 추가한 명령어만 실행합니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.register_command:8 of
+msgid "The guild to register the command in. A global command if not given."
+msgstr "명령어를 등록할 서버입니다. 지정하지 않으면 전역 명령어로 등록합니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.edit_command:11
+#: discord.ext.interaction._client_sync.SyncMixin.register_command:11 of
+msgid "The command as Discord sent it back."
+msgstr "디스코드가 돌려준 명령어 데이터입니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.register_command:14 of
+msgid "The scope already has a command of this type and name."
+msgstr "범위에 유형과 이름이 같은 명령어가 이미 있습니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.edit_command:15
+#: discord.ext.interaction._client_sync.SyncMixin.register_command:15 of
+msgid "The command exceeds a limit of Discord."
+msgstr "명령어가 디스코드의 제한을 넘었습니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.edit_command:1 of
+msgid "Make a registered command at Discord match the given one."
+msgstr "디스코드에 등록된 명령어를 전달한 명령어와 똑같이 수정합니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.edit_command:3 of
+msgid "The command with the new values."
+msgstr "새 내용이 담긴 명령어입니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.delete_command:7
+#: discord.ext.interaction._client_sync.SyncMixin.edit_command:5 of
+msgid ""
+"The ID of the registered command. If not given, the command is looked up "
+"by its name."
+msgstr "등록된 명령어의 ID입니다. 지정하지 않으면 이름으로 찾습니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.delete_command:13
+#: discord.ext.interaction._client_sync.SyncMixin.edit_command:14 of
+msgid "The command is not registered in the scope."
+msgstr "범위에 등록되지 않은 명령어입니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.delete_command:1 of
+msgid "Delete a registered command at Discord."
+msgstr "디스코드에 등록된 명령어를 삭제합니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.delete_command:3 of
+msgid "This does not remove it from the client; :meth:`delete_interaction` does."
+msgstr "클라이언트에서는 제거하지 않습니다. 클라이언트에서 제거하려면 :meth:`delete_interaction`\\ 을 쓰세요."
+
+#: discord.ext.interaction._client_sync.SyncMixin.delete_command:5 of
+msgid "The command to delete."
+msgstr "삭제할 명령어입니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.overwrite_commands:1 of
+msgid ""
+"Replace all commands of a scope at once. An empty list deletes all of "
+"them."
+msgstr "범위의 모든 명령어를 한꺼번에 교체합니다. 빈 리스트를 전달하면 모두 삭제합니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.overwrite_commands:3 of
+msgid ""
+"Discord refuses to remove the entry point command of an Activity this "
+"way. It is kept unless ``commands`` contains another one; use "
+":meth:`delete_command` to delete it."
+msgstr ""
+"Activity의 진입점 명령어는 디스코드가 이 방법으로 삭제하는 것을 허용하지 않습니다. ``commands``\\ 에 다른 "
+"진입점 명령어가 없으면 그대로 유지합니다. 삭제하려면 :meth:`delete_command`\\ 를 쓰세요."
+
+#: discord.ext.interaction._client_sync.SyncMixin.overwrite_commands:7 of
+msgid "The new commands."
+msgstr "새 명령어입니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.overwrite_commands:9 of
+msgid "The guild whose commands are replaced. The global commands if not given."
+msgstr "명령어를 교체할 서버입니다. 지정하지 않으면 전역 명령어를 교체합니다."
+
+#: discord.ext.interaction._client_sync.SyncMixin.overwrite_commands:12 of
+msgid "The registered commands, as in :meth:`fetch_commands`."
+msgstr "등록된 명령어입니다. :meth:`fetch_commands`\\ 와 형식이 같습니다."
+
+#: ../../source/api_client.rst:117
+msgid "AutoShardedClient"
+msgstr "AutoShardedClient"
+
+#: discord.ext.interaction.client.AutoShardedClient:1 of
+msgid "A :class:`Client` that splits its connection into shards."
+msgstr "연결을 여러 샤드로 나누는 :class:`Client`\\ 입니다."
+
+#: discord.ext.interaction.client.AutoShardedClient:3 of
+msgid ""
+"It is meant for bots in a large number of guilds. It is a "
+":class:`discord.AutoShardedClient`, and has the same arguments, "
+"attributes and methods as :class:`Client`. Commands are synchronized "
+"once, not once for each shard."
+msgstr ""
+"아주 많은 서버에서 쓰는 봇을 위한 클래스입니다. :class:`discord.AutoShardedClient`\\ 를 상속하며, "
+"인수와 속성, 메서드는 :class:`Client`\\ 와 같습니다. 명령어는 샤드마다가 아니라 한 번만 동기화합니다."
+
