@@ -30,6 +30,7 @@ __version__ = "0.7.0"  # version_info.to_string()
 from typing import NamedTuple, Literal, Optional
 
 from .client import Client, AutoShardedClient
+from ._component_events import DetectComponent, detect_component
 from .checks import *
 from .commands import (
     CommandOption,
@@ -61,8 +62,6 @@ from .components import (
     Selection,
     TextInput,
     SelectOption,
-    DetectComponent,
-    detect_component,
 )
 from .errors import InvalidArgument, AlreadyDeferred
 from .interaction import (

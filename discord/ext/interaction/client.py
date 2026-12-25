@@ -22,41 +22,25 @@ SOFTWARE.
 """
 
 import asyncio
-import copy
-import importlib
-import importlib.machinery
-import importlib.util
 import inspect
-import logging
-import os
-import sys
-import types
 from typing import Any, Collection
 
 import discord.http
 from discord.ext import commands
-from discord.state import ConnectionState
 
-from ._types import CoroutineFunction, UserCheck, _Coroutine, T
-from .commands import ApplicationCommand, from_payload, command_types
-from .components import DetectComponent
+from ._component_events import ComponentEventMixin, DetectComponent
+from ._dispatch import DispatchMixin
+from ._extension import ExtensionMixin
+from ._sync import SyncMixin
+from ._types import CoroutineFunction, T
+from .commands import command_types
 from .core import SubCommand, SubCommandGroup, BaseCommand, decorator_command_types
 from .enums import ApplicationCommandType
-from .errors import *
+from .errors import CommandNotFound, CommandRegistrationError
 from .http import InteractionHTTPClient
-from .interaction import (
-    ApplicationContext,
-    ComponentsContext,
-    AutocompleteContext,
-    ModalContext,
-)
-from .message import Message
-from .utils import async_all
-
-log = logging.getLogger()
 
 
-class ClientBase:
+class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
     _connection: discord.state.ConnectionState
     loop: asyncio.AbstractEventLoop
     http: discord.http.HTTPClient
@@ -65,10 +49,6 @@ class ClientBase:
     owner_id: int | None = None
     owner_ids: Collection[int] | None = None
 
-    # Created on first use so that it belongs to the running event loop.
-    _sync_lock: asyncio.Lock | None = None
-    _global_sync_done: bool = False
-
     def __init__(
         self,
         global_sync_command: bool = False,
@@ -76,44 +56,31 @@ class ClientBase:
         **options,
     ):
         super().__init__(intents=intents, **options)
-        self.global_sync_command = global_sync_command
-
-        self._application_id_value = None
         self._interactions_of_group = []
         self._interactions: list[dict[str, decorator_command_types]] = [
             dict(),
             dict(),
             dict(),
         ]
-        self._fetch_interactions: list[dict[str, ApplicationCommand]] | None = None
-
-        self._detect_components: dict[str, list[DetectComponent]] = dict()
-
-        self.__sync_command_before_ready_register = []
-        self.__sync_command_before_ready_popping = []
-
-        self._checks: list[UserCheck] = []
 
         self._multiple_setup_hook: list[CoroutineFunction] = list()
 
         self.extra_events: dict[str, list[CoroutineFunction]] = dict()
-        self.__extensions: dict[str, types.ModuleType] = dict()
 
         self.interaction_http = InteractionHTTPClient(self.http)
 
-        # Name-mangled and kept out of ``extra_events`` so that user code can not
-        # replace or remove them by accident.
-        self.__handlers: dict[str, CoroutineFunction] = {
-            "ready": self.__handle_ready,
-            "interaction": self.__handle_interaction,
-            "message": self.__handle_message,
-        }
+        # Each mixin sets up its own state here instead of in an __init__, because
+        # it may need what the __init__ of discord.py has created.
+        self._init_sync(global_sync_command)
+        self._init_component_events()
+        self._init_extensions()
+        self._init_dispatch()
 
     def dispatch(self, event_name: str, /, *args: Any, **kwargs: Any) -> None:
         # super() will resolve to Client
         super().dispatch(event_name, *args, **kwargs)  # type: ignore
         ev = "on_" + event_name
-        handler = self.__handlers.get(event_name)
+        handler = self._get_event_handler(event_name)
         if handler is not None:
             self._schedule_event(handler, ev, *args, **kwargs)  # type: ignore
 
@@ -123,99 +90,11 @@ class ClientBase:
         for event in self.extra_events.get(ev, []):
             self._schedule_event(event, ev, *args, **kwargs)  # type: ignore
 
-    async def __handle_ready(self):
-        await self._sync_command_task()
-
     async def setup_hook(self):
         await super(ClientBase, self).setup_hook()
         for func in self._multiple_setup_hook:
             await func()
         return
-
-    # Command
-    async def register_command(self, command: ApplicationCommand):
-        """
-        Register application commands with Discord Bot.
-
-        Parameters
-        ----------
-        command: ApplicationCommand
-            Application Command to register with discord bot.
-        """
-        command_ids = await self._fetch_command_cached()
-        if command.name in command_ids[command.type.value - 1]:
-            raise CommandRegistrationError(command.name)
-
-        data = await self.http.upsert_global_command(
-            await self._application_id(), payload=command.to_register_dict()
-        )
-        self._store_command(data)
-        return data
-
-    async def _find_command(
-        self, command: ApplicationCommand, command_id: int
-    ) -> int | None:
-        command_id = command_id or command.id
-        if not command_id:
-            command_ids = await self._fetch_command_cached()
-            if command.name not in command_ids[command.type.value - 1]:
-                raise CommandNotFound(f'Command "{command.name}" is not found')
-
-            command_id = command_ids[command.type.value - 1][command.name].id
-        return command_id
-
-    async def edit_command(
-        self, command: ApplicationCommand, command_id: int | None = None
-    ):
-        """Edit application commands with Discord Bot.
-
-        Parameters
-        ----------
-        command : ApplicationCommand
-            Application Command to edit with discord bot.
-        command_id : Optional[int]
-            Edit application command's id
-        """
-        command_id = await self._find_command(command, command_id)
-        data = await self.http.edit_global_command(
-            await self._application_id(),
-            command_id=command_id,
-            payload=command.to_register_dict(),
-        )
-        self._store_command(data)
-        return data
-
-    async def delete_command(self, command: ApplicationCommand, command_id: int = None):
-        """Delete application commands with Discord Bot.
-
-        Parameters
-        ----------
-        command : ApplicationCommand
-            Application Command to delete with discord bot.
-        command_id : Optional[int]
-            Delete application command's id
-        """
-        command_id = await self._find_command(command, command_id)
-        data = await self.http.delete_global_command(
-            await self._application_id(), command_id=command_id
-        )
-        self._discard_command(command_id)
-        return data
-
-    def _store_command(self, data: dict):
-        """Put a command received from Discord into the cache, if the cache is loaded."""
-        if self._fetch_interactions is None or data["type"] not in (1, 2, 3):
-            return
-        command = from_payload(data)
-        # The command may have been renamed, so the old entry has another name.
-        self._discard_command(command.id)
-        self._fetch_interactions[command.type.value - 1][command.name] = command
-
-    def _discard_command(self, command_id: int | str):
-        for commands in self._fetch_interactions or []:
-            for name, command in list(commands.items()):
-                if str(command.id) == str(command_id):
-                    del commands[name]
 
     # Listener
     def add_listener(self, func: CoroutineFunction, name: str = None):
@@ -306,13 +185,6 @@ class ClientBase:
 
         return decorator
 
-    # Application ID (from store data)
-    async def _application_id(self):
-        if self._application_id_value is None:
-            application_info: discord.AppInfo = await self.application_info()
-            self._application_id_value = application_info.id
-        return self._application_id_value
-
     async def is_owner(self, user: discord.abc.User) -> bool:
         """Checks if a user or member is the owner of this bot.
 
@@ -345,306 +217,6 @@ class ClientBase:
                 in (discord.TeamMemberRole.admin, discord.TeamMemberRole.developer)
             )
         return user.id in self.owner_ids
-
-    async def fetch_commands(self) -> list[dict[str, command_types]]:
-        """Fetch and update all application commands registered in discord to discord bot."""
-        data = await self.http.get_global_commands(await self._application_id())
-        result = [{}, {}, {}]  # list order: [
-        #     ApplicationCommandType.CHAT_INPUT,
-        #     ApplicationCommandType.USER,
-        #     ApplicationCommandType.MESSAGE
-        # ]
-        for x in data:
-            # Other types, such as the Activity entry point (4), are not supported.
-            # Leaving them out of the cache also keeps global sync from deleting them.
-            if x["type"] not in (1, 2, 3):
-                continue
-            _x = from_payload(x)
-            result[_x.type.value - 1][_x.name] = _x
-        self._fetch_interactions = result
-        return result
-
-    async def fetch_command(
-        self,
-        command_id: int,
-        use_cached: bool = False,
-        command_type: ApplicationCommandType = None,
-    ) -> command_types:
-        """Fetches and updates the application commands specified in the discord to the client.
-
-        Parameters
-        ----------
-        command_id : int
-            ID of application command to load
-        use_cached : Optional[bool]
-            Look for it in preloaded application command list.
-            If application command list is not found in preloaded list, it is automatically updated.
-        command_type : Optional[ApplicationCommandType]
-            Application Command Type to look for in the cache. All types if not given.
-
-        Returns
-        -------
-            Retrieves application command data registered in discord.
-        """
-        if use_cached:
-            cached = await self._fetch_command_cached()
-            if command_type is not None:
-                cached = [cached[command_type.value - 1]]
-            for commands in cached:
-                for command in commands.values():
-                    if str(command.id) == str(command_id):
-                        return command
-        data = await self.http.get_global_command(
-            application_id=await self._application_id(), command_id=command_id
-        )
-        self._store_command(data)
-        return from_payload(data)
-
-    async def _fetch_command_cached(self) -> list[dict[str, ApplicationCommand]]:
-        if self._fetch_interactions is None:
-            await self.fetch_commands()
-        return self._fetch_interactions
-
-    async def _sync_command(self, command: command_types):
-        await self.wait_until_ready()
-        fetch_data = await self._fetch_command_cached()
-        if command.name in fetch_data[command.type.value - 1].keys():
-            command_id = fetch_data[command.type.value - 1][command.name].id
-            if command.name in self._interactions[command.type.value - 1]:
-                self._interactions[command.type.value - 1][command.name].id = command_id
-            if fetch_data[command.type.value - 1][command.name] != command:
-                await self.edit_command(command=command)
-        else:
-            await self.register_command(command)
-        return
-
-    async def _sync_command_popping(self, command: command_types):
-        await self.wait_until_ready()
-        fetch_data = await self._fetch_command_cached()
-        if command.name in fetch_data[command.type.value - 1].keys():
-            command_id = fetch_data[command.type.value - 1][command.name].id
-            await self.delete_command(command, command_id=command_id)
-        return
-
-    def _is_sync_wanted(self, command: command_types, registered: bool) -> bool:
-        """Whether a sync requested when the command was added or removed still applies."""
-        current = self._interactions[command.type.value - 1].get(command.name)
-        return current is command if registered else current is None
-
-    def _get_sync_lock(self) -> asyncio.Lock:
-        if self._sync_lock is None:
-            self._sync_lock = asyncio.Lock()
-        return self._sync_lock
-
-    async def _sync_command_scheduled(self, command: command_types, registered: bool):
-        """Sync a command added or removed while the client is ready."""
-        # Requests run one at a time: a second one must not read the cache
-        # while the first is still changing the command on Discord.
-        async with self._get_sync_lock():
-            if not self._is_sync_wanted(command, registered):
-                return
-            if registered:
-                await self._sync_command(command=command)
-            else:
-                await self._sync_command_popping(command=command)
-
-    def _load_from_module_spec(
-        self, spec: importlib.machinery.ModuleSpec, key: str, **kwargs
-    ) -> None:
-        # precondition: key not in self.__extensions
-        lib = importlib.util.module_from_spec(spec)
-        sys.modules[key] = lib
-        try:
-            spec.loader.exec_module(lib)  # type: ignore
-        except Exception as e:
-            del sys.modules[key]
-            raise ExtensionFailed(key, e)
-
-        try:
-            setup = getattr(lib, "setup")
-        except AttributeError:
-            del sys.modules[key]
-            raise NoEntryPointError(key)
-
-        try:
-            setup(self, **kwargs)
-        except Exception as e:
-            del sys.modules[key]
-            raise ExtensionFailed(key, e) from e
-        else:
-            self.__extensions[key] = lib
-
-    @staticmethod
-    def _resolve_name(name: str, package: str | None) -> str:
-        try:
-            return importlib.util.resolve_name(name, package)
-        except ImportError:
-            raise ExtensionNotFound(name)
-
-    def load_extension(
-        self, name: str, *, package: str | None = None, **kwargs
-    ) -> None:
-        """Loads an extension.
-
-        An extension is a python module that contains commands, cogs, or listeners.
-
-        An extension must have a global function,
-         setup defined as the entry point on what to do when the extension is loaded.
-        This entry point must have a single argument, the bot.
-
-        Parameters
-        ----------
-        name : str
-            The extension name to load. It must be dot separated like regular Python imports if accessing a submodule.
-            e.g. `foo.test` if you want to import `foo/test.py`.
-        package : Optional[str]
-            The package name to resolve relative imports with.
-            This is required when loading an extension using a relative path,
-            e.g `.foo.test.` Defaults to None.
-        kwargs :
-            Additional argument values to pass to predefined setup function.
-        """
-        name = self._resolve_name(name, package)
-        if name in self.__extensions:
-            raise ExtensionAlreadyLoaded(name)
-
-        spec = importlib.util.find_spec(name)
-        if spec is None:
-            raise ExtensionNotFound(name)
-
-        self._load_from_module_spec(spec, name, **kwargs)
-        return
-
-    def load_extensions(self, package: str, directory: str = None, **kwargs) -> None:
-        """Fetches all extensions in the specified folder.
-        They must have the setup function configured.
-
-        Parameters
-        ----------
-        package :
-            The package name to resolve relative imports with.
-        directory : Optional[str]
-            The path to the package address to read
-            Usually takes an absolute path value.
-        kwargs :
-            Additional argument values to pass to predefined setup function.
-        """
-        if directory is not None:
-            _package = os.path.join(directory, package)
-        else:
-            _package = package
-        cogs = [
-            "{0}.{1}".format(package, file[:-3])
-            for file in os.listdir(_package)
-            if file.endswith(".py")
-        ]
-
-        for cog in cogs:
-            self.load_extension(cog, **kwargs)
-        return
-
-    async def _sync_command_task(self):
-        # on_ready is dispatched again after a reconnect and may overlap with itself.
-        async with self._get_sync_lock():
-            error = None
-            if len(self.__sync_command_before_ready_register) != 0:
-                log.info(
-                    f"Register registered commands before bot is ready. List: "
-                    f"{', '.join([x.name for x in self.__sync_command_before_ready_register])}"
-                )
-            for queue, sync, registered in (
-                (self.__sync_command_before_ready_register, self._sync_command, True),
-                (
-                    self.__sync_command_before_ready_popping,
-                    self._sync_command_popping,
-                    False,
-                ),
-            ):
-                for command in list(queue):
-                    # A command kept for a retry may have been removed or added again
-                    # in the meantime, which makes the request obsolete.
-                    if self._is_sync_wanted(command, registered):
-                        try:
-                            await sync(command=command)
-                        except Exception as e:
-                            log.warning(f'Failed to sync command "{command.name}": {e}')
-                            error = error or e
-                            continue
-                    # Not list.remove(): commands with equal fields compare equal.
-                    del queue[next(i for i, x in enumerate(queue) if x is command)]
-
-            if self.global_sync_command and not self._global_sync_done:
-                log.info(
-                    "global_sync_command is activated. Delete unregistered commands on client."
-                )
-                # Fetched again so that a retry does not delete what is already gone.
-                fetched = await self.fetch_commands()
-                unregistered = [
-                    command
-                    for index in range(3)
-                    for name, command in fetched[index].items()
-                    if name not in self._interactions[index]
-                ]
-                for command in unregistered:
-                    # It may have been added while an earlier delete was in flight.
-                    if command.name in self._interactions[command.type.value - 1]:
-                        continue
-                    await self.delete_command(command, command_id=command.id)
-                self._global_sync_done = True
-
-            if error is not None:
-                raise error
-
-    def add_detect_component(self, detect_component: DetectComponent, _parent=None):
-        """Register for the detect_component event.
-
-        When the user presses a specific button or makes a selection,
-        the appropriate detect_component event for the custom_id is called.
-
-        Parameters
-        ----------
-        detect_component: DetectComponent
-            Coroutine functions that are called when a button is pressed or a selection is made.
-        _parent
-            These parameters is used for cog.
-        """
-        name = detect_component.custom_id
-        if _parent is not None:
-            detect_component.cog = _parent
-
-        if name in self._detect_components:
-            self._detect_components[name].append(detect_component)
-        else:
-            self._detect_components[name] = [detect_component]
-        return
-
-    def get_detect_component(self):
-        """Get all of detect_components"""
-        return self._detect_components
-
-    def remove_detect_component(
-        self, custom_id: str, detect_component: DetectComponent = None
-    ):
-        """Remove detect_component function.
-
-        If detect_component is empty, all detect_components corresponding to the custom_id are deleted.
-
-        Parameters
-        ----------
-        custom_id : str
-            Custom_id value to detect. This can be a Button or a Selection.
-        detect_component : Optional[DetectComponent]
-            The detect_component function to delete, which defaults to None.
-            If detect_component is None, delete all detect_components corresponding to custom_id.
-        """
-        if detect_component is None:
-            self._detect_components.pop(custom_id)
-        else:
-            for i, x in enumerate(self._detect_components[custom_id]):
-                if x == detect_component:
-                    self._detect_components[custom_id].pop(i)
-                    break
-        return
 
     def add_interaction(
         self, command: decorator_command_types, sync_command: bool = None, _parent=None
@@ -699,15 +271,7 @@ class ClientBase:
         self._interactions[command.type.value - 1][command.name] = command
 
         if sync_command:
-            if self.is_ready():
-                self._schedule_event(
-                    self._sync_command_scheduled,
-                    "sync_command",
-                    command=command,
-                    registered=True,
-                )
-            else:
-                self.__sync_command_before_ready_register.append(command)
+            self._request_command_sync(command, registered=True)
         return
 
     def get_interaction(self):
@@ -751,15 +315,7 @@ class ClientBase:
         self._interactions[command.type.value - 1].pop(command.name)
 
         if sync_command:
-            if self.is_ready():
-                self._schedule_event(
-                    self._sync_command_scheduled,
-                    "sync_command",
-                    command=command,
-                    registered=False,
-                )
-            else:
-                self.__sync_command_before_ready_popping.append(command)
+            self._request_command_sync(command, registered=False)
 
     def add_interaction_cog(self, interaction_cog: T):
         """Add a "cog" to the bot.
@@ -786,219 +342,6 @@ class ClientBase:
                         continue
                     for name in attr.__cog_listener_names__:
                         self.add_listener(attr, name=name)
-        return
-
-    # Gateway events
-    async def __handle_interaction(self, interaction: discord.Interaction):
-        state: ConnectionState = self._connection
-        if interaction.type is discord.InteractionType.application_command:
-            result = ApplicationContext(interaction, self)
-            # Activity entry point commands (type 4) can not be registered here.
-            if result.application_type > len(self._interactions):
-                return
-            if len(self._interactions[result.application_type - 1]) != 0:
-                state.dispatch("interaction_command", result)
-        elif interaction.type is discord.InteractionType.component:
-            result = ComponentsContext(interaction, self)
-            await self.process_components(result)
-            # The checks of pending wait_for() calls run inside dispatch().
-            state.dispatch("components", result)
-            if not getattr(result, "_handled", False):
-                state.dispatch("components_cancelled", result)
-        elif interaction.type is discord.InteractionType.autocomplete:
-            state.dispatch("autocomplete", AutocompleteContext(interaction, self))
-        elif interaction.type is discord.InteractionType.modal_submit:
-            state.dispatch("modal", ModalContext(interaction, self))
-
-    async def __handle_message(self, message: discord.Message):
-        # This runs for every message, so skip the conversion when nothing uses it.
-        if (
-            hasattr(self, "on_interaction_message")
-            or self.extra_events.get("on_interaction_message")
-            or self._listeners.get("interaction_message")  # Pending wait_for() calls
-        ):
-            self._connection.dispatch(
-                "interaction_message", Message.from_message(message)
-            )
-
-    # Application Context
-    async def process_interaction(self, ctx: ApplicationContext):
-        _state: ConnectionState = self._connection
-        command = self._interactions[ctx.application_type - 1].get(ctx.name)
-        if command is None:
-            return
-
-        _state.dispatch("command", ctx)
-
-        try:
-            func = ctx.function = command
-            if command.cog is not None:
-                ctx.parents = command.cog
-
-            if await self.can_run(ctx):
-                _option = {}
-                if ctx.application_type == ApplicationCommandType.CHAT_INPUT.value:
-                    _option = ctx.options
-                    is_subcommand = getattr(command, "is_subcommand", False)
-                    if is_subcommand:
-                        options = command.options
-                        selected = ctx.options
-                        if "subcommand_group" in ctx.options:
-                            sub_command_group = ctx.options["subcommand_group"]
-                            selected = sub_command_group.options
-                            for opt in command.options:
-                                if (
-                                    isinstance(opt, SubCommandGroup)
-                                    and sub_command_group.name == opt.name
-                                ):
-                                    options = opt.options
-                                    break
-                        sub_command = selected["subcommand"]
-                        for opt in options:
-                            if opt.name == sub_command.name and isinstance(
-                                opt, SubCommand
-                            ):
-                                ctx.function = func = opt
-                                ctx.parents = None
-                                if opt.cog is not None:
-                                    ctx.parents = opt.cog
-                                _option = sub_command.options
-                                break
-                if await func.can_run(ctx):
-                    if ctx.application_type == ApplicationCommandType.CHAT_INPUT.value:
-                        for f_opt in copy.copy(_option).keys():
-                            for opt in func.options:
-                                if opt.name == f_opt and opt.parameter_name != f_opt:
-                                    _option[opt.parameter_name] = _option.pop(f_opt)
-                                elif opt.name == f_opt:
-                                    break
-                        await func.callback(ctx, **_option)
-                    else:
-                        await func.callback(ctx)
-                else:
-                    raise CheckFailure("The check functions for command failed.")
-            else:
-                raise CheckFailure("The global check once functions failed.")
-        except Exception as error:
-            if isinstance(error, commands.CheckFailure):
-                _state.dispatch("command_permission_error", ctx, error)
-            _state.dispatch("interaction_command_error", ctx, error)
-            raise error
-        else:
-            _state.dispatch("command_complete", ctx)
-        return
-
-    async def on_interaction_command(self, ctx: ApplicationContext):
-        await self.process_interaction(ctx)
-        return
-
-    # Components
-    def wait_for_component(
-        self, custom_id: str, check=None, timeout=None
-    ) -> _Coroutine[ComponentsContext]:
-        """Wait for the component with the specified custom_id to be sent.
-
-        The ``timeout`` parameter is passed to :func:`asyncio.wait_for()`.
-        Note that by default it will not time out; if it does,
-        it will propagate an :exc:`asyncio.TimeoutError`, which is provided for ease of use.
-
-        Parameters
-        ----------
-        custom_id : str
-            Custom ID for detect component
-        check : Optional[Callable[..., bool]]
-            A predicate to check what to wait for.
-            The arguments must meet the parameters of the event being waited for.
-        timeout : Optional[float]
-            The number of seconds to wait before timing out and raising :exc:`asyncio.TimeoutError`.
-
-        Returns
-        -------
-            Returns a `ComponentsContext` that satisfies the custom_id.
-        """
-        return self._wait_for_component(
-            lambda ctx: ctx.custom_id == custom_id and (check is None or check(ctx)),
-            timeout,
-        )
-
-    def wait_for_global_component(
-        self, check=None, timeout=None
-    ) -> _Coroutine[ComponentsContext]:
-        """Unconstrained by custom_id, waits for any component_id.
-
-        The ``timeout`` parameter is passed to :func:`asyncio.wait_for()`.
-        Note that by default it will not time out; if it does,
-        it will propagate an :exc:`asyncio.TimeoutError`, which is provided for ease of use.
-
-        Parameters
-        ----------
-        check : Optional[Callable[..., bool]]
-            A predicate to check what to wait for.
-            The arguments must meet the parameters of the event being waited for.
-        timeout : Optional[float]
-            The number of seconds to wait before timing out and raising :exc:`asyncio.TimeoutError`.
-
-        Returns
-        -------
-            Returns a :class:`ComponentContext` that satisfies the condition on `check`.
-        """
-        return self._wait_for_component(check or (lambda ctx: True), timeout)
-
-    def _wait_for_component(self, check, timeout) -> _Coroutine[ComponentsContext]:
-        def _check(ctx: ComponentsContext) -> bool:
-            # dispatch() skips cancelled and timed out waiters before calling this.
-            result = check(ctx)
-            if result:
-                ctx._handled = True
-            return result
-
-        # Not a coroutine function: wait_for() registers the waiter right here.
-        return self.wait_for("components", check=_check, timeout=timeout)
-
-    async def can_run(self, ctx: ApplicationContext | ComponentsContext) -> bool:
-        data = self._checks
-        if len(data) == 0:
-            return True
-
-        return await async_all(f(ctx) for f in data)  # type: ignore
-
-    async def process_components(self, component: ComponentsContext):
-        """Run the ``detect_component`` callbacks registered for the component.
-
-        The client calls this for every received component, before it dispatches the ``components`` event.
-
-        Parameters
-        ----------
-        component : ComponentsContext
-            The context of the component.
-        """
-        _state: ConnectionState = self._connection
-
-        detect_component = self._detect_components.get(component.custom_id)
-        if detect_component is None:
-            detect_component = []
-        for _component in detect_component:
-            if (
-                _component.type_id == component.component_type
-                or _component.type is None
-            ):
-                try:
-                    if await self.can_run(component):
-                        if await _component.can_run(component):
-                            await _component.callback(component)
-                        else:
-                            raise CheckFailure(
-                                "The check functions for component failed."
-                            )
-                    else:
-                        raise CheckFailure("The global check once functions failed.")
-                except Exception as error:
-                    if isinstance(error, commands.CheckFailure):
-                        _state.dispatch("component_permission_error", component, error)
-                    _state.dispatch("component_error", component, error)
-                else:
-                    _state.dispatch("component_complete", component)
-                    component._handled = True
         return
 
 

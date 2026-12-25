@@ -22,11 +22,10 @@ SOFTWARE.
 """
 
 from abc import *
-import inspect
+from collections.abc import Iterable
 from typing import Any
 import discord
 
-from .core import BaseCore
 from .utils import get_enum
 
 
@@ -463,59 +462,17 @@ def from_payload(
     return components
 
 
-# For Decorator
-class DetectComponent(BaseCore):
-    def __init__(
-        self, func, custom_id, component_type: type[Components] = None, checks=None
-    ):
-        self.custom_id = custom_id
-        self.type = component_type
-        self.func = func
-        super().__init__(func=func, checks=checks)
-
-    @property
-    def type_id(self) -> int | None:
-        if isinstance(self.type, Components):
-            return self.type.TYPE
-        return
+def components_to_payload(components: Iterable[Components]) -> list[dict[str, Any]]:
+    """Serialize components. Everything that sends components calls this."""
+    return [
+        i.to_all_dict() if isinstance(i, ActionRow) else i.to_dict() for i in components
+    ]
 
 
-def detect_component(
-    cls: classmethod = None,
-    custom_id: str = None,
-    component_type: type[Components] = None,
-    checks=None,
-):
-    """A decorator that transforms a function into a :class:`.DetectComponent`
+def __getattr__(name: str):
+    # These moved to _component_events, which imports this module.
+    if name in ("DetectComponent", "detect_component"):
+        from . import _component_events
 
-    Parameters
-    ----------
-    cls
-        The class to construct with.
-        You usually don't change ``cls``.
-    custom_id: Optional[str]
-        The custom id for detect component.
-    component_type: Type[Components]
-        The component_type for detect component.
-    checks
-    """
-    if cls is None:
-        cls = DetectComponent
-
-    def decorator(func):
-        _function = func
-        if isinstance(func, staticmethod):
-            _function = func.__func__
-
-        if not inspect.iscoroutinefunction(_function):
-            raise TypeError("Detect Component function must be a coroutine function.")
-
-        new_cls = cls(
-            func=_function,
-            custom_id=custom_id or _function.__name__,
-            component_type=component_type,
-            checks=checks,
-        )
-        return new_cls
-
-    return decorator
+        return getattr(_component_events, name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
