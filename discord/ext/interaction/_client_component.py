@@ -42,7 +42,7 @@ from .component_events import (
     DetectModal,
     _is_custom_id,
 )
-from .interaction import ComponentsContext, InteractionContext, ModalSubmitContext
+from .contexts import ComponentsContext, InteractionContext, ModalSubmitContext
 from .utils import remove_registration
 
 __all__ = []

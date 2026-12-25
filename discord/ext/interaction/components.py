@@ -21,9 +21,8 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 """
 
-# The import path of the components before 1.0. The classes are defined in base,
-# interactive_component, layout_component and modal_component; this package itself
-# imports them from there.
+# The import path of 0.6.2, kept for 1.x. The components are defined in base,
+# interactive_component, layout_component and modal_component.
 
 from .base import (
     Components,

@@ -12,7 +12,7 @@ from discord.ext.interaction.components import (
     components_to_payload,
     from_payload,
 )
-from discord.ext.interaction.interaction import create_context
+from discord.ext.interaction.contexts import create_context
 from discord.ext.interaction.layout_component import (
     component_children,
     walk_components,

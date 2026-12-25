@@ -7,7 +7,7 @@ import pytest
 from discord.app_commands import AppCommandChannel, AppCommandThread
 
 from discord.ext import interaction
-from discord.ext.interaction.interaction import create_context
+from discord.ext.interaction.contexts import create_context
 
 from tests.helpers import (
     APPLICATION_ID,

@@ -210,19 +210,49 @@ def test_deprecated_class(monkeypatch, is_package):
         module.Missing
 
 
-EMPTY_MODULES = [
-    "_command_validation",
-    "_component_validation",
-    "_localization",
-    "_signature",
-]
+PRIVATE_MODULES = sorted(
+    path.stem
+    for path in pathlib.Path(interaction.__file__).parent.glob("_*.py")
+    if path.stem not in ("__init__", "_types")
+)
 
 
-@pytest.mark.parametrize("name", EMPTY_MODULES)
-def test_new_modules_exist(name):
+@pytest.mark.parametrize("name", PRIVATE_MODULES)
+def test_private_modules_export_nothing(name):
     module = importlib.import_module(f"discord.ext.interaction.{name}")
 
     assert module.__all__ == []
+
+
+# The names of the modules of 0.6.2 that are split or renamed, without the removed ones.
+OLD_PATHS = {
+    "commands": """Mentionable CommandOptionChoice CommandOption ApplicationSubcommand
+        ApplicationSubcommandGroup ApplicationCommand SlashCommand UserCommand
+        ContextMenu command_types from_payload option""",
+    "components": """Components SelectOption ActionRow Button Selection TextInput
+        from_payload DetectComponent detect_component""",
+    "core": """BaseCore SubCommand SubCommandGroup BaseCommand Command MemberCommand
+        ContextMenuCommand decorator_command_types command user context
+        get_signature_option""",
+    "interaction": """InteractionContext ModalPossible BaseApplicationContext
+        SubcommandContext ApplicationContext ComponentsContext AutocompleteContext""",
+}
+
+
+@pytest.mark.parametrize("name", OLD_PATHS)
+def test_import_paths_of_0_6_2(name):
+    module = importlib.import_module(f"discord.ext.interaction.{name}")
+
+    assert getattr(interaction, name) is module
+    for x in OLD_PATHS[name].split():
+        assert getattr(interaction, x, getattr(module, x)) is getattr(module, x), x
+
+
+def test_old_context_name_in_its_old_module():
+    module = importlib.import_module("discord.ext.interaction.interaction")
+
+    with pytest.warns(DeprecationWarning, match="ModalContext is deprecated"):
+        assert module.ModalContext is interaction.ModalSubmitContext
 
 
 def test_package_exports_every_name_in_all():

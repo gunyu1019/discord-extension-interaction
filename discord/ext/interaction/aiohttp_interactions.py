@@ -35,7 +35,7 @@ import discord
 from aiohttp import web
 from discord.enums import try_enum
 
-from .interaction import InteractionContext, create_context
+from .contexts import InteractionContext, create_context
 
 try:
     from nacl.exceptions import BadSignatureError

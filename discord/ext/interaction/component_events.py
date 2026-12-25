@@ -28,8 +28,8 @@ import re
 from typing import Any
 
 from .base import Components
+from .contexts import ComponentsContext, InteractionContext
 from .decorator_command import BaseCore
-from .interaction import ComponentsContext, InteractionContext
 
 __all__ = [
     "DetectComponent",

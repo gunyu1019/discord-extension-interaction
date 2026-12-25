@@ -35,11 +35,11 @@ from .application_command import *
 from .base import *
 from .command_option import *
 from .component_events import *
+from .contexts import *
 from .enums import *
 from .errors import *
 from .guild_scope import *
 from .http import *
-from .interaction import *
 from .interactive_component import *
 from .layout_component import *
 from .listener import *
@@ -54,7 +54,7 @@ from .decorator_command import *
 from .utils import *
 
 # The import paths of 0.6.2, kept for 1.x.
-from . import commands, components, core
+from . import commands, components, core, interaction
 
 __getattr__ = utils.deprecated_class_getattr(
     __name__, {"ModalContext": "ModalSubmitContext"}

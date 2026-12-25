@@ -13,7 +13,7 @@ from discord.ext.interaction.components import (
     message_components_to_payload,
     wrap_components,
 )
-from discord.ext.interaction.interaction import create_context
+from discord.ext.interaction.contexts import create_context
 from discord.ext.interaction.message import Message
 from tests.helpers import (
     CHANNEL_ID,

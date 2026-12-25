@@ -24,6 +24,9 @@ The old names work throughout 1.x and emit a `DeprecationWarning`.
 
 A subclass that overrides an old method name is not called under the new one: override the new name.
 
+The modules `commands`, `components`, `core` and `interaction` inside the package are split or renamed. What they had in 0.6.2
+can still be imported from there throughout 1.x, without a warning. Import it from `discord.ext.interaction` instead.
+
 ## Removed
 
 ### Checks

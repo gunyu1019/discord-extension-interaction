@@ -33,6 +33,12 @@ from discord.state import ConnectionState
 
 from ._types import CoroutineFunction
 from .command_option import CommandOptionChoice
+from .contexts import (
+    ApplicationContext,
+    AutocompleteContext,
+    ComponentsContext,
+    create_context,
+)
 from .decorator_command import (
     SubCommand,
     SubCommandGroup,
@@ -42,12 +48,6 @@ from .decorator_command import (
     get_localized_callback,
 )
 from .enums import ApplicationCommandType
-from .interaction import (
-    ApplicationContext,
-    AutocompleteContext,
-    ComponentsContext,
-    create_context,
-)
 from .message import Message
 
 __all__ = []

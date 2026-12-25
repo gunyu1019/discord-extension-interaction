@@ -9,7 +9,7 @@ import pytest
 from discord.ext import interaction
 from discord.ext.interaction.components import components_to_payload, from_payload
 from discord.ext.interaction.http import handler_message_parameter
-from discord.ext.interaction.interaction import create_context
+from discord.ext.interaction.contexts import create_context
 from discord.ext.interaction.message import Message
 from tests.helpers import (
     DM_CHANNEL_ID,

@@ -6,7 +6,7 @@ import discord
 import pytest
 
 import discord.ext.interaction as interaction
-from discord.ext.interaction.interaction import create_context
+from discord.ext.interaction.contexts import create_context
 from tests.helpers import (
     APPLICATION_ID,
     BOT_ID,
