@@ -1113,6 +1113,10 @@ def from_payload(data: dict) -> command_types:
         _result = UserCommand.from_payload(data)
     elif data["type"] == ApplicationCommandType.MESSAGE:
         _result = ContextMenu.from_payload(data)
+    elif data["type"] == ApplicationCommandType.PRIMARY_ENTRY_POINT:
+        from .activity import ActivityCommand  # It imports this module.
+
+        _result = ActivityCommand.from_payload(data)
     else:
         _result = ApplicationCommand.from_payload(data)
     return _result

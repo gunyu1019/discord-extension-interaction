@@ -14,7 +14,7 @@ from discord.ext import commands
 
 from discord.ext import interaction
 from discord.ext.interaction import errors, utils
-from discord.ext.interaction.commands import ApplicationCommand, from_payload
+from discord.ext.interaction.commands import from_payload
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -111,12 +111,12 @@ def test_sync_enums(name, values):
     assert [x.value for x in getattr(interaction, name)] == values
 
 
-def test_entry_point_command_is_parsed_as_a_plain_command():
+def test_entry_point_command_is_parsed_as_an_activity_command():
     command = from_payload(
         {"id": "1", "type": 4, "name": "launch", "description": "Open"}
     )
 
-    assert type(command) is ApplicationCommand
+    assert type(command) is interaction.ActivityCommand
     assert command.type is interaction.ApplicationCommandType.PRIMARY_ENTRY_POINT
     assert command.type == 4
     assert command.to_register_dict()["type"] == 4
@@ -213,7 +213,6 @@ def test_deprecated_class(monkeypatch, is_package):
 EMPTY_MODULES = [
     "_command_limits",
     "_component_validation",
-    "activity",
     "aiohttp_interactions",
     "guild_scope",
     "localization",

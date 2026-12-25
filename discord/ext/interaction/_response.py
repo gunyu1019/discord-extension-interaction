@@ -281,6 +281,30 @@ class ResponseMixin:
             discord.InteractionResponseType.deferred_channel_message, hidden
         )
 
+    async def launch_activity(self) -> discord.InteractionCallbackResponse | None:
+        """Respond to this interaction by launching the Activity of the application.
+
+        It can only be the initial response, of a command, a component or a modal
+        submission.
+
+        Returns
+        -------
+        Optional[discord.InteractionCallbackResponse]
+            What Discord returned, with the ID of the Activity instance.
+
+        Raises
+        ------
+        RuntimeError
+            The interaction has already been responded to or deferred, or it is an
+            autocomplete request.
+        """
+        async with self._response_lock:
+            self._check_unanswered()
+            await self._send_initial_response(
+                discord.InteractionResponseType.launch_activity, with_response=True
+            )
+        return self.callback_response
+
     async def send(
         self,
         content: str | None = MISSING,
@@ -709,6 +733,16 @@ class ComponentResponseMixin:
 
 class AutocompleteResponseMixin:
     """Responding with the choices of an option."""
+
+    async def launch_activity(self):
+        """Not available: only :meth:`autocomplete` answers an autocomplete request.
+
+        Raises
+        ------
+        RuntimeError
+            Always.
+        """
+        raise RuntimeError("An autocomplete request can not launch an Activity.")
 
     async def autocomplete(self, choices: list[CommandOptionChoice]):
         """Respond to this interaction by sending an option.

@@ -36,15 +36,19 @@ from ._dispatch import DispatchMixin
 from ._extension import ExtensionMixin, remove_registration
 from ._sync import SyncMixin
 from ._types import CoroutineFunction, T
+from .activity import ActivityCommand
 from .commands import command_types
 from .core import (
+    _FOREIGN_PROTECTIONS,
     BaseCommand,
     BaseCore,
     SubCommand,
     SubCommandGroup,
+    _foreign_protection_error,
+    _set_twice_error,
     decorator_command_types,
 )
-from .enums import ApplicationCommandType
+from .enums import ActivityHandler, ApplicationCommandType
 from .errors import CommandNotFound, CommandRegistrationError
 from .http import InteractionHTTPClient
 from .utils import deprecated_method
@@ -113,11 +117,10 @@ class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
     ):
         super().__init__(intents=intents, **options)
         self._interactions_of_group = []
-        self._interactions: list[dict[str, decorator_command_types]] = [
-            dict(),
-            dict(),
-            dict(),
-        ]
+        # One for each ApplicationCommandType, in the order of their values.
+        self._interactions: list[
+            dict[str, decorator_command_types | ActivityCommand]
+        ] = [dict() for _ in ApplicationCommandType]
 
         self._multiple_setup_hook: list[CoroutineFunction] = list()
 
@@ -328,6 +331,11 @@ class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
             If a command synchronization request is made before the Discord Bot is ready,
             it will wait and synchronize the command when it is ready.
         """
+        if command.type == ApplicationCommandType.PRIMARY_ENTRY_POINT:
+            raise TypeError(
+                "Add the entry point command of an Activity with add_activity_command()."
+            )
+
         if sync_command is None:
             sync_command = self.global_sync_command
 
@@ -349,6 +357,11 @@ class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
 
         if command.type == ApplicationCommandType.CHAT_INPUT:
             command.set_signature_option()
+        self._add_to_registry(command, sync_command)
+
+    def _add_to_registry(
+        self, command: decorator_command_types | ActivityCommand, sync_command: bool
+    ) -> None:
         registered, name = self._interactions[command.type.value - 1], command.name
         registered[name] = command
 
@@ -361,13 +374,74 @@ class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
 
         if sync_command:
             self._request_command_sync(command, registered=True)
-        return
+
+    def add_activity_command(
+        self,
+        command: ActivityCommand,
+        callback: CoroutineFunction = None,
+        sync_command: bool = None,
+    ):
+        """Add the entry point command of an Activity.
+
+        A client can have only one. It is removed with :meth:`delete_interaction`,
+        which never deletes it at Discord.
+
+        Parameters
+        ----------
+        command: ActivityCommand
+            The command to register.
+        callback
+            The coroutine function that receives the :class:`ApplicationContext`.
+            Required with ``ActivityHandler.APP_HANDLER``, not allowed with
+            ``ActivityHandler.DISCORD_LAUNCH_ACTIVITY``. The decorators of
+            :mod:`~discord.ext.interaction.permission` can be used on it.
+        sync_command: Optional[bool]
+            The same as for :meth:`add_interaction_command`.
+
+        Raises
+        ------
+        TypeError
+            The callback does not fit the handler of the command.
+        CommandRegistrationError
+            The client already has an entry point command.
+        """
+        if not isinstance(command, ActivityCommand):
+            raise TypeError(f"command must be an ActivityCommand, not {command!r}")
+        if command.handler == ActivityHandler.DISCORD_LAUNCH_ACTIVITY:
+            if callback is not None:
+                raise TypeError(
+                    "Discord handles a DISCORD_LAUNCH_ACTIVITY command itself, so it "
+                    "can not have a callback."
+                )
+        elif not inspect.iscoroutinefunction(callback):
+            raise TypeError(
+                "An APP_HANDLER command needs a coroutine function as its callback."
+            )
+        if self._interactions[command.type.value - 1]:
+            raise CommandRegistrationError(command.name)
+        if any(hasattr(callback, x) for x in _FOREIGN_PROTECTIONS):
+            raise _foreign_protection_error(callback)
+
+        permissions = getattr(callback, "__command_permissions__", {})
+        for field, value in permissions.items():
+            # An earlier registration of this command leaves the same value.
+            if getattr(command, field) not in (None, value):
+                raise _set_twice_error(callback, field)
+        for field, value in permissions.items():
+            setattr(command, field, value)
+        command.func = callback
+
+        if sync_command is None:
+            sync_command = self.global_sync_command
+        self._add_to_registry(command, sync_command)
 
     # 0.6.2 name, kept for 1.x.
     add_interaction = deprecated_method("add_interaction_command", "add_interaction")
 
     def get_interaction(self):
-        """Get all interaction command included Application Command, User Command and Context Menu Command"""
+        """Get all interaction command included Application Command, User Command,
+        Context Menu Command and the entry point command of an Activity
+        """
         result = []
         for x in self._interactions:
             result += x.values()

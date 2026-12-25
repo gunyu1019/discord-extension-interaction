@@ -208,7 +208,7 @@ class DispatchMixin:
     # Received interactions
     async def _receive_command(self, ctx: ApplicationContext) -> None:
         """Everything that happens for a command the client received."""
-        # Activity entry point commands (type 4) can not be registered here.
+        # A command type that is newer than this package.
         if ctx.application_type > len(self._interactions):
             return
         if len(self._interactions[ctx.application_type - 1]) != 0:
@@ -265,7 +265,12 @@ class DispatchMixin:
         ``None`` if this client does not have it. Also works for an
         :class:`AutocompleteContext`.
         """
-        command = self._interactions[ctx.application_type - 1].get(ctx.name)
+        registered = self._interactions[ctx.application_type - 1]
+        if ctx.application_type == ApplicationCommandType.PRIMARY_ENTRY_POINT:
+            # An application has only one, whatever its name is.
+            command = next(iter(registered.values()), None)
+        else:
+            command = registered.get(ctx.name)
         if command is None:
             return None
         if ctx.application_type != ApplicationCommandType.CHAT_INPUT.value:
