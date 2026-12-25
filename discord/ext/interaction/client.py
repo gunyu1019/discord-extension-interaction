@@ -215,6 +215,11 @@ class ClientBase(
         else:
             self.extra_events[name] = [func]
 
+        self._record_listener(func, name)
+
+    def _record_listener(self, func: CoroutineFunction, name: str) -> None:
+        """Record how to undo adding ``func`` to ``extra_events[name]``."""
+
         def undo():
             registered = self.extra_events.get(name, [])
             remove_registration(registered, func)
@@ -779,6 +784,13 @@ class ClientBase(
         if scope is not None:
             _check_scope(scope)
 
+        # The add_listener() of discord.py does not record what it adds.
+        mro = type(self).__mro__
+        bot_base = commands.bot.BotBase
+        records_listeners = not (
+            bot_base in mro and mro.index(bot_base) < mro.index(ClientBase)
+        )
+
         copies: dict[int, BaseCore] = {}
         attributes: list[tuple[str, BaseCore]] = []
         with self._recording() as record:
@@ -827,6 +839,8 @@ class ClientBase(
                         listener = getattr(interaction_cog, name)
                         for event in func.__cog_listener_names__:
                             self.add_listener(listener, name=event)
+                            if not records_listeners:
+                                self._record_listener(listener, event)
 
         # An extension that is being loaded has to be able to undo the cog too.
         for undo in record:

@@ -8,6 +8,7 @@ import textwrap
 
 import discord
 import pytest
+from discord.ext import commands
 
 import discord.ext.interaction as interaction
 from tests.helpers import (
@@ -396,6 +397,76 @@ def test_cog_listeners_of_static_and_class_methods(client):
     client.add_interaction_cog(Cog())
 
     assert registered(client)[2] == ["on_class", "on_static"]
+
+
+class ReversedBot(commands.Bot, interaction.Client):
+    pass
+
+
+def make_bot(cls):
+    options = {"intents": discord.Intents.default()}
+    if issubclass(cls, commands.Bot):
+        options.update(command_prefix="!", help_command=None)
+    return cls(**options)
+
+
+class ListenerCog:
+    @interaction.listener()
+    async def on_modal(self, ctx):
+        pass
+
+
+BOTS = [interaction.Client, ReversedBot]
+
+
+@pytest.mark.parametrize("cls", BOTS)
+def test_removing_a_cog_removes_its_listeners(cls):
+    client = make_bot(cls)
+    client.add_listener(on_modal)
+    client.add_interaction_cog(ListenerCog())
+    assert len(client.extra_events["on_modal"]) == 2
+
+    client.remove_interaction_cog("ListenerCog")
+
+    assert client.extra_events["on_modal"] == [on_modal]
+
+
+@pytest.mark.parametrize("cls", BOTS)
+def test_failed_cog_leaves_no_listener(cls):
+    @interaction.command(name="taken")
+    async def taken(ctx):
+        pass
+
+    class Cog(ListenerCog):
+        # Registered after the listener.
+        @interaction.command(name="taken")
+        async def z_taken(self, ctx):
+            pass
+
+    client = make_bot(cls)
+    client.add_interaction_command(taken, sync_command=False)
+
+    with pytest.raises(interaction.CommandRegistrationError):
+        client.add_interaction_cog(Cog())
+
+    assert not client.extra_events.get("on_modal")
+
+
+@pytest.mark.parametrize("cls", BOTS)
+def test_overridden_add_listener_sees_the_listeners_of_a_cog(cls):
+    seen = []
+
+    class Client(cls):
+        def add_listener(self, func, name=None):
+            seen.append(name)
+            super().add_listener(func, name)
+
+    client = make_bot(Client)
+    client.add_interaction_cog(ListenerCog())
+    assert seen == ["on_modal"]
+
+    client.remove_interaction_cog("ListenerCog")
+    assert not client.extra_events.get("on_modal")
 
 
 class Shared:
