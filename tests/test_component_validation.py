@@ -725,23 +725,24 @@ RECEIVED = [
 def test_received_components_can_be_sent_back(client):
     received = message(client, components=RECEIVED, flags=V2)
 
-    payload = build(received.components)
+    payload = build(received.components, edited_message=received)
 
     assert payload["components"] == components_to_payload(received.components)
     assert payload["components"][1:] == RECEIVED[1:]
-    assert payload["components"][0]["file"] == {"url": CDN["url"]}
+    assert payload["components"][0]["file"] == {"url": "attachment://a.txt"}
 
 
 def test_changed_received_components_are_checked(client):
-    components = message(client, components=RECEIVED, flags=V2).components
+    received = message(client, components=RECEIVED, flags=V2)
+    components = received.components
 
     # A file has a URL of Discord, also after something else was changed.
     components[0].spoiler = True
-    build(components)
+    build(components, edited_message=received)
 
     components[1].components[0].components[2].label = "b" * 81
     with pytest.raises(Limit) as caught:
-        build(components)
+        build(components, edited_message=received)
     # Its button has changed, so the row with 6 buttons is not as received any more.
     assert caught.value.path == "components[1].components[0]"
 

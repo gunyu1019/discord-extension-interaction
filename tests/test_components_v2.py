@@ -96,11 +96,11 @@ def received_and_sent(url: str = "https://cdn.discordapp.com/x.png"):
         {"items": [{"media": sent, "description": "d", "spoiler": False}]},
     )
     card = {"type": 13, "id": 6, "spoiler": False}
-    # name and size are only ever set by Discord.
+    # name and size are only ever set by Discord, which takes no other URL back.
     items.append(
         (
             {**card, "file": received, "name": "x.png", "size": 2048},
-            {**card, "file": sent},
+            {**card, "file": {"url": "attachment://x.png"}},
         )
     )
     add({"type": 14, "id": 7, "divider": False, "spacing": 2})

@@ -518,8 +518,7 @@ def _check_media_gallery_item(path: str, item: MediaGalleryItem, modal: bool) ->
 
 
 def _check_file(path: str, file: File, modal: bool) -> None:
-    # A received file has the URL Discord gave it.
-    if file._received is None and not file.file.url.startswith(_ATTACHMENT):
+    if not file._sent_url.startswith(_ATTACHMENT):
         raise ComponentFieldError(
             "File only shows files sent with the message, as "
             f"'{_ATTACHMENT}<filename>', not {file.file.url!r}.",
@@ -919,7 +918,8 @@ class _Validation:
                 break
         else:
             return
-        url = getattr(value, attribute).url
+        # A received file is sent under another URL than it has.
+        url = getattr(value, "_sent_url", None) or getattr(value, attribute).url
         if not url.startswith(_ATTACHMENT):
             return
 

@@ -30,6 +30,7 @@ SOFTWARE.
 
 from collections.abc import Iterable, Iterator
 from typing import Any
+from urllib.parse import unquote, urlsplit
 
 import discord
 
@@ -476,7 +477,9 @@ class File(_ComponentV2):
     Parameters
     ----------
     file: str | UnfurledMediaItem
-        ``attachment://<filename>``. Discord accepts no other URL when sending.
+        ``attachment://<filename>``. Discord accepts no other URL when sending. The
+        file of a received component keeps its real URL here and is sent back as
+        ``attachment://<filename>``, for which the message still needs the file.
     spoiler: bool
         Whether the file is blurred out.
     id: int | None
@@ -508,10 +511,19 @@ class File(_ComponentV2):
         """The size of the file in bytes; only known for a received component."""
         return self._size
 
+    @property
+    def _sent_url(self) -> str:
+        url = self.file.url
+        is_received = self._received is not None or self.file.attachment_id is not None
+        if not is_received or url.startswith("attachment://"):
+            return url
+        filename = unquote(urlsplit(url).path).rpartition("/")[2]
+        return f"attachment://{filename or self._name}"
+
     def to_dict(self) -> dict:
         return {
             **self._base_payload(),
-            "file": self.file.to_dict(),
+            "file": {"url": self._sent_url},
             "spoiler": self.spoiler,
         }
 
