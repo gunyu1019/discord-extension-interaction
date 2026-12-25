@@ -130,7 +130,9 @@ class Message(discord.Message):
         self.components = from_payload(data.get("components", []))
 
     @classmethod
-    def from_message(cls, message: discord.Message) -> "Message":
+    def from_message(
+        cls, message: discord.Message, data: dict[str, Any] | None = None
+    ) -> "Message":
         """Wraps a message that discord.py has already parsed.
 
         ``message`` is not modified. The result is a snapshot: it is not put in
@@ -140,6 +142,10 @@ class Message(discord.Message):
         ----------
         message: :class:`discord.Message`
             The message to wrap, e.g. one received by ``on_message``.
+        data: Optional[dict[str, Any]]
+            The payload that ``message`` was parsed from, if it is known. The
+            components are read from it, as discord.py drops the types it does not
+            know. It is not modified.
 
         Returns
         -------
@@ -155,13 +161,19 @@ class Message(discord.Message):
             if hasattr(message, slot):
                 setattr(self, slot, getattr(message, slot))
 
-        self.components = _convert_components(getattr(message, "components", []))
+        if data is None:
+            self.components = _convert_components(getattr(message, "components", []))
+        else:
+            self.components = from_payload(data.get("components", []))
 
         reference = self.reference
         if reference is not None and isinstance(reference.resolved, discord.Message):
             # The source stays in discord.py's cache, so its reference is not touched.
             self.reference = copy.copy(reference)
-            self.reference.resolved = cls.from_message(reference.resolved)
+            self.reference.resolved = cls.from_message(
+                reference.resolved,
+                None if data is None else data.get("referenced_message"),
+            )
         return self
 
     async def send(

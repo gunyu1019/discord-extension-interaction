@@ -22,6 +22,9 @@ SOFTWARE.
 """
 
 import copy
+import functools
+from collections.abc import Callable
+from typing import Any
 
 import discord
 from discord.ext import commands
@@ -42,6 +45,12 @@ from .utils import async_all
 
 __all__ = []
 
+# Gateway event -> the event discord.py dispatches while it parses the payload.
+_CAPTURED_EVENTS = {
+    "INTERACTION_CREATE": "interaction",
+    "MESSAGE_CREATE": "message",
+}
+
 
 class DispatchMixin:
     """Handles the gateway events this package needs and runs the commands."""
@@ -57,26 +66,108 @@ class DispatchMixin:
             "message": self.__handle_message,
         }
 
-    def _get_event_handler(self, event_name: str) -> CoroutineFunction | None:
-        """The internal handler to schedule for an event that is being dispatched."""
-        return self.__handlers.get(event_name)
+        # Event name and payload of the gateway event that is being parsed.
+        self._payload_in_parsing: tuple[str, dict[str, Any]] | None = None
+        parsers = self._connection.parsers
+        for gateway_event, event_name in _CAPTURED_EVENTS.items():
+            if gateway_event in parsers:
+                parsers[gateway_event] = self._capture_payload(
+                    event_name, parsers[gateway_event]
+                )
+
+    # Raw payloads
+    def _capture_payload(
+        self, event_name: str, parser: Callable[[dict], None]
+    ) -> Callable[[dict], None]:
+        """Wrap a gateway parser of discord.py to remember the payload it parses.
+
+        discord.py keeps no raw payload and drops component types it does not know.
+        The parser dispatches its event before it returns, so the payload belongs to
+        that event; see :meth:`_take_payload`.
+        """
+
+        def parse(data: dict) -> None:
+            payload = data
+            if event_name == "interaction":
+                # discord.py and its Namespace add to and remove from the payload.
+                # Messages are too frequent to copy; only their components are read.
+                payload = copy.deepcopy(data)
+            previous = self._payload_in_parsing
+            self._payload_in_parsing = (event_name, payload)
+            try:
+                parser(data)
+            finally:
+                self._payload_in_parsing = previous
+
+        return parse
+
+    def _take_payload(self, event_name: str, args: tuple) -> dict[str, Any] | None:
+        """The raw payload of an event that is being dispatched.
+
+        ``None`` if the event does not come from a gateway parser.
+        """
+        if self._payload_in_parsing is None or not args:
+            return None
+        parsed_name, payload = self._payload_in_parsing
+        # Code that runs during the parsing may dispatch other events of that name.
+        if parsed_name != event_name or str(getattr(args[0], "id", None)) != str(
+            payload.get("id")
+        ):
+            return None
+        self._payload_in_parsing = None
+        return payload
+
+    def _get_event_handler(
+        self, event_name: str, args: tuple
+    ) -> CoroutineFunction | None:
+        """The internal handler to schedule for an event that is being dispatched.
+
+        ``dispatch()`` calls this before anything else reacts to the event. What is
+        only known at that moment is bound to the handler here rather than passed as
+        an argument of the event, since ``on_error`` receives those.
+        """
+        handler = self.__handlers.get(event_name)
+        if event_name == "interaction":
+            inspected = None
+            if args and (
+                getattr(args[0], "type", None) is discord.InteractionType.component
+            ):
+                inspected = self._inspect_component(args[0])
+            return functools.partial(
+                handler,
+                payload=self._take_payload(event_name, args),
+                inspected=inspected,
+            )
+        if event_name == "message":
+            return functools.partial(
+                handler, payload=self._take_payload(event_name, args)
+            )
+        return handler
 
     # Gateway events
     async def __handle_ready(self):
         await self._sync_command_task()
 
-    async def __handle_interaction(self, interaction: discord.Interaction):
-        ctx = create_context(interaction, self)
+    async def __handle_interaction(
+        self,
+        interaction: discord.Interaction,
+        *,
+        payload: dict[str, Any] | None = None,
+        inspected: Any = None,
+    ):
+        ctx = create_context(interaction, self, payload)
         if interaction.type is discord.InteractionType.application_command:
             await self._receive_command(ctx)
         elif interaction.type is discord.InteractionType.component:
-            await self._receive_component(ctx)
+            await self._receive_component(ctx, inspected)
         elif interaction.type is discord.InteractionType.autocomplete:
             await self._receive_autocomplete(ctx)
         elif interaction.type is discord.InteractionType.modal_submit:
             await self._receive_modal(ctx)
 
-    async def __handle_message(self, message: discord.Message):
+    async def __handle_message(
+        self, message: discord.Message, *, payload: dict[str, Any] | None = None
+    ):
         # This runs for every message, so skip the conversion when nothing uses it.
         if (
             hasattr(self, "on_interaction_message")
@@ -84,7 +175,7 @@ class DispatchMixin:
             or self._listeners.get("interaction_message")  # Pending wait_for() calls
         ):
             self._connection.dispatch(
-                "interaction_message", Message.from_message(message)
+                "interaction_message", Message.from_message(message, payload)
             )
 
     # Received interactions

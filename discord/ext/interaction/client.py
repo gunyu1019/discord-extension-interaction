@@ -30,7 +30,7 @@ from discord.ext import commands
 
 from ._component_events import ComponentEventMixin, DetectComponent
 from ._dispatch import DispatchMixin
-from ._extension import ExtensionMixin
+from ._extension import ExtensionMixin, remove_registration
 from ._sync import SyncMixin
 from ._types import CoroutineFunction, T
 from .commands import command_types
@@ -77,10 +77,11 @@ class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
         self._init_dispatch()
 
     def dispatch(self, event_name: str, /, *args: Any, **kwargs: Any) -> None:
+        # Before super(), where the checks of wait_for() run user code.
+        handler = self._get_event_handler(event_name, args)
         # super() will resolve to Client
         super().dispatch(event_name, *args, **kwargs)  # type: ignore
         ev = "on_" + event_name
-        handler = self._get_event_handler(event_name)
         if handler is not None:
             self._schedule_event(handler, ev, *args, **kwargs)  # type: ignore
 
@@ -115,6 +116,14 @@ class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
             self.extra_events[name].append(func)
         else:
             self.extra_events[name] = [func]
+
+        def undo():
+            registered = self.extra_events.get(name, [])
+            remove_registration(registered, func)
+            if not registered:
+                self.extra_events.pop(name, None)
+
+        self._record_registration(undo)
 
     def remove_listener(self, func: CoroutineFunction, name: str = None):
         """Delete a listener for discord bot event call.
@@ -160,6 +169,9 @@ class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
             Coroutine function to call when setting up the loop
         """
         self._multiple_setup_hook.append(func)
+        self._record_registration(
+            lambda: remove_registration(self._multiple_setup_hook, func)
+        )
         return
 
     def remove_setup_hook(self, func: CoroutineFunction):
@@ -268,7 +280,15 @@ class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
 
         if command.type == ApplicationCommandType.CHAT_INPUT:
             command.set_signature_option()
-        self._interactions[command.type.value - 1][command.name] = command
+        registered, name = self._interactions[command.type.value - 1], command.name
+        registered[name] = command
+
+        def undo():
+            # A sync that is still queued is dropped by _is_sync_wanted().
+            if registered.get(name) is command:
+                del registered[name]
+
+        self._record_registration(undo)
 
         if sync_command:
             self._request_command_sync(command, registered=True)
@@ -328,6 +348,10 @@ class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
             The cog to register to the bot.
         """
         self._interactions_of_group.append(interaction_cog)
+        # The items of the cog record themselves below.
+        self._record_registration(
+            lambda: remove_registration(self._interactions_of_group, interaction_cog)
+        )
         for func, attr in inspect.getmembers(interaction_cog):
             if isinstance(attr, BaseCommand):
                 attr: decorator_command_types

@@ -27,6 +27,8 @@ import importlib.util
 import os
 import sys
 import types
+from collections.abc import Callable
+from typing import Any
 
 from .errors import (
     ExtensionAlreadyLoaded,
@@ -38,11 +40,32 @@ from .errors import (
 __all__ = []
 
 
+def remove_registration(registered: list, item: Any) -> None:
+    """Remove the last occurrence of the object ``item`` itself, if there is one.
+
+    ``list.remove()`` would also take an object that only compares equal.
+    """
+    for index in reversed(range(len(registered))):
+        if registered[index] is item:
+            del registered[index]
+            return
+
+
 class ExtensionMixin:
     """Loads extensions: modules with a ``setup`` function."""
 
     def _init_extensions(self) -> None:
         self.__extensions: dict[str, types.ModuleType] = dict()
+
+    def _record_registration(self, undo: Callable[[], None]) -> None:
+        """Called once for everything that is registered on the client.
+
+        Parameters
+        ----------
+        undo: Callable[[], None]
+            Removes exactly this registration. It does nothing if the registration
+            is already gone, and it never sends a request to Discord.
+        """
 
     def _load_from_module_spec(
         self, spec: importlib.machinery.ModuleSpec, key: str, **kwargs

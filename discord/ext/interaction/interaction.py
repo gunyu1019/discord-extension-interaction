@@ -22,6 +22,7 @@ SOFTWARE.
 """
 
 import logging
+from typing import Any
 
 import discord
 from discord.app_commands import AppCommandChannel, AppCommandThread, Namespace
@@ -82,9 +83,17 @@ class InteractionContext(ResponseMixin):
     ``responded`` once a response method of this context is called.
     """
 
-    def __init__(self, interaction: discord.Interaction, client):
+    def __init__(
+        self,
+        interaction: discord.Interaction,
+        client,
+        payload: dict[str, Any] | None = None,
+    ):
         self.client = client
         self.interaction = interaction
+        # The interaction as Discord sent it. ``None`` if it was not received through
+        # the gateway, e.g. when a ``discord.Interaction`` is wrapped by hand.
+        self._payload = payload
         self.id: int = interaction.id
         self.version: int = interaction.version
         self.type: discord.InteractionType = interaction.type
@@ -158,8 +167,13 @@ def _prefer_cached_channel(value):
 
 
 class BaseApplicationContext(ModalPossible):
-    def __init__(self, interaction: discord.Interaction, client):
-        super().__init__(interaction, client)
+    def __init__(
+        self,
+        interaction: discord.Interaction,
+        client,
+        payload: dict[str, Any] | None = None,
+    ):
+        super().__init__(interaction, client, payload)
         self.target_id = interaction.data.get("target_id")
         self._resolved = interaction.data.get("resolved", {})
 
@@ -174,11 +188,11 @@ class BaseApplicationContext(ModalPossible):
 
             if option["type"] == 1:
                 self.options["subcommand"] = SubcommandContext(
-                    self.interaction, option, self.client
+                    self.interaction, option, self.client, self._payload
                 )
             elif option["type"] == 2:
                 self.options["subcommand_group"] = SubcommandContext(
-                    self.interaction, option, self.client
+                    self.interaction, option, self.client, self._payload
                 )
             else:
                 values.append(option)
@@ -244,8 +258,14 @@ class SubcommandContext(BaseApplicationContext):
         The names of the options the user is typing in. Only filled for autocomplete.
     """
 
-    def __init__(self, interaction: discord.Interaction, option: dict, client):
-        super().__init__(interaction, client)
+    def __init__(
+        self,
+        interaction: discord.Interaction,
+        option: dict,
+        client,
+        payload: dict[str, Any] | None = None,
+    ):
+        super().__init__(interaction, client, payload)
         self.name = option.get("name")
         self._set_options(option.get("options", []))
 
@@ -264,8 +284,13 @@ class ApplicationContext(BaseApplicationContext):
         For a subcommand, use the attribute of the :class:`SubcommandContext`.
     """
 
-    def __init__(self, interaction: discord.Interaction, client):
-        super().__init__(interaction, client)
+    def __init__(
+        self,
+        interaction: discord.Interaction,
+        client,
+        payload: dict[str, Any] | None = None,
+    ):
+        super().__init__(interaction, client, payload)
         data = interaction.data
 
         self.function = None
@@ -305,8 +330,13 @@ class ComponentsContext(ComponentResponseMixin, ModalPossible):
         The original message of component.
     """
 
-    def __init__(self, interaction: discord.Interaction, client):
-        super().__init__(interaction, client)
+    def __init__(
+        self,
+        interaction: discord.Interaction,
+        client,
+        payload: dict[str, Any] | None = None,
+    ):
+        super().__init__(interaction, client, payload)
         data = interaction.data
 
         self.custom_id = data.get("custom_id")
@@ -316,7 +346,9 @@ class ComponentsContext(ComponentResponseMixin, ModalPossible):
         else:
             self.values: list[str] = []
 
-        self.message = Message.from_message(interaction.message)
+        self.message = Message.from_message(
+            interaction.message, None if payload is None else payload.get("message")
+        )
 
 
 class AutocompleteContext(AutocompleteResponseMixin, ApplicationContext):
@@ -334,14 +366,19 @@ class ModalContext(InteractionContext):
         All components that were in the modal
     """
 
-    def __init__(self, interaction: discord.Interaction, client):
-        super().__init__(interaction, client)
+    def __init__(
+        self,
+        interaction: discord.Interaction,
+        client,
+        payload: dict[str, Any] | None = None,
+    ):
+        super().__init__(interaction, client, payload)
         data = interaction.data
         components = from_payload(data.get("components", []))
         if isinstance(components, list):
             _components = []
             for x in components:
-                _components += x.components
+                _components += getattr(x, "components", [])
         else:
             _components = components
         self.custom_id = data.get("custom_id")
@@ -357,7 +394,7 @@ _CONTEXT_TYPES: dict[discord.InteractionType, type[InteractionContext]] = {
 
 
 def create_context(
-    interaction: discord.Interaction, client
+    interaction: discord.Interaction, client, payload: dict[str, Any] | None = None
 ) -> InteractionContext | None:
     """Build the context for a received interaction.
 
@@ -367,6 +404,9 @@ def create_context(
         The interaction that was received.
     client: discord.Client
         The client that received it.
+    payload: Optional[dict[str, Any]]
+        The ``d`` field of the gateway event, or the body of the HTTP request, as
+        Discord sent it. The context keeps a reference to it.
 
     Returns
     -------
@@ -376,4 +416,4 @@ def create_context(
     context_type = _CONTEXT_TYPES.get(interaction.type)
     if context_type is None:
         return None
-    return context_type(interaction, client)
+    return context_type(interaction, client, payload)

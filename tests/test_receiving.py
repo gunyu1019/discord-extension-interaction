@@ -353,9 +353,9 @@ def built(monkeypatch):
     built = []
     original = Message.from_message.__func__
 
-    def from_message(cls, message):
+    def from_message(cls, message, data=None):
         built.append(message.id)
-        return original(cls, message)
+        return original(cls, message, data)
 
     monkeypatch.setattr(Message, "from_message", classmethod(from_message))
     return built

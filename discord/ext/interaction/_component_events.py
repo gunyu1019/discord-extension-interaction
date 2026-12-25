@@ -22,12 +22,15 @@ SOFTWARE.
 """
 
 import inspect
+from typing import Any
 
+import discord
 from discord.ext import commands
 from discord.state import ConnectionState
 
 from ._types import _Coroutine
 from .components import Components
+from ._extension import remove_registration
 from .core import BaseCore
 from .errors import CheckFailure
 from .interaction import ComponentsContext, ModalContext
@@ -119,6 +122,14 @@ class ComponentEventMixin:
             self._detect_components[name].append(detect_component)
         else:
             self._detect_components[name] = [detect_component]
+
+        def undo():
+            registered = self._detect_components.get(name, [])
+            remove_registration(registered, detect_component)
+            if not registered:
+                self._detect_components.pop(name, None)
+
+        self._record_registration(undo)
         return
 
     def get_detect_component(self):
@@ -250,8 +261,29 @@ class ComponentEventMixin:
                     component._handled = True
         return
 
-    async def _receive_component(self, ctx: ComponentsContext) -> None:
-        """Everything that happens for a component the client received."""
+    def _inspect_component(self, interaction: discord.Interaction) -> Any:
+        """Look at a component interaction while it is still being dispatched.
+
+        Not a coroutine: the callback of a ``discord.ui.View`` may unregister the
+        View before :meth:`_receive_component` runs, so whatever depends on
+        discord.py's view store has to be read here. An exception raised here would
+        reach the gateway connection.
+
+        Returns
+        -------
+        Any
+            Passed on to :meth:`_receive_component` as ``inspected``.
+        """
+        return None
+
+    async def _receive_component(
+        self, ctx: ComponentsContext, inspected: Any = None
+    ) -> None:
+        """Everything that happens for a component the client received.
+
+        ``inspected`` is the result of :meth:`_inspect_component`, or ``None`` if the
+        interaction was not received through ``dispatch()``.
+        """
         state: ConnectionState = self._connection
         await self.process_components(ctx)
         # The checks of pending wait_for() calls run inside dispatch().

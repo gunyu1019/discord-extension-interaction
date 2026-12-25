@@ -28,9 +28,29 @@ import discord
 
 from .utils import get_enum
 
+# Component type number -> class that is built for it. Filled by ``Components``.
+_COMPONENT_TYPES: dict[int, type["Components"]] = {}
+
 
 class Components(metaclass=ABCMeta):
+    """Base class of every component.
+
+    A subclass that sets an integer ``TYPE`` in its own body is registered as the
+    class that :func:`component_from_payload` builds for that type. A subclass that
+    only inherits ``TYPE`` does not replace the registered class.
+
+    Subclasses implement :meth:`to_dict`, returning the complete JSON including any
+    children, and :meth:`from_dict`, the reverse. Containers use
+    :func:`components_to_payload` and :func:`from_payload` for their children.
+    """
+
     TYPE: int | None = None
+
+    def __init_subclass__(cls, **kwargs):
+        super().__init_subclass__(**kwargs)
+        component_type = cls.__dict__.get("TYPE")
+        if isinstance(component_type, int):
+            _COMPONENT_TYPES[component_type] = cls
 
     def __init__(self, components_type: discord.ComponentType):
         self.type = components_type
@@ -39,10 +59,27 @@ class Components(metaclass=ABCMeta):
     def to_dict(self) -> dict:
         pass
 
+    def to_all_dict(self) -> dict:
+        """The complete JSON of the component; what is sent to Discord.
+
+        Only :class:`ActionRow` overrides this, as its ``to_dict`` leaves the
+        children unserialized.
+        """
+        return self.to_dict()
+
     @classmethod
     @abstractmethod
-    def from_dict(cls, payload: dict) -> dict:
+    def from_dict(cls, payload: dict) -> "Components":
         pass
+
+    @classmethod
+    def from_payload(cls, payload: dict) -> "Components":
+        """Build the component, including its children, from its JSON.
+
+        This is what :func:`component_from_payload` calls. Only :class:`ActionRow`
+        overrides it, as its ``from_dict`` leaves the children unparsed.
+        """
+        return cls.from_dict(payload)
 
     def __eq__(self, other):
         return self.type == other.type
@@ -155,7 +192,7 @@ class ActionRow(Components):
         return {"type": 1, "components": self.components}
 
     def to_all_dict(self) -> dict:
-        return {"type": 1, "components": [i.to_dict() for i in self.components]}
+        return {"type": 1, "components": components_to_payload(self.components)}
 
     @classmethod
     def from_dict(cls, payload: dict):
@@ -335,12 +372,14 @@ class Selection(Components):
     def from_dict(cls, payload: dict):
         custom_id = payload["custom_id"]
         options = [SelectOption.from_dict(x) for x in payload.get("options", [])]
+        disabled = payload.get("disabled", False)
         placeholder = payload.get("placeholder")
         min_values = payload.get("min_values")
         max_values = payload.get("max_values")
         return cls(
             custom_id=custom_id,
             options=options,
+            disabled=disabled,
             placeholder=placeholder,
             min_values=min_values,
             max_values=max_values,
@@ -445,28 +484,30 @@ class TextInput(Components):
         )
 
 
-def from_payload(
-    payload: list[dict[str, Any]],
-) -> list[ActionRow | Button | Selection | TextInput]:
-    components = []
+def component_from_payload(data: dict[str, Any]) -> Components | None:
+    """Build one component from its JSON, or ``None`` if its type is not known."""
+    component_type = _COMPONENT_TYPES.get(data.get("type"))
+    if component_type is None:
+        return None
+    return component_type.from_payload(data)
 
-    for i in payload:
-        if i.get("type") == 1:
-            components.append(ActionRow.from_payload(i))
-        elif i.get("type") == 2:
-            components.append(Button.from_dict(i))
-        elif i.get("type") == 3:
-            components.append(Selection.from_dict(i))
-        elif i.get("type") == 4:
-            components.append(TextInput.from_dict(i))
-    return components
+
+def from_payload(payload: Iterable[dict[str, Any]]) -> list[Components]:
+    """Build components from their JSON. Unknown types are left out."""
+    components = [component_from_payload(x) for x in payload]
+    return [x for x in components if x is not None]
+
+
+def component_to_payload(component: Components) -> dict[str, Any]:
+    """Serialize one component, including its children."""
+    if isinstance(component, Components):
+        return component.to_all_dict()
+    return component.to_dict()
 
 
 def components_to_payload(components: Iterable[Components]) -> list[dict[str, Any]]:
     """Serialize components. Everything that sends components calls this."""
-    return [
-        i.to_all_dict() if isinstance(i, ActionRow) else i.to_dict() for i in components
-    ]
+    return [component_to_payload(x) for x in components]
 
 
 def __getattr__(name: str):
