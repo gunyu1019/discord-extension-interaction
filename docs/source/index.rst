@@ -1,7 +1,82 @@
 Introduction
 ============
 
-This page is not written yet.
+discord-extension-interaction adds slash commands, buttons, select menus and modals to a Discord bot written in Python.
+It is built on `discord.py <https://github.com/Rapptz/discord.py>`__, and everything discord.py offers stays available.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+
+   * - Feature
+     - What you can do
+   * - Commands
+     - Slash commands with options, subcommands and autocomplete, and commands in the context menu of users and messages
+   * - Components
+     - Buttons, select menus and the layouts of Components V2
+   * - Modals
+     - Windows that ask for text, choices or files
+   * - Synchronization
+     - Registering the commands of your code at Discord, and changing or deleting them when the code changes
+
+.. note::
+
+   The package replaces the command frameworks of discord.py.
+   It can not be used together with ``discord.ext.commands`` or ``discord.app_commands.CommandTree``.
+
+Installation
+------------
+
+**Python 3.10 or higher is required.** discord.py is installed along with the package.
+
+.. code-block:: bash
+
+   # Linux/macOS
+   python3 -m pip install -U discord-extension-interaction
+
+   # Windows
+   py -3 -m pip install -U discord-extension-interaction
+
+Quick example
+-------------
+
+This bot answers ``/ping`` with "Pong!".
+It reads its token from the environment variable ``DISCORD_TOKEN``.
+
+.. code-block:: python
+
+   import os
+
+   import discord
+   from discord.ext import interaction
+
+   intents = discord.Intents.default()
+   client = interaction.Client(global_sync_command=True, intents=intents)
+
+
+   @interaction.command(description="Check whether the bot is running")
+   async def ping(ctx: interaction.ApplicationContext):
+       await ctx.send("Pong!")
+
+
+   client.add_interaction_command(ping)
+   client.run(os.environ["DISCORD_TOKEN"])
+
+.. warning::
+
+   With ``global_sync_command=True``, global commands that are registered at Discord but missing in your code are **deleted**.
+   Use a new application to try the examples, not the one of a bot that is already in use.
+
+There are more programs like this one in the `examples <https://github.com/gunyu1019/discord-extension-interaction/tree/main/examples>`__ on GitHub.
+
+Where to start
+--------------
+
+* **This is your first Discord bot**: begin with :doc:`tutorial_setup`. The tutorial builds one bot, chapter by chapter. All it asks for is Python up to decorators.
+* **You have finished the tutorial**: the guides explain one feature each, in full. :doc:`guide_commands` is a good first one.
+* **You are looking for an argument or a return value**: see the API reference, beginning with :doc:`api_client`.
+* **Something does not work**: look for the symptom in :doc:`faq`.
+* **You are coming from 0.6.x or 0.7.0**: read the `migration guide <https://github.com/gunyu1019/discord-extension-interaction/blob/main/MIGRATION.md>`__.
 
 .. toctree::
    :maxdepth: 1
