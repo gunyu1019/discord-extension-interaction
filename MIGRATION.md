@@ -70,6 +70,24 @@ client = Bot(intents=discord.Intents.default())
 `ctx.envelope` is a read-only copy of the raw data of a received interaction.
 For raw gateway frames, pass `enable_debug_events=True` and use `on_socket_raw_receive`.
 
+`on_command` is gone, because `discord.ext.commands.Bot` uses that name for its prefix commands. Listen to
+`on_interaction_command`, which also fires for a command the client does not have (`ctx.is_context` is `False` then), as
+long as it has another one of that type.
+Add it as a listener: with `@client.event` or as a method of a subclass it replaces what runs the command, unless it
+calls `await client.process_interaction(ctx)`.
+
+```python
+import discord
+from discord.ext import interaction
+
+client = interaction.Client(intents=discord.Intents.default())
+
+
+@client.listener()
+async def on_interaction_command(ctx: interaction.ApplicationContext):
+    print(f"{ctx.author} used {ctx.content}")
+```
+
 ### Other names
 * `enums.Locale`: use `discord.Locale`. The member names are the same.
 * No longer importable from this package: `BaseCommand`, `Callable`, `discord`, `functools`, `inspect` and the errors of
@@ -96,6 +114,9 @@ optional = interaction.TextInput("comment", style=2, label="Comment", required=F
 is the registered command and `MyCog.ping` the unbound original. Cog names are unique (the class name by default):
 a second instance needs `add_interaction_cog(cog, name=...)`, or `discord.ClientException` is raised.
 
+The items of a cog are registered in the order they are written, those of base classes first, and no longer by name.
+This decides which pattern gets a component or modal if several match: write the most specific one first.
+
 ### Responses
 * `ctx.edit()` and `ctx.update()` change only what you pass. Pass `content=None` or `components=[]` to remove something.
 * `ctx.update()` always changes the message with the component. After `defer()` it is a `RuntimeError`: use `defer_update()`.
@@ -115,6 +136,9 @@ a second instance needs `add_interaction_cog(cog, name=...)`, or `discord.Client
 * **0.7.0**: `custom_id` is matched with its capitalisation.
 * `on_components` fires after the handlers finished, then `on_components_cancelled` if nothing handled the component.
   `process_components()` asks `can_run` and runs the `detect_component` callbacks.
+* An error in a `detect_component` or `detect_modal` function is passed to `on_component_error` or `on_modal_error` and then
+  to `Client.on_error`, which logs it by default, as for commands. The event names there are `detect_component` and
+  `detect_modal`. A rejection by `can_run` only fires `on_component_permission_error`.
 * `get_detect_component()` returns a copy.
 * Every button or select menu passed without an `ActionRow` gets a row of its own. Put buttons that belong side by side into one `ActionRow`.
 * `disabled` of a select menu is sent only when true.
@@ -169,7 +193,8 @@ raise `CommandLimitError`. `followup_remaining` does not count follow-ups sent t
 
 ### Extensions
 * The `interaction.Extension*` errors are subclasses of discord.py's. In `class Bot(commands.Bot, interaction.Client)`
-  `load_extension`, `add_listener` and `listen` are discord.py's: put `interaction.Client` first.
+  `load_extension`, `add_listener` and `listen` are discord.py's: put `interaction.Client` first. The listeners of a cog are
+  removed with the cog in both orders.
 * An exception in `teardown` is logged and the unload continues. `teardown` is not called when `setup` failed.
 * `sync_command=False` does not protect a global command from a later synchronization that deletes what is missing in the code.
 * Setup hooks added by a reload are not executed.

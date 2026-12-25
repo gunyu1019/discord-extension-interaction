@@ -35,11 +35,13 @@ Entries marked *0.7.0* were already released in 0.7.0.
 * `ctx.edit()` and `ctx.update()` change only what is passed.
 * A component is handled in one place only.
 * `TextInput(required=...)` defaults to `True`.
-* `add_interaction_cog` needs an instance.
+* `add_interaction_cog` needs an instance, and registers the items of a cog in the order they are written.
+* Errors of components and modals reach `Client.on_error` too, like those of commands.
 * `ctx.locale` is a `discord.Locale` (*0.7.0*).
 
 ### Removed
 * `checks.py` and `on_command_permission_error`.
+* `on_command`, which has the name of an event of `commands.Bot`: use `on_interaction_command`.
 * `enums.Locale`.
 * `on_payload_receive` and `on_interaction_create` (*0.7.0*).
 
