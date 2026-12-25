@@ -22,16 +22,87 @@ SOFTWARE.
 """
 
 import asyncio
+import copy
+import secrets
 from typing import Any
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 
 import discord
 from discord.state import ConnectionState
-from discord.utils import MISSING
+from discord.utils import MISSING, get_slots
 
-from .components import ActionRow, Button, Selection, from_payload
+from .components import (
+    ActionRow,
+    Button,
+    Components,
+    Selection,
+    SelectOption,
+    from_payload,
+)
 from .errors import InvalidArgument, AlreadyDeferred
 from .http import handler_message_parameter
+
+
+def _convert_emoji(emoji: discord.PartialEmoji) -> dict[str, Any]:
+    # This package keeps emoji in the payload shape, where the id is a string.
+    data = {"name": emoji.name or None}
+    if emoji.id is not None:
+        data["id"] = str(emoji.id)
+    if emoji.animated:
+        data["animated"] = True
+    return data
+
+
+def _convert_action_row(component: discord.ActionRow) -> ActionRow:
+    return ActionRow(components=_convert_components(component.children))
+
+
+def _convert_button(component: discord.Button) -> Button:
+    return Button(
+        style=component.style.value,
+        label=component.label,
+        emoji=None if component.emoji is None else _convert_emoji(component.emoji),
+        custom_id=component.custom_id,
+        url=component.url,
+        disabled=component.disabled,
+    )
+
+
+def _convert_select_option(option: discord.SelectOption) -> SelectOption:
+    return SelectOption(
+        label=option.label,
+        value=option.value,
+        description=option.description,
+        emoji=None if option.emoji is None else _convert_emoji(option.emoji),
+        default=option.default,
+    )
+
+
+def _convert_selection(component: discord.SelectMenu) -> Selection:
+    return Selection(
+        custom_id=component.custom_id,
+        options=[_convert_select_option(x) for x in component.options],
+        disabled=component.disabled,
+        placeholder=component.placeholder,
+        min_values=component.min_values,
+        max_values=component.max_values,
+    )
+
+
+# Component types without a converter are dropped, as ``from_payload`` does.
+_COMPONENT_CONVERTERS: dict[discord.ComponentType, Callable[[Any], Components]] = {
+    discord.ComponentType.action_row: _convert_action_row,
+    discord.ComponentType.button: _convert_button,
+    discord.ComponentType.string_select: _convert_selection,
+}
+
+
+def _convert_components(components: Sequence[discord.Component]) -> list[Components]:
+    return [
+        _COMPONENT_CONVERTERS[x.type](x)
+        for x in components
+        if x.type in _COMPONENT_CONVERTERS
+    ]
 
 
 class Message(discord.Message):
@@ -58,6 +129,41 @@ class Message(discord.Message):
         super().__init__(state=state, channel=channel, data=data)
         self.components = from_payload(data.get("components", []))
 
+    @classmethod
+    def from_message(cls, message: discord.Message) -> "Message":
+        """Wraps a message that discord.py has already parsed.
+
+        ``message`` is not modified. The result is a snapshot: it is not put in
+        discord.py's message cache, so later gateway updates do not reach it.
+
+        Parameters
+        ----------
+        message: :class:`discord.Message`
+            The message to wrap, e.g. one received by ``on_message``.
+
+        Returns
+        -------
+        Message
+            ``message`` itself if it is already an instance of this class.
+        """
+        if isinstance(message, cls):
+            return message
+
+        # __init__ is not run again: parsing has side effects on discord.py's cache.
+        self = cls.__new__(cls)
+        for slot in get_slots(type(message)):
+            if hasattr(message, slot):
+                setattr(self, slot, getattr(message, slot))
+
+        self.components = _convert_components(getattr(message, "components", []))
+
+        reference = self.reference
+        if reference is not None and isinstance(reference.resolved, discord.Message):
+            # The source stays in discord.py's cache, so its reference is not touched.
+            self.reference = copy.copy(reference)
+            self.reference.resolved = cls.from_message(reference.resolved)
+        return self
+
     async def send(
         self,
         content: str | None = MISSING,
@@ -74,7 +180,11 @@ class Message(discord.Message):
         ) = None,
         mention_author: bool = None,
         stickers: list[discord.Sticker, int] | None = MISSING,
-        suppress_embeds: bool = False
+        suppress_embeds: bool = False,
+        poll: discord.Poll = MISSING,
+        silent: bool = False,
+        nonce: str | int = None,
+        delete_after: float = None
     ):
         channel = MessageTransferable(state=self._state, channel=self.channel)
         return await channel.send(
@@ -90,6 +200,10 @@ class Message(discord.Message):
             mention_author=mention_author,
             stickers=stickers,
             suppress_embeds=suppress_embeds,
+            poll=poll,
+            silent=silent,
+            nonce=nonce,
+            delete_after=delete_after,
         )
 
     async def edit(
@@ -102,8 +216,9 @@ class Message(discord.Message):
         attachments: Sequence[discord.Attachment | discord.File] = MISSING,
         allowed_mentions: discord.AllowedMentions = MISSING,
         components: list[ActionRow | Button | Selection] = MISSING,
-        stickers: list[discord.Sticker] = MISSING
-    ):
+        stickers: list[discord.Sticker] = MISSING,
+        delete_after: float = None
+    ) -> "Message":
         message = MessageEditable(self.channel, self.id)
         return await message.edit(
             content=content,
@@ -114,7 +229,26 @@ class Message(discord.Message):
             allowed_mentions=allowed_mentions,
             components=components,
             stickers=stickers,
+            delete_after=delete_after,
         )
+
+    async def reply(self, content: str | None = None, **kwargs) -> discord.Message:
+        """Replies to this message.
+
+        With ``components``, the reply is sent with :meth:`send` and accepts its
+        arguments. Otherwise this is :meth:`discord.Message.reply`, which
+        accepts ``view``.
+
+        Raises
+        ------
+        TypeError
+            Both ``components`` and ``view`` were passed.
+        """
+        if "components" not in kwargs:
+            return await super().reply(content, **kwargs)
+        if kwargs.pop("view", None) is not None:
+            raise TypeError("Cannot mix components and view keyword arguments.")
+        return await self.send(content, reference=self, **kwargs)
 
 
 class MessageCommand(Message):
@@ -187,12 +321,21 @@ class MessageCommand(Message):
         reference: Message | discord.MessageReference | discord.PartialMessage = None,
         mention_author: bool = None,
         stickers: list[discord.Sticker | int] = MISSING,
-        suppress_embeds: bool = False
+        suppress_embeds: bool = False,
+        poll: discord.Poll = MISSING,
+        silent: bool = False,
+        nonce: str | int = None,
+        delete_after: float = None
     ) -> Message | None:
         self.deferred = False
         if self.deferred_task is not None:
             if not self.deferred_task.cancelled():
                 self.deferred_task.cancel()
+        # handler_message_parameter only treats MISSING as "not passed".
+        embed = MISSING if embed is None else embed
+        embeds = MISSING if embeds is None else embeds
+        file = MISSING if file is None else file
+        files = MISSING if files is None else files
         return await super().send(
             content=content,
             tts=tts,
@@ -206,6 +349,10 @@ class MessageCommand(Message):
             mention_author=mention_author,
             stickers=stickers,
             suppress_embeds=suppress_embeds,
+            poll=poll,
+            silent=silent,
+            nonce=nonce,
+            delete_after=delete_after,
         )
 
 
@@ -241,7 +388,11 @@ class MessageTransferable:
         reference: Message | discord.MessageReference | discord.PartialMessage = None,
         mention_author: bool = None,
         stickers: list[discord.Sticker | int] = MISSING,
-        suppress_embeds: bool = False
+        suppress_embeds: bool = False,
+        poll: discord.Poll = MISSING,
+        silent: bool = False,
+        nonce: str | int = None,
+        delete_after: float = None
     ):
         if reference is not None:
             try:
@@ -253,12 +404,18 @@ class MessageTransferable:
         else:
             reference_dict = MISSING
 
-        if suppress_embeds:
-            flags = discord.MessageFlags(suppress_embeds=suppress_embeds)
+        if suppress_embeds or silent:
+            flags = discord.MessageFlags(
+                suppress_embeds=suppress_embeds, suppress_notifications=silent
+            )
         else:
             flags = MISSING
 
-        params = handler_message_parameter(
+        # With a nonce Discord rejects duplicates, so a retry cannot post twice.
+        if nonce is None:
+            nonce = secrets.randbits(64)
+
+        with handler_message_parameter(
             content=content,
             tts=tts,
             embed=embed,
@@ -272,12 +429,18 @@ class MessageTransferable:
             reference=reference_dict,
             mention_author=mention_author,
             stickers=stickers,
-        )
+            nonce=nonce,
+            poll=poll,
+        ) as params:
+            resp = await self._state.http.send_message(
+                params=params, channel_id=self.channel.id
+            )
 
-        resp = await self._state.http.send_message(
-            params=params, channel_id=self.channel.id
-        )
         ret = Message(state=self._state, channel=self.channel, data=resp)
+        if poll is not MISSING and poll is not None:
+            poll._update(ret)
+        if delete_after is not None:
+            await ret.delete(delay=delete_after)
         return ret
 
 
@@ -316,24 +479,32 @@ class MessageEditable:
         attachments: Sequence[discord.Attachment | discord.File] = MISSING,
         allowed_mentions: discord.AllowedMentions = MISSING,
         components: list[ActionRow | Button | Selection] = MISSING,
-        stickers: list[discord.Sticker] = MISSING
-    ):
+        stickers: list[discord.Sticker] = MISSING,
+        delete_after: float = None
+    ) -> "Message":
         if attachment is not MISSING:
             if attachment is not MISSING and attachments is not MISSING:
                 raise InvalidArgument()
             attachments = [attachment]
-        params = handler_message_parameter(
+        # As in discord.py, the client's default only applies if content changes.
+        previous_allowed_mentions = (
+            None if content is MISSING else self._state.allowed_mentions
+        )
+        with handler_message_parameter(
             content=content,
             embed=embed,
             embeds=embeds,
-            previous_allowed_mentions=self._state.allowed_mentions,
+            previous_allowed_mentions=previous_allowed_mentions,
             attachments=attachments,
             allowed_mentions=allowed_mentions,
             components=components,
             stickers=stickers,
-        )
+        ) as params:
+            resp = await self._state.http.edit_message(
+                channel_id=self.channel.id, message_id=self.id, params=params
+            )
 
-        await self._state.http.edit_message(
-            channel_id=self.channel.id, message_id=self.id, params=params
-        )
-        return
+        ret = Message(state=self._state, channel=self.channel, data=resp)
+        if delete_after is not None:
+            await ret.delete(delay=delete_after)
+        return ret

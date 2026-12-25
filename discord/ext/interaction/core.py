@@ -21,7 +21,11 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 """
 
+import functools
 import inspect
+import sys
+import types
+import typing
 from typing import Callable, Coroutine, Any
 
 from .commands import (
@@ -33,6 +37,9 @@ from .commands import (
     ContextMenu,
 )
 from .utils import async_all
+
+if sys.version_info >= (3, 14):
+    import annotationlib
 
 
 class BaseCore:
@@ -163,7 +170,7 @@ class Command(BaseCommand, SlashCommand):
         checks=None,
         options: list[CommandOption | SubCommand | SubCommandGroup] = None,
         sync_command: bool = None,
-        **kwargs
+        **kwargs,
     ):
         if options is None:
             options = []
@@ -178,7 +185,7 @@ class Command(BaseCommand, SlashCommand):
             checks=checks,
             sync_command=sync_command,
             options=options,
-            **kwargs
+            **kwargs,
         )
 
     def set_signature_option(self) -> None:
@@ -326,8 +333,49 @@ def context(
     return decorator
 
 
+def _signature_parameters(func):
+    if sys.version_info < (3, 14):
+        return inspect.signature(func).parameters
+    # 3.14 evaluates annotations when they are read, so a name which only exists
+    # for type checkers would raise here, even on ``ctx``.
+    try:
+        return inspect.signature(
+            func, annotation_format=annotationlib.Format.FORWARDREF
+        ).parameters
+    except Exception:
+        return inspect.signature(
+            func, annotation_format=annotationlib.Format.STRING
+        ).parameters
+
+
+def _evaluate_annotation(annotation, func):
+    """Evaluate strings and forward references, including those inside a union."""
+    if isinstance(annotation, typing.ForwardRef):
+        if hasattr(annotation, "evaluate"):  # 3.14+, knows the enclosing scopes
+            annotation = annotation.evaluate(owner=func)
+        else:
+            annotation = annotation.__forward_arg__
+    if isinstance(annotation, str):
+        namespace = getattr(func, "__globals__", {})
+        return _evaluate_annotation(eval(annotation, namespace), func)
+    if typing.get_origin(annotation) in (typing.Union, types.UnionType):
+        args = typing.get_args(annotation)
+        return typing.Union[tuple(_evaluate_annotation(x, func) for x in args)]
+    return annotation
+
+
+def _resolve_annotation(func, parameter: inspect.Parameter):
+    try:
+        return _evaluate_annotation(parameter.annotation, inspect.unwrap(func))
+    except Exception as error:
+        raise TypeError(
+            f"Could not resolve the annotation {parameter.annotation!r} of parameter "
+            f"{parameter.name!r} of function {func.__qualname__!r}: {error}"
+        ) from error
+
+
 def get_signature_option(func, options, skipping_argument: int = 1):
-    signature_arguments = inspect.signature(func).parameters
+    signature_arguments = _signature_parameters(func)
     arguments = []
     signature_arguments_count = len(signature_arguments) - skipping_argument
 
@@ -351,10 +399,18 @@ def get_signature_option(func, options, skipping_argument: int = 1):
         if opt.required or arguments[index].default == arguments[index].empty:
             options[index].required = True
         if getattr(opt, "_type") is None:
-            setattr(options[index], "_type", arguments[index].annotation)
+            evaluate = functools.partial(_resolve_annotation, func, arguments[index])
+            try:
+                option_type = evaluate()
+            except TypeError:
+                # The command runs without the type, since Discord sends the values.
+                # Only registering it needs the type, so report the error then.
+                opt._defer_type(arguments[index].annotation, evaluate)
+            else:
+                opt._set_type(option_type)
 
         # Check Empty Option
-        if arguments[index].annotation is None:
+        if arguments[index].annotation in (None, "None"):
             del options[index]
 
     return options

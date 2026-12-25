@@ -62,7 +62,8 @@ def handler_message_parameter(
     reference: discord.MessageReference | discord.PartialMessage = MISSING,
     previous_allowed_mentions: discord.AllowedMentions | None = None,
     mention_author: bool = None,
-    stickers: list[discord.Sticker | int] = MISSING,
+    stickers: list[discord.Sticker | discord.StickerItem | int] = MISSING,
+    poll: discord.Poll = MISSING,
 ):
     if files is not MISSING and file is not MISSING:
         raise TypeError("Cannot mix file and files keyword arguments.")
@@ -101,6 +102,7 @@ def handler_message_parameter(
 
     if nonce is not None:
         payload["nonce"] = str(nonce)
+        payload["enforce_nonce"] = True
 
     if reference is not MISSING:
         payload["message_reference"] = reference
@@ -108,8 +110,7 @@ def handler_message_parameter(
     if stickers is not MISSING:
         if stickers is not None:
             payload["sticker_ids"] = [
-                sticker.id if isinstance(stickers, discord.Sticker) else stickers
-                for sticker in stickers
+                getattr(sticker, "id", sticker) for sticker in stickers
             ]
         else:
             payload["sticker_ids"] = []
@@ -145,9 +146,12 @@ def handler_message_parameter(
                 attachments_payload.append(attachment.to_dict(file_index))
                 file_index += 1
             else:
-                attachments_payload.append(attachment.to_dict(file_index))
+                attachments_payload.append(attachment.to_dict())
 
         payload["attachments"] = attachments_payload
+
+    if poll is not MISSING and poll is not None:
+        payload["poll"] = poll._to_dict()
 
     multipart = []
     if files:
@@ -178,19 +182,42 @@ class InteractionHTTPClient:
 
     # Interaction Response
     async def post_initial_response(
-        self, data: InteractionData, payload: dict[str, Any]
+        self,
+        data: InteractionData,
+        payload: dict[str, Any],
+        *,
+        with_response: bool = False,
     ):
+        """Send the initial response of an interaction.
+
+        Parameters
+        ----------
+        data: InteractionData
+            The interaction to respond to.
+        payload: dict[str, Any]
+            The interaction response payload, sent unchanged.
+        with_response: bool
+            If true, Discord returns the interaction callback response.
+        """
+        # discord.py buckets rate limits only by these exact parameter names.
         r = Route(
-            "POST", "/interactions/{id}/{token}/callback", id=data.id, token=data.token
+            "POST",
+            "/interactions/{webhook_id}/{webhook_token}/callback",
+            webhook_id=data.id,
+            webhook_token=data.token,
         )
+        if with_response:
+            return await self.http.request(
+                r, json=payload, params={"with_response": "1"}
+            )
         return await self.http.request(r, json=payload)
 
     async def get_initial_response(self, data: InteractionData):
         r = Route(
             "GET",
-            "/webhooks/{id}/{token}/messages/@original",
-            id=data.application_id,
-            token=data.token,
+            "/webhooks/{webhook_id}/{webhook_token}/messages/@original",
+            webhook_id=data.application_id,
+            webhook_token=data.token,
         )
         return await self.http.request(r)
 
@@ -226,7 +253,10 @@ class InteractionHTTPClient:
         if form is None:
             form = []
         r = Route(
-            "POST", "/webhooks/{id}/{token}", id=data.application_id, token=data.token
+            "POST",
+            "/webhooks/{webhook_id}/{webhook_token}",
+            webhook_id=data.application_id,
+            webhook_token=data.token,
         )
         if len(form) > 0:
             return await self.http.request(r, form=form, files=files)
@@ -244,9 +274,9 @@ class InteractionHTTPClient:
             form = []
         r = Route(
             "PATCH",
-            "/webhooks/{id}/{token}/messages/{message_id}",
-            id=data.application_id,
-            token=data.token,
+            "/webhooks/{webhook_id}/{webhook_token}/messages/{message_id}",
+            webhook_id=data.application_id,
+            webhook_token=data.token,
             message_id=message_id,
         )
         if len(form) > 0:
@@ -256,9 +286,9 @@ class InteractionHTTPClient:
     async def delete_followup(self, data: InteractionData, message_id):
         r = Route(
             "DELETE",
-            "/webhooks/{id}/{token}/messages/{message_id}",
-            id=data.application_id,
-            token=data.token,
+            "/webhooks/{webhook_id}/{webhook_token}/messages/{message_id}",
+            webhook_id=data.application_id,
+            webhook_token=data.token,
             message_id=message_id,
         )
         await self.http.request(r)

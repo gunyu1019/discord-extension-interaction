@@ -21,11 +21,12 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 """
 
+import asyncio
 import logging
 from collections.abc import Sequence
 
 import discord
-from discord.channel import _channel_factory
+from discord.app_commands import AppCommandChannel, AppCommandThread, Namespace
 from discord.state import ConnectionState
 from discord.utils import MISSING
 
@@ -42,9 +43,13 @@ from .enums import Locale
 from .errors import AlreadyDeferred
 from .http import InteractionHTTPClient, InteractionData, handler_message_parameter
 from .message import Message
-from .utils import get_as_snowflake, channel_types, get_enum
 
 log = logging.getLogger()
+
+_DEFERRED_RESPONSES = (
+    discord.InteractionResponseType.deferred_channel_message,
+    discord.InteractionResponseType.deferred_message_update,
+)
 
 
 class InteractionContext:
@@ -54,6 +59,8 @@ class InteractionContext:
     ----------
     client: discord.Client
         The client that is handling this interaction.
+    interaction: discord.Interaction
+        The original interaction built by discord.py.
     id: int
         The interaction's ID.
     version: int
@@ -64,46 +71,47 @@ class InteractionContext:
         The interaction's token for response.
     application: int
         The interaction's application id
+    guild_id: Optional[int]
+        The ID of the guild the interaction was sent from.
+    channel_id: Optional[int]
+        The ID of the channel the interaction was sent from.
     author: Union[discord.Member, discord.User]
         The user or member that sent the interaction.
     created_at: datetime.datetime
         When the interaction was created.
     locale: Locale
         Selected language of the invoking user
-    guild_locale: Locale
+    guild_locale: Optional[Locale]
         Selected language of the invoking guild
     deferred: bool
         When ``defer`` called, deferred becomes ``True``
     responded: bool
         Whether the Interaction responded through send, defer, update and defer_update
+
+    Notes
+    -----
+    A response sent through ``interaction.response`` is reflected in ``deferred`` and
+    ``responded`` once a response method of this context is called.
     """
 
-    def __init__(self, payload: dict, client):
+    def __init__(self, interaction: discord.Interaction, client):
         self.client = client
-        self.id: int = get_as_snowflake(payload, "id")
-        self.version: int = payload.get("version")
-        self.type: discord.InteractionType = get_enum(
-            discord.InteractionType, payload.get("type")
-        )
-        self.token = payload.get("token")
-        self.application = get_as_snowflake(payload, "application_id")
+        self.interaction = interaction
+        self.id: int = interaction.id
+        self.version: int = interaction.version
+        self.type: discord.InteractionType = interaction.type
+        self.token: str = interaction.token
+        self.application: int = interaction.application_id
 
         self._state: ConnectionState = getattr(client, "_connection")
 
-        self.guild_id = payload.get("guild_id")
-        self.channel_id = payload.get("channel_id")
+        self.guild_id: int | None = interaction.guild_id
+        self.channel_id: int | None = interaction.channel_id
 
-        if self.guild is not None:
-            member = payload.get("member")
-            self.author = discord.Member(
-                data=member, state=self._state, guild=self.guild
-            )
-        else:
-            user = payload.get("user")
-            self.author = discord.User(data=user, state=self._state)
-        self.created_at = discord.utils.snowflake_time(self.id)
-        self.locale = get_enum(Locale, payload.get("locale"))
-        self.guild_locale = get_enum(Locale, payload.get("guild_locale"))
+        self.author: discord.Member | discord.User = interaction.user
+        self.created_at = interaction.created_at
+        self.locale: Locale = interaction.locale
+        self.guild_locale: Locale | None = interaction.guild_locale
 
         self.deferred = False
         self.responded = False
@@ -118,28 +126,29 @@ class InteractionContext:
 
     @property
     def guild(self) -> discord.Guild | None:
-        """The guild the interaction was sent from."""
-        if self.guild_id is not None:
-            return self.client.get_guild(int(self.guild_id))
-        return
+        """The guild the interaction was sent from.
+
+        If the bot is not a member of the guild, e.g. when the app is installed to a user,
+        this is a partial guild that only has the data sent with the interaction.
+        """
+        return self.interaction.guild
 
     @property
-    def channel(self) -> discord.TextChannel | discord.PartialMessageable | None:
+    def channel(
+        self,
+    ) -> discord.abc.GuildChannel | discord.Thread | discord.abc.PrivateChannel | None:
         """The channel the interaction was sent from."""
-        if self.channel_id is not None:
-            if self.guild is not None:
-                channel = self.guild.get_channel(int(self.channel_id))
-            else:
-                tp = (
-                    discord.ChannelType.text
-                    if self.guild_id is not None
-                    else discord.ChannelType.private
-                )
-                channel = discord.PartialMessageable(
-                    state=self._state, id=self.channel_id, type=tp
-                )
-            return channel
-        return
+        return self.interaction.channel
+
+    @property
+    def me(self) -> discord.Member | discord.ClientUser:
+        """The bot as a member of the guild, or the bot's user outside a guild.
+
+        In a guild the bot is not a member of, the member has no roles.
+        """
+        if self.guild is None:
+            return self.client.user
+        return self.guild.me
 
     @staticmethod
     def _get_payload(
@@ -165,6 +174,57 @@ class InteractionContext:
             payload["components"] = components
         return payload
 
+    def _adopt_response(self) -> None:
+        """Take over the state of a response sent through ``interaction.response``."""
+        response_type = self.interaction.response.type
+        if response_type is None or self.deferred or self.responded:
+            return
+        self.deferred = response_type in _DEFERRED_RESPONSES
+        self.responded = not self.deferred
+
+    def _set_initial_response(
+        self, response_type: discord.InteractionResponseType
+    ) -> None:
+        """Record an initial response that Discord has accepted."""
+        self.deferred = response_type in _DEFERRED_RESPONSES
+        self.responded = not self.deferred
+        # discord.py has no public way to record a response sent without it, and
+        # unrecorded, ``interaction.response`` would try to respond a second time.
+        self.interaction.response._response_type = response_type
+
+    def _set_original_completed(self) -> None:
+        # The original response exists, so a deferred one is no longer waiting.
+        self.deferred = False
+        self.responded = True
+
+    def _to_message(self, data: dict) -> Message:
+        return Message(state=self._state, channel=self.channel, data=data)
+
+    def _delete_after(
+        self, delay: float | None, message_id, *, channel_id: int | None = None
+    ) -> None:
+        """Delete a message in the background after ``delay`` seconds.
+
+        ``channel_id`` is for a message the interaction's webhook can not reach.
+        """
+        if delay is None:
+            return
+
+        async def delete():
+            await asyncio.sleep(delay)
+            try:
+                if channel_id is None:
+                    # The channel endpoint can not delete ephemeral messages.
+                    await self.http.delete_followup(
+                        message_id=message_id, data=self.data
+                    )
+                else:
+                    await self.client.http.delete_message(channel_id, message_id)
+            except discord.HTTPException:
+                pass
+
+        asyncio.create_task(delete())
+
     @property
     def voice_client(self) -> discord.VoiceClient | None:
         if self.guild is None:
@@ -180,6 +240,7 @@ class InteractionContext:
         hidden: bool
             Indicates whether to hide delayed messages.
         """
+        self._adopt_response()
         if self.deferred:
             raise AlreadyDeferred
 
@@ -188,7 +249,9 @@ class InteractionContext:
             base["data"] = {"flags": 64}
 
         await self.http.post_initial_response(payload=base, data=self.data)
-        self.deferred = True
+        self._set_initial_response(
+            discord.InteractionResponseType.deferred_channel_message
+        )
         return
 
     async def send(
@@ -204,6 +267,9 @@ class InteractionContext:
         allowed_mentions: discord.AllowedMentions = None,
         suppress_embeds: bool = False,
         components: list[ActionRow | Button | Selection] = None,
+        poll: discord.Poll = MISSING,
+        silent: bool = False,
+        delete_after: float = None,
     ):
         """Responds to this interaction by sending a message.
 
@@ -229,13 +295,29 @@ class InteractionContext:
             Whether to suppress embeds for the message. This sends the message without any embeds if set to True.
         components: list[Components]
             The component to send with the message
+        poll: discord.Poll
+            The poll to send with the message.
+        silent: bool
+            Whether to suppress push and desktop notifications for the message.
+            Discord ignores it when this edits a deferred response,
+            as an edit never notifies anyone.
+        delete_after: Optional[float]
+            If provided, the number of seconds to wait in the background before
+            deleting the message. A failure to delete it is ignored.
+
+        Returns
+        -------
+        Message
+            The message that was sent.
         """
-        if suppress_embeds or hidden:
+        self._adopt_response()
+        if suppress_embeds or hidden or silent:
             flags = discord.MessageFlags(
                 ephemeral=hidden,
                 suppress_embeds=(
                     suppress_embeds if suppress_embeds and not self.responded else False
                 ),
+                suppress_notifications=silent,
             )
         else:
             flags = MISSING
@@ -247,11 +329,14 @@ class InteractionContext:
             embeds=embeds,
             file=file,
             files=files,
+            previous_allowed_mentions=self._state.allowed_mentions,
             allowed_mentions=allowed_mentions,
             components=components,
             flags=flags,
+            poll=poll,
         )
 
+        message_id = "@original"
         if not self.responded:
             if (files is not MISSING or file is not MISSING) and not self.deferred:
                 await self.defer(hidden=hidden)
@@ -263,13 +348,17 @@ class InteractionContext:
                     files=params.files,
                     data=self.data,
                 )
-                self.deferred = False
+                self._set_original_completed()
             else:
-                await self.http.post_initial_response(
-                    payload={"type": 4, "data": params.payload}, data=self.data
+                callback = await self.http.post_initial_response(
+                    payload={"type": 4, "data": params.payload},
+                    data=self.data,
+                    with_response=True,
                 )
-                resp = await self.http.get_initial_response(data=self.data)
-            self.responded = True
+                self._set_initial_response(
+                    discord.InteractionResponseType.channel_message
+                )
+                resp = callback["resource"]["message"]
         else:
             resp = await self.http.post_followup(
                 payload=params.payload,
@@ -277,19 +366,22 @@ class InteractionContext:
                 files=params.files,
                 data=self.data,
             )
-        ret = Message(state=self._state, channel=self.channel, data=resp)
-        return ret
+            message_id = resp["id"]
+        self._delete_after(delete_after, message_id)
+        return self._to_message(resp)
 
     async def edit(
         self,
         message_id="@original",
-        content=None,
+        content: str | None = MISSING,
         *,
         embed: discord.Embed = MISSING,
         embeds: list[discord.Embed] = MISSING,
         attachments: Sequence[discord.Attachment | discord.File] = MISSING,
         allowed_mentions: discord.AllowedMentions = MISSING,
         components: list[ActionRow | Button | Selection] = MISSING,
+        poll: discord.Poll = MISSING,
+        delete_after: float = None,
     ):
         """Responds to this interaction by editing the original message or followed message.
 
@@ -300,7 +392,8 @@ class InteractionContext:
             It can replace followed message and respond message.
             Default message id is ``@original``
         content: Optional[str]
-            The content of the message to edit
+            The content of the message to edit.
+            The current content is kept if not passed, and ``None`` removes it.
         embed: Optional[discord.Embed]
             The rich embed for the content to edit. This cannot be mixed with ``embeds`` parameter.
         embeds: Optional[list[discord.Embed]]
@@ -312,6 +405,17 @@ class InteractionContext:
             Controls the mentions being processed in this message.
         components: list[Components]
             The component to edit with the message
+        poll: discord.Poll
+            The poll to create. Discord only accepts it when this edits the original
+            response of a deferred interaction.
+        delete_after: Optional[float]
+            If provided, the number of seconds to wait in the background before
+            deleting the message. A failure to delete it is ignored.
+
+        Returns
+        -------
+        Message
+            The edited message.
         """
         params = handler_message_parameter(
             content=content,
@@ -321,6 +425,7 @@ class InteractionContext:
             attachments=attachments,
             allowed_mentions=allowed_mentions,
             components=components,
+            poll=poll,
         )
 
         if message_id == "@original":
@@ -330,6 +435,7 @@ class InteractionContext:
                 files=params.files,
                 data=self.data,
             )
+            self._set_original_completed()
         else:
             resp = await self.http.edit_followup(
                 message_id=message_id,
@@ -338,14 +444,13 @@ class InteractionContext:
                 files=params.files,
                 data=self.data,
             )
-        ret = Message(state=self._state, channel=self.channel, data=resp)
-        if self.deferred:
-            self.deferred = False
-        return ret
+        self._delete_after(delete_after, message_id)
+        return self._to_message(resp)
 
     async def delete(self, message_id="@original"):
         if message_id == "@original":
             await self.http.delete_initial_response(data=self.data)
+            self._set_original_completed()
         else:
             await self.http.delete_followup(message_id=message_id, data=self.data)
         return
@@ -365,7 +470,6 @@ class ModalPossible(InteractionContext):
             A list of component included in the modal.
             Only input-text and action row are used.
         """
-        self.responded = True
         payload = {
             "type": 9,
             "data": {
@@ -377,87 +481,100 @@ class ModalPossible(InteractionContext):
                 ],
             },
         }
-        return await self.http.post_initial_response(data=self.data, payload=payload)
+        resp = await self.http.post_initial_response(data=self.data, payload=payload)
+        self._set_initial_response(discord.InteractionResponseType.modal)
+        return resp
+
+
+# Option type and resolved data to look up for each target type.
+_TARGETS: dict[str, tuple[int, tuple[str, ...]]] = {
+    "message": (9, ("messages",)),
+    "members": (6, ("users", "members")),
+    # Without the members discord.py does not merge the user into a Member.
+    "users": (6, ("users",)),
+    "roles": (8, ("roles",)),
+    "channels": (7, ("channels",)),
+}
+
+
+def _prefer_cached_channel(value):
+    if isinstance(value, (AppCommandChannel, AppCommandThread)):
+        return value.resolve() or value
+    return value
 
 
 class BaseApplicationContext(ModalPossible):
-    def __init__(self, payload: dict, client):
-        super().__init__(payload, client)
-        self._state: ConnectionState = getattr(client, "_connection")
-        self._from_data(payload.get("data", {}))
+    def __init__(self, interaction: discord.Interaction, client):
+        super().__init__(interaction, client)
+        self.target_id = interaction.data.get("target_id")
+        self._resolved = interaction.data.get("resolved", {})
 
-    def _from_data(self, data):
-        self.target_id = data.get("target_id")
-        self._resolved = data.get("resolved", {})
+    def _set_options(self, options: list[dict]) -> None:
+        self.options = {}
+        self.option_focused: list[str] = []
+
+        values = []
+        for option in options:
+            if option.get("focused", False):
+                self.option_focused.append(option["name"])
+
+            if option["type"] == 1:
+                self.options["subcommand"] = SubcommandContext(
+                    self.interaction, option, self.client
+                )
+            elif option["type"] == 2:
+                self.options["subcommand_group"] = SubcommandContext(
+                    self.interaction, option, self.client
+                )
+            else:
+                values.append(option)
+
+        # dict(namespace) fails because Namespace returns None for any attribute, even "keys".
+        for name, value in Namespace(self.interaction, self._resolved, values):
+            self.options[name] = _prefer_cached_channel(value)
+
+        for option in values:
+            # Namespace leaves a number that is still being typed as a string.
+            if option["type"] == 10 and option.get("focused", False):
+                try:
+                    self.options[option["name"]] = float(option["value"])
+                except (TypeError, ValueError):
+                    pass
 
     def target(self, target_type, target_id: int = None):
+        """Get an object that Discord sent along with this interaction.
+
+        Parameters
+        ----------
+        target_type: str
+            One of ``message``, ``members``, ``users``, ``roles`` or ``channels``.
+        target_id: Optional[int]
+            The ID of the object. Defaults to the target of the context menu command.
+
+        Returns
+        -------
+            The object, or ``None`` if the interaction does not have it.
+        """
         if target_id is None:
             target_id = self.target_id
+        if target_id is None or target_type not in _TARGETS:
+            return None
 
-        if target_type == "message" and "messages" in self._resolved:
-            resolved = self._resolved.get("messages", {})
-            data = Message(
-                state=self._state,
-                channel=self.channel,
-                data=resolved.get(str(target_id)),
-            )
-            return data
-        elif (
-            target_type == "members"
-            and "members" in self._resolved
-            and self.guild_id is not None
-        ):
-            resolved = self._resolved.get("members", {})
-            member_data = resolved.get(str(target_id), {})
+        # Namespace only gives resolved objects by option name, so look it up as an option.
+        option_type, keys = _TARGETS[target_type]
+        value = Namespace(
+            self.interaction,
+            {key: self._resolved.get(key, {}) for key in keys},
+            [{"name": "target", "type": option_type, "value": str(target_id)}],
+        ).target
 
-            # USER DATA INJECT!
-            user_resolved = self._resolved.get("users", {})
-            user_data = user_resolved.get(str(target_id), {})
-            member_data["user"] = user_data
-
-            data = discord.Member(data=member_data, state=self._state, guild=self.guild)
-            return data
-        elif target_type == "users" and "users" in self._resolved:
-            resolved = self._resolved.get("users", {})
-            data = discord.User(
-                data=resolved.get(str(target_id), {}), state=self._state
-            )
-            return data
-        elif (
-            target_type == "roles"
-            and "roles" in self._resolved
-            and self.guild is not None
-        ):
-            resolved = self._resolved.get("roles", {})
-            data = discord.Role(
-                data=resolved.get(str(target_id), {}),
-                state=self._state,
-                guild=self.guild,
-            )
-            return data
-        elif target_type == "channels" and "channels" in self._resolved:
-            resolved = self._resolved.get("channels", {})
-            data = resolved.get(str(target_id))
-            if data is None:
-                return
-
-            factory, ch_type = _channel_factory(data["type"])
-            if factory is None:
-                raise discord.InvalidData(
-                    "Unknown channel type {type} for channel ID {id}.".format_map(data)
-                )
-
-            if ch_type in (discord.ChannelType.group, discord.ChannelType.private):
-                channel = factory(me=self.client.user, data=data, state=self._state)
-            else:
-                if "position" not in data:
-                    data["position"] = None
-
-                guild_id = int(data.get("guild_id") or self.guild_id)
-                guild = self.client.get_guild(guild_id) or discord.Object(id=guild_id)
-                channel = factory(guild=guild, state=self._state, data=data)
-
-            return channel
+        if isinstance(value, discord.Object):
+            return None
+        if target_type == "members" and not isinstance(value, discord.Member):
+            return None
+        if target_type == "message":
+            return Message.from_message(value)
+        return _prefer_cached_channel(value)
 
 
 class SubcommandContext(BaseApplicationContext):
@@ -469,54 +586,14 @@ class SubcommandContext(BaseApplicationContext):
         The name of the interaction.
     options: dict[str, Any]
         All response options
+    option_focused: list[str]
+        The names of the options the user is typing in. Only filled for autocomplete.
     """
 
-    def __init__(self, original_payload: dict, payload: dict, client):
-        super().__init__(original_payload, client)
-        self.name = payload.get("name")
-        self.options = {}
-
-        for option in payload.get("options", []):
-            key = option.get("name")
-            value = option.get("value")
-            option_type = option.get("type")
-
-            if option_type == 1:
-                self.options["subcommand"] = SubcommandContext(
-                    original_payload, option, client
-                )
-            elif option_type == 3:
-                self.options[key]: str = value
-            elif option_type == 4:
-                self.options[key]: int = value
-            elif option_type == 5:
-                self.options[key] = bool(value)
-            elif option_type == 6:
-                if self.guild is not None:
-                    self.options[key] = self.guild.get_member(value) or self.target(
-                        "members", target_id=value
-                    )
-                else:
-                    self.options[key] = client.get_user(value) or self.target(
-                        "users", target_id=value
-                    )
-            elif option_type == 7:
-                self.options[key]: channel_types | None = client.get_channel(
-                    value
-                ) or self.target("channels", target_id=value)
-            elif option_type == 8:
-                self.options[key]: discord.Role | None = self.guild.get_role(
-                    value
-                ) or self.target("roles", target_id=value)
-            elif option_type == 10:
-                self.options[key]: float = float(value)
-            elif option_type == 11:
-                state: ConnectionState = getattr(client, "_connection")
-                self.options[key]: discord.Attachment = discord.Attachment(
-                    data=value, state=state
-                )
-            else:
-                self.options[key] = value
+    def __init__(self, interaction: discord.Interaction, option: dict, client):
+        super().__init__(interaction, client)
+        self.name = option.get("name")
+        self._set_options(option.get("options", []))
 
 
 class ApplicationContext(BaseApplicationContext):
@@ -528,71 +605,23 @@ class ApplicationContext(BaseApplicationContext):
         The name of the interaction.
     options: dict[str, Any]
         All response options
+    option_focused: list[str]
+        The names of the options the user is typing in. Only filled for autocomplete.
+        For a subcommand, use the attribute of the :class:`SubcommandContext`.
     """
 
-    def __init__(self, payload: dict, client):
-        super().__init__(payload, client)
-        self.type = discord.InteractionType.application_command
-        data = payload.get("data", {})
+    def __init__(self, interaction: discord.Interaction, client):
+        super().__init__(interaction, client)
+        data = interaction.data
 
         self.function = None
         self.parents = None
 
         self.application_type = data.get("type")
         self.name = data.get("name")
-        if self.application_type == 1:
-            self.options = {}
-            self.option_focused = []
-            for option in data.get("options", []):
-                key = option.get("name")
-                value = option.get("value")
-                option_type = option.get("type")
-                focused = option.get("focused", False)
-                if focused:
-                    self.option_focused.append(key)
-
-                if option_type == 1:
-                    self.options["subcommand"] = SubcommandContext(
-                        payload, option, client
-                    )
-                elif option_type == 2:
-                    self.options["subcommand_group"] = SubcommandContext(
-                        payload, option, client
-                    )
-                elif option_type == 3:
-                    self.options[key]: str = value
-                elif option_type == 4:
-                    self.options[key]: int = value
-                elif option_type == 5:
-                    self.options[key] = bool(value)
-                elif option_type == 6:
-                    if self.guild is not None:
-                        self.options[key] = self.guild.get_member(value) or self.target(
-                            "members", target_id=value
-                        )
-                    else:
-                        self.options[key] = client.get_user(value) or self.target(
-                            "users", target_id=value
-                        )
-                elif option_type == 7:
-                    self.options[key]: channel_types | None = client.get_channel(
-                        value
-                    ) or self.target("channels", target_id=value)
-                elif option_type == 8:
-                    self.options[key]: discord.Role | None = self.guild.get_role(
-                        value
-                    ) or self.target("roles", target_id=value)
-                elif option_type == 10:
-                    self.options[key]: float = float(value)
-                elif option_type == 11:
-                    state: ConnectionState = getattr(client, "_connection")
-                    self.options[key]: discord.Attachment = discord.Attachment(
-                        data=value, state=state
-                    )
-                else:
-                    self.options[key] = value
-
         self.command_id = data.get("id")
+        if self.application_type == 1:
+            self._set_options(data.get("options", []))
 
     @property
     def content(self):
@@ -622,10 +651,9 @@ class ComponentsContext(ModalPossible):
         The original message of component.
     """
 
-    def __init__(self, payload: dict, client):
-        super().__init__(payload, client)
-        self.type = discord.InteractionType.component
-        data = payload.get("data", {})
+    def __init__(self, interaction: discord.Interaction, client):
+        super().__init__(interaction, client)
+        data = interaction.data
 
         self.custom_id = data.get("custom_id")
         self.component_type = data.get("component_type")
@@ -634,9 +662,7 @@ class ComponentsContext(ModalPossible):
         else:
             self.values: list[str] = []
 
-        self.message = Message(
-            state=self._state, channel=self.channel, data=payload.get("message", {})
-        )
+        self.message = Message.from_message(interaction.message)
 
     async def defer_update(self, hidden: bool = False):
         """Defers the interaction response to updates.
@@ -647,12 +673,18 @@ class ComponentsContext(ModalPossible):
         hidden: bool
             Indicates whether to hide delayed messages.
         """
+        self._adopt_response()
+        if self.deferred:
+            raise AlreadyDeferred
+
         base = {"type": 6}
         if hidden:
             base["data"] = {"flags": 64}
 
         await self.http.post_initial_response(payload=base, data=self.data)
-        self.deferred = True
+        self._set_initial_response(
+            discord.InteractionResponseType.deferred_message_update
+        )
         return
 
     async def update(
@@ -668,6 +700,7 @@ class ComponentsContext(ModalPossible):
         allowed_mentions: discord.AllowedMentions = None,
         suppress_embeds: bool = False,
         components: list[ActionRow | Button | Selection] = None,
+        delete_after: float = None,
     ):
         """Responds to this interaction by update a message.
 
@@ -694,7 +727,17 @@ class ComponentsContext(ModalPossible):
             Whether to suppress embeds for the message. This updates the message without any embeds if set to True.
         components: list[Components]
             The component to update with the message
+        delete_after: Optional[float]
+            If provided, the number of seconds to wait in the background before
+            deleting the message. A failure to delete it is ignored.
+
+        Notes
+        -----
+        After :meth:`defer`, the component's message is edited through its channel,
+        which fails if it is ephemeral or the bot can not access the channel.
+        The deferred response stays pending until :meth:`send` or :meth:`edit`.
         """
+        self._adopt_response()
         if suppress_embeds or hidden:
             flags = discord.MessageFlags(
                 ephemeral=hidden,
@@ -712,42 +755,58 @@ class ComponentsContext(ModalPossible):
             embeds=embeds,
             file=file,
             files=files,
+            previous_allowed_mentions=self._state.allowed_mentions,
             allowed_mentions=allowed_mentions,
             components=components,
             flags=flags,
         )
 
+        message_id = "@original"
+        channel_id = None
         if not self.responded:
-            if files is not MISSING or file is not MISSING:
+            if (files is not MISSING or file is not MISSING) and not self.deferred:
                 await self.defer_update()
 
-            if self.deferred:
+            if (
+                self.interaction.response.type
+                is discord.InteractionResponseType.deferred_channel_message
+            ):
+                # "@original" is now the pending reply, so the component's message
+                # is only reachable through its channel.
+                channel_id, message_id = self.channel_id, self.message.id
                 await self.client.http.edit_message(
-                    channel_id=self.channel.id,
-                    message_id=self.message.id,
-                    params=params,
+                    channel_id, message_id, params=params
                 )
-                self.deferred = False
+            elif self.deferred:
+                # Unlike the channel endpoint, this also reaches ephemeral messages
+                # and guilds the bot is not in.
+                await self.http.edit_initial_response(
+                    payload=params.payload,
+                    form=params.multipart,
+                    files=params.files,
+                    data=self.data,
+                )
+                self._set_original_completed()
             else:
                 await self.http.post_initial_response(
                     payload={"type": 7, "data": params.payload}, data=self.data
                 )
-            self.responded = True
+                self._set_initial_response(
+                    discord.InteractionResponseType.message_update
+                )
         else:
-            await self.http.post_followup(
+            resp = await self.http.post_followup(
                 payload=params.payload,
                 form=params.multipart,
                 files=params.files,
                 data=self.data,
             )
+            message_id = resp["id"]
+        self._delete_after(delete_after, message_id, channel_id=channel_id)
 
 
 class AutocompleteContext(ApplicationContext):
     """A responded context consisting of an auto complete."""
-
-    def __init__(self, payload: dict, client):
-        super().__init__(payload, client)
-        self.type = discord.InteractionType.autocomplete
 
     async def autocomplete(self, choices: list[CommandOptionChoice]):
         """Respond to this interaction by sending an option.
@@ -757,12 +816,13 @@ class AutocompleteContext(ApplicationContext):
         choices: list[CommandOptionChoice]
             choice items that users can choose from in application command option
         """
-        self.responded = True
         payload = {
             "type": 8,
             "data": {"choices": [choice.to_dict() for choice in choices]},
         }
-        return await self.http.post_initial_response(data=self.data, payload=payload)
+        resp = await self.http.post_initial_response(data=self.data, payload=payload)
+        self._set_initial_response(discord.InteractionResponseType.autocomplete_result)
+        return resp
 
 
 class ModalContext(InteractionContext):
@@ -776,10 +836,9 @@ class ModalContext(InteractionContext):
         All components that were in the modal
     """
 
-    def __init__(self, payload: dict, client):
-        super().__init__(payload, client)
-        self.type = discord.InteractionType.modal_submit
-        data = payload.get("data", {})
+    def __init__(self, interaction: discord.Interaction, client):
+        super().__init__(interaction, client)
+        data = interaction.data
         components = from_payload(data.get("components", []))
         if isinstance(components, list):
             _components = []
