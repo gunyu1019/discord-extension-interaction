@@ -22,7 +22,8 @@ SOFTWARE.
 """
 
 import asyncio
-from collections.abc import Sequence
+from collections.abc import Awaitable, Callable, Sequence
+from typing import Any
 
 import discord
 from discord.utils import MISSING
@@ -36,13 +37,23 @@ from .components import (
     components_to_payload,
 )
 from .errors import AlreadyDeferred
-from .http import InteractionData, InteractionHTTPClient, handler_message_parameter
+from .http import (
+    InteractionData,
+    InteractionHTTPClient,
+    MultipartParameters,
+    handler_message_parameter,
+)
 from .message import Message
 
 __all__ = []
 
 _DEFERRED_RESPONSES = (
     discord.InteractionResponseType.deferred_channel_message,
+    discord.InteractionResponseType.deferred_message_update,
+)
+# After these, "@original" is the message of the component.
+_MESSAGE_UPDATES = (
+    discord.InteractionResponseType.message_update,
     discord.InteractionResponseType.deferred_message_update,
 )
 
@@ -53,6 +64,12 @@ class ResponseMixin:
     def _init_response(self) -> None:
         self.deferred = False
         self.responded = False
+        # Whether a deferred reply is ephemeral. ``None`` if it is not known, as when
+        # it was deferred through ``interaction.response``.
+        self._deferred_hidden: bool | None = None
+        # Held while a request decides which response this interaction gets, so that
+        # concurrent calls can not both send an initial one.
+        self._response_lock = asyncio.Lock()
 
         self.data = InteractionData(
             token=self.token, id=self.id, application_id=self.application
@@ -62,29 +79,14 @@ class ResponseMixin:
         else:
             self.http = InteractionHTTPClient(http=self.client.http)
 
-    @staticmethod
-    def _get_payload(
-        content=None,
-        tts: bool = False,
-        embed=None,
-        hidden: bool = False,
-        allowed_mentions=None,
-        components=None,
-    ) -> dict:
-        payload = {}
-        if content:
-            payload["content"] = content
-        if tts:
-            payload["tts"] = tts
-        if embed:
-            payload["embeds"] = embed
-        if allowed_mentions:
-            payload["allowed_mentions"] = allowed_mentions
-        if hidden:
-            payload["flags"] = 1 << 6
-        if components is not None:
-            payload["components"] = components
-        return payload
+    @property
+    def _initial_response_type(self) -> discord.InteractionResponseType | None:
+        """The type of the initial response, however it was sent.
+
+        It decides which message ``@original`` is: the component's message after
+        ``message_update`` and ``deferred_message_update``, the reply otherwise.
+        """
+        return self.interaction.response.type
 
     def _adopt_response(self) -> None:
         """Take over the state of a response sent through ``interaction.response``."""
@@ -104,34 +106,99 @@ class ResponseMixin:
         # unrecorded, ``interaction.response`` would try to respond a second time.
         self.interaction.response._response_type = response_type
 
-    def _set_original_completed(self) -> None:
-        # The original response exists, so a deferred one is no longer waiting.
-        self.deferred = False
-        self.responded = True
+    def _set_deferred_completed(self) -> None:
+        """Record that a deferred response is no longer waiting, if there is one."""
+        if self.deferred:
+            self.deferred = False
+            self.responded = True
+
+    def _check_unanswered(self) -> None:
+        """Raise if an initial response was sent. Hold ``_response_lock`` to call it."""
+        self._adopt_response()
+        if self.deferred:
+            raise RuntimeError("This interaction has already been deferred.")
+        if self.responded:
+            raise RuntimeError("This interaction has already been responded to.")
+
+    async def _send_initial_response(
+        self,
+        response_type: discord.InteractionResponseType,
+        data: dict[str, Any] | None = None,
+        *,
+        params: MultipartParameters | None = None,
+        with_response: bool = False,
+    ) -> dict[str, Any] | None:
+        """Send the initial response and record it once Discord has accepted it.
+
+        Hold ``_response_lock`` and make sure that there is no response yet to call it.
+
+        Parameters
+        ----------
+        response_type: discord.InteractionResponseType
+            The type of the response.
+        data: Optional[dict[str, Any]]
+            The data of the response.
+        params: Optional[MultipartParameters]
+            The whole response, built with the same ``response_type``. Replaces ``data``.
+        with_response: bool
+            Whether to request the interaction callback response.
+
+        Returns
+        -------
+        Optional[dict[str, Any]]
+            The interaction callback response, if it was requested.
+        """
+        if params is None:
+            payload = {"type": response_type.value}
+            if data is not None:
+                payload["data"] = data
+            params = MultipartParameters(payload=payload, multipart=None, files=None)
+        resp = await self.http.post_initial_response(
+            payload=params.payload,
+            form=params.multipart,
+            files=params.files,
+            data=self.data,
+            with_response=with_response,
+        )
+        self._set_initial_response(response_type)
+        return resp
+
+    async def _request_original(self, request: Callable[[], Awaitable[Any]]) -> Any:
+        """Run a request on ``@original``, which completes a deferred response."""
+        async with self._response_lock:
+            self._adopt_response()
+            if not self.responded:
+                resp = await request()
+                self._set_deferred_completed()
+                return resp
+        return await request()
+
+    async def _defer(
+        self, response_type: discord.InteractionResponseType, hidden: bool
+    ) -> None:
+        async with self._response_lock:
+            self._adopt_response()
+            if self.deferred:
+                raise AlreadyDeferred("This interaction has already been deferred.")
+            self._check_unanswered()
+            await self._send_initial_response(
+                response_type, {"flags": 64} if hidden else None
+            )
+            self._deferred_hidden = hidden
 
     def _to_message(self, data: dict) -> Message:
         return Message(state=self._state, channel=self.channel, data=data)
 
-    def _delete_after(
-        self, delay: float | None, message_id, *, channel_id: int | None = None
-    ) -> None:
-        """Delete a message in the background after ``delay`` seconds.
-
-        ``channel_id`` is for a message the interaction's webhook can not reach.
-        """
+    def _delete_after(self, delay: float | None, message_id) -> None:
+        """Delete a message in the background after ``delay`` seconds."""
         if delay is None:
             return
 
         async def delete():
             await asyncio.sleep(delay)
             try:
-                if channel_id is None:
-                    # The channel endpoint can not delete ephemeral messages.
-                    await self.http.delete_followup(
-                        message_id=message_id, data=self.data
-                    )
-                else:
-                    await self.client.http.delete_message(channel_id, message_id)
+                # The channel endpoint can not delete ephemeral messages.
+                await self.http.delete_followup(message_id=message_id, data=self.data)
             except discord.HTTPException:
                 pass
 
@@ -144,21 +211,18 @@ class ResponseMixin:
         Parameters
         ----------
         hidden: bool
-            Indicates whether to hide delayed messages.
+            Whether only the user can see the response. It can not be changed later.
+
+        Raises
+        ------
+        AlreadyDeferred
+            The interaction is already deferred.
+        RuntimeError
+            The interaction has already been responded to.
         """
-        self._adopt_response()
-        if self.deferred:
-            raise AlreadyDeferred
-
-        base = {"type": 5}
-        if hidden:
-            base["data"] = {"flags": 64}
-
-        await self.http.post_initial_response(payload=base, data=self.data)
-        self._set_initial_response(
-            discord.InteractionResponseType.deferred_channel_message
+        await self._defer(
+            discord.InteractionResponseType.deferred_channel_message, hidden
         )
-        return
 
     async def send(
         self,
@@ -172,12 +236,17 @@ class ResponseMixin:
         hidden: bool = False,
         allowed_mentions: discord.AllowedMentions = None,
         suppress_embeds: bool = False,
-        components: list[ActionRow | Button | Selection] = None,
+        components: list[ActionRow | Button | Selection] = MISSING,
         poll: discord.Poll = MISSING,
         silent: bool = False,
         delete_after: float = None,
     ):
         """Responds to this interaction by sending a message.
+
+        This is the initial response, completes a :meth:`defer`, or is a followup
+        message if the interaction has already been responded to. After
+        :meth:`defer_update <ComponentsContext.defer_update>` it is a followup message
+        as well, since the original response is the component's message.
 
         Parameters
         ----------
@@ -194,7 +263,8 @@ class ResponseMixin:
         files: Optional[list[discord.File]]
             A list of files to upload. Must be a maximum of 10.
         hidden: bool
-            Indicates whether to hide delayed messages.
+            Whether only the user can see the message. A deferred response keeps what
+            was passed to :meth:`defer`.
         allowed_mentions: discord.AllowedMentions
             Controls the mentions being processed in this message.
         suppress_embeds: bool
@@ -215,63 +285,78 @@ class ResponseMixin:
         -------
         Message
             The message that was sent.
+
+        Raises
+        ------
+        RuntimeError
+            ``hidden`` was passed, but the deferred response is not hidden.
         """
-        self._adopt_response()
         if suppress_embeds or hidden or silent:
             flags = discord.MessageFlags(
                 ephemeral=hidden,
-                suppress_embeds=(
-                    suppress_embeds if suppress_embeds and not self.responded else False
-                ),
+                suppress_embeds=suppress_embeds,
                 suppress_notifications=silent,
             )
         else:
             flags = MISSING
 
-        params = handler_message_parameter(
-            content=content,
-            tts=tts,
-            embed=embed,
-            embeds=embeds,
-            file=file,
-            files=files,
-            previous_allowed_mentions=self._state.allowed_mentions,
-            allowed_mentions=allowed_mentions,
-            components=components,
-            flags=flags,
-            poll=poll,
-        )
+        def parameters(
+            response_type: discord.InteractionResponseType = MISSING,
+        ) -> MultipartParameters:
+            return handler_message_parameter(
+                content=content,
+                tts=tts,
+                embed=embed,
+                embeds=embeds,
+                file=file,
+                files=files,
+                previous_allowed_mentions=self._state.allowed_mentions,
+                allowed_mentions=allowed_mentions,
+                components=components,
+                flags=flags,
+                poll=poll,
+                response_type=response_type,
+            )
 
         message_id = "@original"
-        if not self.responded:
-            if (files is not MISSING or file is not MISSING) and not self.deferred:
-                await self.defer(hidden=hidden)
-
+        resp = None
+        async with self._response_lock:
+            self._adopt_response()
             if self.deferred:
-                resp = await self.http.edit_initial_response(
+                if (
+                    self._initial_response_type
+                    is discord.InteractionResponseType.deferred_channel_message
+                ):
+                    if hidden and not self._deferred_hidden:
+                        raise RuntimeError(
+                            "A deferred response can not be hidden afterwards. "
+                            "Use ctx.defer(hidden=True)."
+                        )
+                    with parameters() as params:
+                        resp = await self.http.edit_initial_response(
+                            payload=params.payload,
+                            form=params.multipart,
+                            files=params.files,
+                            data=self.data,
+                        )
+                    self._set_deferred_completed()
+            elif not self.responded:
+                response_type = discord.InteractionResponseType.channel_message
+                with parameters(response_type) as params:
+                    callback = await self._send_initial_response(
+                        response_type, params=params, with_response=True
+                    )
+                resp = callback["resource"]["message"]
+
+        if resp is None:
+            with parameters() as params:
+                resp = await self.http.post_followup(
                     payload=params.payload,
                     form=params.multipart,
                     files=params.files,
                     data=self.data,
                 )
-                self._set_original_completed()
-            else:
-                callback = await self.http.post_initial_response(
-                    payload={"type": 4, "data": params.payload},
-                    data=self.data,
-                    with_response=True,
-                )
-                self._set_initial_response(
-                    discord.InteractionResponseType.channel_message
-                )
-                resp = callback["resource"]["message"]
-        else:
-            resp = await self.http.post_followup(
-                payload=params.payload,
-                form=params.multipart,
-                files=params.files,
-                data=self.data,
-            )
+            self._set_deferred_completed()
             message_id = resp["id"]
         self._delete_after(delete_after, message_id)
         return self._to_message(resp)
@@ -323,7 +408,7 @@ class ResponseMixin:
         Message
             The edited message.
         """
-        params = handler_message_parameter(
+        with handler_message_parameter(
             content=content,
             embed=embed,
             embeds=embeds,
@@ -332,34 +417,39 @@ class ResponseMixin:
             allowed_mentions=allowed_mentions,
             components=components,
             poll=poll,
-        )
+        ) as params:
 
-        if message_id == "@original":
-            resp = await self.http.edit_initial_response(
-                payload=params.payload,
-                form=params.multipart,
-                files=params.files,
-                data=self.data,
-            )
-            self._set_original_completed()
-        else:
-            resp = await self.http.edit_followup(
-                message_id=message_id,
-                payload=params.payload,
-                form=params.multipart,
-                files=params.files,
-                data=self.data,
-            )
+            async def request():
+                return await self.http.edit_followup(
+                    message_id=message_id,
+                    payload=params.payload,
+                    form=params.multipart,
+                    files=params.files,
+                    data=self.data,
+                )
+
+            if message_id == "@original":
+                resp = await self._request_original(request)
+            else:
+                resp = await request()
         self._delete_after(delete_after, message_id)
         return self._to_message(resp)
 
     async def delete(self, message_id="@original"):
+        """Deletes the original response or a followup message.
+
+        Parameters
+        ----------
+        message_id: str
+            The id of message to delete.
+            Default message id is ``@original``
+        """
         if message_id == "@original":
-            await self.http.delete_initial_response(data=self.data)
-            self._set_original_completed()
+            await self._request_original(
+                lambda: self.http.delete_initial_response(data=self.data)
+            )
         else:
             await self.http.delete_followup(message_id=message_id, data=self.data)
-        return
 
 
 class ModalResponseMixin:
@@ -377,18 +467,22 @@ class ModalResponseMixin:
         components: list[Components]
             A list of component included in the modal.
             Only input-text and action row are used.
+
+        Raises
+        ------
+        RuntimeError
+            The interaction has already been deferred or responded to.
         """
-        payload = {
-            "type": 9,
-            "data": {
-                "custom_id": custom_id,
-                "title": title,
-                "components": components_to_payload(components),
-            },
+        data = {
+            "custom_id": custom_id,
+            "title": title,
+            "components": components_to_payload(components),
         }
-        resp = await self.http.post_initial_response(data=self.data, payload=payload)
-        self._set_initial_response(discord.InteractionResponseType.modal)
-        return resp
+        async with self._response_lock:
+            self._check_unanswered()
+            return await self._send_initial_response(
+                discord.InteractionResponseType.modal, data
+            )
 
 
 class ComponentResponseMixin:
@@ -401,38 +495,59 @@ class ComponentResponseMixin:
         Parameters
         ----------
         hidden: bool
-            Indicates whether to hide delayed messages.
+            Has no effect on the component's message, whose visibility can not change.
+
+        Raises
+        ------
+        AlreadyDeferred
+            The interaction is already deferred.
+        RuntimeError
+            The interaction has already been responded to.
         """
-        self._adopt_response()
-        if self.deferred:
-            raise AlreadyDeferred
-
-        base = {"type": 6}
-        if hidden:
-            base["data"] = {"flags": 64}
-
-        await self.http.post_initial_response(payload=base, data=self.data)
-        self._set_initial_response(
-            discord.InteractionResponseType.deferred_message_update
+        await self._defer(
+            discord.InteractionResponseType.deferred_message_update, hidden
         )
-        return
+
+    async def _edit_component_message(self, params: MultipartParameters) -> int | str:
+        """Edit the component's message after the initial response.
+
+        This is the only place that decides how the message is reached. The returned
+        ID works for the other webhook requests of this interaction as well.
+        """
+        if self._initial_response_type in _MESSAGE_UPDATES:
+            message_id = "@original"
+        else:
+            # "@original" is the reply, or does not exist after a modal.
+            message_id = self.message.id
+        await self.http.edit_followup(
+            message_id=message_id,
+            payload=params.payload,
+            form=params.multipart,
+            files=params.files,
+            data=self.data,
+        )
+        return message_id
 
     async def update(
         self,
         content: str | None = MISSING,
         *,
-        tts: bool = False,
-        embed: discord.Embed = MISSING,
-        embeds: list[discord.Embed] = MISSING,
+        tts: bool = MISSING,
+        embed: discord.Embed | None = MISSING,
+        embeds: list[discord.Embed] | None = MISSING,
         file: discord.File = MISSING,
         files: list[discord.File] = MISSING,
         hidden: bool = False,
         allowed_mentions: discord.AllowedMentions = None,
-        suppress_embeds: bool = False,
-        components: list[ActionRow | Button | Selection] = None,
+        suppress_embeds: bool = MISSING,
+        components: list[ActionRow | Button | Selection] | None = MISSING,
         delete_after: float = None,
     ):
-        """Responds to this interaction by update a message.
+        """Updates the message the component belongs to, however the interaction has
+        been responded to before.
+
+        Only what is passed changes. Pass ``content=None``, ``embed=None`` or
+        ``components=[]`` to remove something from the message.
 
         Parameters
         ----------
@@ -446,93 +561,70 @@ class ComponentResponseMixin:
             A list of embeds to update with the content.
             Maximum of 10. This cannot be mixed with the ``embed`` parameter.
         file: Optional[discord.File]
-            The file to upload.
+            The file to upload. It replaces the attachments of the message.
         files: Optional[list[discord.File]]
             A list of files to upload. Must be a maximum of 10.
+            They replace the attachments of the message.
         hidden: bool
-            Indicates whether to hide delayed messages.
+            Has no effect, as the visibility of a message can not change.
         allowed_mentions: discord.AllowedMentions
             Controls the mentions being processed in this message.
         suppress_embeds: bool
             Whether to suppress embeds for the message. This updates the message without any embeds if set to True.
-        components: list[Components]
+            ``False`` brings suppressed embeds back.
+        components: Optional[list[Components]]
             The component to update with the message
         delete_after: Optional[float]
             If provided, the number of seconds to wait in the background before
             deleting the message. A failure to delete it is ignored.
 
-        Notes
-        -----
-        After :meth:`defer`, the component's message is edited through its channel,
-        which fails if it is ephemeral or the bot can not access the channel.
-        The deferred response stays pending until :meth:`send` or :meth:`edit`.
+        Raises
+        ------
+        RuntimeError
+            The interaction is waiting for a reply after :meth:`defer`. Use
+            :meth:`defer_update` to update the message later.
         """
-        self._adopt_response()
-        if suppress_embeds or hidden:
-            flags = discord.MessageFlags(
-                ephemeral=hidden,
-                suppress_embeds=(
-                    suppress_embeds if suppress_embeds and not self.responded else False
-                ),
-            )
+        if suppress_embeds is not MISSING:
+            flags = discord.MessageFlags(suppress_embeds=suppress_embeds)
         else:
             flags = MISSING
 
-        params = handler_message_parameter(
-            content=content,
-            tts=tts,
-            embed=embed,
-            embeds=embeds,
-            file=file,
-            files=files,
-            previous_allowed_mentions=self._state.allowed_mentions,
-            allowed_mentions=allowed_mentions,
-            components=components,
-            flags=flags,
-        )
-
-        message_id = "@original"
-        channel_id = None
-        if not self.responded:
-            if (files is not MISSING or file is not MISSING) and not self.deferred:
-                await self.defer_update()
-
-            if (
-                self.interaction.response.type
-                is discord.InteractionResponseType.deferred_channel_message
-            ):
-                # "@original" is now the pending reply, so the component's message
-                # is only reachable through its channel.
-                channel_id, message_id = self.channel_id, self.message.id
-                await self.client.http.edit_message(
-                    channel_id, message_id, params=params
-                )
-            elif self.deferred:
-                # Unlike the channel endpoint, this also reaches ephemeral messages
-                # and guilds the bot is not in.
-                await self.http.edit_initial_response(
-                    payload=params.payload,
-                    form=params.multipart,
-                    files=params.files,
-                    data=self.data,
-                )
-                self._set_original_completed()
-            else:
-                await self.http.post_initial_response(
-                    payload={"type": 7, "data": params.payload}, data=self.data
-                )
-                self._set_initial_response(
-                    discord.InteractionResponseType.message_update
-                )
-        else:
-            resp = await self.http.post_followup(
-                payload=params.payload,
-                form=params.multipart,
-                files=params.files,
-                data=self.data,
+        def parameters(
+            response_type: discord.InteractionResponseType = MISSING,
+        ) -> MultipartParameters:
+            return handler_message_parameter(
+                content=content,
+                tts=tts,
+                embed=embed,
+                embeds=embeds,
+                file=file,
+                files=files,
+                previous_allowed_mentions=self._state.allowed_mentions,
+                allowed_mentions=allowed_mentions,
+                components=components,
+                flags=flags,
+                response_type=response_type,
             )
-            message_id = resp["id"]
-        self._delete_after(delete_after, message_id, channel_id=channel_id)
+
+        async with self._response_lock:
+            self._adopt_response()
+            answered = self.deferred or self.responded
+            if not answered:
+                response_type = discord.InteractionResponseType.message_update
+                with parameters(response_type) as params:
+                    await self._send_initial_response(response_type, params=params)
+                message_id = "@original"
+            elif self.deferred and self._initial_response_type not in _MESSAGE_UPDATES:
+                raise RuntimeError(
+                    "The message can not be updated while a reply is deferred. "
+                    "Use ctx.defer_update() instead of ctx.defer()."
+                )
+
+        if answered:
+            with parameters() as params:
+                message_id = await self._edit_component_message(params)
+            self._set_deferred_completed()
+        self._delete_after(delete_after, message_id)
 
 
 class AutocompleteResponseMixin:
@@ -545,11 +637,15 @@ class AutocompleteResponseMixin:
         ----------
         choices: list[CommandOptionChoice]
             choice items that users can choose from in application command option
+
+        Raises
+        ------
+        RuntimeError
+            The interaction has already been responded to.
         """
-        payload = {
-            "type": 8,
-            "data": {"choices": [choice.to_dict() for choice in choices]},
-        }
-        resp = await self.http.post_initial_response(data=self.data, payload=payload)
-        self._set_initial_response(discord.InteractionResponseType.autocomplete_result)
-        return resp
+        data = {"choices": [choice.to_dict() for choice in choices]}
+        async with self._response_lock:
+            self._check_unanswered()
+            return await self._send_initial_response(
+                discord.InteractionResponseType.autocomplete_result, data
+            )

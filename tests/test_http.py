@@ -39,6 +39,13 @@ CASES = [
         {"json": PAYLOAD, "params": {"with_response": "1"}},
     ),
     (
+        "post_initial_response",
+        {"form": FORM, "files": FILES, "with_response": True},
+        "POST",
+        "/interactions/{id}/{token}/callback",
+        {"form": FORM, "files": FILES, "params": {"with_response": "1"}},
+    ),
+    (
         "get_initial_response",
         {},
         "GET",
@@ -219,3 +226,27 @@ def test_sticker_objects_and_ids(cls):
 
 def test_no_stickers():
     assert handler_message_parameter(stickers=None).payload["sticker_ids"] == []
+
+
+def test_only_what_was_passed_is_included():
+    assert handler_message_parameter().payload == {}
+    assert handler_message_parameter(tts=False).payload == {"tts": False}
+    assert handler_message_parameter(embeds=None).payload == {"embeds": []}
+
+
+def test_response_type_wraps_the_message():
+    response_type = discord.InteractionResponseType.message_update
+
+    params = handler_message_parameter("content", response_type=response_type)
+    assert params.payload == {"type": 7, "data": {"content": "content"}}
+
+    file = make_file()
+    params = handler_message_parameter(
+        "content", file=file, response_type=response_type
+    )
+    assert params.payload is None
+    assert json.loads(params.multipart[0]["value"]) == {
+        "type": 7,
+        "data": {"content": "content", "attachments": [file.to_dict(0)]},
+    }
+    assert [part["name"] for part in params.multipart] == ["payload_json", "files[0]"]

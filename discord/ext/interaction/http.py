@@ -51,9 +51,9 @@ class MultipartParameters(NamedTuple):
 def handler_message_parameter(
     content: str | None = MISSING,
     *,
-    tts: bool = False,
+    tts: bool = MISSING,
     embed: discord.Embed = MISSING,
-    embeds: Sequence[discord.Embed] = MISSING,
+    embeds: Sequence[discord.Embed] | None = MISSING,
     nonce: int | str | None = None,
     flags: discord.MessageFlags = MISSING,
     file: discord.File = MISSING,
@@ -66,7 +66,18 @@ def handler_message_parameter(
     mention_author: bool = None,
     stickers: list[discord.Sticker | discord.StickerItem | int] = MISSING,
     poll: discord.Poll = MISSING,
-):
+    response_type: discord.InteractionResponseType = MISSING,
+) -> MultipartParameters:
+    """Build the body of a request that sends or edits a message.
+
+    Only what was passed is included, except for the default allowed mentions.
+
+    Parameters
+    ----------
+    response_type: discord.InteractionResponseType
+        Makes the body an initial interaction response of this type, with the
+        message as its data. By default the body is the message itself.
+    """
     if files is not MISSING and file is not MISSING:
         raise TypeError("Cannot mix file and files keyword arguments.")
     if embeds is not MISSING and embed is not MISSING:
@@ -75,8 +86,13 @@ def handler_message_parameter(
     if file is not MISSING:
         files = [file]
 
-    payload = {"tts": tts}
+    payload = {}
+    if tts is not MISSING:
+        payload["tts"] = tts
+
     if embeds is not MISSING:
+        if embeds is None:
+            embeds = []
         if len(embeds) > 10:
             raise ValueError("embeds has a maximum of 10 elements.")
         payload["embeds"] = [e.to_dict() for e in embeds]
@@ -152,6 +168,9 @@ def handler_message_parameter(
     if poll is not MISSING and poll is not None:
         payload["poll"] = poll._to_dict()
 
+    if response_type is not MISSING:
+        payload = {"type": response_type.value, "data": payload}
+
     multipart = []
     if files:
         multipart.append({"name": "payload_json", "value": to_json(payload)})
@@ -179,11 +198,25 @@ class InteractionHTTPClient:
     def __init__(self, http: discord.http.HTTPClient):
         self.http = http
 
+    async def _request(
+        self,
+        route: Route,
+        payload: dict[str, Any] | None,
+        form: list[dict[str, Any]] | None,
+        files: Sequence[discord.File] | None,
+        **kwargs: Any,
+    ):
+        if form:
+            return await self.http.request(route, form=form, files=files, **kwargs)
+        return await self.http.request(route, json=payload, **kwargs)
+
     # Interaction Response
     async def post_initial_response(
         self,
         data: InteractionData,
-        payload: dict[str, Any],
+        payload: dict[str, Any] = None,
+        form: list[dict[str, Any]] = None,
+        files: Sequence[discord.File] | None = MISSING,
         *,
         with_response: bool = False,
     ):
@@ -195,6 +228,11 @@ class InteractionHTTPClient:
             The interaction to respond to.
         payload: dict[str, Any]
             The interaction response payload, sent unchanged.
+        form: list[dict[str, Any]]
+            The multipart form to send instead of ``payload`` when there are files.
+            Its ``payload_json`` is the interaction response payload.
+        files: Sequence[discord.File]
+            The files in ``form``.
         with_response: bool
             If true, Discord returns the interaction callback response.
         """
@@ -205,11 +243,8 @@ class InteractionHTTPClient:
             webhook_id=data.id,
             webhook_token=data.token,
         )
-        if with_response:
-            return await self.http.request(
-                r, json=payload, params={"with_response": "1"}
-            )
-        return await self.http.request(r, json=payload)
+        kwargs = {"params": {"with_response": "1"}} if with_response else {}
+        return await self._request(r, payload, form, files, **kwargs)
 
     async def get_initial_response(self, data: InteractionData):
         r = Route(
@@ -227,15 +262,8 @@ class InteractionHTTPClient:
         form: list[dict[str, Any]] = None,
         files: Sequence[discord.File] | None = MISSING,
     ):
-        if form is None:
-            form = []
-
-        if len(form) > 0:
-            return await self.edit_followup(
-                message_id="@original", form=form, files=files, data=data
-            )
         return await self.edit_followup(
-            message_id="@original", payload=payload, data=data
+            message_id="@original", payload=payload, form=form, files=files, data=data
         )
 
     async def delete_initial_response(self, data: InteractionData):
@@ -249,17 +277,13 @@ class InteractionHTTPClient:
         form: list[dict[str, Any]] = None,
         files: Sequence[discord.File] | None = MISSING,
     ):
-        if form is None:
-            form = []
         r = Route(
             "POST",
             "/webhooks/{webhook_id}/{webhook_token}",
             webhook_id=data.application_id,
             webhook_token=data.token,
         )
-        if len(form) > 0:
-            return await self.http.request(r, form=form, files=files)
-        return await self.http.request(r, json=payload)
+        return await self._request(r, payload, form, files)
 
     async def edit_followup(
         self,
@@ -269,8 +293,6 @@ class InteractionHTTPClient:
         form: list[dict[str, Any]] = None,
         files: Sequence[discord.File] | None = MISSING,
     ):
-        if form is None:
-            form = []
         r = Route(
             "PATCH",
             "/webhooks/{webhook_id}/{webhook_token}/messages/{message_id}",
@@ -278,9 +300,7 @@ class InteractionHTTPClient:
             webhook_token=data.token,
             message_id=message_id,
         )
-        if len(form) > 0:
-            return await self.http.request(r, form=form, files=files)
-        return await self.http.request(r, json=payload)
+        return await self._request(r, payload, form, files)
 
     async def delete_followup(self, data: InteractionData, message_id):
         r = Route(
