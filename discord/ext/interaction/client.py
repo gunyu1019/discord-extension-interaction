@@ -256,7 +256,9 @@ class ClientBase(
         """
 
         def decorator(func: CoroutineFunction) -> CoroutineFunction:
-            self.add_listener(func, name)
+            # discord.py's add_listener(), which is used if commands.Bot is the first
+            # base class, does not take ``None`` as "no name".
+            self.add_listener(func, name or func.__name__)
             return func
 
         return decorator

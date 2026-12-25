@@ -321,11 +321,11 @@ def test_commands_bot_runs_everything_once(cls):
     async def callback(ctx):
         calls.append("component")
 
-    @bot.listener("on_message")
+    @bot.listener()
     async def on_message(message):
         calls.append("listener")
 
-    @bot.listener("on_interaction_message")
+    @bot.listener()
     async def on_interaction_message(message):
         calls.append("interaction_message")
 

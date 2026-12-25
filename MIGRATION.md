@@ -168,7 +168,7 @@ raise `CommandLimitError`. `followup_remaining` does not count follow-ups sent t
 
 ### Extensions
 * The `interaction.Extension*` errors are subclasses of discord.py's. In `class Bot(commands.Bot, interaction.Client)`
-  `load_extension`, `add_listener` and `listen` are discord.py's, and `listener()` without a name registers nothing: put `interaction.Client` first.
+  `load_extension`, `add_listener` and `listen` are discord.py's: put `interaction.Client` first.
 * An exception in `teardown` is logged and the unload continues. `teardown` is not called when `setup` failed.
 * `sync_command=False` does not protect a global command from a later synchronization that deletes what is missing in the code.
 * Setup hooks added by a reload are not executed.
