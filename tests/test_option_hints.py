@@ -533,3 +533,29 @@ def test_every_kind_of_option_equals_discords_copy(client):
     assert required == sorted(required, reverse=True)
     assert command == fetched and fetched == command
     assert not command != fetched and not fetched != command
+
+
+def test_file_types_equal_what_discord_stores(client):
+    """Discord stores extensions in lower case. Seen on a real server."""
+
+    @interaction.command(name="compare_types", description="Upper case file type")
+    @interaction.option(
+        name="upload", description="A file", file_types=["image", ".PDF"]
+    )
+    async def compare_types(ctx, upload: discord.Attachment = None):
+        pass
+
+    client.add_interaction_command(compare_types, sync_command=False)
+    stored = {
+        "type": 11,
+        "name": "upload",
+        "name_localizations": None,
+        "description": "A file",
+        "description_localizations": None,
+        "file_types": ["image", ".pdf"],
+    }
+
+    [option] = compare_types.options
+
+    assert option == CommandOption.from_payload(stored)
+    assert option.to_dict()["file_types"] == ["image", ".pdf"]

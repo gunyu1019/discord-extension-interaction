@@ -346,7 +346,8 @@ class CommandOption:
         Whether the option has autocomplete. (defaults to ``false``)
     file_types: Optional[list[str]]
         For option type ``attachment``, the files that can be chosen; max 10. Each is
-        ``image``, ``video``, ``audio`` or an extension such as ``.pdf``.
+        ``image``, ``video``, ``audio`` or an extension such as ``.pdf``. Upper case
+        letters are converted to lower case.
     name_localizations: Optional[dict[str, str]]
         The name of the option in other languages. The keys can be given as
         :class:`discord.Locale` or as strings such as ``"ko"``.
@@ -409,7 +410,8 @@ class CommandOption:
         self.max_length: int | None = max_length
 
         if file_types is not None:
-            file_types = list(file_types)
+            # As Discord stores them; another case would look like a change.
+            file_types = [x.lower() for x in file_types]
             if len(file_types) > 10:
                 raise ValueError("file_types can have at most 10 items.")
             for file_type in file_types:
