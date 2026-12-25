@@ -458,8 +458,8 @@ def test_button(client):
     assert ctx.message.channel is ctx.channel
 
 
-@pytest.mark.parametrize("component_type, values", [(3, ["a", "b"]), (5, [])])
-def test_select(client, component_type, values):
+@pytest.mark.parametrize("component_type", [3, 5])
+def test_select(client, component_type):
     ctx = receive(
         client,
         "components",
@@ -473,7 +473,7 @@ def test_select(client, component_type, values):
     )
 
     assert ctx.component_type == component_type
-    assert ctx.values == values
+    assert ctx.values == ["a", "b"]
 
 
 # Autocomplete

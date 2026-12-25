@@ -39,9 +39,11 @@ from ._response import (
     ModalResponseMixin,
     ResponseMixin,
 )
-from .components import TextInput, from_payload
+from .components import BaseSelection, Components, component_from_payload
+from .components_v2 import TextDisplay
 from .enums import ApplicationContextType, ApplicationIntegrationType
 from .message import Message
+from .modal_components import FileUpload, Label
 from .utils import deprecated_class_getattr, get_enum
 
 __all__ = [
@@ -392,6 +394,78 @@ def _prefer_cached_channel(value):
     return value
 
 
+def _resolved_data(data: dict, guild: discord.Guild | None) -> dict:
+    """``data.resolved`` as far as discord.py can make objects out of it."""
+    resolved = data.get("resolved", {})
+    if guild is None:
+        # discord.py would make members of a partial guild out of them.
+        resolved = {k: v for k, v in resolved.items() if k != "members"}
+    return resolved
+
+
+# The option type that stands for the same objects, by component type.
+_VALUE_OPTION_TYPES: dict[int, int] = {
+    5: 6,  # user select
+    6: 8,  # role select
+    7: 9,  # mentionable select
+    8: 7,  # channel select
+    19: 11,  # file upload
+}
+
+
+def _resolve_values(
+    interaction: discord.Interaction,
+    resolved: dict,
+    component_type: int,
+    values: list[str],
+) -> list:
+    """The objects a user chose in a component, in the order of ``values``.
+
+    The values of other components, e.g. string selects, are returned as they are.
+    """
+    option_type = _VALUE_OPTION_TYPES.get(component_type)
+    if option_type is None:
+        return list(values)
+    # Namespace only gives resolved objects by option name, so look them up as options.
+    options = [
+        {"name": str(index), "type": option_type, "value": value}
+        for index, value in enumerate(values)
+    ]
+    namespace = Namespace(interaction, resolved, options)
+    return [_prefer_cached_channel(value) for _, value in namespace]
+
+
+def _component_message(
+    context: InteractionContext, payload: dict[str, Any] | None
+) -> Message:
+    """The message of the component that was used."""
+    message = Message.from_message(
+        context.interaction.message,
+        None if payload is None else payload.get("message"),
+    )
+    # discord.py gives it the channel of the interaction, which it may not have.
+    if message.channel is None:
+        message.channel = context.channel
+    return message
+
+
+def _submitted_inputs(components: list[dict]) -> list[Components]:
+    """The inputs of a submitted modal, without what holds them."""
+    inputs = []
+    for data in components:
+        # Discord sends a text display back with only its type and ID, which is
+        # not enough to build one.
+        if data.get("type") == TextDisplay.TYPE:
+            continue
+        holder = component_from_payload(data)
+        if not isinstance(holder, Label):
+            # An action row. ``None`` for a type this package does not know.
+            inputs.extend(getattr(holder, "components", []))
+        elif holder.component is not None:
+            inputs.append(holder.component)
+    return inputs
+
+
 class BaseApplicationContext(ModalPossible):
     def __init__(
         self,
@@ -401,12 +475,7 @@ class BaseApplicationContext(ModalPossible):
     ):
         super().__init__(interaction, client, payload)
         self.target_id = interaction.data.get("target_id")
-        self._resolved = interaction.data.get("resolved", {})
-        if self.guild is None:
-            # discord.py would make members of a partial guild out of them.
-            self._resolved = {
-                key: value for key, value in self._resolved.items() if key != "members"
-            }
+        self._resolved = _resolved_data(interaction.data, self.guild)
 
     def _set_options(self, options: list[dict]) -> None:
         self.options = {}
@@ -608,7 +677,7 @@ class MessageCommandContext(ApplicationContext):
 
 
 class ComponentsContext(ComponentResponseMixin, ModalPossible):
-    """A responded context consisting of a modal.
+    """The use of a button or select menu of a message.
 
     Attributes
     ----------
@@ -617,7 +686,9 @@ class ComponentsContext(ComponentResponseMixin, ModalPossible):
     component_type: int
         The component type of component.
     values: list[str]
-        If the component type is select menu, it will contain the items selected by the user.
+        What the user selected in a select menu, as Discord sent it: the strings of
+        a :class:`.Selection`, the IDs for the other select menus. Empty for any
+        other component. See :attr:`resolved_values` for the objects.
     message: Message
         The original message of component.
     custom_id_match: Optional[re.Match]
@@ -636,17 +707,31 @@ class ComponentsContext(ComponentResponseMixin, ModalPossible):
         self.custom_id = data.get("custom_id")
         self.custom_id_match: re.Match | None = None
         self.component_type = data.get("component_type")
-        if self.component_type == 3:
-            self.values: list[str] = data.get("values")
-        else:
-            self.values: list[str] = []
+        self.values: list[str] = list(data.get("values", []))
+        self._resolved = _resolved_data(data, self.guild)
+        self.message = _component_message(self, payload)
 
-        self.message = Message.from_message(
-            interaction.message, None if payload is None else payload.get("message")
+    @functools.cached_property
+    def resolved_values(self) -> list:
+        """What the user selected, as objects and in the order of :attr:`values`.
+
+        * :class:`.Selection`: the strings of :attr:`values`.
+        * :class:`.UserSelection`: a :class:`discord.Member`, or a
+          :class:`discord.User` if the user is not in the guild or :attr:`guild`
+          is ``None``.
+        * :class:`.RoleSelection`: a :class:`discord.Role`. If :attr:`guild` is
+          ``None``, the ``guild`` of the role is a partial one.
+        * :class:`.MentionableSelection`: one of the two above.
+        * :class:`.ChannelSelection`: the cached channel or thread, otherwise a
+          :class:`discord.app_commands.AppCommandChannel` or
+          :class:`discord.app_commands.AppCommandThread`.
+
+        An object that Discord did not send along is a :class:`discord.Object`,
+        which only has the ID. Empty for other components.
+        """
+        return _resolve_values(
+            self.interaction, self._resolved, self.component_type, self.values
         )
-        # discord.py gives it the channel of the interaction, which it may not have.
-        if self.message.channel is None:
-            self.message.channel = self.channel
 
     @property
     def component_id(self) -> int | None:
@@ -658,15 +743,28 @@ class AutocompleteContext(AutocompleteResponseMixin, ApplicationContext):
     """A responded context consisting of an auto complete."""
 
 
-class ModalSubmitContext(InteractionContext):
-    """A responded context consisting of a modal.
+class ModalSubmitContext(ComponentResponseMixin, InteractionContext):
+    """The submission of a modal.
+
+    A submission can not be answered with another modal.
+
+    If a component of a message opened the modal, :meth:`update` and
+    :meth:`defer_update` change that message, as for a :class:`ComponentsContext`.
+    Otherwise both raise :class:`RuntimeError`.
 
     Attributes
     ----------
     custom_id: str
         The ID of modal.
-    components: list[TextInput]
-        All components that were in the modal
+    components: list[Components]
+        The inputs of the modal with what the user entered, without the
+        :class:`.Label` or :class:`.ActionRow` around them. Text inputs,
+        :class:`.RadioGroup`, :class:`.Checkbox` and :class:`.ColorPicker` have
+        ``value``; select menus, :class:`.CheckboxGroup` and :class:`.FileUpload`
+        have ``values``.
+    message: Optional[Message]
+        The message of the component that opened the modal. ``None`` if a command
+        opened it.
     custom_id_match: Optional[re.Match]
         The match, if the handler or waiter was found by a pattern.
     """
@@ -679,16 +777,55 @@ class ModalSubmitContext(InteractionContext):
     ):
         super().__init__(interaction, client, payload)
         data = interaction.data
-        components = from_payload(data.get("components", []))
-        if isinstance(components, list):
-            _components = []
-            for x in components:
-                _components += getattr(x, "components", [])
-        else:
-            _components = components
         self.custom_id = data.get("custom_id")
         self.custom_id_match: re.Match | None = None
-        self.components: list[TextInput] = _components
+        self.components: list[Components] = _submitted_inputs(
+            data.get("components", [])
+        )
+        self._resolved = _resolved_data(data, self.guild)
+        self.message: Message | None = (
+            None if interaction.message is None else _component_message(self, payload)
+        )
+
+    def get_component(self, custom_id: str) -> Components | None:
+        """The input with the custom ID, or ``None`` if the modal had none."""
+        return next(
+            (x for x in self.components if getattr(x, "custom_id", None) == custom_id),
+            None,
+        )
+
+    def get_resolved_values(self, custom_id: str) -> list | None:
+        """What the user chose in a select menu or file upload, as objects.
+
+        The objects are those of :attr:`ComponentsContext.resolved_values`, in the
+        order of the selection; a file is a :class:`discord.Attachment`. An object
+        that Discord did not send along is a :class:`discord.Object`.
+
+        Returns
+        -------
+        Optional[list]
+            Empty if the user chose nothing. ``None`` if the modal had no select
+            menu or file upload with this custom ID.
+        """
+        component = self.get_component(custom_id)
+        if not isinstance(component, (BaseSelection, FileUpload)):
+            return None
+        return _resolve_values(
+            self.interaction, self._resolved, component.TYPE, component.values
+        )
+
+    @functools.cached_property
+    def file_uploads(self) -> dict[str, list[discord.Attachment]]:
+        """The uploaded files of each :class:`.FileUpload`, by its custom ID.
+
+        The list is empty for an upload that was left empty. A file that Discord
+        did not send along is a :class:`discord.Object`.
+        """
+        return {
+            x.custom_id: self.get_resolved_values(x.custom_id)
+            for x in self.components
+            if isinstance(x, FileUpload)
+        }
 
 
 __getattr__ = deprecated_class_getattr(__name__, {"ModalContext": "ModalSubmitContext"})

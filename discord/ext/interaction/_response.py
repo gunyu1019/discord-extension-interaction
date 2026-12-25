@@ -592,6 +592,14 @@ class ModalResponseMixin:
 class ComponentResponseMixin:
     """Updating the message a component belongs to."""
 
+    def _check_message(self) -> None:
+        """Raise if there is no such message, as for a modal a command opened."""
+        if self.message is None:
+            raise RuntimeError(
+                "There is no message to update: "
+                "this modal was not opened from a component."
+            )
+
     async def defer_update(self, hidden: bool = False):
         """Defers the interaction response to updates.
         If it takes a long time to update, use defer_update to let the user wait.
@@ -606,8 +614,10 @@ class ComponentResponseMixin:
         AlreadyDeferred
             The interaction is already deferred.
         RuntimeError
-            The interaction has already been responded to.
+            The interaction has already been responded to, or it is a modal that
+            was not opened from a component.
         """
+        self._check_message()
         await self._defer(
             discord.InteractionResponseType.deferred_message_update, hidden
         )
@@ -686,8 +696,10 @@ class ComponentResponseMixin:
         ------
         RuntimeError
             The interaction is waiting for a reply after :meth:`defer`. Use
-            :meth:`defer_update` to update the message later.
+            :meth:`defer_update` to update the message later. Also raised for a
+            modal that was not opened from a component.
         """
+        self._check_message()
         if suppress_embeds is not MISSING:
             flags = discord.MessageFlags(suppress_embeds=suppress_embeds)
         else:
