@@ -1,3 +1,12 @@
+"""Buttons, select menus, detect_component and wait_for_component.
+
+Run with ``DISCORD_TOKEN`` set to the token of a test bot.
+"""
+
+import asyncio
+import os
+import re
+
 import discord
 from discord.ext import interaction
 
@@ -5,47 +14,56 @@ intents = discord.Intents.default()
 client = interaction.Client(global_sync_command=True, intents=intents)
 
 
-@interaction.command(
-    name="component_test", description="This command is component test."
-)
-async def component_test(ctx: interaction.ApplicationContext):
+@interaction.command(description="Show a panel")
+async def panel(ctx: interaction.ApplicationContext):
     await ctx.send(
-        "Press the button below the message.",
+        "Choose below.",
         components=[
             interaction.ActionRow(
-                components=[
+                [
                     interaction.Button(
-                        label="button1",
-                        custom_id="wait_for_component_button",
                         style=discord.ButtonStyle.primary,
+                        label="Confirm",
+                        custom_id="confirm",
                     ),
                     interaction.Button(
-                        label="button2",
-                        custom_id="event_button",
                         style=discord.ButtonStyle.secondary,
+                        label="Vote",
+                        custom_id="vote:1",
                     ),
                 ]
-            )
+            ),
+            # Select menus may be passed without an ActionRow.
+            interaction.UserSelection("panel_users", max_values=3),
         ],
     )
-    result: interaction.ComponentsContext = await client.wait_for_component(
-        "wait_for_component_button"
-    )
-    await result.send("{0} pressed the first button.".format(result.author.mention))
-    return
+    try:
+        result = await client.wait_for_component(
+            "confirm", check=lambda c: c.author == ctx.author, timeout=60
+        )
+    except asyncio.TimeoutError:
+        return
+    await result.send("Confirmed.", hidden=True)
 
 
 @interaction.detect_component()
-async def creative(ctx: interaction.ComponentsContext):
-    await ctx.send("{0} pressed the second button.".format(ctx.author.mention))
-    return
+async def panel_users(ctx: interaction.ComponentsContext):
+    names = ", ".join(str(user) for user in ctx.resolved_values)
+    await ctx.send(f"Selected: {names}", hidden=True)
+
+
+@interaction.detect_component(custom_id=re.compile(r"vote:(?P<poll>\d+)"))
+async def vote(ctx: interaction.ComponentsContext):
+    await ctx.send(f"Voted in poll {ctx.custom_id_match['poll']}.", hidden=True)
 
 
 @client.listener()
-async def on_components_cancelled(ctx):
-    await ctx.send("button is not found.")
-    return
+async def on_components_cancelled(ctx: interaction.ComponentsContext):
+    await ctx.send("This button is no longer handled.", hidden=True)
 
 
-client.add_interaction_command(component_test, sync_command=True)
-client.run("token")
+client.add_interaction_command(panel)
+client.add_detect_component(panel_users)
+client.add_detect_component(vote)
+
+client.run(os.environ["DISCORD_TOKEN"])

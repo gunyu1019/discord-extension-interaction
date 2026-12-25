@@ -1,3 +1,5 @@
+import os
+
 import discord
 import datetime
 from discord.ext import interaction
@@ -24,4 +26,4 @@ class InteractionCommandOfGroup:
 
 
 client.add_interaction_cog(InteractionCommandOfGroup(client))
-client.run("token")
+client.run(os.environ["DISCORD_TOKEN"])

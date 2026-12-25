@@ -1,3 +1,10 @@
+"""Sending this package's messages to a channel.
+
+Run with ``DISCORD_TOKEN`` set to the token of a test bot.
+"""
+
+import os
+
 import discord
 from discord.ext import interaction
 
@@ -14,4 +21,4 @@ async def on_message(original_message: discord.Message):
     return
 
 
-client.run("token")
+client.run(os.environ["DISCORD_TOKEN"])

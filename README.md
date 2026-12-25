@@ -6,7 +6,7 @@
 </p>
 
 # Introduce
-Slash Command is supported through [discord.py](https://github.com/Rapptz/discord.py). <br/>
+Application commands, message components and modals are supported through [discord.py](https://github.com/Rapptz/discord.py). <br/>
 Based on discord.ext.commands, compatible with existing frames.
 
 
@@ -42,6 +42,11 @@ python3 -m pip install -U discord-extension-interaction
 py -3 -m pip install -U discord-extension-interaction
 ```
 
+To receive interactions over HTTP instead of the gateway, install the `http` extra (PyNaCl):
+```commandline
+python3 -m pip install -U "discord-extension-interaction[http]"
+```
+
 To install the development version, do the following:
 ```bash
 $ git clone https://github.com/gunyu1019/discord-extension-interaction
@@ -51,58 +56,75 @@ $ python3 -m pip install -U .
 
 # Quick Example
 ```python
+import discord
 from discord.ext import interaction
-from discord import Intents
 
-intents = Intents.default()
-bot = interaction.Client(global_sync_command=True, intents = intents)
+intents = discord.Intents.default()
+client = interaction.Client(global_sync_command=True, intents=intents)
 
 
 @interaction.command(description="This is ping")
 async def ping(ctx: interaction.ApplicationContext):
     await ctx.send("pong!")
-    return
 
-bot.add_interaction(ping)
-bot.run("TOKEN")
+
+client.add_interaction_command(ping)
+client.run("TOKEN")
 ```
 
-You can find more examples in the [examples](https://github.com/gunyu1019/discord-extension-interaction/tree/main/examples) directory.
-
-# What's new in 0.7.0
-* Events are received through discord.py, and `ctx.interaction` exposes the original `discord.Interaction`.
-* `Message.from_message()` wraps a `discord.Message`.
-* `ctx.send()` and message sending accept `poll`, `silent` and `delete_after`; message sending also accepts `nonce`.
-* String options accept `min_length` and `max_length`.
-* Options can be annotated with `discord.Member`, `discord.Thread`, `Optional[...]` or string annotations.
-* Attachment options and subcommand groups now work.
-* `client.is_owner()` is available.
-
-# Migrating from 0.6.x
-### Fails with an error
-* discord.py 2.7.1 or newer is required and installed automatically; uninstall forks that use the `discord` namespace.
-* Construct context classes from a `discord.Interaction` instead of a payload dict.
-* Remove `super().on_ready()` and `super().on_socket_raw_receive()` calls; the base client no longer defines these.
-
-### Changes behaviour silently
 > [!IMPORTANT]
-> **Check your commands before upgrading if you use `global_sync_command=True`.**
-> A `Client` subclass that overrode `on_ready` without calling `super().on_ready()` never synchronised commands.
-> It does now, and global commands that are not registered in your code are **deleted**.
+> With `global_sync_command=True`, global commands that are not registered in your code are **deleted**.
 
-* `on_payload_receive` and `on_interaction_create` are gone: use `on_interaction`. For raw frames, pass `enable_debug_events=True` and use `on_socket_raw_receive`.
-* `ctx.guild_id` and `ctx.channel_id` are `int`, and `ctx.locale` and `ctx.guild_locale` are `discord.Locale`: update comparisons.
-* `ctx.channel` is a `DMChannel` in DMs (was `PartialMessageable`) and a `Thread` in threads (was `None`).
-* `ctx.guild` is a partial guild, not `None`, where the bot is not a member: do not rely on `None` to detect that.
-* Mentionable options are objects, not id strings.
-* A channel option that is not cached is an `AppCommandChannel`: use `fetch()` to get the full channel.
-* In autocomplete, a user, role or channel option without data from Discord is a `discord.Object` instead of `None`.
-* `ctx.edit()` keeps the content: pass `content=None` to remove it.
-* `ctx.send()` and `ctx.update()` apply the client's default `allowed_mentions`: pass `allowed_mentions` to allow more for one message.
-* `Message.edit()` without content no longer applies the client's default `allowed_mentions`, and it returns the edited message.
-* Failing built-in checks (`has_permissions`, ...) now dispatch `on_command_permission_error` or `on_component_permission_error`.
-* A component check returning `False` is reported as an error instead of being treated as completed.
-* `wait_for_component()` matches the `custom_id` exactly: pass it with the same capitalisation.
-* `on_components_cancelled` fires after `on_components`, and `process_components()` only runs the callbacks.
-* `bot_has_permissions` uses the permissions Discord sends, also in DMs.
+# Features
+Every file in [examples](examples) runs on its own with `DISCORD_TOKEN` set.
 
+### Commands
+Slash commands, and user and message commands of the context menu. [base_command.py](examples/base_command.py)
+
+### Options
+Options follow the type hints: `Optional`, `Literal`, `Annotated`, channel types, choices and ranges. [command_option.py](examples/command_option.py)
+
+### Subcommands
+Subcommands and one level of subcommand groups. [subcommand.py](examples/subcommand.py)
+
+### Autocomplete
+A handler per option, or the `on_autocomplete` event. [autocomplete.py](examples/autocomplete.py)
+
+### Localization
+Translated names and descriptions, and a function per language. [localization.py](examples/localization.py)
+
+### Permissions
+`interaction.permission` registers who sees a command and where. `CommandPermissionsAPI` edits the settings of one guild with a user's OAuth2 token. [permission.py](examples/permission.py)
+
+### Guild commands and Cogs
+Commands of particular guilds, `GuildScope` and Cog classes. [guild_scope.py](examples/guild_scope.py), [base_interaction_cog.py](examples/base_interaction_cog.py)
+
+### Responses
+`send`, `defer`, `edit`, `delete`, `fetch`, polls and silent messages. [responses.py](examples/responses.py)
+
+### Components
+Buttons and select menus, `detect_component`, `wait_for_component`. [base_component.py](examples/base_component.py)
+
+### Components V2
+Containers, sections, media, collapsibles and overflow menus, checked before they are sent. [components_v2.py](examples/components_v2.py)
+
+### Modals
+Text, select, radio, checkbox, file and color inputs, with `detect_modal`. [modal_submit.py](examples/modal_submit.py)
+
+### Channel messages
+This package's components on ordinary messages. [message_transferable.py](examples/message_transferable.py)
+
+### Extensions
+`load_extension`, `unload_extension` and `reload_extension`. [extensions.py](examples/extensions.py)
+
+### Command synchronization
+Preview, apply and limit what is changed on Discord. [synchronization.py](examples/synchronization.py)
+
+### Activities
+The entry point command of an Activity. [activity.py](examples/activity.py)
+
+### HTTP interactions
+An aiohttp endpoint with signature verification. [http_receiver.py](examples/http_receiver.py)
+
+# Upgrading
+Coming from 0.6.x or 0.7.0? Read the [migration guide](MIGRATION.md). All changes are listed in the [changelog](CHANGELOG.md).

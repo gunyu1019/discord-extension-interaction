@@ -7,6 +7,7 @@ import sys
 import warnings
 
 import pytest
+from aiohttp import web
 
 from discord.ext import interaction
 
@@ -172,13 +173,26 @@ def test_example_imports_with_stubbed_run(path, monkeypatch):
     monkeypatch.setattr(
         interaction.Client, "run", lambda self, *args, **kwargs: runs.append(args)
     )
+    monkeypatch.setattr(web, "run_app", lambda app, **kwargs: runs.append((app,)))
+    monkeypatch.setenv("DISCORD_TOKEN", "token")
+    monkeypatch.setenv("DISCORD_PUBLIC_KEY", "00" * 32)
+    monkeypatch.setenv("STAFF_GUILD_ID", "1")
+    monkeypatch.syspath_prepend(str(ROOT / "examples"))
+    if path.name == "http_receiver.py":
+        pytest.importorskip("nacl")
     spec = importlib.util.spec_from_file_location(f"example_{path.stem}", path)
     module = importlib.util.module_from_spec(spec)
 
-    with warnings.catch_warnings(record=True) as record:
-        warnings.simplefilter("always")
-        spec.loader.exec_module(module)
+    try:
+        with warnings.catch_warnings(record=True) as record:
+            warnings.simplefilter("always")
+            spec.loader.exec_module(module)
+    finally:
+        for name in [n for n in sys.modules if n.split(".")[0] == "cogs"]:
+            del sys.modules[name]
 
     assert deprecations(record) == []
-    assert runs == [("token",)]
+    assert len(runs) == 1
+    if path.name != "http_receiver.py":
+        assert runs == [("token",)]
     assert isinstance(module.client, interaction.Client)
