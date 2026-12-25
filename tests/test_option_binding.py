@@ -373,7 +373,11 @@ def test_b24_only_the_chosen_subcommand_runs(client, path, name):
 def test_unknown_subcommand_is_ignored(client, path):
     calls, events = [], []
     add(client, make_tree(calls))
-    for name in ("on_command", "on_command_complete", "on_interaction_command_error"):
+    for name in (
+        "on_interaction_command",
+        "on_command_complete",
+        "on_interaction_command_error",
+    ):
 
         async def listener(*args, name=name):
             events.append(name)
@@ -382,7 +386,8 @@ def test_unknown_subcommand_is_ignored(client, path):
 
     invoke(client, {}, "top", path)
 
-    assert calls == events == []
+    assert calls == []
+    assert events == ["on_interaction_command"]
 
 
 def test_declared_options_next_to_subcommands(client):
@@ -409,7 +414,7 @@ def test_command_events(client):
         if fail:
             raise ValueError
 
-    async def on_command(ctx):
+    async def on_interaction_command(ctx):
         events.append("command")
 
     async def on_command_complete(ctx):
@@ -419,7 +424,11 @@ def test_command_events(client):
         events.append(type(error))
 
     add(client, cmd)
-    for listener in (on_command, on_command_complete, on_interaction_command_error):
+    for listener in (
+        on_interaction_command,
+        on_command_complete,
+        on_interaction_command_error,
+    ):
         client.add_listener(listener)
 
     invoke(client, {"fail": False})

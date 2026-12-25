@@ -213,7 +213,7 @@ def test_runs_the_callback_with_events(client):
         calls.append(ctx)
 
     client.add_activity_command(activity(), launch)
-    events = listen(client, "interaction_command", "command", "command_complete")
+    events = listen(client, "interaction_command", "command_complete")
     invoke(client)
 
     (ctx,) = calls
@@ -221,7 +221,6 @@ def test_runs_the_callback_with_events(client):
     assert (ctx.name, ctx.application_type) == ("launch", 4)
     assert [x for x, _ in events] == [
         "interaction_command",
-        "command",
         "command_complete",
     ]
 

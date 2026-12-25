@@ -361,8 +361,6 @@ class DispatchMixin:
             return
         func, values = found
 
-        _state.dispatch("command", ctx)
-
         try:
             ctx.function = func
             if func.cog is not None:
@@ -383,6 +381,16 @@ class DispatchMixin:
         return
 
     async def on_interaction_command(self, ctx: ApplicationContext):
+        """Dispatched for every application command that is received.
+
+        That includes a command this client does not have, for which
+        ``ctx.is_context`` is ``False``. Nothing is dispatched while the client has no
+        command of the received type at all.
+
+        To observe the event, add a listener with ``@client.listener()``. This method
+        is what runs the command: if you override it or replace it with
+        ``@client.event``, call :meth:`process_interaction` there.
+        """
         await self.process_interaction(ctx)
         return
 

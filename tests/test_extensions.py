@@ -524,7 +524,6 @@ def test_b41_remove_setup_hook(client):
 # Events of specification 13
 EVENTS = [
     "interaction_command",
-    "command",
     "command_complete",
     "interaction_command_error",
     "components",

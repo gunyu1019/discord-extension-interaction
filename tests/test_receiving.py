@@ -87,7 +87,6 @@ def test_command_runs_once(client):
     assert events == [
         "interaction",
         "interaction_command",
-        "command",
         "command_complete",
     ]
 
@@ -344,6 +343,56 @@ def test_commands_bot_runs_everything_once(cls):
         "listener",
         "sync",
     ]
+
+
+class ClientFirstBot(interaction.Client, commands.Bot):
+    pass
+
+
+def make_client(cls):
+    options = {"intents": discord.Intents.default()}
+    if issubclass(cls, commands.Bot):
+        options.update(command_prefix="!", help_command=None)
+    return prepare(cls(**options))
+
+
+@pytest.mark.parametrize("cls", [interaction.Client, ClientFirstBot, ReversedBot])
+def test_command_listener_sees_the_command(cls):
+    ran, seen, theirs = [], [], []
+    client = make_client(cls)
+    add_ping(client, ran)
+
+    @client.listener()
+    async def on_interaction_command(ctx):
+        seen.append((ctx.is_context, ctx.function))
+
+    @client.listener()
+    async def on_command(ctx):
+        theirs.append(ctx)
+
+    receive(client, Type.application_command, SLASH)
+
+    assert len(ran) == 1
+    assert seen == [(True, ran[0].function)]
+    assert theirs == client.event_errors == []
+
+
+@pytest.mark.parametrize("cls", [interaction.Client, ClientFirstBot, ReversedBot])
+def test_command_listener_sees_an_unknown_command(cls):
+    ran, seen = [], []
+    client = make_client(cls)
+    add_ping(client, ran)
+
+    @client.listener()
+    async def on_interaction_command(ctx):
+        seen.append(ctx.is_context)
+
+    events = record_events(client)
+    receive(client, Type.application_command, {**SLASH, "name": "nobody"})
+
+    assert seen == [False]
+    assert "command_complete" not in events
+    assert ran == []
 
 
 @pytest.mark.parametrize("kind", [Type.application_command, Type.autocomplete])

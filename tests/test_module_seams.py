@@ -175,7 +175,7 @@ def test_payload_is_what_discord_sent(client):
         pass
 
     client.add_interaction_command(cmd, sync_command=False)
-    received = collect(client, "command")
+    received = collect(client, "interaction_command")
     payload = make_interaction(2, data, guild=make_guild())
     run(client, feed(client, "INTERACTION_CREATE", payload))
 
