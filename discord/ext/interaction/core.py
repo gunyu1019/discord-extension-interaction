@@ -27,6 +27,7 @@ import inspect
 import sys
 import types
 import typing
+import warnings
 from typing import Callable, Coroutine, Any, Iterable, Mapping
 
 import discord
@@ -42,7 +43,19 @@ from .commands import (
     _parse_hint,
     _TypeHint,
 )
-from .enums import ApplicationContextType, ApplicationIntegrationType
+from .enums import (
+    ApplicationCommandType,
+    ApplicationContextType,
+    ApplicationIntegrationType,
+)
+from .localization import (
+    _candidates,
+    _check_description,
+    _check_free_name,
+    _check_name,
+    _is_empty,
+    _Localization,
+)
 from .utils import deprecated_function
 
 __all__ = [
@@ -59,6 +72,9 @@ __all__ = [
 
 if sys.version_info >= (3, 14):
     import annotationlib
+
+_POSITIONAL_OR_KEYWORD = inspect.Parameter.POSITIONAL_OR_KEYWORD
+_CONTEXT_MENU_TYPES = (ApplicationCommandType.USER, ApplicationCommandType.MESSAGE)
 
 
 # What the check and permission decorators of discord.py set on a function. This
@@ -222,8 +238,300 @@ class _Autocompletable:
         return None
 
 
+class _Localizable:
+    """The translations of a command, subcommand or group."""
+
+    # By the value of the locale. Replaced and never changed in place, because the copy
+    # made for each instance of a cog shares it. The same goes for the names and
+    # descriptions.
+    _localizations: Mapping[str, _Localization] = types.MappingProxyType({})
+
+    def _add_localization(
+        self,
+        locale: str,
+        func: Callable,
+        name: str | None,
+        description: str | None,
+    ) -> None:
+        """Add the name and description. ``func`` has the default for the name."""
+        if name is None:
+            name = getattr(func, "__name__", None)
+            if name is None:
+                raise TypeError(f"{func!r} has no name, so name= is required.")
+        if getattr(self, "type", None) in _CONTEXT_MENU_TYPES:
+            _check_free_name(name)
+        else:
+            _check_name(name)
+        if locale in (self.name_localizations or {}):
+            raise self._localized_twice_error(locale, "name")
+        if description is not None:
+            _check_description(description)
+            if locale in (self.description_localizations or {}):
+                raise self._localized_twice_error(locale, "description")
+            self.description_localizations = {
+                **(self.description_localizations or {}),
+                locale: description,
+            }
+        self.name_localizations = {**(self.name_localizations or {}), locale: name}
+
+    def _localized_twice_error(self, locale: str, field: str) -> ValueError:
+        return ValueError(
+            f"Command {_full_name(self)!r} already has a {field} for {locale!r}. Use "
+            f"either localization() or {field}_localizations=, once for each language."
+        )
+
+
+class _LocalizedFunctions(_Localizable):
+    """The translations of a command that runs a function."""
+
+    def _localization_decorator(
+        self,
+        locale: discord.Locale | str,
+        name: str | None,
+        description: str | None,
+        call_original: bool | None,
+    ):
+        locale = _convert_locale(locale)
+
+        def decorator(func):
+            _check_localized_function(func)
+            original = call_original
+            if original is None:
+                original = _is_empty(func)
+            if original is None:
+                original = False
+                warnings.warn(
+                    f"{func!r} has no byte code, so it is not known whether its body "
+                    f"is empty. It will run for {locale!r}. Set call_original=True to "
+                    "run the function of the command instead, or call_original=False "
+                    "to hide this warning.",
+                    RuntimeWarning,
+                    stacklevel=2,
+                )
+            localization = _Localization(func, bool(original))
+            self._check_new_localization(localization)
+            self._add_localization(locale, func, name, description)
+            self._localizations = {**self._localizations, locale: localization}
+            return func
+
+        return decorator
+
+    def _check_new_localization(self, localization: _Localization) -> None:
+        """Check what is already known when the function is decorated."""
+
+    def _check_parameters(
+        self, localization: _Localization, skipping_argument: int
+    ) -> None:
+        """Raise if the function can not be called with the arguments of the command.
+
+        ``skipping_argument`` is the number of parameters before the first option in
+        the function of the command.
+        """
+        if localization.call_original:
+            return
+        func = localization.func
+        location = f"{getattr(func, '__qualname__', func)!s}, a localization of "
+        location += f"command {_full_name(self)!r},"
+        leading = 1 if inspect.ismethod(func) else skipping_argument
+        parameters = list(_signature_parameters(func).values())
+        accepted = _parameters_after(parameters, leading)
+        if accepted is None:
+            raise TypeError(
+                f"{location} must take {'self and ctx' if leading == 2 else 'ctx'}."
+            )
+        original = {
+            x.name: x
+            for x in list(_signature_parameters(self.func).values())[skipping_argument:]
+        }
+        options = {
+            x.parameter_name
+            for x in getattr(self, "options", ())
+            if isinstance(x, CommandOption)
+        }
+        for parameter in accepted:
+            if parameter.kind in (parameter.VAR_POSITIONAL, parameter.VAR_KEYWORD):
+                continue
+            if parameter.name not in original:
+                raise TypeError(
+                    f"{location} has the parameter {parameter.name!r}, which the "
+                    f"command does not have. It has: {', '.join(original) or 'none'}."
+                )
+            if parameter.kind is parameter.POSITIONAL_ONLY:
+                raise TypeError(
+                    f"The parameter {parameter.name!r} of {location} can not be "
+                    "positional-only."
+                )
+            if (
+                parameter.name not in options
+                and parameter.default is parameter.empty
+                and original[parameter.name].default is parameter.empty
+            ):
+                raise TypeError(
+                    f"{location} needs a value for {parameter.name!r}, which is not "
+                    "an option."
+                )
+
+    def _find_localization(self, locale: str | None) -> _Localization | None:
+        for candidate in _candidates(locale):
+            if candidate in self._localizations:
+                return self._localizations[candidate]
+            # Discord shows this name, which belongs to the function of the command.
+            if candidate in (self.name_localizations or {}):
+                return None
+        return None
+
+    def _get_localized_callback(self, locale: str | None) -> Callable:
+        localization = self._find_localization(locale)
+        if localization is None or localization.call_original:
+            return self.callback
+        return functools.partial(self._run_localization, localization.func)
+
+    async def _run_localization(self, func: Callable, ctx, /, **arguments):
+        leading = [ctx]
+        if self.cog is not None and not inspect.ismethod(func):
+            leading.insert(0, self.cog)
+        parameters = _parameters_after(
+            list(_signature_parameters(func).values()), len(leading)
+        )
+        if not any(x.kind is x.VAR_KEYWORD for x in parameters):
+            names = {x.name for x in parameters}
+            arguments = {k: v for k, v in arguments.items() if k in names}
+        # An option that was left out has the default of the command's function if the
+        # localized one has none.
+        for parameter in parameters:
+            if (
+                parameter.name in arguments
+                or parameter.default is not parameter.empty
+                or parameter.kind in (parameter.VAR_POSITIONAL, parameter.VAR_KEYWORD)
+            ):
+                continue
+            original = _signature_parameters(self.func).get(parameter.name)
+            if original is not None and original.default is not original.empty:
+                arguments[parameter.name] = original.default
+        return await func(*leading, **arguments)
+
+
+class _LocalizedCommand(_LocalizedFunctions):
+    """The translations of a slash command or subcommand."""
+
+    def localization(
+        self,
+        locale: discord.Locale | str,
+        name: str = None,
+        description: str = None,
+        call_original: bool = None,
+    ):
+        """A decorator that translates the command to a language.
+
+        Users with that language see the translated name and description, and the
+        decorated function runs for them. If its body is empty, which means ``pass``,
+        ``...``, ``return``, ``return None`` or only a docstring, the function of the
+        command runs instead.
+
+        The function receives the options by the names of the parameters in the
+        function of the command. Parameters it does not need can be left out. Types
+        and limits of the options, their translations and autocomplete are those of
+        the command.
+
+        Without a translation for ``en-US``, Discord shows that for ``en-GB`` and the
+        other way round, and that for ``es-ES`` instead of ``es-419``. The function is
+        chosen in the same way. If the command is in American English and has a
+        translation for ``en-GB``, add one for ``en-US`` too.
+
+        The function is returned unchanged, so it can be used for several languages.
+
+        Parameters
+        ----------
+        locale: Union[discord.Locale, str]
+            The language, for example ``discord.Locale.korean`` or ``"ko"``.
+        name: Optional[str]
+            The translated name. The name of the function if not given.
+        description: Optional[str]
+            The translated description. That of the command if not given.
+        call_original: Optional[bool]
+            Whether the function of the command runs instead of the decorated one. If
+            not given, it runs if the body of the decorated function is empty. This
+            can not be found out for compiled functions (Cython, Nuitka): they need
+            this argument.
+
+        Raises
+        ------
+        ValueError
+            The command already has a translation for that language, Discord does not
+            have the language, or does not allow the name or description.
+        TypeError
+            The function is not a coroutine function. When the command is added to a
+            client, or here if that has happened already: the function has a parameter
+            that the function of the command does not have.
+        """
+        return self._localization_decorator(locale, name, description, call_original)
+
+    def _check_new_localization(self, localization: _Localization) -> None:
+        if self._options_bound:
+            self._check_options(localization)
+
+    def _check_options(self, localization: _Localization) -> None:
+        # The function of a command with subcommands never runs.
+        if not getattr(self, "is_subcommand", False):
+            self._check_parameters(localization, 1 if self.cog is None else 2)
+
+    def _bind_localizations(self) -> None:
+        """Call when ``options`` include those of the parameters."""
+        for localization in self._localizations.values():
+            # A decorator written above ``localization`` has marked it since.
+            _check_localized_function(localization.func)
+            self._check_options(localization)
+
+
+class _LocalizedMenuCommand(_LocalizedFunctions):
+    """The translations of a user or message command."""
+
+    def localization(
+        self,
+        locale: discord.Locale | str,
+        name: str = None,
+        *,
+        call_original: bool = None,
+    ):
+        """A decorator that translates the command to a language.
+
+        It works like :meth:`Command.localization`, but there is no description, and
+        the name may contain spaces and capital letters.
+
+        Parameters
+        ----------
+        locale: Union[discord.Locale, str]
+            The language, for example ``discord.Locale.korean`` or ``"ko"``.
+        name: Optional[str]
+            The translated name. The name of the function if not given.
+        call_original: Optional[bool]
+            Whether the function of the command runs instead of the decorated one.
+
+        Raises
+        ------
+        ValueError
+            The command already has a translation for that language, Discord does not
+            have the language, or does not allow the name.
+        TypeError
+            The function is not a coroutine function, or does not take the same
+            arguments as the function of the command.
+        """
+        return self._localization_decorator(locale, name, None, call_original)
+
+    def _check_new_localization(self, localization: _Localization) -> None:
+        # Whether there is a ``self`` is only known from the function of the command.
+        parameters = _signature_parameters(self.func).values()
+        if any(x.kind is x.VAR_POSITIONAL for x in parameters):
+            return
+        positional = (inspect.Parameter.POSITIONAL_ONLY, _POSITIONAL_OR_KEYWORD)
+        required = [
+            x for x in parameters if x.kind in positional and x.default is x.empty
+        ]
+        self._check_parameters(localization, len(required))
+
+
 # Subcommand
-class SubCommand(_Autocompletable, BaseCore, ApplicationSubcommand):
+class SubCommand(_Autocompletable, _LocalizedCommand, BaseCore, ApplicationSubcommand):
     def __init__(self, func: Callable, parents, *args, **kwargs):
         if kwargs.get("name") is None:
             kwargs["name"] = func.__name__
@@ -245,10 +553,11 @@ class SubCommand(_Autocompletable, BaseCore, ApplicationSubcommand):
             skipping_argument=1 if self.top_parents.cog is None else 2,
             command_name=_full_name(self),
         )
+        self._bind_localizations()
         self._bind_autocomplete_handlers()
 
 
-class SubCommandGroup(BaseCore, ApplicationSubcommandGroup):
+class SubCommandGroup(_Localizable, BaseCore, ApplicationSubcommandGroup):
     options: list[SubCommand]
 
     def __init__(self, func: Callable, parents, *args, **kwargs):
@@ -265,6 +574,9 @@ class SubCommandGroup(BaseCore, ApplicationSubcommandGroup):
         description: str = DEFAULT_DESCRIPTION,
         cls: classmethod = None,
         options: list[CommandOption] | None = None,
+        *,
+        name_localizations: Mapping[discord.Locale | str, str] = None,
+        description_localizations: Mapping[discord.Locale | str, str] = None,
     ):
         if cls is None:
             cls = SubCommand
@@ -276,8 +588,44 @@ class SubCommandGroup(BaseCore, ApplicationSubcommandGroup):
                 description=description,
                 options=options,
                 top_parents=self.parents,
+                name_localizations=name_localizations,
+                description_localizations=description_localizations,
                 parents=self,
             )
+
+        return decorator
+
+    def localization(
+        self,
+        locale: discord.Locale | str,
+        name: str = None,
+        description: str = None,
+    ):
+        """A decorator that translates the name and description of the group.
+
+        A group is not executed, so the decorated function never runs. It is returned
+        unchanged.
+
+        Parameters
+        ----------
+        locale: Union[discord.Locale, str]
+            The language, for example ``discord.Locale.korean`` or ``"ko"``.
+        name: Optional[str]
+            The translated name. The name of the function if not given.
+        description: Optional[str]
+            The translated description. That of the group if not given.
+
+        Raises
+        ------
+        ValueError
+            The group already has a translation for that language, Discord does not
+            have the language, or does not allow the name or description.
+        """
+        locale = _convert_locale(locale)
+
+        def decorator(func):
+            self._add_localization(locale, func, name, description)
+            return func
 
         return decorator
 
@@ -301,7 +649,7 @@ class BaseCommand(BaseCore):
         self.sync_command: bool = sync_command
 
 
-class Command(_Autocompletable, BaseCommand, SlashCommand):
+class Command(_Autocompletable, _LocalizedCommand, BaseCommand, SlashCommand):
     def __init__(
         self,
         func: Callable,
@@ -341,6 +689,7 @@ class Command(_Autocompletable, BaseCommand, SlashCommand):
                 skipping_argument=1 if self.cog is None else 2,
                 command_name=self.name,
             )
+        self._bind_localizations()
         self._bind_autocomplete_handlers()
 
     def subcommand(
@@ -349,6 +698,9 @@ class Command(_Autocompletable, BaseCommand, SlashCommand):
         description: str = DEFAULT_DESCRIPTION,
         cls: classmethod = None,
         options: list[CommandOption] = None,
+        *,
+        name_localizations: Mapping[discord.Locale | str, str] = None,
+        description_localizations: Mapping[discord.Locale | str, str] = None,
     ):
         if cls is None:
             cls = SubCommand
@@ -360,6 +712,8 @@ class Command(_Autocompletable, BaseCommand, SlashCommand):
                 description=description,
                 options=options,
                 top_parents=self,
+                name_localizations=name_localizations,
+                description_localizations=description_localizations,
                 parents=self,
             )
 
@@ -373,13 +727,22 @@ class Command(_Autocompletable, BaseCommand, SlashCommand):
         description: str = DEFAULT_DESCRIPTION,
         cls: classmethod = None,
         options: list = None,
+        *,
+        name_localizations: Mapping[discord.Locale | str, str] = None,
+        description_localizations: Mapping[discord.Locale | str, str] = None,
     ):
         if cls is None:
             cls = SubCommandGroup
 
         def decorator(func):
             new_cls = cls(
-                func, name=name, description=description, options=options, parents=self
+                func,
+                name=name,
+                description=description,
+                options=options,
+                parents=self,
+                name_localizations=name_localizations,
+                description_localizations=description_localizations,
             )
             return new_cls
 
@@ -394,11 +757,11 @@ class Command(_Autocompletable, BaseCommand, SlashCommand):
             return False
 
 
-class MemberCommand(BaseCommand, UserCommand):
+class MemberCommand(_LocalizedMenuCommand, BaseCommand, UserCommand):
     pass
 
 
-class ContextMenuCommand(BaseCommand, ContextMenu):
+class ContextMenuCommand(_LocalizedMenuCommand, BaseCommand, ContextMenu):
     pass
 
 
@@ -417,16 +780,57 @@ def _set_twice_error(target, field: str) -> TypeError:
     return TypeError(f"{name!s}: {field} is set more than once.")
 
 
-def _check_autocomplete_handler(func) -> None:
+def _check_unprotected(func) -> None:
     if any(hasattr(func, x) for x in _FOREIGN_PROTECTIONS):
         raise _foreign_protection_error(func)
     if hasattr(func, "__command_permissions__"):
         raise _not_a_command_error(func)
+
+
+def _check_autocomplete_handler(func) -> None:
+    _check_unprotected(func)
     if not inspect.iscoroutinefunction(inspect.unwrap(func)):
         raise TypeError(
             f"The autocomplete handler {getattr(func, '__qualname__', func)!s} must "
             "be a coroutine function."
         )
+
+
+def _check_localized_function(func) -> None:
+    _check_unprotected(func)
+    unwrapped = inspect.unwrap(func)
+    if inspect.iscoroutinefunction(unwrapped):
+        return
+    # Compiled functions are not recognized as coroutine functions.
+    others = (BaseCore, type, functools.partial, types.FunctionType, types.MethodType)
+    if isinstance(unwrapped, others) or not callable(unwrapped):
+        raise TypeError(
+            f"The localization {getattr(func, '__qualname__', func)!s} must be a "
+            "coroutine function."
+        )
+
+
+def _convert_locale(locale: discord.Locale | str) -> str:
+    try:
+        return discord.Locale(getattr(locale, "value", locale)).value
+    except ValueError:
+        raise ValueError(
+            f"{locale!r} is not a locale of Discord: "
+            "@command.localization(discord.Locale.korean)"
+        ) from None
+
+
+def _parameters_after(
+    parameters: list[inspect.Parameter], leading: int
+) -> list[inspect.Parameter] | None:
+    """What is left after ``leading`` positional arguments, ``None`` if too many."""
+    for index, parameter in enumerate(parameters):
+        if leading == 0 or parameter.kind is parameter.VAR_POSITIONAL:
+            return parameters[index:]
+        if parameter.kind not in (parameter.POSITIONAL_ONLY, _POSITIONAL_OR_KEYWORD):
+            return None
+        leading -= 1
+    return [] if leading == 0 else None
 
 
 def _find_option(options: list, name: str) -> CommandOption | None:
@@ -468,12 +872,17 @@ def command(
     default_member_permissions: discord.Permissions | int | str = None,
     contexts: Iterable[ApplicationContextType | int] = None,
     integration_types: Iterable[ApplicationIntegrationType | int] = None,
+    name_localizations: Mapping[discord.Locale | str, str] = None,
+    description_localizations: Mapping[discord.Locale | str, str] = None,
 ):
     """A decorator that creates a slash command.
 
     ``nsfw``, ``default_member_permissions``, ``contexts`` and ``integration_types``
     can be given here or with the decorators of
     :mod:`~discord.ext.interaction.permission`, but not both for the same field.
+
+    Translations of the name and description are given here, or with
+    :meth:`Command.localization`, but not both for the same language.
     """
     if cls is None:
         cls = Command
@@ -489,6 +898,8 @@ def command(
             default_member_permissions=default_member_permissions,
             contexts=contexts,
             integration_types=integration_types,
+            name_localizations=name_localizations,
+            description_localizations=description_localizations,
         )
 
     return decorator
@@ -503,6 +914,7 @@ def user(
     default_member_permissions: discord.Permissions | int | str = None,
     contexts: Iterable[ApplicationContextType | int] = None,
     integration_types: Iterable[ApplicationIntegrationType | int] = None,
+    name_localizations: Mapping[discord.Locale | str, str] = None,
 ):
     """A decorator that creates a command for the context menu of a user.
 
@@ -520,6 +932,7 @@ def user(
             default_member_permissions=default_member_permissions,
             contexts=contexts,
             integration_types=integration_types,
+            name_localizations=name_localizations,
         )
 
     return decorator
@@ -534,6 +947,7 @@ def message(
     default_member_permissions: discord.Permissions | int | str = None,
     contexts: Iterable[ApplicationContextType | int] = None,
     integration_types: Iterable[ApplicationIntegrationType | int] = None,
+    name_localizations: Mapping[discord.Locale | str, str] = None,
 ):
     """A decorator that creates a command for the context menu of a message.
 
@@ -551,6 +965,7 @@ def message(
             default_member_permissions=default_member_permissions,
             contexts=contexts,
             integration_types=integration_types,
+            name_localizations=name_localizations,
         )
 
     return decorator
@@ -743,3 +1158,14 @@ def get_call_arguments(
         if opt.name not in values and opt._receives_none():
             arguments[opt.parameter_name] = None
     return arguments
+
+
+def get_localized_callback(command, locale: discord.Locale | None) -> Callable:
+    """The callback of a command for a user's language.
+
+    That is a localized function if there is one, otherwise the function of the command.
+    It is called with ``ctx`` and the result of :func:`get_call_arguments`.
+    """
+    if not isinstance(command, _LocalizedFunctions):
+        return command.callback
+    return command._get_localized_callback(getattr(locale, "value", locale))

@@ -25,7 +25,7 @@ from collections.abc import Callable, Iterable, Mapping
 
 import discord
 
-from .commands import ApplicationCommand, _convert_localizations, _same_localizations
+from .commands import ApplicationCommand
 from .enums import (
     ActivityHandler,
     ApplicationCommandType,
@@ -84,12 +84,10 @@ class ActivityCommand(ApplicationCommand):
             nsfw=nsfw,
             contexts=contexts,
             integration_types=integration_types,
+            name_localizations=name_localizations,
+            description_localizations=description_localizations,
         )
         self.handler: ActivityHandler = ActivityHandler(handler)
-        self.name_localizations = _convert_localizations(name_localizations)
-        self.description_localizations = _convert_localizations(
-            description_localizations
-        )
         # ``func`` is set by add_activity_command(). ``cog`` is read to run it.
         self.func: Callable | None = None
         self.cog = None
@@ -112,18 +110,12 @@ class ActivityCommand(ApplicationCommand):
         new_cls.handler = (
             None if handler is None else get_enum(ActivityHandler, handler)
         )
-        new_cls.name_localizations = data.get("name_localizations")
-        new_cls.description_localizations = data.get("description_localizations")
         return new_cls
 
     def to_register_dict(self) -> dict:
         data = super().to_register_dict()
         if self.handler is not None:
             data["handler"] = int(self.handler)
-        if self.name_localizations:
-            data["name_localizations"] = self.name_localizations
-        if self.description_localizations:
-            data["description_localizations"] = self.description_localizations
         return data
 
     def to_guild_register_dict(self) -> dict:
@@ -142,11 +134,4 @@ class ActivityCommand(ApplicationCommand):
     def __eq__(self, other):
         if not isinstance(other, ActivityCommand):
             return super().__eq__(other)
-        return (
-            super().__eq__(other)
-            and self.handler == other.handler
-            and _same_localizations(self.name_localizations, other.name_localizations)
-            and _same_localizations(
-                self.description_localizations, other.description_localizations
-            )
-        )
+        return super().__eq__(other) and self.handler == other.handler

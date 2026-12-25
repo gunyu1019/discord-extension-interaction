@@ -36,6 +36,13 @@ from .enums import (
     ApplicationIntegrationType,
 )
 from .errors import InvalidArgument
+from .localization import (
+    _check_choice_name,
+    _check_description,
+    _check_free_name,
+    _check_name,
+    _same_localizations,
+)
 from .utils import get_enum
 
 __all__ = [
@@ -189,13 +196,16 @@ def _parse_hint(annotation) -> _TypeHint:
 
 def _convert_localizations(
     localizations: Mapping[discord.Locale | str, str] | None,
+    check: Callable[[str], None],
 ) -> dict[str, str] | None:
     """Turn the keys into the strings Discord uses, such as ``"ko"``.
+
+    ``check`` is called with each text and raises if Discord does not allow it.
 
     Raises
     ------
     ValueError
-        A key is not a language of :class:`discord.Locale`.
+        A key is not a language of :class:`discord.Locale`, or a text is not allowed.
     """
     if localizations is None:
         return None
@@ -205,13 +215,30 @@ def _convert_localizations(
         key = locale.value if isinstance(locale, discord.Locale) else locale
         if key not in known:
             raise ValueError(f"{locale!r} is not a locale of Discord.")
+        check(text)
+        if key in result:
+            raise ValueError(f"{key!r} has two translations.")
         result[key] = text
     return result
 
 
-def _same_localizations(first, second) -> bool:
-    # Discord sends null when there are none.
-    return (first or None) == (second or None)
+def _add_localizations(data: dict, source) -> None:
+    """Add the translations of a command, subcommand or group to its JSON."""
+    if source.name_localizations:
+        data["name_localizations"] = source.name_localizations
+    if source.description_localizations:
+        data["description_localizations"] = source.description_localizations
+
+
+def _same_translations(first, second) -> bool:
+    """Compare the translations of two objects with the same name and description."""
+    return _same_localizations(
+        first.name_localizations, second.name_localizations, first.name
+    ) and _same_localizations(
+        first.description_localizations,
+        second.description_localizations,
+        first.description,
+    )
 
 
 # Option
@@ -237,7 +264,9 @@ class CommandOptionChoice:
     ):
         self.name = name
         self.value = value
-        self.name_localizations = _convert_localizations(name_localizations)
+        self.name_localizations = _convert_localizations(
+            name_localizations, _check_choice_name
+        )
 
     @classmethod
     def from_payload(cls, data):
@@ -258,7 +287,9 @@ class CommandOptionChoice:
         return (
             self.name == other.name
             and self.value == other.value
-            and _same_localizations(self.name_localizations, other.name_localizations)
+            and _same_localizations(
+                self.name_localizations, other.name_localizations, self.name
+            )
         )
 
 
@@ -391,9 +422,11 @@ class CommandOption:
                     )
         self.file_types: list[str] | None = file_types
 
-        self.name_localizations = _convert_localizations(name_localizations)
+        self.name_localizations = _convert_localizations(
+            name_localizations, _check_name
+        )
         self.description_localizations = _convert_localizations(
-            description_localizations
+            description_localizations, _check_description
         )
 
         if option_type is not None:
@@ -645,10 +678,7 @@ class CommandOption:
             and self.min_length == other.min_length
             and self.max_length == other.max_length
             and set(self.file_types or ()) == set(other.file_types or ())
-            and _same_localizations(self.name_localizations, other.name_localizations)
-            and _same_localizations(
-                self.description_localizations, other.description_localizations
-            )
+            and _same_translations(self, other)
         )
 
     def __eq__(self, other):
@@ -730,9 +760,18 @@ class ApplicationSubcommand:
         name: str,
         description: str = DEFAULT_DESCRIPTION,
         options: list[CommandOption] | None = None,
+        *,
+        name_localizations: Mapping[discord.Locale | str, str] | None = None,
+        description_localizations: Mapping[discord.Locale | str, str] | None = None,
     ):
         self.name = name
         self.description = description
+        self.name_localizations = _convert_localizations(
+            name_localizations, _check_name
+        )
+        self.description_localizations = _convert_localizations(
+            description_localizations, _check_description
+        )
         if options is None:
             options = []
         self.options = options
@@ -744,17 +783,21 @@ class ApplicationSubcommand:
     @classmethod
     def from_payload(cls, data: dict):
         new_cls = cls(name=data["name"], description=data["description"])
+        new_cls.name_localizations = data.get("name_localizations")
+        new_cls.description_localizations = data.get("description_localizations")
         if "options" in data:
             new_cls.options = [CommandOption.from_payload(x) for x in data["options"]]
         return new_cls
 
     def to_dict(self) -> dict:
-        return {
+        data = {
             "name": self.name,
             "description": self.description,
             "type": self._get_type_id,
             "options": [opt.to_dict() for opt in _options_to_send(self.options)],
         }
+        _add_localizations(data, self)
+        return data
 
     def __eq__(self, other):
         if not isinstance(other, ApplicationSubcommand):
@@ -762,6 +805,7 @@ class ApplicationSubcommand:
         default_check = (
             self.name == other.name
             and self.description == other.description
+            and _same_translations(self, other)
             and _options_to_send(self.options) == _options_to_send(other.options)
         )
         return default_check
@@ -773,9 +817,18 @@ class ApplicationSubcommandGroup:
         name: str,
         options: list[ApplicationSubcommand],
         description: str = DEFAULT_DESCRIPTION,
+        *,
+        name_localizations: Mapping[discord.Locale | str, str] | None = None,
+        description_localizations: Mapping[discord.Locale | str, str] | None = None,
     ):
         self.name = name
         self.description = description
+        self.name_localizations = _convert_localizations(
+            name_localizations, _check_name
+        )
+        self.description_localizations = _convert_localizations(
+            description_localizations, _check_description
+        )
         self.options = options
 
     @property
@@ -784,19 +837,24 @@ class ApplicationSubcommandGroup:
 
     @classmethod
     def from_payload(cls, data: dict):
-        return cls(
+        new_cls = cls(
             name=data["name"],
             description=data["description"],
             options=[ApplicationSubcommand.from_payload(x) for x in data["options"]],
         )
+        new_cls.name_localizations = data.get("name_localizations")
+        new_cls.description_localizations = data.get("description_localizations")
+        return new_cls
 
     def to_dict(self) -> dict:
-        return {
+        data = {
             "name": self.name,
             "description": self.description,
             "type": self._get_type_id,
             "options": [opt.to_dict() for opt in self.options],
         }
+        _add_localizations(data, self)
+        return data
 
     def __eq__(self, other):
         if not isinstance(other, ApplicationSubcommandGroup):
@@ -804,6 +862,7 @@ class ApplicationSubcommandGroup:
         default_check = (
             self.name == other.name
             and self.description == other.description
+            and _same_translations(self, other)
             and self.options == other.options
         )
         return default_check
@@ -880,8 +939,14 @@ class ApplicationCommand:
         Where the command can be used. Global commands only.
     integration_types: Optional[list[ApplicationIntegrationType]]
         The installations that have the command. Global commands only.
+    name_localizations: Optional[dict[str, str]]
+        The name in other languages. The keys can be given as
+        :class:`discord.Locale` or as strings such as ``"ko"``.
+    description_localizations: Optional[dict[str, str]]
+        The description in other languages. User and message commands have none.
 
-    For the last four, ``None`` means not set: nothing is sent and Discord's default
+    For ``default_member_permissions``, ``nsfw``, ``contexts`` and
+    ``integration_types``, ``None`` means not set: nothing is sent and Discord's default
     applies. :mod:`~discord.ext.interaction.permission` describes their effect.
     """
 
@@ -899,6 +964,8 @@ class ApplicationCommand:
         nsfw: bool | None = None,
         contexts: Iterable[ApplicationContextType | int] | None = None,
         integration_types: Iterable[ApplicationIntegrationType | int] | None = None,
+        name_localizations: Mapping[discord.Locale | str, str] | None = None,
+        description_localizations: Mapping[discord.Locale | str, str] | None = None,
     ):
         self.id: int = 0  # default: None
         self.name: str = name
@@ -913,6 +980,17 @@ class ApplicationCommand:
         self.contexts: list[ApplicationContextType] | None = _convert_contexts(contexts)
         self.integration_types: list[ApplicationIntegrationType] | None = (
             _convert_integration_types(integration_types)
+        )
+        self.name_localizations: dict[str, str] | None = _convert_localizations(
+            name_localizations,
+            (
+                _check_name
+                if command_type == ApplicationCommandType.CHAT_INPUT
+                else _check_free_name
+            ),
+        )
+        self.description_localizations: dict[str, str] | None = _convert_localizations(
+            description_localizations, _check_description
         )
         self.version: int = 1  # default: None
 
@@ -929,6 +1007,8 @@ class ApplicationCommand:
             "description",
             "default_member_permissions",
             "nsfw",
+            "name_localizations",
+            "description_localizations",
         ):
             value = data.get(key)
             setattr(new_cls, key, value)
@@ -964,6 +1044,7 @@ class ApplicationCommand:
             data["contexts"] = [int(x) for x in self.contexts]
         if self.integration_types is not None:
             data["integration_types"] = [int(x) for x in self.integration_types]
+        _add_localizations(data, self)
         return data
 
     def to_guild_register_dict(self) -> dict:
@@ -1009,6 +1090,7 @@ class ApplicationCommand:
             and (self.description or "") == (other.description or "")
             and self.default_member_permissions == other.default_member_permissions
             and bool(self.nsfw) == bool(other.nsfw)
+            and _same_translations(self, other)
             and self._same_availability(other)
         )
 
@@ -1084,10 +1166,10 @@ class UserCommand(ApplicationCommand):
     """
 
     def __init__(self, **kwargs):
-        if "description" in kwargs:
+        if "description" in kwargs or "description_localizations" in kwargs:
             raise TypeError("User and message commands have no description.")
+        kwargs["command_type"] = ApplicationCommandType.USER
         super().__init__(**kwargs)
-        self.type = ApplicationCommandType.USER
 
 
 class ContextMenu(ApplicationCommand):
@@ -1097,10 +1179,10 @@ class ContextMenu(ApplicationCommand):
     """
 
     def __init__(self, **kwargs):
-        if "description" in kwargs:
+        if "description" in kwargs or "description_localizations" in kwargs:
             raise TypeError("User and message commands have no description.")
+        kwargs["command_type"] = ApplicationCommandType.MESSAGE
         super().__init__(**kwargs)
-        self.type = ApplicationCommandType.MESSAGE
 
 
 command_types = SlashCommand | UserCommand | ContextMenu

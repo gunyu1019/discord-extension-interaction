@@ -39,6 +39,7 @@ from .core import (
     _Autocompletable,
     decorator_command_types,
     get_call_arguments,
+    get_localized_callback,
 )
 from .enums import ApplicationCommandType
 from .interaction import (
@@ -312,10 +313,11 @@ class DispatchMixin:
 
             if not await self.can_run(ctx):
                 raise commands.CheckFailure("The global check functions failed.")
+            callback = get_localized_callback(func, ctx.locale)
             if ctx.application_type == ApplicationCommandType.CHAT_INPUT.value:
-                await func.callback(ctx, **get_call_arguments(func, values))
+                await callback(ctx, **get_call_arguments(func, values))
             else:
-                await func.callback(ctx)
+                await callback(ctx)
         except Exception as error:
             _state.dispatch("interaction_command_error", ctx, error)
             raise error

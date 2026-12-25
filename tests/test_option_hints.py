@@ -448,7 +448,7 @@ VARIANTS = [
     make(str, name_localizations={"ko": "b"}),
     make(str, description_localizations={"ko": "a"}),
     make(str, choices=[CommandOptionChoice("a", "a")]),
-    make(str, choices=[CommandOptionChoice("a", "a", {"ko": "a"})]),
+    make(str, choices=[CommandOptionChoice("a", "a", {"ko": "b"})]),
     make(str, choices=[CommandOptionChoice("a", "b")]),
     make(int),
     make(int, min_value=0),
