@@ -86,16 +86,14 @@ def test_command_error_events(client, errors, decorator, raised, expected, permi
     assert bool(called) is (raised is not None)
 
 
-@pytest.mark.parametrize("decorator, raised, expected, permission", CASES)
-def test_component_error_events(
-    client, errors, decorator, raised, expected, permission
-):
-    called, cancelled = [], []
+@pytest.mark.parametrize(
+    "raised", [CheckFailure(), ValueError(), commands.CommandError()]
+)
+def test_component_error_events(client, errors, raised):
+    cancelled = []
 
     @interaction.detect_component(custom_id="button")
-    @decorator
     async def button(ctx):
-        called.append(ctx)
         raise raised
 
     @client.listen()
@@ -106,11 +104,8 @@ def test_component_error_events(
     data = {"custom_id": "button", "component_type": 2}
     run(client, receive(client, Type.component, data, message=make_message()))
 
-    names = ["component_permission_error"] if permission else []
-    assert [name for name, _ in errors] == names + ["component_error"]
-    assert all(type(error) is expected for _, error in errors)
-    assert bool(called) is (raised is not None)
-    assert len(cancelled) == 1
+    assert errors == [("component_error", raised)]
+    assert cancelled == []
 
 
 @pytest.mark.parametrize("kind", ["command", "component"])
@@ -137,7 +132,7 @@ def test_global_check_failure(client, errors, kind):
         )
         data = {"custom_id": "button", "component_type": 2}
         run(client, receive(client, Type.component, data, message=make_message()))
-        expected = ["component_permission_error", "component_error"]
+        expected = ["component_permission_error"]
 
     assert [name for name, _ in errors] == expected
 

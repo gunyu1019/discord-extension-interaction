@@ -21,44 +21,91 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 """
 
+import asyncio
 import inspect
+import logging
+import re
+import weakref
+from collections.abc import Callable, Collection
 from typing import Any
 
 import discord
 from discord.ext import commands
-from discord.state import ConnectionState
 
 from ._types import _Coroutine
 from .components import Components
 from ._extension import remove_registration
 from .core import BaseCore
-from .errors import CheckFailure
-from .interaction import ComponentsContext, ModalContext
+from .interaction import ComponentsContext, InteractionContext, ModalContext
 
 __all__ = ["DetectComponent", "detect_component"]
 
+log = logging.getLogger(__name__)
 
-class DetectComponent(BaseCore):
-    def __init__(
-        self, func, custom_id, component_type: type[Components] = None, checks=None
-    ):
+CustomId = str | re.Pattern[str]
+
+
+def _is_custom_id(value: Any) -> bool:
+    return isinstance(value, str) or (
+        isinstance(value, re.Pattern) and isinstance(value.pattern, str)
+    )
+
+
+def _match_custom_id(
+    custom_id: str, accepted: Collection[CustomId]
+) -> tuple[bool, re.Match[str] | None]:
+    """Whether one of ``accepted`` matches, and the match object if it is a pattern."""
+    if custom_id in accepted:
+        return True, None
+    for pattern in accepted:
+        if isinstance(pattern, re.Pattern):
+            match = pattern.fullmatch(custom_id)
+            if match is not None:
+                return True, match
+    return False, None
+
+
+class DetectHandler(BaseCore):
+    """A function that handles the interactions with a ``custom_id``."""
+
+    def __init__(self, func, custom_id: CustomId):
+        if not _is_custom_id(custom_id):
+            raise TypeError("custom_id must be a str or a compiled str pattern.")
+        # Dropping the checks silently would open the handler to everyone.
+        if getattr(func, "__commands_checks__", None):
+            raise TypeError(
+                "Check decorators are not supported here: check the permissions "
+                "in the function, or override Client.can_run."
+            )
         self.custom_id = custom_id
+        super().__init__(func=func)
+
+    def accepts(self, ctx: InteractionContext) -> bool:
+        """Conditions other than the ``custom_id``. ``False`` means no match."""
+        return True
+
+
+class DetectComponent(DetectHandler):
+    def __init__(
+        self, func, custom_id: CustomId, component_type: type[Components] = None
+    ):
         self.type = component_type
-        self.func = func
-        super().__init__(func=func, checks=checks)
+        if component_type is not None and not isinstance(self.type_id, int):
+            raise TypeError("component_type must be a component class.")
+        super().__init__(func=func, custom_id=custom_id)
 
     @property
     def type_id(self) -> int | None:
-        if isinstance(self.type, Components):
-            return self.type.TYPE
-        return
+        return getattr(self.type, "TYPE", None)
+
+    def accepts(self, ctx: ComponentsContext) -> bool:
+        return self.type is None or self.type_id == ctx.component_type
 
 
 def detect_component(
     cls: classmethod = None,
-    custom_id: str = None,
+    custom_id: CustomId = None,
     component_type: type[Components] = None,
-    checks=None,
 ):
     """A decorator that transforms a function into a :class:`.DetectComponent`
 
@@ -67,11 +114,12 @@ def detect_component(
     cls
         The class to construct with.
         You usually don't change ``cls``.
-    custom_id: Optional[str]
-        The custom id for detect component.
-    component_type: Type[Components]
-        The component_type for detect component.
-    checks
+    custom_id: Optional[Union[str, re.Pattern]]
+        The custom id for detect component. Defaults to the name of the function.
+        A pattern has to match the whole custom id; the function reads the match from
+        ``ctx.custom_id_match``.
+    component_type: Optional[Type[Components]]
+        The component class to detect, e.g. :class:`.Button`. Defaults to every class.
     """
     if cls is None:
         cls = DetectComponent
@@ -88,18 +136,258 @@ def detect_component(
             func=_function,
             custom_id=custom_id or _function.__name__,
             component_type=component_type,
-            checks=checks,
         )
         return new_cls
 
     return decorator
 
 
+class _Waiter:
+    """Someone who waits for one interaction."""
+
+    def __init__(
+        self,
+        future: asyncio.Future,
+        custom_ids: Collection[CustomId] | None,
+        check: Callable[[Any], bool] | None,
+    ):
+        self.future = future
+        self.custom_ids = custom_ids  # ``None`` for every custom ID
+        self.check = check
+        self.coroutine: weakref.ref | None = None
+
+    @property
+    def is_waiting(self) -> bool:
+        if self.future.done():
+            return False
+        # A coroutine that was closed or dropped before its first step never got the
+        # chance to clean up, e.g. when its task was cancelled right away.
+        coroutine = self.coroutine()
+        return coroutine is not None and coroutine.cr_frame is not None
+
+    def offer(self, ctx: InteractionContext) -> bool:
+        """Hand over the interaction. Returns whether the waiter took it."""
+        if not self.is_waiting:
+            return False
+        if self.custom_ids is not None:
+            matched, ctx.custom_id_match = _match_custom_id(
+                ctx.custom_id, self.custom_ids
+            )
+            if not matched:
+                return False
+
+        try:
+            accepted = self.check is None or self.check(ctx)
+        except Exception as error:
+            if isinstance(error, StopIteration):
+                # A future does not take a StopIteration.
+                cause = error
+                error = RuntimeError("The check raised StopIteration.")
+                error.__cause__ = cause
+            if not self.future.done():
+                self.future.set_exception(error)
+            accepted = False
+
+        # The check may have cancelled the waiter.
+        if accepted and not self.future.done():
+            self.future.set_result(ctx)
+            return True
+        ctx.custom_id_match = None
+        return False
+
+
+class CustomIdRouter:
+    """Finds the one place that handles an interaction with a ``custom_id``.
+
+    The stages, in this order:
+
+    1. waiters for certain custom IDs, 2. waiters for any custom ID,
+    3. all handlers with exactly this custom ID,
+    4. the first registered handler whose pattern matches.
+
+    Waiters of one stage are asked in the order in which waiting started. The match
+    object of a pattern is set as ``ctx.custom_id_match`` for whoever gets the
+    context, ``None`` if there is none.
+
+    Parameters
+    ----------
+    client: discord.Client
+        The client that received the interactions.
+    event: str
+        The prefix of the ``_complete`` and ``_error`` events of the handlers.
+    """
+
+    def __init__(self, client, event: str):
+        self._client = client
+        self._event = event
+        # In the order of registration, which decides between patterns.
+        self._handlers: list[DetectHandler] = []
+        self._waiters: list[_Waiter] = []
+
+    # Handlers
+    def add_handler(self, handler: DetectHandler) -> None:
+        self._handlers.append(handler)
+        self._client._record_registration(
+            lambda: remove_registration(self._handlers, handler)
+        )
+
+    def remove_handler(
+        self, custom_id: CustomId, handler: DetectHandler | None = None
+    ) -> None:
+        """Remove ``handler``, or every handler of the custom ID.
+
+        Raises :exc:`KeyError` if there is no handler for the custom ID.
+        """
+        registered = self.handlers[custom_id]
+        if handler is None:
+            for x in registered:
+                remove_registration(self._handlers, x)
+        elif any(x is handler for x in registered):
+            remove_registration(self._handlers, handler)
+
+    @property
+    def handlers(self) -> dict[CustomId, list[DetectHandler]]:
+        """A copy of the registered handlers, by custom ID."""
+        result = {}
+        for handler in self._handlers:
+            result.setdefault(handler.custom_id, []).append(handler)
+        return result
+
+    def find_handlers(
+        self, ctx: InteractionContext
+    ) -> tuple[list[DetectHandler], re.Match[str] | None]:
+        """The handlers to run (stage 3 or 4), and the match object of stage 4."""
+        candidates = [x for x in self._handlers if x.accepts(ctx)]
+        exact = [x for x in candidates if x.custom_id == ctx.custom_id]
+        if exact:
+            return exact, None
+        for handler in candidates:
+            matched, match = _match_custom_id(ctx.custom_id, (handler.custom_id,))
+            if matched:
+                return [handler], match
+        return [], None
+
+    async def run_handlers(self, ctx: InteractionContext) -> bool:
+        """Stages 3 and 4. Returns whether there was a handler, even if it failed.
+
+        Each handler dispatches its own ``_complete`` or ``_error`` event.
+        """
+        handlers, ctx.custom_id_match = self.find_handlers(ctx)
+        for handler in handlers:
+            try:
+                await handler.callback(ctx)
+            except Exception as error:
+                self.dispatch_error(ctx, error)
+            else:
+                self._client._connection.dispatch(f"{self._event}_complete", ctx)
+        return bool(handlers)
+
+    def dispatch_error(self, ctx: InteractionContext, error: Exception) -> None:
+        """Dispatch the ``_error`` event, and log the error if nobody listens to it."""
+        name = f"{self._event}_error"
+        if not (
+            hasattr(self._client, f"on_{name}")
+            or self._client.extra_events.get(f"on_{name}")
+        ):
+            log.error(
+                "Ignoring exception while handling the %s %r",
+                self._event,
+                ctx.custom_id,
+                exc_info=error,
+            )
+        self._client._connection.dispatch(name, ctx, error)
+
+    # Waiters
+    def wait(
+        self,
+        custom_id: CustomId | Collection[CustomId] | None = None,
+        check: Callable[[Any], bool] | None = None,
+        timeout: float | None = None,
+    ) -> _Coroutine[Any]:
+        """Wait for an interaction.
+
+        Not a coroutine function: the waiter is registered by the call, and gone once
+        the returned coroutine ends for whatever reason.
+
+        Parameters
+        ----------
+        custom_id
+            ``None`` waits for any custom ID (stage 2).
+        check
+            A synchronous predicate. ``False`` passes the interaction on. If it raises,
+            the exception goes to this waiter and the interaction is passed on.
+        timeout
+            Seconds until :exc:`asyncio.TimeoutError`, counted from the first await.
+        """
+        custom_ids = None
+        if custom_id is not None:
+            if isinstance(custom_id, (list, tuple, set, frozenset)):
+                custom_ids = tuple(custom_id)
+            else:
+                custom_ids = (custom_id,)
+            if not all(map(_is_custom_id, custom_ids)):
+                raise TypeError(
+                    "custom_id must be a str, a compiled str pattern or a list of them."
+                )
+        if inspect.iscoroutinefunction(check):
+            raise TypeError("check must not be a coroutine function.")
+
+        waiter = _Waiter(self._client.loop.create_future(), custom_ids, check)
+
+        async def wait():
+            future = waiter.future
+            try:
+                return await asyncio.wait_for(future, timeout)
+            except asyncio.TimeoutError:
+                # Since Python 3.12 a result that arrives together with the timeout is
+                # dropped, but nobody else would handle that interaction any more.
+                if future.done() and not future.cancelled():
+                    return future.result()
+                raise
+            finally:
+                if waiter in self._waiters:
+                    self._waiters.remove(waiter)
+
+        coroutine = wait()
+        waiter.coroutine = weakref.ref(coroutine)
+        self._waiters = [x for x in self._waiters if x.is_waiting]
+        self._waiters.append(waiter)
+        return coroutine
+
+    def has_waiter(self, custom_id: str) -> bool:
+        """Whether a waiter would be asked about the custom ID."""
+        return any(
+            waiter.is_waiting
+            and (
+                waiter.custom_ids is None
+                or _match_custom_id(custom_id, waiter.custom_ids)[0]
+            )
+            for waiter in self._waiters
+        )
+
+    def give_to_waiter(self, ctx: InteractionContext) -> bool:
+        """Stages 1 and 2. Returns whether a waiter took the interaction."""
+        ctx.custom_id_match = None
+        specific = [x for x in self._waiters if x.custom_ids is not None]
+        anything = [x for x in self._waiters if x.custom_ids is None]
+        return any(waiter.offer(ctx) for waiter in specific + anything)
+
+
 class ComponentEventMixin:
-    """Handles received components and modals."""
+    """Handles received components and modals.
+
+    Attributes
+    ----------
+    ignore_component_custom_id: list[Union[str, re.Pattern]]
+        Components that are handled in another way: ``on_components_cancelled`` is not
+        dispatched for them. A pattern has to match the whole custom ID.
+    """
+
+    ignore_component_custom_id: list[CustomId]
 
     def _init_component_events(self) -> None:
-        self._detect_components: dict[str, list[DetectComponent]] = dict()
+        self._component_router = CustomIdRouter(self, "component")
+        self.ignore_component_custom_id = []
 
     def add_detect_component(self, detect_component: DetectComponent, _parent=None):
         """Register for the detect_component event.
@@ -114,30 +402,23 @@ class ComponentEventMixin:
         _parent
             These parameters is used for cog.
         """
-        name = detect_component.custom_id
         if _parent is not None:
             detect_component.cog = _parent
-
-        if name in self._detect_components:
-            self._detect_components[name].append(detect_component)
-        else:
-            self._detect_components[name] = [detect_component]
-
-        def undo():
-            registered = self._detect_components.get(name, [])
-            remove_registration(registered, detect_component)
-            if not registered:
-                self._detect_components.pop(name, None)
-
-        self._record_registration(undo)
+        self._component_router.add_handler(detect_component)
         return
 
-    def get_detect_component(self):
-        """Get all of detect_components"""
-        return self._detect_components
+    def get_detect_component(self) -> dict[CustomId, list[DetectComponent]]:
+        """Get all of detect_components
+
+        Returns
+        -------
+        dict[Union[str, re.Pattern], list[DetectComponent]]
+            A copy of the registered functions by custom_id.
+        """
+        return self._component_router.handlers
 
     def remove_detect_component(
-        self, custom_id: str, detect_component: DetectComponent = None
+        self, custom_id: CustomId, detect_component: DetectComponent = None
     ):
         """Remove detect_component function.
 
@@ -145,25 +426,27 @@ class ComponentEventMixin:
 
         Parameters
         ----------
-        custom_id : str
-            Custom_id value to detect. This can be a Button or a Selection.
+        custom_id : Union[str, re.Pattern]
+            The custom_id the function was registered with.
         detect_component : Optional[DetectComponent]
             The detect_component function to delete, which defaults to None.
             If detect_component is None, delete all detect_components corresponding to custom_id.
+
+        Raises
+        ------
+        KeyError
+            Nothing is registered for the custom_id.
         """
-        if detect_component is None:
-            self._detect_components.pop(custom_id)
-        else:
-            for i, x in enumerate(self._detect_components[custom_id]):
-                if x == detect_component:
-                    self._detect_components[custom_id].pop(i)
-                    break
+        self._component_router.remove_handler(custom_id, detect_component)
         return
 
     def wait_for_component(
-        self, custom_id: str, check=None, timeout=None
+        self, custom_id: CustomId | Collection[CustomId], check=None, timeout=None
     ) -> _Coroutine[ComponentsContext]:
         """Wait for the component with the specified custom_id to be sent.
+
+        Waiting starts with this call. The component is not passed on to a
+        ``detect_component`` function or another waiter once this waiter got it.
 
         The ``timeout`` parameter is passed to :func:`asyncio.wait_for()`.
         Note that by default it will not time out; if it does,
@@ -171,11 +454,14 @@ class ComponentEventMixin:
 
         Parameters
         ----------
-        custom_id : str
-            Custom ID for detect component
-        check : Optional[Callable[..., bool]]
-            A predicate to check what to wait for.
-            The arguments must meet the parameters of the event being waited for.
+        custom_id : Union[str, re.Pattern, Collection[Union[str, re.Pattern]]]
+            The custom ID to wait for, or a list, tuple or set of them, of which the first
+            component that is used is returned. It is case sensitive.
+            A pattern has to match the whole custom ID; the result has the match
+            object as ``custom_id_match``.
+        check : Optional[Callable[[ComponentsContext], bool]]
+            A predicate to check what to wait for. It must not be a coroutine function.
+            If it returns ``False``, the component goes to the next one who waits for it.
         timeout : Optional[float]
             The number of seconds to wait before timing out and raising :exc:`asyncio.TimeoutError`.
 
@@ -183,15 +469,16 @@ class ComponentEventMixin:
         -------
             Returns a `ComponentsContext` that satisfies the custom_id.
         """
-        return self._wait_for_component(
-            lambda ctx: ctx.custom_id == custom_id and (check is None or check(ctx)),
-            timeout,
-        )
+        if custom_id is None:
+            raise TypeError("Use wait_for_global_component to wait for any custom_id.")
+        return self._component_router.wait(custom_id, check, timeout)
 
     def wait_for_global_component(
         self, check=None, timeout=None
     ) -> _Coroutine[ComponentsContext]:
         """Unconstrained by custom_id, waits for any component_id.
+
+        The waiters of :meth:`wait_for_component` are asked first.
 
         The ``timeout`` parameter is passed to :func:`asyncio.wait_for()`.
         Note that by default it will not time out; if it does,
@@ -199,9 +486,9 @@ class ComponentEventMixin:
 
         Parameters
         ----------
-        check : Optional[Callable[..., bool]]
-            A predicate to check what to wait for.
-            The arguments must meet the parameters of the event being waited for.
+        check : Optional[Callable[[ComponentsContext], bool]]
+            A predicate to check what to wait for. It must not be a coroutine function.
+            If it returns ``False``, the component goes to the next one who waits for it.
         timeout : Optional[float]
             The number of seconds to wait before timing out and raising :exc:`asyncio.TimeoutError`.
 
@@ -209,87 +496,112 @@ class ComponentEventMixin:
         -------
             Returns a :class:`ComponentContext` that satisfies the condition on `check`.
         """
-        return self._wait_for_component(check or (lambda ctx: True), timeout)
+        return self._component_router.wait(None, check, timeout)
 
-    def _wait_for_component(self, check, timeout) -> _Coroutine[ComponentsContext]:
-        def _check(ctx: ComponentsContext) -> bool:
-            # dispatch() skips cancelled and timed out waiters before calling this.
-            result = check(ctx)
-            if result:
-                ctx._handled = True
-            return result
-
-        # Not a coroutine function: wait_for() registers the waiter right here.
-        return self.wait_for("components", check=_check, timeout=timeout)
-
-    async def process_components(self, component: ComponentsContext):
+    async def process_components(self, component: ComponentsContext) -> bool:
         """Run the ``detect_component`` callbacks registered for the component.
 
-        The client calls this for every received component, before it dispatches the ``components`` event.
+        The client does this on its own for every component it receives, unless a waiter
+        got the component. :meth:`can_run` is asked first.
 
         Parameters
         ----------
         component : ComponentsContext
             The context of the component.
+
+        Returns
+        -------
+        bool
+            Whether the component was handled, which includes a rejection and an error.
         """
-        _state: ConnectionState = self._connection
+        if not await self._can_run_component(component):
+            return True
+        return await self._component_router.run_handlers(component)
 
-        detect_component = self._detect_components.get(component.custom_id)
-        if detect_component is None:
-            detect_component = []
-        for _component in detect_component:
-            if (
-                _component.type_id == component.component_type
-                or _component.type is None
-            ):
-                try:
-                    if await self.can_run(component):
-                        if await _component.can_run(component):
-                            await _component.callback(component)
-                        else:
-                            raise CheckFailure(
-                                "The check functions for component failed."
-                            )
-                    else:
-                        raise CheckFailure("The global check once functions failed.")
-                except Exception as error:
-                    if isinstance(error, commands.CheckFailure):
-                        _state.dispatch("component_permission_error", component, error)
-                    _state.dispatch("component_error", component, error)
-                else:
-                    _state.dispatch("component_complete", component)
-                    component._handled = True
-        return
+    async def _can_run_component(self, ctx: ComponentsContext) -> bool:
+        """Ask :meth:`can_run`, and dispatch the matching event if it rejects."""
+        try:
+            if not await self.can_run(ctx):
+                raise commands.CheckFailure("The global check functions failed.")
+        except commands.CheckFailure as error:
+            self._connection.dispatch("component_permission_error", ctx, error)
+        except Exception as error:
+            self._component_router.dispatch_error(ctx, error)
+        else:
+            return True
+        return False
 
-    def _inspect_component(self, interaction: discord.Interaction) -> Any:
-        """Look at a component interaction while it is still being dispatched.
+    def _is_ignored_component(self, custom_id: str) -> bool:
+        ignored = self.ignore_component_custom_id
+        if _is_custom_id(ignored):
+            ignored = (ignored,)
+        return _match_custom_id(custom_id, ignored)[0]
+
+    def _inspect_component(self, interaction: discord.Interaction) -> bool:
+        """Whether a ``discord.ui`` View or DynamicItem handles the component.
 
         Not a coroutine: the callback of a ``discord.ui.View`` may unregister the
         View before :meth:`_receive_component` runs, so whatever depends on
         discord.py's view store has to be read here. An exception raised here would
         reach the gateway connection.
 
-        Returns
-        -------
-        Any
-            Passed on to :meth:`_receive_component` as ``inspected``.
+        This follows ``ViewStore.dispatch_view`` of discord.py, which has no public
+        way to ask. The result is passed on to :meth:`_receive_component`.
         """
-        return None
+        try:
+            store = self._connection._view_store
+            custom_id = interaction.data["custom_id"]
+            message = interaction.message
+            if message is not None and any(
+                pattern.fullmatch(custom_id) for pattern in store._dynamic_items
+            ):
+                return True
+
+            key = (interaction.data["component_type"], custom_id)
+            item = None
+            if message is not None:
+                item = store._views.get(message.id, {}).get(key)
+            if item is None:
+                item = store._views.get(None, {}).get(key)
+            if item is None or item.view is None or item.view.is_finished():
+                return False
+            # ``None`` in a View that was created without a running event loop.
+            # discord.py drops the interactions of such a View.
+            return getattr(item.view, "_BaseView__stopped", True) is not None
+        except Exception:
+            log.warning(
+                "Could not find out if a View handles a component. "
+                "This version of discord.py may not be supported.",
+                exc_info=True,
+            )
+            return False
 
     async def _receive_component(
-        self, ctx: ComponentsContext, inspected: Any = None
+        self, ctx: ComponentsContext, inspected: bool | None = None
     ) -> None:
         """Everything that happens for a component the client received.
 
         ``inspected`` is the result of :meth:`_inspect_component`, or ``None`` if the
         interaction was not received through ``dispatch()``.
         """
-        state: ConnectionState = self._connection
-        await self.process_components(ctx)
-        # The checks of pending wait_for() calls run inside dispatch().
-        state.dispatch("components", ctx)
-        if not getattr(ctx, "_handled", False):
-            state.dispatch("components_cancelled", ctx)
+        router = self._component_router
+        ctx.custom_id_match = None
+
+        # Someone else answers it. Only who asked for this component gets it as well.
+        handled = bool(inspected) or self._is_ignored_component(ctx.custom_id)
+        if (
+            not handled
+            or router.has_waiter(ctx.custom_id)
+            or router.find_handlers(ctx)[0]
+        ):
+            if not await self._can_run_component(ctx):
+                handled = True
+            elif router.give_to_waiter(ctx) or await router.run_handlers(ctx):
+                handled = True
+
+        self._connection.dispatch("components", ctx)
+        if not handled:
+            self._connection.dispatch("components_cancelled", ctx)
 
     async def _receive_modal(self, ctx: ModalContext) -> None:
         """Everything that happens for a modal the client received."""

@@ -482,7 +482,7 @@ def test_cog_attributes_are_the_registered_copies(client):
     assert cog.nested.top_parents is cog.top
     assert Shared.ping.cog is None and Shared.button.cog is None
     client.remove_detect_component("button", cog.button)
-    assert client.get_detect_component()["button"] == []
+    assert "button" not in client.get_detect_component()
 
 
 # Listeners and setup hooks

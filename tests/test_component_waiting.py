@@ -36,8 +36,8 @@ def events(client):
     return names
 
 
-def add_callback(client, custom_id="button", error=None, checks=None):
-    @interaction.detect_component(custom_id=custom_id, checks=checks)
+def add_callback(client, custom_id="button", error=None):
+    @interaction.detect_component(custom_id=custom_id)
     async def callback(ctx):
         if error is not None:
             raise error
@@ -66,24 +66,27 @@ def test_waiter_is_registered_at_call_time(client):
         specific = client.wait_for_component("button", timeout=1)
         anything = client.wait_for_global_component(timeout=1)
         await click(client)
+        await click(client, "other")
         return await specific, await anything
 
     first, second = run(client, main())
     assert isinstance(first, interaction.ComponentsContext)
-    assert first is second
+    assert (first.custom_id, second.custom_id) == ("button", "other")
 
 
-def test_two_waiters_for_the_same_id(client):
+def test_two_waiters_for_the_same_id(client, events):
     async def main():
         waiting = [client.wait_for_component("button", timeout=1) for _ in range(2)]
+        await click(client)
         await click(client)
         return await asyncio.gather(*waiting)
 
     first, second = run(client, main())
-    assert first is second
+    assert first is not second
+    assert events == HANDLED * 2
 
 
-def test_specific_and_global_waiters_are_independent(client, events):
+def test_b22_specific_and_global_waiters_are_independent(client, events):
     async def main():
         button = client.wait_for_component("button", timeout=1)
         other = client.wait_for_component("other", timeout=1)
@@ -91,6 +94,7 @@ def test_specific_and_global_waiters_are_independent(client, events):
 
         await click(client, "other")
         assert (await other).custom_id == "other"
+        await click(client, "other")
         assert (await anything).custom_id == "other"
 
         await click(client, "button")
@@ -99,7 +103,7 @@ def test_specific_and_global_waiters_are_independent(client, events):
         await click(client, "button")
 
     run(client, main())
-    assert events == HANDLED + HANDLED + UNHANDLED
+    assert events == HANDLED * 3 + UNHANDLED
 
 
 @pytest.mark.parametrize("specific", [True, False])
@@ -146,7 +150,7 @@ def test_click_after_timeout_is_unhandled(client, events, specific, timeout):
 
     run(client, main())
     assert events == UNHANDLED
-    assert not client._listeners.get("components")
+    assert not client._component_router.has_waiter("button")
 
 
 @pytest.mark.parametrize("specific", [True, False])
@@ -161,7 +165,7 @@ def test_click_after_cancellation_is_unhandled(client, events, specific):
 
     run(client, main())
     assert events == UNHANDLED
-    assert not client._listeners.get("components")
+    assert not client._component_router.has_waiter("button")
 
 
 @pytest.mark.parametrize("specific", [True, False])
@@ -202,16 +206,20 @@ def test_cancelled_only_when_nothing_handled_it(
         await asyncio.gather(*waiting, return_exceptions=True)
 
     run(client, main())
-    before = {
-        "none": [],
-        "completes": ["component_complete"],
-        "fails": ["component_error"],
-    }[callback]
-    handled = callback == "completes" or "accepts" in (specific, anything)
-    assert events == before + (HANDLED if handled else UNHANDLED)
+    if "accepts" in (specific, anything):
+        assert events == HANDLED
+    else:
+        assert (
+            events
+            == {
+                "none": UNHANDLED,
+                "completes": ["component_complete", *HANDLED],
+                "fails": ["component_error", *HANDLED],
+            }[callback]
+        )
 
 
-def test_one_completed_callback_is_enough(client, events):
+def test_failing_callback_does_not_stop_the_next_one(client, events):
     add_callback(client, error=ValueError())
     add_callback(client)
     run(client, click(client))
