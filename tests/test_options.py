@@ -630,3 +630,18 @@ def test_positional_arguments_keep_their_meaning():
             "name_localizations",
             "description_localizations",
         ]
+
+
+def test_parameters_that_can_not_be_passed_by_name(client):
+    async def variable(ctx, *values: int):
+        pass
+
+    async def keywords(ctx, **values: int):
+        pass
+
+    async def positional(ctx, value: int, /):
+        pass
+
+    for function in (variable, keywords, positional):
+        with pytest.raises(TypeError, match="cannot be an option"):
+            register(client, interaction.command(name="cmd")(function))

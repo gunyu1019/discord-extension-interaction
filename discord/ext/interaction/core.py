@@ -1128,6 +1128,14 @@ def get_signature_option(
         # A parameter with the type hint ``None`` is not an option.
         if parameter.annotation in (None, "None"):
             continue
+        if parameter.kind not in (
+            parameter.POSITIONAL_OR_KEYWORD,
+            parameter.KEYWORD_ONLY,
+        ):
+            raise TypeError(
+                f"The {location} cannot be an option: "
+                "options are passed by name, one for each parameter."
+            )
         opt._bind(
             parameter,
             functools.partial(_resolve_annotation, func, parameter, location),
