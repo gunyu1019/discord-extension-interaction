@@ -217,7 +217,6 @@ EMPTY_MODULES = [
     "_component_validation",
     "activity",
     "aiohttp_interactions",
-    "command_permissions",
     "components_v2",
     "guild_scope",
     "localization",
