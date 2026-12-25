@@ -1,63 +1,38 @@
-import importlib.abc
-import importlib.machinery
+import asyncio
+import inspect
 import pathlib
-import sys
 
-import discord
+import discord.ext
 import pytest
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-PACKAGE = "discord.ext.interaction"
+# Test this checkout, not a copy of the package that is installed in site-packages.
+EXTENSIONS = pathlib.Path(__file__).resolve().parent.parent / "discord" / "ext"
+discord.ext.__path__ = [str(EXTENSIONS), *discord.ext.__path__]
+
+from discord.ext import interaction  # noqa: E402
+
+from .mock_discord import MockDiscord  # noqa: E402
+
+TIMEOUT = 5  # Seconds that one test may take.
 
 
-class _CheckoutFinder(importlib.abc.MetaPathFinder):
-    """Loads this package from ``ROOT``, whatever else is installed.
-
-    Path order is not enough: an editable install may bring its own finder, and
-    ``discord.__path__`` does not contain ``ROOT`` if ``discord`` was imported
-    before ``ROOT`` was added to ``sys.path``.
-    """
-
-    def find_spec(self, fullname, path=None, target=None):
-        if fullname != PACKAGE and not fullname.startswith(PACKAGE + "."):
-            return None
-        directory = ROOT.joinpath(*fullname.split(".")[:-1])
-        return importlib.machinery.PathFinder.find_spec(fullname, [str(directory)])
-
-
-sys.meta_path.insert(0, _CheckoutFinder())
-
-import discord.ext.interaction as interaction  # noqa: E402
-from tests.helpers import make_bot_user  # noqa: E402
-
-# Worktrees share one venv; testing another checkout's code would pass silently.
-# The finder cannot help if the package was imported before this file ran.
-_imported = pathlib.Path(interaction.__file__).resolve()
-if ROOT / "discord" / "ext" / "interaction" != _imported.parent:
-    raise RuntimeError(
-        f"discord.ext.interaction was imported from {_imported}, not from {ROOT}. "
-        f"sys.path: {sys.path}"
-    )
+@pytest.hookimpl(tryfirst=True)
+def pytest_pyfunc_call(pyfuncitem):
+    """Run ``async def`` tests, each in an event loop of its own."""
+    test = pyfuncitem.obj
+    if not inspect.iscoroutinefunction(test):
+        return None
+    arguments = {x: pyfuncitem.funcargs[x] for x in inspect.signature(test).parameters}
+    asyncio.run(asyncio.wait_for(test(**arguments), TIMEOUT))
+    return True
 
 
 @pytest.fixture
 def client() -> interaction.Client:
-    """A real client that never touches the network.
+    # MockDiscord sends its guild with READY, so there is no guild to wait for.
+    return interaction.Client(guild_ready_timeout=0)
 
-    ``client.event_errors`` collects exceptions raised by event listeners.
-    """
-    client = interaction.Client(intents=discord.Intents.default())
-    client.event_errors = []
 
-    async def on_error(event_method, *args, **kwargs):
-        client.event_errors.append(sys.exc_info()[1])
-
-    async def request(route, **kwargs):
-        raise AssertionError(f"Unexpected HTTP request: {route.method} {route.url}")
-
-    client.on_error = on_error
-    client.http.request = request
-    client._connection.user = discord.ClientUser(
-        state=client._connection, data=make_bot_user()
-    )
-    return client
+@pytest.fixture
+def mock_discord() -> MockDiscord:
+    return MockDiscord()

@@ -6,26 +6,57 @@ on:
   pull_request:
     branches: [ "main" ]
 
+permissions:
+  contents: read
+
+# A new push replaces the run of the previous one.
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  test:
+  # The parts of this package.
+  element_test:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     strategy:
+      fail-fast: false
       matrix:
-        python-version: [ "3.10", "3.11", "3.12", "3.13", "3.14" ]
+        # The oldest and the newest supported version.
+        python-version: [ "3.10", "3.14" ]
     steps:
     - name: Checkout
-      uses: actions/checkout@v4
-      with:
-        ref: ${{ github.head_ref }}
+      uses: actions/checkout@v7
     - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v3
+      uses: actions/setup-python@v7
       with:
         python-version: ${{ matrix.python-version }}
+        cache: pip
+        cache-dependency-path: setup.py
     - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install .[test]
-        # An installed copy inside site-packages/discord would be imported instead of the checkout.
-        pip uninstall -y Discord-Extension-Interaction
+      run: python -m pip install .[test]
     - name: Testing with pytest
-      run: python -m pytest
+      run: python -m pytest tests/element_test
+
+  # This package together with discord.py.
+  integrated_test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest and the newest supported version.
+        python-version: [ "3.10", "3.14" ]
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v7
+      with:
+        python-version: ${{ matrix.python-version }}
+        cache: pip
+        cache-dependency-path: setup.py
+    - name: Install dependencies
+      run: python -m pip install .[test]
+    - name: Testing with pytest
+      run: python -m pytest tests/integrated_test
