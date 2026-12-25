@@ -28,7 +28,7 @@ from typing import Any, NamedTuple
 from collections.abc import Sequence
 
 
-from .components import ActionRow, Button, Selection, components_to_payload
+from .components import ActionRow, Button, Selection, message_components_to_payload
 from .utils import to_json
 
 __all__ = []
@@ -111,7 +111,7 @@ def handler_message_parameter(
 
     if components is not MISSING:
         if components is not None:
-            payload["components"] = components_to_payload(components)
+            payload["components"] = message_components_to_payload(components)
         else:
             payload["components"] = []
 

@@ -94,6 +94,8 @@ def _component_payload(component: discord.Component) -> dict[str, Any]:
         # Discord sends IDs as strings; discord.py's to_dict() gives integers.
         for data in payload.get("default_values", []):
             data["id"] = str(data["id"])
+        # discord.py always adds this field, which only modals use.
+        payload.pop("required", None)
     elif isinstance(component, discord.ThumbnailComponent):
         payload["media"] = _media_payload(component.media)
     elif isinstance(component, discord.MediaGalleryComponent):

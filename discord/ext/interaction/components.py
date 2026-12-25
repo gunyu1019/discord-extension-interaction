@@ -22,7 +22,7 @@ SOFTWARE.
 """
 
 from abc import *
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from typing import Any
 import discord
 
@@ -32,13 +32,60 @@ __all__ = [
     "Components",
     "ActionRow",
     "Button",
+    "BaseSelection",
     "Selection",
+    "UserSelection",
+    "RoleSelection",
+    "MentionableSelection",
+    "ChannelSelection",
     "TextInput",
     "SelectOption",
+    "SelectDefaultValue",
 ]
 
 # Component type number -> class that is built for it. Filled by ``Components``.
 _COMPONENT_TYPES: dict[int, type["Components"]] = {}
+
+EmojiInput = str | discord.PartialEmoji | discord.Emoji | dict
+# What ``default`` of a select menu takes, alone or in a list.
+DefaultInput = Any
+
+
+def _emoji_to_payload(emoji: EmojiInput) -> dict:
+    """The JSON of an emoji. A string is a unicode emoji or ``<:name:id>``."""
+    if isinstance(emoji, str):
+        emoji = discord.PartialEmoji.from_str(emoji)
+    elif isinstance(emoji, discord.Emoji):
+        emoji = discord.PartialEmoji(
+            name=emoji.name, animated=emoji.animated, id=emoji.id
+        )
+
+    if not isinstance(emoji, discord.PartialEmoji):
+        return dict(emoji)
+    data = {"name": emoji.name or None}
+    if emoji.id is not None:
+        data["id"] = str(emoji.id)
+    if emoji.animated:
+        data["animated"] = True
+    return data
+
+
+def _emoji_from_payload(emoji: dict | None) -> dict | None:
+    """A received emoji with a string ID, or without ``id`` for a unicode emoji."""
+    if emoji is None or "id" not in emoji:
+        return emoji
+    data = dict(emoji)
+    if data["id"] is None:
+        del data["id"]
+    else:
+        data["id"] = str(data["id"])
+    return data
+
+
+def _is_id(value: Any) -> bool:
+    if isinstance(value, str):
+        return value.isdigit()
+    return isinstance(value, int) and not isinstance(value, bool)
 
 
 class Components(metaclass=ABCMeta):
@@ -51,9 +98,21 @@ class Components(metaclass=ABCMeta):
     Subclasses implement :meth:`to_dict`, returning the complete JSON including any
     children, and :meth:`from_dict`, the reverse. Containers use
     :func:`components_to_payload` and :func:`from_payload` for their children.
+
+    Attributes
+    ----------
+    id : Optional[int]
+        The identifier of the component within its message. Discord numbers the
+        components that have none.
     """
 
     TYPE: int | None = None
+
+    #: Whether a message puts this component into an :class:`ActionRow` of its
+    #: own when it is passed without one.
+    AUTO_ROW: bool = False
+
+    id: int | None = None
 
     def __init_subclass__(cls, **kwargs):
         super().__init_subclass__(**kwargs)
@@ -61,8 +120,14 @@ class Components(metaclass=ABCMeta):
         if isinstance(component_type, int):
             _COMPONENT_TYPES[component_type] = cls
 
-    def __init__(self, components_type: discord.ComponentType):
+    def __init__(self, components_type: discord.ComponentType, id: int | None = None):
         self.type = components_type
+        self.id = id
+
+    def _with_id(self, data: dict) -> dict:
+        if self.id is not None:
+            data["id"] = self.id
+        return data
 
     @abstractmethod
     def to_dict(self) -> dict:
@@ -91,10 +156,9 @@ class Components(metaclass=ABCMeta):
         return cls.from_dict(payload)
 
     def __eq__(self, other):
+        if not isinstance(other, Components):
+            return NotImplemented
         return self.type == other.type
-
-    def __ne__(self, other):
-        return not self.__eq__(other)
 
 
 class SelectOption:
@@ -108,9 +172,9 @@ class SelectOption:
         The value of option. This is not visible to the user; max 100 characters.
     description : Optional[str]
         Additional description of the option; max 100 characters
-    emoji : Optional[discord.PartialEmoji]
-        The emoji of the option, if available.
-        If ``emoji`` attributes is used as a dict, key requires an id, name, and animation.
+    emoji : Optional[Union[str, discord.PartialEmoji, discord.Emoji, dict]]
+        The emoji of the option, if available. A string is a unicode emoji or
+        ``<:name:id>``. A dict has the keys ``id``, ``name`` and ``animated``.
     default : Optional[bool]
         Will show this option as selected by default
     """
@@ -120,7 +184,7 @@ class SelectOption:
         label: str,
         value: str,
         description: str | None = None,
-        emoji: discord.PartialEmoji | dict = None,
+        emoji: EmojiInput | None = None,
         default: bool = False,
     ):
         self.label = label
@@ -140,10 +204,9 @@ class SelectOption:
         return base
 
     def __eq__(self, other):
+        if not isinstance(other, SelectOption):
+            return NotImplemented
         return self.value == other.value
-
-    def __ne__(self, other):
-        return not self.__eq__(other)
 
     def to_dict(self) -> dict:
         data = {"label": self.label, "value": self.value}
@@ -151,11 +214,7 @@ class SelectOption:
         if self.description is not None:
             data["description"] = self.description
         if self.emoji is not None:
-            data["emoji"] = (
-                self.emoji.to_dict()
-                if isinstance(self.emoji, discord.PartialEmoji)
-                else self.emoji
-            )
+            data["emoji"] = _emoji_to_payload(self.emoji)
         if self.default is not None:
             data["default"] = self.default
 
@@ -166,7 +225,7 @@ class SelectOption:
         label: str = payload.get("label")
         value: str = payload.get("value")
         description: str | None = payload.get("description")
-        emoji: discord.PartialEmoji = payload.get("emoji")
+        emoji = _emoji_from_payload(payload.get("emoji"))
         default: bool = payload.get("default", False)
         return cls(
             label=label,
@@ -175,6 +234,57 @@ class SelectOption:
             emoji=emoji,
             default=default,
         )
+
+
+class SelectDefaultValue:
+    """A preselected user, role or channel of a select menu.
+
+    Parameters
+    ----------
+    id : Union[int, str, discord.abc.Snowflake]
+        The ID, or an object that has one.
+    type : str
+        ``"user"``, ``"role"`` or ``"channel"``, or the matching
+        :class:`discord.SelectDefaultValueType`.
+
+    Raises
+    ------
+    TypeError
+        ``id`` is not an ID.
+    ValueError
+        ``type`` is none of the three.
+    """
+
+    def __init__(self, id: Any, type: str | discord.SelectDefaultValueType):
+        id = getattr(id, "id", id)
+        type = getattr(type, "value", type)
+        if not _is_id(id):
+            raise TypeError(f"The id of a default value must be an ID, not {id!r}.")
+        if type not in ("user", "role", "channel"):
+            raise ValueError(
+                f"The type of a default value must be 'user', 'role' or 'channel', "
+                f"not {type!r}."
+            )
+        self.id = int(id)
+        self.type = type
+
+    def __eq__(self, other):
+        if not isinstance(other, SelectDefaultValue):
+            return NotImplemented
+        return self.id == other.id and self.type == other.type
+
+    def __hash__(self):
+        return hash((self.id, self.type))
+
+    def __repr__(self) -> str:
+        return f"<SelectDefaultValue id={self.id} type={self.type!r}>"
+
+    def to_dict(self) -> dict:
+        return {"id": str(self.id), "type": self.type}
+
+    @classmethod
+    def from_dict(cls, payload: dict):
+        return cls(payload["id"], payload["type"])
 
 
 class ActionRow(Components):
@@ -192,32 +302,33 @@ class ActionRow(Components):
 
     TYPE = 1
 
-    def __init__(self, components: list[Components] = None):
-        super().__init__(components_type=discord.ComponentType.action_row)
+    def __init__(self, components: list[Components] = None, id: int | None = None):
+        super().__init__(components_type=discord.ComponentType.action_row, id=id)
 
         self.components: list = components
 
     def to_dict(self) -> dict:
-        return {"type": 1, "components": self.components}
+        return self._with_id({"type": 1, "components": self.components})
 
     def to_all_dict(self) -> dict:
-        return {"type": 1, "components": components_to_payload(self.components)}
+        return self._with_id(
+            {"type": 1, "components": components_to_payload(self.components)}
+        )
 
     @classmethod
     def from_dict(cls, payload: dict):
         components = payload.get("components")
-        return cls(components=components)
+        return cls(components=components, id=payload.get("id"))
 
     @classmethod
     def from_payload(cls, payload: dict):
         components = from_payload(payload.get("components"))
-        return cls(components=components)
+        return cls(components=components, id=payload.get("id"))
 
     def __eq__(self, other):
+        if not isinstance(other, ActionRow):
+            return NotImplemented
         return self.components == other.components and super().__eq__(other)
-
-    def __ne__(self, other):
-        return not self.__eq__(other)
 
 
 class Button(Components):
@@ -226,70 +337,81 @@ class Button(Components):
     Attributes
     ----------
     style : Union[:class:`discord.ButtonStyle`, int]
-        The style of the button.
+        The style of the button. It may be left out with ``sku_id``, which makes a
+        premium button.
     label : Optional[str]
         The label of the button.
-    emoji : Optional[Union[:class:`discord.PartialEmoji`, str, dict]]
-        The emoji of the button, if available.
-        If ``emoji`` attributes is used as a dict, key requires an id, name, and animation.
+    emoji : Optional[Union[str, discord.PartialEmoji, discord.Emoji, dict]]
+        The emoji of the button, if available. A string is a unicode emoji or
+        ``<:name:id>``. A dict has the keys ``id``, ``name`` and ``animated``.
     custom_id: Optional[str]
         The custom_id of button. This is not visible to the user; max 100 characters.
     url: Optional[str]
         The URl of button for link-style(5).
     disabled: Optional[bool]
         Whether the button is disabled. This default is ``false``
+    sku_id: Optional[int]
+        The SKU that a premium button(6) offers. An object with an ``id`` is
+        accepted. A premium button has no label, emoji, custom_id or url.
     """
 
     TYPE = 2
+    AUTO_ROW = True
 
     def __init__(
         self,
-        style: int | discord.ButtonStyle,
+        style: int | discord.ButtonStyle | None = None,
         label: str = None,
-        emoji: discord.PartialEmoji | str | dict = None,
+        emoji: EmojiInput | None = None,
         custom_id: str = None,
         url: str = None,
         disabled: bool = None,
+        sku_id: int | str | discord.abc.Snowflake | None = None,
+        id: int | None = None,
     ):
-        super().__init__(components_type=discord.ComponentType.button)
+        super().__init__(components_type=discord.ComponentType.button, id=id)
 
+        if style is None:
+            if sku_id is None:
+                raise TypeError("A button needs a style unless it has a sku_id.")
+            style = discord.ButtonStyle.premium
         # Accepting a button's style as an int will be disabled.
         if isinstance(style, int):
             style = get_enum(discord.ButtonStyle, style)
+        sku_id = getattr(sku_id, "id", sku_id)
         self.style = style
         self.label = label
         self.emoji = emoji
         self.custom_id = custom_id
         self.url = url
         self.disabled = disabled
+        self.sku_id = None if sku_id is None else int(sku_id)
 
     def to_dict(self) -> dict:
         base = {"type": 2, "style": int(self.style)}
 
         if self.label is not None:
             base["label"] = self.label
-        if self.emoji is not None and isinstance(self.emoji, discord.PartialEmoji):
-            base["emoji"] = self.emoji.to_dict()
-        elif self.emoji is not None and isinstance(self.emoji, str):
-            base["emoji"] = {"name": self.emoji}
-        elif self.emoji is not None:
-            base["emoji"] = self.emoji
+        if self.emoji is not None:
+            base["emoji"] = _emoji_to_payload(self.emoji)
 
         if 0 < int(self.style) < 5 and self.custom_id is not None:
             base["custom_id"] = self.custom_id
         if int(self.style) == 5 and self.url is not None:
             base["url"] = self.url
+        if int(self.style) == 6 and self.sku_id is not None:
+            base["sku_id"] = str(self.sku_id)
 
         if self.disabled is not None:
             base["disabled"] = self.disabled
 
-        return base
+        return self._with_id(base)
 
     @classmethod
     def from_dict(cls, payload: dict):
         style = get_enum(discord.ButtonStyle, payload["style"])
         label = payload.get("label")
-        emoji = payload.get("emoji")
+        emoji = _emoji_from_payload(payload.get("emoji"))
         custom_id = payload.get("custom_id")
         url = payload.get("url")
         disabled = payload.get("disabled", False)
@@ -300,32 +422,107 @@ class Button(Components):
             custom_id=custom_id,
             url=url,
             disabled=disabled,
+            sku_id=payload.get("sku_id"),
+            id=payload.get("id"),
         )
 
     def __eq__(self, other):
-        return self.custom_id == other.custom_id and super().__eq__(other)
+        if not isinstance(other, Button):
+            return NotImplemented
+        return (
+            self.custom_id == other.custom_id
+            and self.url == other.url
+            and self.sku_id == other.sku_id
+            and super().__eq__(other)
+        )
 
-    def __ne__(self, other):
-        return not self.__eq__(other)
 
-
-class Selection(Components):
-    """Represents a Select Menu.
+class BaseSelection(Components):
+    """Base class of the select menus.
 
     Attributes
     ----------
     custom_id: str
         The custom_id of select menu. This is not visible to the user; max 100 characters.
-    options : list[:class:`.Option`]
-        The options of the select menu.
     disabled: Optional[bool]
-        Whether the select menu is disabled. This default is ``false``
+        Whether the select menu is disabled. This default is ``false``. Only
+        messages may disable a select menu.
     placeholder : Optional[str]
         The placeholder of the select menu.
     min_values : Optional[int]
         Minimum number of items that can be chosen (defaults to 1); min 0, max 25
     max_values: Optional[int]
         Maximum number of items that can be chosen (defaults to 1); max 25
+    required: Optional[bool]
+        Whether a choice must be made before a modal can be submitted (defaults to
+        ``true``). Only for modals; leave it out in messages.
+    """
+
+    AUTO_ROW = True
+
+    def __init__(
+        self,
+        components_type: discord.ComponentType,
+        custom_id: str,
+        disabled: bool = False,
+        placeholder: str = None,
+        min_values: int = None,
+        max_values: int = None,
+        required: bool | None = None,
+        id: int | None = None,
+    ):
+        super().__init__(components_type=components_type, id=id)
+
+        self.custom_id = custom_id
+        self.disabled = disabled
+        self.placeholder = placeholder
+        self.min_values = min_values
+        self.max_values = max_values
+        self.required = required
+
+    def to_dict(self) -> dict:
+        base = {"type": self.TYPE, "custom_id": self.custom_id}
+        # Modals reject the field, and messages replace components as a whole.
+        if self.disabled:
+            base["disabled"] = True
+        if self.placeholder is not None:
+            base["placeholder"] = self.placeholder
+        if self.min_values is not None:
+            base["min_values"] = self.min_values
+        if self.max_values is not None:
+            base["max_values"] = self.max_values
+        if self.required is not None:
+            base["required"] = self.required
+
+        return self._with_id(base)
+
+    @staticmethod
+    def _common_arguments(payload: dict) -> dict[str, Any]:
+        return {
+            "custom_id": payload["custom_id"],
+            "disabled": payload.get("disabled", False),
+            "placeholder": payload.get("placeholder"),
+            "min_values": payload.get("min_values"),
+            "max_values": payload.get("max_values"),
+            "required": payload.get("required"),
+            "id": payload.get("id"),
+        }
+
+    def __eq__(self, other):
+        if not isinstance(other, BaseSelection):
+            return NotImplemented
+        return self.custom_id == other.custom_id and super().__eq__(other)
+
+
+class Selection(BaseSelection):
+    """Represents a Select Menu of options that you define.
+
+    The other attributes are those of :class:`BaseSelection`.
+
+    Attributes
+    ----------
+    options : list[:class:`.SelectOption`]
+        The options of the select menu.
     """
 
     TYPE = 3
@@ -338,61 +535,264 @@ class Selection(Components):
         placeholder: str = None,
         min_values: int = None,
         max_values: int = None,
+        required: bool | None = None,
+        id: int | None = None,
     ):
-        super().__init__(components_type=discord.ComponentType.select)
-
-        self.disabled = disabled
-        self.custom_id = custom_id
-        self.options = options
-        self.placeholder = placeholder
-        self.min_values = min_values
-        self.max_values = max_values
-
-    def to_dict(self) -> dict:
-        base = {
-            "type": 3,
-            "custom_id": self.custom_id,
-            "disabled": self.disabled,
-            "options": [
-                option.to_dict() if isinstance(option, SelectOption) else option
-                for option in self.options
-            ],
-        }
-        if self.placeholder is not None:
-            base["placeholder"] = self.placeholder
-        if self.min_values is not None:
-            base["min_values"] = self.min_values
-        if self.max_values is not None:
-            base["max_values"] = self.max_values
-
-        return base
-
-    def __eq__(self, other):
-        return (
-            self.custom_id == other.custom_id
-            and super().__eq__(other)
-            and self.options == other.options
-        )
-
-    def __ne__(self, other):
-        return not self.__eq__(other)
-
-    @classmethod
-    def from_dict(cls, payload: dict):
-        custom_id = payload["custom_id"]
-        options = [SelectOption.from_dict(x) for x in payload.get("options", [])]
-        disabled = payload.get("disabled", False)
-        placeholder = payload.get("placeholder")
-        min_values = payload.get("min_values")
-        max_values = payload.get("max_values")
-        return cls(
+        super().__init__(
+            components_type=discord.ComponentType.select,
             custom_id=custom_id,
-            options=options,
             disabled=disabled,
             placeholder=placeholder,
             min_values=min_values,
             max_values=max_values,
+            required=required,
+            id=id,
         )
+        self.options = options
+
+    def to_dict(self) -> dict:
+        base = super().to_dict()
+        base["options"] = [
+            option.to_dict() if isinstance(option, SelectOption) else option
+            for option in self.options
+        ]
+        return base
+
+    def __eq__(self, other):
+        if not isinstance(other, Selection):
+            return NotImplemented
+        return super().__eq__(other) and self.options == other.options
+
+    @classmethod
+    def from_dict(cls, payload: dict):
+        options = [SelectOption.from_dict(x) for x in payload.get("options", [])]
+        return cls(options=options, **cls._common_arguments(payload))
+
+
+class _EntitySelection(BaseSelection):
+    """A select menu whose choices Discord provides."""
+
+    # Values of ``SelectDefaultValue.type`` that the menu can preselect.
+    _default_types: tuple[str, ...] = ()
+
+    def __init__(
+        self,
+        custom_id: str,
+        default: DefaultInput = None,
+        disabled: bool = False,
+        placeholder: str = None,
+        min_values: int = None,
+        max_values: int = None,
+        required: bool | None = None,
+        id: int | None = None,
+    ):
+        super().__init__(
+            components_type=discord.ComponentType(self.TYPE),
+            custom_id=custom_id,
+            disabled=disabled,
+            placeholder=placeholder,
+            min_values=min_values,
+            max_values=max_values,
+            required=required,
+            id=id,
+        )
+        self.default = default
+        self._check_default_count()
+
+    @property
+    def default(self) -> list[SelectDefaultValue]:
+        """The preselected values. Objects and IDs may be assigned."""
+        return self._default
+
+    @default.setter
+    def default(self, value: DefaultInput):
+        if value is None:
+            values = []
+        elif isinstance(value, Iterable) and not isinstance(value, (str, Mapping)):
+            values = list(value)
+        else:
+            values = [value]
+        self._default = [self._to_default(x) for x in values]
+
+    def _to_default(self, value: Any) -> SelectDefaultValue:
+        name = type(self).__name__
+        if isinstance(value, discord.SelectDefaultValue):
+            value = SelectDefaultValue(value.id, value.type)
+
+        if isinstance(value, SelectDefaultValue):
+            if value.type in self._default_types:
+                return value
+        elif _is_id(value):
+            if len(self._default_types) > 1:
+                raise TypeError(
+                    f"{name} cannot tell whether the ID {value} is a user or a role. "
+                    "Pass SelectDefaultValue(id, 'user') or "
+                    "SelectDefaultValue(id, 'role')."
+                )
+            return SelectDefaultValue(value, self._default_types[0])
+        else:
+            for default_type, classes in _DEFAULT_CLASSES.items():
+                if default_type in self._default_types and isinstance(value, classes):
+                    return SelectDefaultValue(value.id, default_type)
+        raise TypeError(f"{name} does not accept {value!r} as a default.")
+
+    def _check_default_count(self):
+        count = len(self._default)
+        if not count:
+            return
+        minimum = 1 if self.min_values is None else self.min_values
+        maximum = 1 if self.max_values is None else self.max_values
+        if not minimum <= count <= maximum:
+            raise ValueError(
+                f"{type(self).__name__} {self.custom_id!r} has {count} defaults, but "
+                f"min_values and max_values allow {minimum} to {maximum}."
+            )
+
+    def to_dict(self) -> dict:
+        base = super().to_dict()
+        # The limits or the list may have changed since the menu was made.
+        self._check_default_count()
+        if self._default:
+            base["default_values"] = [x.to_dict() for x in self._default]
+        return base
+
+    @classmethod
+    def from_dict(cls, payload: dict):
+        new = cls(**cls._common_arguments(payload))
+        # Assigned afterwards: what Discord sent is not checked again.
+        new._default = [
+            SelectDefaultValue.from_dict(x) for x in payload.get("default_values", [])
+        ]
+        return new
+
+    def __eq__(self, other):
+        if not isinstance(other, _EntitySelection):
+            return NotImplemented
+        return super().__eq__(other) and self.default == other.default
+
+
+# The objects that stand for each value of ``SelectDefaultValue.type``.
+_DEFAULT_CLASSES: dict[str, tuple[type, ...]] = {
+    "user": (discord.User, discord.Member, discord.ClientUser),
+    "role": (discord.Role,),
+    "channel": (
+        discord.abc.GuildChannel,
+        discord.Thread,
+        discord.PartialMessageable,
+        discord.app_commands.AppCommandChannel,
+        discord.app_commands.AppCommandThread,
+    ),
+}
+
+
+class UserSelection(_EntitySelection):
+    """A select menu of users.
+
+    The other attributes are those of :class:`BaseSelection`.
+
+    Attributes
+    ----------
+    default : list[:class:`SelectDefaultValue`]
+        The preselected users. Takes a :class:`discord.User`,
+        :class:`discord.Member` or user ID, or a list of them. Their number has to
+        be between ``min_values`` and ``max_values``.
+    """
+
+    TYPE = 5
+    _default_types = ("user",)
+
+
+class RoleSelection(_EntitySelection):
+    """A select menu of roles.
+
+    The other attributes are those of :class:`BaseSelection`.
+
+    Attributes
+    ----------
+    default : list[:class:`SelectDefaultValue`]
+        The preselected roles. Takes a :class:`discord.Role` or role ID, or a list
+        of them. Their number has to be between ``min_values`` and ``max_values``.
+    """
+
+    TYPE = 6
+    _default_types = ("role",)
+
+
+class MentionableSelection(_EntitySelection):
+    """A select menu of users and roles.
+
+    The other attributes are those of :class:`BaseSelection`.
+
+    Attributes
+    ----------
+    default : list[:class:`SelectDefaultValue`]
+        The preselected users and roles. Takes a :class:`discord.User`,
+        :class:`discord.Member`, :class:`discord.Role` or
+        :class:`SelectDefaultValue`, or a list of them. A bare ID is not accepted,
+        as it does not say what it belongs to. Their number has to be between
+        ``min_values`` and ``max_values``.
+    """
+
+    TYPE = 7
+    _default_types = ("user", "role")
+
+
+class ChannelSelection(_EntitySelection):
+    """A select menu of channels.
+
+    The other attributes are those of :class:`BaseSelection`.
+
+    Attributes
+    ----------
+    default : list[:class:`SelectDefaultValue`]
+        The preselected channels. Takes a channel of a server, a
+        :class:`discord.Thread` or a channel ID, or a list of them. Their number has
+        to be between ``min_values`` and ``max_values``.
+    channel_types : Optional[list[Union[:class:`discord.ChannelType`, int]]]
+        The kinds of channel that can be chosen. Every kind if left out.
+    """
+
+    TYPE = 8
+    _default_types = ("channel",)
+
+    def __init__(
+        self,
+        custom_id: str,
+        default: DefaultInput = None,
+        disabled: bool = False,
+        placeholder: str = None,
+        min_values: int = None,
+        max_values: int = None,
+        channel_types: list[discord.ChannelType | int] | None = None,
+        required: bool | None = None,
+        id: int | None = None,
+    ):
+        super().__init__(
+            custom_id=custom_id,
+            default=default,
+            disabled=disabled,
+            placeholder=placeholder,
+            min_values=min_values,
+            max_values=max_values,
+            required=required,
+            id=id,
+        )
+        self.channel_types = None if channel_types is None else list(channel_types)
+
+    def to_dict(self) -> dict:
+        base = super().to_dict()
+        if self.channel_types:
+            base["channel_types"] = [getattr(x, "value", x) for x in self.channel_types]
+        return base
+
+    @classmethod
+    def from_dict(cls, payload: dict):
+        new = super().from_dict(payload)
+        if "channel_types" in payload:
+            new.channel_types = [
+                get_enum(discord.ChannelType, x) for x in payload["channel_types"]
+            ]
+        return new
 
 
 class TextInput(Components):
@@ -408,8 +808,9 @@ class TextInput(Components):
         The custom_id of text input. This is not visible to the user; max 100 characters.
     style : Union[:class:`discord.TextStyle`, int]
         The style of the text input.
-    label: str
-        The label of text input. This is visible to the user; max 45 characters
+    label: Optional[str]
+        The label of text input. This is visible to the user; max 45 characters.
+        Leave it out inside a ``Label``, which has a label of its own.
     placeholder : Optional[str]
         The placeholder of the text input.
     min_length : Optional[int]
@@ -427,15 +828,16 @@ class TextInput(Components):
     def __init__(
         self,
         custom_id: str,
-        style: int,
-        label: str,
+        style: int | discord.TextStyle,
+        label: str | None = None,
         min_length: int | None = None,
         max_length: int | None = None,
-        required: bool = False,
+        required: bool = True,
         value: str | None = None,
         placeholder: str | None = None,
+        id: int | None = None,
     ):
-        super().__init__(components_type=discord.ComponentType.text_input)
+        super().__init__(components_type=discord.ComponentType.text_input, id=id)
 
         self.custom_id = custom_id
         self.style = style
@@ -447,19 +849,20 @@ class TextInput(Components):
         self.value = value
 
     def __eq__(self, other):
+        if not isinstance(other, TextInput):
+            return NotImplemented
         return self.custom_id == other.custom_id and super().__eq__(other)
-
-    def __ne__(self, other):
-        return not self.__eq__(other)
 
     def to_dict(self) -> dict:
         base = {
             "type": 4,
             "custom_id": self.custom_id,
-            "style": self.style,
-            "label": self.label,
+            # A submitted input has no style; discord.TextStyle is not JSON.
+            "style": None if self.style is None else int(self.style),
             "required": self.required,
         }
+        if self.label is not None:
+            base["label"] = self.label
         if self.placeholder is not None:
             base["placeholder"] = self.placeholder
         if self.min_length is not None:
@@ -469,7 +872,7 @@ class TextInput(Components):
         if self.value is not None:
             base["value"] = self.value
 
-        return base
+        return self._with_id(base)
 
     @classmethod
     def from_dict(cls, payload: dict):
@@ -479,7 +882,7 @@ class TextInput(Components):
         placeholder = payload.get("placeholder")
         min_length = payload.get("min_length")
         max_length = payload.get("max_length")
-        required = payload.get("required", False)
+        required = payload.get("required", True)
         value = payload.get("value")
         return cls(
             custom_id=custom_id,
@@ -490,6 +893,7 @@ class TextInput(Components):
             max_length=max_length,
             required=required,
             value=value,
+            id=payload.get("id"),
         )
 
 
@@ -515,8 +919,28 @@ def component_to_payload(component: Components) -> dict[str, Any]:
 
 
 def components_to_payload(components: Iterable[Components]) -> list[dict[str, Any]]:
-    """Serialize components. Everything that sends components calls this."""
+    """Serialize components as they are. Containers call this for their children."""
     return [component_to_payload(x) for x in components]
+
+
+def wrap_components(components: Iterable[Components]) -> list[Components]:
+    """The top-level components of a message as Discord takes them.
+
+    Every button and select menu that is not in an :class:`ActionRow` gets a row
+    of its own; neighbours are not put into one row, so pass an ``ActionRow`` for
+    buttons that belong side by side. Only the given level is wrapped, not the
+    children of containers. The list and its objects are not changed.
+
+    Messages only: a modal holds its inputs in other containers.
+    """
+    return [ActionRow([x]) if getattr(x, "AUTO_ROW", False) else x for x in components]
+
+
+def message_components_to_payload(
+    components: Iterable[Components],
+) -> list[dict[str, Any]]:
+    """Serialize the components of a message. Everything that sends a message calls this."""
+    return components_to_payload(wrap_components(components))
 
 
 def __getattr__(name: str):

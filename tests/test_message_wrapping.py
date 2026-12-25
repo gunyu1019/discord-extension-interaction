@@ -104,8 +104,10 @@ def test_disabled_select_is_kept(client):
 
 
 def test_unsupported_types_are_dropped(client):
+    # discord.py fills in the limits, the raw data leaves them out if they are 1.
+    limits = {"min_values": 1, "max_values": 1}
     selects = [
-        {"type": 1, "components": [{"type": kind, "custom_id": str(kind)}]}
+        {"type": 1, "components": [{"type": kind, "custom_id": str(kind), **limits}]}
         for kind in (5, 6, 7, 8)
     ]
     text = {"type": 10, "content": "text"}

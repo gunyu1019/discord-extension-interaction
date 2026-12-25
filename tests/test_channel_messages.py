@@ -327,9 +327,6 @@ def test_fallback_payload_keeps_ids_sku_and_select_fields(client):
 
     payloads = [_component_payload(x) for x in source.components]
 
-    for row in payloads[1:]:
-        # discord.py adds ``required``, which only modals use.
-        assert row["components"][0].pop("required") is False
     assert payloads == ROWS
 
 
