@@ -38,7 +38,7 @@ from ._extension import remove_registration
 from .core import BaseCore
 from .interaction import ComponentsContext, InteractionContext, ModalContext
 
-__all__ = ["DetectComponent", "detect_component"]
+__all__ = ["DetectComponent", "detect_component", "DetectModal", "detect_modal"]
 
 log = logging.getLogger(__name__)
 
@@ -138,6 +138,44 @@ def detect_component(
             component_type=component_type,
         )
         return new_cls
+
+    return decorator
+
+
+class DetectModal(DetectHandler):
+    """A function that handles the submissions of a modal."""
+
+
+def detect_modal(custom_id: CustomId = None, *, cls: type[DetectModal] = None):
+    """A decorator that transforms a function into a :class:`.DetectModal`
+
+    Register the result with :meth:`Client.add_detect_modal`. A submission that the
+    function handles does not dispatch ``on_modal``, so a
+    ``client.wait_for("modal")`` does not receive it either: that waits for the
+    submissions nobody else handles. ``on_modal_complete`` or ``on_modal_error``
+    follow the function. :meth:`Client.can_run` is not asked.
+
+    Parameters
+    ----------
+    custom_id: Optional[Union[str, re.Pattern]]
+        The custom id of the modal. Defaults to the name of the function.
+        A pattern has to match the whole custom id; the function reads the match from
+        ``ctx.custom_id_match``.
+    cls
+        The class to construct with. You usually don't change ``cls``.
+    """
+    if cls is None:
+        cls = DetectModal
+
+    def decorator(func):
+        _function = func
+        if isinstance(func, staticmethod):
+            _function = func.__func__
+
+        if not inspect.iscoroutinefunction(_function):
+            raise TypeError("Detect Modal function must be a coroutine function.")
+
+        return cls(func=_function, custom_id=custom_id or _function.__name__)
 
     return decorator
 
@@ -387,6 +425,7 @@ class ComponentEventMixin:
 
     def _init_component_events(self) -> None:
         self._component_router = CustomIdRouter(self, "component")
+        self._modal_router = CustomIdRouter(self, "modal")
         self.ignore_component_custom_id = []
 
     def add_detect_component(self, detect_component: DetectComponent, _parent=None):
@@ -498,6 +537,83 @@ class ComponentEventMixin:
         """
         return self._component_router.wait(None, check, timeout)
 
+    def add_detect_modal(self, detect_modal: DetectModal, _parent=None):
+        """Register a :func:`detect_modal` function.
+
+        It handles the submitted modals with its custom_id that no
+        :meth:`wait_for_modal` takes.
+
+        Parameters
+        ----------
+        detect_modal: DetectModal
+            The function to call when the modal is submitted.
+        _parent
+            These parameters is used for cog.
+        """
+        if _parent is not None:
+            detect_modal.cog = _parent
+        self._modal_router.add_handler(detect_modal)
+
+    def get_detect_modal(self) -> dict[CustomId, list[DetectModal]]:
+        """Get all of detect_modals
+
+        Returns
+        -------
+        dict[Union[str, re.Pattern], list[DetectModal]]
+            A copy of the registered functions by custom_id.
+        """
+        return self._modal_router.handlers
+
+    def remove_detect_modal(
+        self, custom_id: CustomId, detect_modal: DetectModal = None
+    ):
+        """Remove detect_modal function.
+
+        Parameters
+        ----------
+        custom_id : Union[str, re.Pattern]
+            The custom_id the function was registered with.
+        detect_modal : Optional[DetectModal]
+            The function to delete. If None, delete all of the custom_id.
+
+        Raises
+        ------
+        KeyError
+            Nothing is registered for the custom_id.
+        """
+        self._modal_router.remove_handler(custom_id, detect_modal)
+
+    def wait_for_modal(
+        self, custom_id: CustomId | Collection[CustomId], check=None, timeout=None
+    ) -> _Coroutine[ModalContext]:
+        """Wait for the modal with the specified custom_id to be submitted.
+
+        Waiting starts with this call. A submission this waiter takes is not passed
+        on to a ``detect_modal`` function or ``on_modal``. A submission goes, in
+        this order, to a waiter, to the functions with exactly its custom_id, to the
+        first registered function whose pattern matches, and to ``on_modal``.
+
+        Parameters
+        ----------
+        custom_id : Union[str, re.Pattern, Collection[Union[str, re.Pattern]]]
+            The custom ID to wait for, or a list, tuple or set of them. It is case
+            sensitive. A pattern has to match the whole custom ID; the result has
+            the match object as ``custom_id_match``.
+        check : Optional[Callable[[ModalContext], bool]]
+            A predicate to check what to wait for. It must not be a coroutine
+            function. If it returns ``False``, the submission is passed on.
+        timeout : Optional[float]
+            The number of seconds to wait before timing out and raising
+            :exc:`asyncio.TimeoutError`.
+
+        Returns
+        -------
+            Returns the context of the submission.
+        """
+        if custom_id is None:
+            raise TypeError("wait_for_modal() needs a custom_id.")
+        return self._modal_router.wait(custom_id, check, timeout)
+
     async def process_components(self, component: ComponentsContext) -> bool:
         """Run the ``detect_component`` callbacks registered for the component.
 
@@ -605,4 +721,7 @@ class ComponentEventMixin:
 
     async def _receive_modal(self, ctx: ModalContext) -> None:
         """Everything that happens for a modal the client received."""
+        router = self._modal_router
+        if router.give_to_waiter(ctx) or await router.run_handlers(ctx):
+            return
         self._connection.dispatch("modal", ctx)

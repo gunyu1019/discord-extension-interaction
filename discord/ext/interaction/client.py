@@ -31,7 +31,7 @@ from typing import Any, Collection
 import discord.http
 from discord.ext import commands
 
-from ._component_events import ComponentEventMixin, DetectComponent
+from ._component_events import ComponentEventMixin, DetectComponent, DetectModal
 from ._dispatch import DispatchMixin
 from ._extension import ExtensionMixin, remove_registration
 from ._sync import SyncMixin
@@ -413,7 +413,7 @@ class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
         """Add a "cog" to the bot.
 
         A cog is an instance of a class that has its own event listeners,
-        detect_components and commands.
+        detect_components, detect_modals and commands.
 
         The commands and components of the class are copied for the instance, and
         the attributes of the instance are set to the copies which are registered.
@@ -463,6 +463,11 @@ class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
                 elif isinstance(member, DetectComponent):
                     attributes.append((name, member))
                     self.add_detect_component(
+                        _copy_cog_item(member, copies), interaction_cog
+                    )
+                elif isinstance(member, DetectModal):
+                    attributes.append((name, member))
+                    self.add_detect_modal(
                         _copy_cog_item(member, copies), interaction_cog
                     )
                 else:

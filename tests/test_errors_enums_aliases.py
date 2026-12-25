@@ -219,7 +219,6 @@ EMPTY_MODULES = [
     "aiohttp_interactions",
     "guild_scope",
     "localization",
-    "modal_components",
     "permission",
 ]
 
