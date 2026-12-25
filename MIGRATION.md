@@ -143,7 +143,8 @@ a second instance needs `add_interaction_cog(cog, name=...)`, or `discord.Client
 * `ctx.permissions` is empty outside a guild.
 * Objects that Discord sends no data for are `discord.Object` in `resolved_values`, `get_resolved_values` and `file_uploads`.
 * **0.7.0**: `ctx.guild_id` and `ctx.channel_id` are `int`; `ctx.locale` and `ctx.guild_locale` are `discord.Locale`.
-* **0.7.0**: `ctx.channel` is a `DMChannel` in DMs and a `Thread` in threads; if it is not cached it is a `PartialMessageable`.
+* **0.7.0**: `ctx.channel` is a `DMChannel` in DMs and a `Thread` in threads.
+* `ctx.channel` is never `None`: a channel nothing is known about is a `PartialMessageable`.
 * **0.7.0**: mentionable options are objects, not ID strings. An uncached channel option is an `AppCommandChannel`: `fetch()` the full channel.
 * **0.7.0**: in autocomplete, a user, role or channel option without data is a `discord.Object`.
 * `fetch_commands()` returns four dictionaries: chat input, user, message and entry point.

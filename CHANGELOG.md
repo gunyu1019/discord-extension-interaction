@@ -62,6 +62,7 @@ Received values
 * B-13: commands of a guild that is not cached failed. B-14: `ctx.channel` was `None` in threads.
 * B-28: attachment options failed (*0.7.0*). B-29: mentionable options were ID strings (*0.7.0*).
 * B-30: role options failed without a cached guild (*0.7.0*).
+* `ctx.content` of a subcommand shows its name and values instead of an internal object.
 * B-31: an empty number failed autocomplete. B-32: the focused option of a subcommand was unknown.
 
 Component events
