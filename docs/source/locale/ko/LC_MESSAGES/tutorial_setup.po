@@ -1,0 +1,426 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2021-present, gunyu1019
+# This file is distributed under the same license as the
+# discord-extension-interaction package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: discord-extension-interaction \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-26 03:54+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ko\n"
+"Language-Team: ko <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/tutorial_setup.rst:2
+msgid "Preparing your bot"
+msgstr "봇 준비하기"
+
+#: ../../source/tutorial_setup.rst:4
+msgid ""
+"In this chapter you prepare everything a bot needs: Python, this package,"
+" an application at Discord and a server to try the bot in. You do not "
+"write any code yet. At the end, the bot is a member of your server and "
+"your computer knows its token."
+msgstr ""
+"이번 장에서는 봇을 만들기 전에 필요한 것을 모두 준비합니다. 파이썬과 패키지를 설치하고, 디스코드에 애플리케이션을 만들고, 봇을 "
+"시험할 서버에 초대합니다. 아직 코드는 쓰지 않습니다. 이 장을 마치면 봇이 서버에 들어와 있고, 봇의 토큰이 컴퓨터에 준비됩니다."
+
+#: ../../source/tutorial_setup.rst:8
+msgid ""
+"You need a Discord account and a server where you can add bots. If you do"
+" not have one, create a server just for this tutorial, so that your "
+"experiments do not disturb anyone."
+msgstr ""
+"디스코드 계정과 봇을 초대할 수 있는 서버가 필요합니다. 서버가 없다면 튜토리얼용으로 하나 만드세요. 다른 사람에게 방해가 되지 "
+"않아 마음껏 시험할 수 있습니다."
+
+#: ../../source/tutorial_setup.rst:12
+msgid "1. Check your Python version"
+msgstr "1. 파이썬 버전 확인하기"
+
+#: ../../source/tutorial_setup.rst:14
+msgid ""
+"Python 3.10 or higher is required. Open a terminal and check which "
+"version you have."
+msgstr "Python 3.10 이상이 필요합니다. 터미널을 열고 설치된 버전을 확인합니다."
+
+#: ../../source/tutorial_setup.rst:16 ../../source/tutorial_setup.rst:36
+#: ../../source/tutorial_setup.rst:131
+msgid "Windows (PowerShell)"
+msgstr "Windows (PowerShell)"
+
+#: ../../source/tutorial_setup.rst:16
+msgid "py -3 --version"
+msgstr "py -3 --version"
+
+#: ../../source/tutorial_setup.rst:21 ../../source/tutorial_setup.rst:44
+#: ../../source/tutorial_setup.rst:136
+msgid "macOS/Linux"
+msgstr "macOS/Linux"
+
+#: ../../source/tutorial_setup.rst:21
+msgid "python3 --version"
+msgstr "python3 --version"
+
+#: ../../source/tutorial_setup.rst:26
+msgid ""
+"If the version is older or the command is not found, install Python from "
+"`python.org <https://www.python.org/downloads/>`__."
+msgstr ""
+"버전이 낮거나 명령을 찾을 수 없다고 나오면 `python.org "
+"<https://www.python.org/downloads/>`__\\ 에서 파이썬을 설치하세요."
+
+#: ../../source/tutorial_setup.rst:29
+msgid "2. Create a virtual environment"
+msgstr "2. 가상환경 만들기"
+
+#: ../../source/tutorial_setup.rst:31
+msgid ""
+"A virtual environment is a folder with packages of its own. What you "
+"install for this bot stays in there and does not get in the way of your "
+"other projects."
+msgstr "가상환경은 패키지를 따로 모아 두는 폴더입니다. 이 봇을 위해 설치한 패키지가 그 안에만 있으므로 다른 프로젝트와 섞이지 않습니다."
+
+#: ../../source/tutorial_setup.rst:34
+msgid ""
+"Create a folder for the bot and a virtual environment in it, and activate"
+" the environment."
+msgstr "봇을 만들 폴더와 그 안의 가상환경을 만들고, 가상환경을 활성화합니다."
+
+#: ../../source/tutorial_setup.rst:36
+msgid ""
+"mkdir my-bot\n"
+"cd my-bot\n"
+"py -3 -m venv .venv\n"
+".venv\\Scripts\\Activate.ps1"
+msgstr ""
+"mkdir my-bot\n"
+"cd my-bot\n"
+"py -3 -m venv .venv\n"
+".venv\\Scripts\\Activate.ps1"
+
+#: ../../source/tutorial_setup.rst:44
+msgid ""
+"mkdir my-bot\n"
+"cd my-bot\n"
+"python3 -m venv .venv\n"
+"source .venv/bin/activate"
+msgstr ""
+"mkdir my-bot\n"
+"cd my-bot\n"
+"python3 -m venv .venv\n"
+"source .venv/bin/activate"
+
+#: ../../source/tutorial_setup.rst:52
+msgid ""
+"The line in which you type now begins with ``(.venv)``. While it does, "
+"the command is ``python`` on every system."
+msgstr ""
+"이제 입력하는 줄의 맨 앞에 ``(.venv)``\\ 가 표시됩니다. 이 표시가 있는 동안에는 어느 운영체제에서나 "
+"``python``\\ 이라고 입력합니다."
+
+#: ../../source/tutorial_setup.rst:57
+msgid ""
+"Activating only affects the current terminal window. When you open a new "
+"one, go to the folder and activate the environment again. The last line "
+"above is enough for that."
+msgstr ""
+"가상환경은 지금 열려 있는 터미널 창에서만 활성화됩니다. 새 창을 열었다면 봇 폴더로 이동한 뒤 다시 활성화하세요. 위 명령의 "
+"마지막 줄만 실행하면 됩니다."
+
+#: ../../source/tutorial_setup.rst:61
+msgid "3. Install the package"
+msgstr "3. 패키지 설치하기"
+
+#: ../../source/tutorial_setup.rst:63
+msgid "python -m pip install -U discord-extension-interaction"
+msgstr "python -m pip install -U discord-extension-interaction"
+
+#: ../../source/tutorial_setup.rst:67
+msgid "Check that it works."
+msgstr "설치가 잘 되었는지 확인합니다."
+
+#: ../../source/tutorial_setup.rst:69
+msgid ""
+"python -c \"from discord.ext import interaction; "
+"print(interaction.__version__)\""
+msgstr ""
+"python -c \"from discord.ext import interaction; "
+"print(interaction.__version__)\""
+
+#: ../../source/tutorial_setup.rst:73
+msgid "This prints the installed version. It has to be ``1.0.0`` or higher."
+msgstr "설치된 버전이 출력됩니다. ``1.0.0`` 이상이어야 합니다."
+
+#: ../../source/tutorial_setup.rst:76
+msgid "4. Create an application"
+msgstr "4. 애플리케이션 만들기"
+
+#: ../../source/tutorial_setup.rst:78
+msgid ""
+"Discord knows your bot as an *application*. You create it on Discord's "
+"website for developers."
+msgstr "디스코드에서는 봇을 *애플리케이션*\\ 으로 관리합니다. 애플리케이션은 디스코드의 개발자용 사이트에서 만듭니다."
+
+#: ../../source/tutorial_setup.rst:80
+msgid ""
+"Open the `Developer Portal "
+"<https://discord.com/developers/applications>`__ and log in."
+msgstr ""
+"`Developer Portal <https://discord.com/developers/applications>`__\\ 에 "
+"접속해서 로그인합니다."
+
+#: ../../source/tutorial_setup.rst:81
+msgid "Click **New Application**."
+msgstr "**New Application**\\ 을 누릅니다."
+
+#: ../../source/tutorial_setup.rst:82
+msgid "Enter a name and click **Create**."
+msgstr "이름을 입력하고 **Create**\\ 를 누릅니다."
+
+#: ../../source/tutorial_setup.rst:84
+msgid ""
+"The application has a bot from the start, so there is nothing else to "
+"create."
+msgstr "애플리케이션을 만들면 봇도 함께 생기므로 봇을 따로 만들 필요는 없습니다."
+
+#: ../../source/tutorial_setup.rst:88
+msgid ""
+"Use a new application for this tutorial, even if you already have a bot. "
+"The program of the next chapter deletes the commands of the application "
+"that are not in its code."
+msgstr ""
+"이미 운영하는 봇이 있더라도 튜토리얼에는 새 애플리케이션을 쓰세요. 다음 장에서 만드는 프로그램은 코드에 없는 명령어를 그 "
+"애플리케이션에서 삭제합니다."
+
+#: ../../source/tutorial_setup.rst:92
+msgid "5. Add the bot to your server"
+msgstr "5. 서버에 봇 초대하기"
+
+#: ../../source/tutorial_setup.rst:94
+msgid ""
+"An install link adds the bot to a server. You only have to choose what "
+"the bot may do there."
+msgstr "봇은 설치 링크로 초대합니다. 그 전에 봇이 서버에서 할 수 있는 일을 정합니다."
+
+#: ../../source/tutorial_setup.rst:96
+msgid "Open the **Installation** page in the menu on the left."
+msgstr "왼쪽 메뉴에서 **Installation** 페이지를 엽니다."
+
+#: ../../source/tutorial_setup.rst:97
+msgid ""
+"Under **Installation Contexts**, make sure that **Guild Install** is "
+"selected. *Guild* is Discord's technical term for a server."
+msgstr ""
+"**Installation Contexts**\\ 에서 **Guild Install**\\ 이 선택되어 있는지 확인합니다. "
+"*Guild*\\ 는 디스코드의 개발 문서에서 서버를 부르는 말입니다."
+
+#: ../../source/tutorial_setup.rst:98
+msgid "Under **Install Link**, select **Discord Provided Link**."
+msgstr "**Install Link**\\ 에서 **Discord Provided Link**\\ 를 선택합니다."
+
+#: ../../source/tutorial_setup.rst:99
+msgid ""
+"Under **Default Install Settings**, add the scopes "
+"``applications.commands`` and ``bot`` to **Guild Install**."
+msgstr ""
+"**Default Install Settings**\\ 의 **Guild Install**\\ 에 "
+"``applications.commands``\\ 와 ``bot`` 스코프를 추가합니다."
+
+#: ../../source/tutorial_setup.rst:100
+msgid "Choose **Send Messages** in the **Permissions** menu that appears now."
+msgstr "새로 나타난 **Permissions** 메뉴에서 **Send Messages**\\ 를 고릅니다."
+
+#: ../../source/tutorial_setup.rst:101
+msgid "Save the changes and copy the install link."
+msgstr "변경 내용을 저장하고 설치 링크를 복사합니다."
+
+#: ../../source/tutorial_setup.rst:102
+msgid ""
+"Open the link in your browser, choose to add the bot to a server, and "
+"select your server."
+msgstr "브라우저에서 링크를 열고, 서버에 추가하는 쪽을 고른 다음 봇을 초대할 서버를 선택합니다."
+
+#: ../../source/tutorial_setup.rst:108
+msgid "Scope"
+msgstr "스코프"
+
+#: ../../source/tutorial_setup.rst:109
+msgid "What it allows"
+msgstr "허용하는 일"
+
+#: ../../source/tutorial_setup.rst:110
+msgid "``applications.commands``"
+msgstr "``applications.commands``"
+
+#: ../../source/tutorial_setup.rst:111
+msgid "The application can have commands in the server."
+msgstr "애플리케이션이 서버에서 명령어를 제공할 수 있습니다."
+
+#: ../../source/tutorial_setup.rst:112
+msgid "``bot``"
+msgstr "``bot``"
+
+#: ../../source/tutorial_setup.rst:113
+msgid "The bot joins the server as a member."
+msgstr "봇이 서버에 멤버로 들어옵니다."
+
+#: ../../source/tutorial_setup.rst:115
+msgid ""
+"The bot is in the member list of your server now. It is offline, because "
+"the program that controls it does not exist yet."
+msgstr "이제 서버의 멤버 목록에 봇이 보입니다. 봇을 움직일 프로그램이 아직 없으므로 오프라인으로 표시됩니다."
+
+#: ../../source/tutorial_setup.rst:119
+msgid "6. Store the token"
+msgstr "6. 토큰 보관하기"
+
+#: ../../source/tutorial_setup.rst:121
+msgid ""
+"The token is the password of your bot. Whoever knows it controls the bot."
+" That is why it does not belong in your code, which you may want to share"
+" one day."
+msgstr ""
+"토큰은 봇의 비밀번호입니다. 토큰을 아는 사람은 누구나 봇을 조종할 수 있습니다. 코드는 언젠가 다른 사람과 공유할 수도 있으므로 "
+"토큰을 코드에 적으면 안 됩니다."
+
+#: ../../source/tutorial_setup.rst:124
+msgid ""
+"Instead, you store it in an *environment variable*. That is a named value"
+" which the terminal keeps and passes on to the programs you start in it."
+msgstr ""
+"대신 *환경 변수*\\ 에 보관합니다. 환경 변수는 터미널이 이름을 붙여 기억하는 값으로, 그 터미널에서 실행한 프로그램이 읽을 수"
+" 있습니다."
+
+#: ../../source/tutorial_setup.rst:127
+msgid "Open the **Bot** page in the Developer Portal."
+msgstr "Developer Portal에서 **Bot** 페이지를 엽니다."
+
+#: ../../source/tutorial_setup.rst:128
+msgid ""
+"Click **Reset Token** under **Token** and copy the new token. It is shown"
+" only this once. If you lose it, reset it again."
+msgstr ""
+"**Token** 아래의 **Reset Token**\\ 을 누르고 새 토큰을 복사합니다. 토큰은 이때 한 번만 보여 줍니다. "
+"잃어버렸다면 다시 재설정하세요."
+
+#: ../../source/tutorial_setup.rst:129
+msgid ""
+"Set the variable ``DISCORD_TOKEN`` in the terminal of your virtual "
+"environment. Replace the text between the quotation marks with your "
+"token."
+msgstr "가상환경을 활성화한 터미널에서 ``DISCORD_TOKEN`` 변수를 설정합니다. 따옴표 안의 글을 복사한 토큰으로 바꾸세요."
+
+#: ../../source/tutorial_setup.rst:131
+msgid "$env:DISCORD_TOKEN = \"paste your token here\""
+msgstr "$env:DISCORD_TOKEN = \"여기에 토큰을 붙여넣으세요\""
+
+#: ../../source/tutorial_setup.rst:136
+msgid "export DISCORD_TOKEN=\"paste your token here\""
+msgstr "export DISCORD_TOKEN=\"여기에 토큰을 붙여넣으세요\""
+
+#: ../../source/tutorial_setup.rst:141
+msgid "Check that Python finds the variable. This does not show the token itself."
+msgstr "파이썬이 변수를 읽을 수 있는지 확인합니다. 이 명령은 토큰을 화면에 보여 주지 않습니다."
+
+#: ../../source/tutorial_setup.rst:143
+msgid "python -c \"import os; print('DISCORD_TOKEN' in os.environ)\""
+msgstr "python -c \"import os; print('DISCORD_TOKEN' in os.environ)\""
+
+#: ../../source/tutorial_setup.rst:147
+msgid "If it prints ``True``, everything is ready."
+msgstr "``True``\\ 가 출력되면 준비가 끝났습니다."
+
+#: ../../source/tutorial_setup.rst:151
+msgid ""
+"The variable only exists in this terminal window. Set it again when you "
+"open a new one."
+msgstr "이 변수는 지금 열려 있는 터미널 창에만 있습니다. 새 창을 열었다면 다시 설정하세요."
+
+#: ../../source/tutorial_setup.rst:155
+msgid ""
+"Never show your token to anyone. Do not post it in a chat, a screenshot "
+"or on GitHub. If someone has seen it, click **Reset Token** right away. "
+"The old token stops working then."
+msgstr ""
+"토큰을 다른 사람에게 보여 주지 마세요. 채팅이나 화면 사진, GitHub에 올려서도 안 됩니다. 누군가 토큰을 보았다면 바로 "
+"**Reset Token**\\ 을 누르세요. 이전 토큰은 더 이상 쓸 수 없게 됩니다."
+
+#: ../../source/tutorial_setup.rst:159
+msgid "Common mistakes"
+msgstr "자주 하는 실수"
+
+#: ../../source/tutorial_setup.rst:165
+msgid "What you see"
+msgstr "증상"
+
+#: ../../source/tutorial_setup.rst:166
+msgid "What to do"
+msgstr "해결 방법"
+
+#: ../../source/tutorial_setup.rst:167
+msgid "PowerShell reports that running scripts is disabled on this system"
+msgstr "PowerShell에 \"이 시스템에서 스크립트를 실행할 수 없으므로\"라는 오류가 나옵니다"
+
+#: ../../source/tutorial_setup.rst:168
+msgid ""
+"Run ``Set-ExecutionPolicy -Scope Process RemoteSigned`` and activate the "
+"environment again. This allows scripts in the current window only."
+msgstr ""
+"``Set-ExecutionPolicy -Scope Process RemoteSigned``\\ 를 실행한 뒤 가상환경을 다시 "
+"활성화하세요. 지금 열려 있는 창에서만 스크립트 실행을 허용합니다."
+
+#: ../../source/tutorial_setup.rst:169
+msgid "``ModuleNotFoundError: No module named 'discord'``"
+msgstr "``ModuleNotFoundError: No module named 'discord'``"
+
+#: ../../source/tutorial_setup.rst:170
+msgid ""
+"The virtual environment is not active in this terminal. Activate it, and "
+"install the package if you did that before activating."
+msgstr "이 터미널에서 가상환경이 활성화되지 않았습니다. 가상환경을 활성화하세요. 활성화하기 전에 패키지를 설치했다면 다시 설치해야 합니다."
+
+#: ../../source/tutorial_setup.rst:171
+msgid "The check of the token prints ``False``"
+msgstr "토큰을 확인하는 명령이 ``False``\\ 를 출력합니다"
+
+#: ../../source/tutorial_setup.rst:172
+msgid ""
+"The variable was set in another terminal window. Set it in the one you "
+"are using."
+msgstr "다른 터미널 창에서 변수를 설정했습니다. 지금 쓰는 창에서 설정하세요."
+
+#: ../../source/tutorial_setup.rst:173
+msgid "The bot is not in the member list"
+msgstr "멤버 목록에 봇이 없습니다"
+
+#: ../../source/tutorial_setup.rst:174
+msgid ""
+"The scope ``bot`` was missing in the install link. Add it on the "
+"**Installation** page, save, and open the link again."
+msgstr ""
+"설치 링크에 ``bot`` 스코프가 빠져 있었습니다. **Installation** 페이지에서 추가하고 저장한 뒤 링크를 다시 "
+"여세요."
+
+#: ../../source/tutorial_setup.rst:177
+msgid "Next chapter"
+msgstr "다음 장"
+
+#: ../../source/tutorial_setup.rst:179
+msgid ""
+"Your bot is in the server, but it can not do anything yet. In "
+":doc:`tutorial_first_command` you write the program that brings it to "
+"life."
+msgstr ""
+"봇이 서버에 들어왔지만 아직 아무 일도 하지 못합니다. :doc:`tutorial_first_command`\\ 에서 봇을 움직이는"
+" 프로그램을 만듭니다."
+
