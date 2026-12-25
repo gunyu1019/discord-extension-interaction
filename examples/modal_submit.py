@@ -33,7 +33,7 @@ async def modal(ctx: interaction.ApplicationContext):
     return
 
 
-@client.listen()
+@client.listener()
 async def on_modal(ctx: interaction.ModalContext):
     await ctx.send(
         f"Short Text: {ctx.components[0].value}\n"
@@ -42,5 +42,5 @@ async def on_modal(ctx: interaction.ModalContext):
     return
 
 
-client.add_interaction(modal, sync_command=True)
+client.add_interaction_command(modal, sync_command=True)
 client.run("token")

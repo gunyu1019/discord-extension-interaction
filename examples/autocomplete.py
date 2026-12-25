@@ -16,7 +16,7 @@ async def autocomplete(ctx: interaction.ApplicationContext, argument: str):
     return
 
 
-@client.listen()
+@client.listener()
 async def on_autocomplete(context: interaction.AutocompleteContext):
     if context.name != "autocomplete":
         return
@@ -29,5 +29,5 @@ async def on_autocomplete(context: interaction.AutocompleteContext):
     return
 
 
-client.add_interaction(autocomplete, sync_command=True)
+client.add_interaction_command(autocomplete, sync_command=True)
 client.run("token")

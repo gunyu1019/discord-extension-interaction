@@ -41,11 +41,11 @@ async def creative(ctx: interaction.ComponentsContext):
     return
 
 
-@client.listen()
+@client.listener()
 async def on_components_cancelled(ctx):
     await ctx.send("button is not found.")
     return
 
 
-client.add_interaction(component_test, sync_command=True)
+client.add_interaction_command(component_test, sync_command=True)
 client.run("token")

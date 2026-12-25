@@ -23,5 +23,5 @@ class InteractionCommandOfGroup:
         print("Ready")
 
 
-client.add_interaction_cog(InteractionCommandOfGroup)
+client.add_interaction_cog(InteractionCommandOfGroup(client))
 client.run("token")

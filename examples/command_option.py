@@ -14,5 +14,5 @@ async def mention(
     return
 
 
-client.add_interaction(mention, sync_command=True)
+client.add_interaction_command(mention, sync_command=True)
 client.run("token")

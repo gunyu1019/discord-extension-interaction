@@ -47,6 +47,7 @@ from .core import (
 from .enums import ApplicationCommandType
 from .errors import CommandNotFound, CommandRegistrationError
 from .http import InteractionHTTPClient
+from .utils import deprecated_method
 
 __all__ = ["Client", "AutoShardedClient"]
 
@@ -200,8 +201,11 @@ class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
             if not registered:
                 del self.extra_events[name]
 
-    def listen(self, name: str = None):
+    def listener(self, name: str = None):
         """A decorator that add a listener to discord bot.
+
+        A subclass that overrides the 0.6.2 name ``listen`` is not called by it;
+        override ``listener`` instead.
 
         Parameters
         ----------
@@ -214,6 +218,9 @@ class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
             return func
 
         return decorator
+
+    # 0.6.2 name, kept for 1.x.
+    listen = deprecated_method("listener", "listen")
 
     # Multiple setup_hook
     def add_setup_hook(self, func: CoroutineFunction):
@@ -289,10 +296,13 @@ class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
             )
         return user.id in self.owner_ids
 
-    def add_interaction(
+    def add_interaction_command(
         self, command: decorator_command_types, sync_command: bool = None, _parent=None
     ):
         """Add interaction command to discord bot
+
+        A subclass that overrides the 0.6.2 name ``add_interaction`` is not called by it;
+        override ``add_interaction_command`` instead.
 
         If sync_command is True,
         it will be synchronized with Discord and
@@ -352,6 +362,9 @@ class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
         if sync_command:
             self._request_command_sync(command, registered=True)
         return
+
+    # 0.6.2 name, kept for 1.x.
+    add_interaction = deprecated_method("add_interaction_command", "add_interaction")
 
     def get_interaction(self):
         """Get all interaction command included Application Command, User Command and Context Menu Command"""
@@ -444,7 +457,7 @@ class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
                     attributes.append((name, member))
                     if isinstance(member, BaseCommand):
                         command = _copy_cog_item(member, copies)
-                        self.add_interaction(
+                        self.add_interaction_command(
                             command, command.sync_command, interaction_cog
                         )
                 elif isinstance(member, DetectComponent):

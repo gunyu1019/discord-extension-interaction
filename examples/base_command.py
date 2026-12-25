@@ -15,5 +15,5 @@ async def ping(ctx: interaction.ApplicationContext):
     return
 
 
-client.add_interaction(ping, sync_command=True)
+client.add_interaction_command(ping, sync_command=True)
 client.run("token")
