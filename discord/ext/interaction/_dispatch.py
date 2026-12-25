@@ -31,7 +31,12 @@ from discord.ext import commands
 from discord.state import ConnectionState
 
 from ._types import CoroutineFunction, UserCheck
-from .core import SubCommand, SubCommandGroup
+from .core import (
+    SubCommand,
+    SubCommandGroup,
+    decorator_command_types,
+    get_call_arguments,
+)
 from .enums import ApplicationCommandType
 from .errors import CheckFailure
 from .interaction import (
@@ -192,63 +197,62 @@ class DispatchMixin:
         self._connection.dispatch("autocomplete", ctx)
 
     # Application Context
-    async def process_interaction(self, ctx: ApplicationContext):
-        _state: ConnectionState = self._connection
+    def _find_invoked_command(
+        self, ctx: ApplicationContext
+    ) -> tuple[decorator_command_types | SubCommand, dict[str, Any]] | None:
+        """The command or subcommand an interaction is for, with its option values.
+
+        ``None`` if this client does not have it. Also works for an
+        :class:`AutocompleteContext`.
+        """
         command = self._interactions[ctx.application_type - 1].get(ctx.name)
         if command is None:
+            return None
+        if ctx.application_type != ApplicationCommandType.CHAT_INPUT.value:
+            return command, {}
+        values = ctx.options
+        if not command.is_subcommand:
+            return command, values
+
+        for key, command_type in (
+            ("subcommand_group", SubCommandGroup),
+            ("subcommand", SubCommand),
+        ):
+            selected = values.get(key)
+            if selected is None:
+                if command_type is SubCommandGroup:
+                    continue
+                return None
+            for child in command.options:
+                if isinstance(child, command_type) and child.name == selected.name:
+                    command, values = child, selected.options
+                    break
+            else:
+                return None
+        return command, values
+
+    async def process_interaction(self, ctx: ApplicationContext):
+        _state: ConnectionState = self._connection
+        found = self._find_invoked_command(ctx)
+        if found is None:
             return
+        func, values = found
 
         _state.dispatch("command", ctx)
 
         try:
-            func = ctx.function = command
-            if command.cog is not None:
-                ctx.parents = command.cog
+            ctx.function = func
+            if func.cog is not None:
+                ctx.parents = func.cog
 
-            if await self.can_run(ctx):
-                _option = {}
-                if ctx.application_type == ApplicationCommandType.CHAT_INPUT.value:
-                    _option = ctx.options
-                    is_subcommand = getattr(command, "is_subcommand", False)
-                    if is_subcommand:
-                        options = command.options
-                        selected = ctx.options
-                        if "subcommand_group" in ctx.options:
-                            sub_command_group = ctx.options["subcommand_group"]
-                            selected = sub_command_group.options
-                            for opt in command.options:
-                                if (
-                                    isinstance(opt, SubCommandGroup)
-                                    and sub_command_group.name == opt.name
-                                ):
-                                    options = opt.options
-                                    break
-                        sub_command = selected["subcommand"]
-                        for opt in options:
-                            if opt.name == sub_command.name and isinstance(
-                                opt, SubCommand
-                            ):
-                                ctx.function = func = opt
-                                ctx.parents = None
-                                if opt.cog is not None:
-                                    ctx.parents = opt.cog
-                                _option = sub_command.options
-                                break
-                if await func.can_run(ctx):
-                    if ctx.application_type == ApplicationCommandType.CHAT_INPUT.value:
-                        for f_opt in copy.copy(_option).keys():
-                            for opt in func.options:
-                                if opt.name == f_opt and opt.parameter_name != f_opt:
-                                    _option[opt.parameter_name] = _option.pop(f_opt)
-                                elif opt.name == f_opt:
-                                    break
-                        await func.callback(ctx, **_option)
-                    else:
-                        await func.callback(ctx)
-                else:
-                    raise CheckFailure("The check functions for command failed.")
-            else:
+            if not await self.can_run(ctx):
                 raise CheckFailure("The global check once functions failed.")
+            if not await func.can_run(ctx):
+                raise CheckFailure("The check functions for command failed.")
+            if ctx.application_type == ApplicationCommandType.CHAT_INPUT.value:
+                await func.callback(ctx, **get_call_arguments(func, values))
+            else:
+                await func.callback(ctx)
         except Exception as error:
             if isinstance(error, commands.CheckFailure):
                 _state.dispatch("command_permission_error", ctx, error)

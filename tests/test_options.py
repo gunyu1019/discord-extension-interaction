@@ -14,7 +14,7 @@ import discord.ext.interaction as interaction
 from discord.ext.interaction import commands
 from tests.helpers import feed, make_interaction, run
 
-USER, CHANNEL = 6, 7
+USER, CHANNEL, MENTIONABLE = 6, 7, 9
 
 SUPPORTED = [
     (str, 3),
@@ -37,7 +37,16 @@ SUPPORTED = [
     (int | None, 4),
     (Optional[discord.Member], USER),
     (discord.Thread | None, CHANNEL),
+    (discord.TextChannel | discord.VoiceChannel | None, CHANNEL),
+    (discord.abc.GuildChannel | discord.Thread, CHANNEL),
+    (typing.Union[discord.Member, discord.Role], MENTIONABLE),
+    (discord.User | discord.Member | discord.Role, MENTIONABLE),
+    (typing.Union[discord.User, interaction.Mentionable], MENTIONABLE),
 ]
+
+
+def is_optional(annotation) -> bool:
+    return type(None) in typing.get_args(annotation)
 
 
 def make_command(annotation, default=inspect.Parameter.empty, **option_kwargs):
@@ -84,7 +93,7 @@ def test_annotation(client, annotation, type_id):
     (option,) = register(client, make_command(annotation))["options"]
 
     assert option["type"] == type_id
-    assert option["required"] is True
+    assert option["required"] is not is_optional(annotation)
     assert "min_length" not in option and "max_length" not in option
 
 
@@ -95,9 +104,11 @@ def test_explicit_option_type(client, annotation, type_id):
     (option,) = register(client, command)["options"]
 
     assert option["type"] == type_id
+    # Only the type hint of the parameter can make the option optional.
+    assert option["required"] is True
 
 
-def test_optional_annotation_does_not_make_option_optional(client):
+def test_optional_annotation_with_default(client):
     command = make_command(Optional[int], default=None)
 
     (option,) = register(client, command)["options"]
@@ -126,9 +137,10 @@ def test_channel_types(client, option_type):
     "annotation",
     [
         int | str,
-        typing.Union[discord.Member, discord.Role],
-        discord.User | discord.Member | discord.Role,
-        discord.TextChannel | discord.VoiceChannel | None,
+        typing.Union[int, float, None],
+        discord.TextChannel | discord.Role,
+        discord.User | str,
+        discord.DMChannel,
         dict,
     ],
 )
@@ -274,9 +286,9 @@ def test_string_annotations_with_type_checking_only_context(client):
     assert [(x["name"], x["type"], x["required"]) for x in options] == [
         ("a", 4, True),
         ("b", USER, True),
-        ("c", CHANNEL, True),
         ("d", 8, True),
-        ("e", 10, True),
+        ("c", CHANNEL, False),  # Discord wants the required options first.
+        ("e", 10, False),
         ("f", USER, False),
     ]
 
@@ -334,7 +346,13 @@ def test_lazy_annotations(client):
     client.add_interaction_cog(cog)
 
     options = cog.func.to_register_dict()["options"]
-    assert [x["type"] for x in options] == [4, 8, USER, CHANNEL, 10]
+    assert {x["name"]: x["type"] for x in options} == {
+        "a": 4,
+        "b": 8,
+        "c": USER,
+        "d": CHANNEL,
+        "e": 10,
+    }
 
 
 UNRESOLVABLE = "parameter 'value' of function 'broken'"
@@ -605,4 +623,10 @@ def test_positional_arguments_keep_their_meaning():
             "required",
             "autocomplete",
         ]
-        assert names[10:] == ["min_length", "max_length"]
+        assert names[10:] == [
+            "min_length",
+            "max_length",
+            "file_types",
+            "name_localizations",
+            "description_localizations",
+        ]

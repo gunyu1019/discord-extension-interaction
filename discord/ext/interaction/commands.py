@@ -21,10 +21,12 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 """
 
+import copy
+import dataclasses
 import inspect
-import logging
 import types
 import typing
+from collections.abc import Callable, Iterable, Mapping
 
 import discord
 
@@ -46,7 +48,7 @@ __all__ = [
     "option",
 ]
 
-log = logging.getLogger(__name__)
+DEFAULT_DESCRIPTION = "No description."
 
 
 # OptionType
@@ -54,23 +56,35 @@ class Mentionable:
     pass
 
 
-def _normalize_type(option_type):
-    """Reduce ``Optional[X]`` to ``X`` and ``User | Member`` to ``User``.
+# The channel types a channel class stands for. A class that is missing here, such as
+# discord.abc.GuildChannel, does not restrict the channels.
+_CHANNEL_TYPES: dict[type, tuple[discord.ChannelType, ...]] = {
+    discord.TextChannel: (discord.ChannelType.text, discord.ChannelType.news),
+    discord.VoiceChannel: (discord.ChannelType.voice,),
+    discord.StageChannel: (discord.ChannelType.stage_voice,),
+    discord.CategoryChannel: (discord.ChannelType.category,),
+    discord.ForumChannel: (discord.ChannelType.forum, discord.ChannelType.media),
+    discord.Thread: (
+        discord.ChannelType.news_thread,
+        discord.ChannelType.public_thread,
+        discord.ChannelType.private_thread,
+    ),
+}
 
-    Anything else is returned unchanged.
-    """
-    if typing.get_origin(option_type) not in (typing.Union, types.UnionType):
-        return option_type
-    args = [x for x in typing.get_args(option_type) if x is not type(None)]
-    if len(args) == 1:
-        return args[0]
-    if set(args) == {discord.User, discord.Member}:
-        return discord.User
-    return option_type
+
+def _is_union(option_type) -> bool:
+    return typing.get_origin(option_type) in (typing.Union, types.UnionType)
 
 
 def _type_id(option_type) -> int | None:
     """The Discord option type number for a Python type, ``None`` if there is none."""
+    if _is_union(option_type):
+        type_ids = {_type_id(x) for x in typing.get_args(option_type)}
+        if len(type_ids) == 1:
+            return type_ids.pop() if type_ids <= {6, 7, 8, 9} else None
+        # Users together with roles
+        return 9 if type_ids <= {6, 8, 9} else None
+
     mro = getattr(option_type, "__mro__", ())
     if ApplicationSubcommand in mro:
         return 1
@@ -97,6 +111,105 @@ def _type_id(option_type) -> int | None:
     return None
 
 
+def _implied_channel_types(option_type) -> list[int] | None:
+    """The channel types a channel class or a union of them is limited to."""
+    if _is_union(option_type):
+        implied = [_implied_channel_types(x) for x in typing.get_args(option_type)]
+        if None in implied:
+            return None
+        return list(dict.fromkeys(x for part in implied for x in part))
+    for cls in getattr(option_type, "__mro__", ()):
+        if cls in _CHANNEL_TYPES:
+            return [x.value for x in _CHANNEL_TYPES[cls]]
+    return None
+
+
+@dataclasses.dataclass
+class _TypeHint:
+    """What a type hint says about an option."""
+
+    type: typing.Any
+    optional: bool = False
+    # The values of a Literal
+    values: tuple | None = None
+    # Every CommandOption inside Annotated
+    options: tuple["CommandOption", ...] = ()
+
+
+def _literal_hint(values: Iterable, optional: bool = False, options=()) -> _TypeHint:
+    values = tuple(dict.fromkeys((type(x), x) for x in values))
+    value_types = {value_type for value_type, _ in values}
+    if len(value_types) != 1 or not value_types <= {str, int, float}:
+        raise TypeError("the values of a Literal must be all str, all int or all float")
+    if len(values) > 25:
+        raise TypeError("a Literal can have at most 25 values")
+    return _TypeHint(value_types.pop(), optional, tuple(x for _, x in values), options)
+
+
+def _parse_hint(annotation) -> _TypeHint:
+    """Take ``Annotated``, ``Optional`` and ``Literal`` apart.
+
+    A type that is not supported is returned unchanged. ``User | Member`` becomes
+    ``User``, since Discord has one type for both.
+    """
+    origin = typing.get_origin(annotation)
+    if origin is typing.Annotated:
+        hint = _parse_hint(annotation.__origin__)
+        options = [x for x in annotation.__metadata__ if isinstance(x, CommandOption)]
+        return dataclasses.replace(hint, options=(*hint.options, *options))
+
+    if origin is typing.Literal:
+        values = typing.get_args(annotation)
+        return _literal_hint((x for x in values if x is not None), None in values)
+
+    if _is_union(annotation):
+        args = typing.get_args(annotation)
+        hints = [_parse_hint(x) for x in args if x is not type(None)]
+        optional = type(None) in args or any(x.optional for x in hints)
+        options = tuple(option for x in hints for option in x.options)
+        if len(hints) == 1:
+            return dataclasses.replace(hints[0], optional=optional)
+        if all(x.values is not None for x in hints):
+            return _literal_hint(
+                (y for x in hints for y in x.values), optional, options
+            )
+        if any(x.values is not None for x in hints):
+            raise TypeError("a Literal can only be combined with another Literal")
+        members = tuple(x.type for x in hints)
+        if set(members) == {discord.User, discord.Member}:
+            return _TypeHint(discord.User, optional, options=options)
+        return _TypeHint(typing.Union[members], optional, options=options)
+
+    return _TypeHint(annotation)
+
+
+def _convert_localizations(
+    localizations: Mapping[discord.Locale | str, str] | None,
+) -> dict[str, str] | None:
+    """Turn the keys into the strings Discord uses, such as ``"ko"``.
+
+    Raises
+    ------
+    ValueError
+        A key is not a language of :class:`discord.Locale`.
+    """
+    if localizations is None:
+        return None
+    known = {locale.value for locale in discord.Locale}
+    result = {}
+    for locale, text in localizations.items():
+        key = locale.value if isinstance(locale, discord.Locale) else locale
+        if key not in known:
+            raise ValueError(f"{locale!r} is not a locale of Discord.")
+        result[key] = text
+    return result
+
+
+def _same_localizations(first, second) -> bool:
+    # Discord sends null when there are none.
+    return (first or None) == (second or None)
+
+
 # Option
 class CommandOptionChoice:
     """Represents an application command option choice.
@@ -105,41 +218,83 @@ class CommandOptionChoice:
     ----------
     name: str
         The name of the choice. This is visible to the user; max 100 characters.
-    value: str
-        The name of the choice. This is not visible to the user; max 100 characters.
+    value: Union[str, int, float]
+        The value of the choice. This is not visible to the user; max 100 characters.
+    name_localizations: Optional[dict[str, str]]
+        The name of the choice in other languages. The keys can be given as
+        :class:`discord.Locale` or as strings such as ``"ko"``.
     """
 
     def __init__(
         self,
         name: str,
         value: int | str | float,
+        name_localizations: Mapping[discord.Locale | str, str] = None,
     ):
         self.name = name
         self.value = value
+        self.name_localizations = _convert_localizations(name_localizations)
 
     @classmethod
     def from_payload(cls, data):
-        return cls(name=data["name"], value=data["value"])
+        new_cls = cls(name=data["name"], value=data["value"])
+        # Discord may know languages which discord.py does not know yet.
+        new_cls.name_localizations = data.get("name_localizations")
+        return new_cls
 
     def to_dict(self) -> dict:
-        return {"name": self.name, "value": self.value}
+        data = {"name": self.name, "value": self.value}
+        if self.name_localizations:
+            data["name_localizations"] = self.name_localizations
+        return data
 
     def __eq__(self, other):
-        return self.name == other.name and self.value == other.value
+        if not isinstance(other, CommandOptionChoice):
+            return NotImplemented
+        return (
+            self.name == other.name
+            and self.value == other.value
+            and _same_localizations(self.name_localizations, other.name_localizations)
+        )
 
-    def __ne__(self, other):
-        return not self.__eq__(other)
+
+# Attributes a CommandOption inside Annotated can set, with the value that means
+# "not given" and the name of the argument.
+_MERGED_ATTRIBUTES = {
+    "_name": (None, "name"),
+    "_type": (None, "option_type"),
+    "description": (DEFAULT_DESCRIPTION, "description"),
+    "choices": ([], "choices"),
+    "_channel_type": (None, "channel_types"),
+    "min_value": (None, "min_value"),
+    "max_value": (None, "max_value"),
+    "min_length": (None, "min_length"),
+    "max_length": (None, "max_length"),
+    "file_types": (None, "file_types"),
+    "name_localizations": (None, "name_localizations"),
+    "description_localizations": (None, "description_localizations"),
+}
 
 
 class CommandOption:
     """Represents an application command option.
+
+    An option belongs to a parameter of the command's function. It is given with
+    :func:`option`, in the ``options`` argument of the command, or in the type hint as
+    ``typing.Annotated[int, CommandOption(...)]``. An argument that is left out is taken
+    from the parameter: ``name`` from its name, ``option_type`` from its type hint.
+
+    A parameter may have both an option of the first two kinds and one in its type hint.
+    Their arguments are combined, and an argument given in both places must be the same,
+    otherwise :exc:`TypeError` is raised.
 
     Attributes
     ----------
     description: str
         The description of the option; max 100 characters.
     choices: list[CommandOptionChoice]
-        A list of choices for the command to choose from for this option.
+        A list of choices for the command to choose from for this option; max 25.
+        They cannot be used together with ``autocomplete``.
     min_value: Optional[Union[float, int]]
         For option type ``integer`` and ``number``, the minimum allowed value.
     max_value: Optional[Union[float, int]]
@@ -150,15 +305,27 @@ class CommandOption:
         For option type ``string``, the maximum allowed length; min 1, max 6000
     required: bool
         Whether the option is required. (defaults to ``false``)
+        An option whose parameter has neither a default value nor an ``Optional`` type
+        hint is always required.
     autocomplete: bool
         Whether the option has autocomplete. (defaults to ``false``)
+    file_types: Optional[list[str]]
+        For option type ``attachment``, the files that can be chosen; max 10. Each is
+        ``image``, ``video``, ``audio`` or an extension such as ``.pdf``.
+    name_localizations: Optional[dict[str, str]]
+        The name of the option in other languages. The keys can be given as
+        :class:`discord.Locale` or as strings such as ``"ko"``.
+    description_localizations: Optional[dict[str, str]]
+        The description of the option in other languages.
+    parameter_name: Optional[str]
+        The parameter the value is passed to. Set when the command is added to a client.
     """
 
     def __init__(
         self,
         name: str = None,
         option_type: type = None,
-        description: str = "No description.",
+        description: str = DEFAULT_DESCRIPTION,
         choices: list[CommandOptionChoice] = None,
         channel_type: discord.ChannelType | int = None,
         channel_types: list[discord.ChannelType | int] = None,
@@ -168,104 +335,213 @@ class CommandOption:
         autocomplete: bool = False,
         min_length: int = None,
         max_length: int = None,
+        file_types: list[str] = None,
+        name_localizations: Mapping[discord.Locale | str, str] = None,
+        description_localizations: Mapping[discord.Locale | str, str] = None,
     ):
-        if choices is None:
-            choices = []
-        option_type = _normalize_type(option_type)
-        mro = getattr(option_type, "__mro__", ())
         self._name = name
-        self._type = option_type
+        self._type = None
         self.description = description
-        self.choices = choices
+        self.choices = [] if choices is None else list(choices)
         self.required = required
         self.autocomplete = autocomplete
 
+        # What is known about the parameter once the option is bound to one.
         self.parameter_name: str | None = None
+        self._parameter_location: str | None = None
+        self._has_default: bool = False
+        self._explicitly_required: bool = required
+        self._annotation = None
+        self._evaluate_hint: Callable[[], _TypeHint] | None = None
 
-        if option_type is not None:
-            if (len(choices) > 0 or autocomplete) and not (
-                int in mro or float in mro or str in mro
-            ):
-                raise TypeError(
-                    "choices or autocomplete should only be used in integer, string, and float."
-                )
-
-        if len(self.choices) > 0 and self.autocomplete:
-            log.warning("autocomplete may not be set to true if choices are present.")
-
+        if channel_types is not None and channel_type is not None:
+            raise InvalidArgument()
+        if channel_type is not None:
+            channel_types = [channel_type]
+        # ``None`` stands for the types implied by the type of the option.
         self._channel_type: list[int] | None = None
-        if channel_type is not None or channel_types is not None:
-            if option_type is not None:
-                if _type_id(option_type) != 7:
-                    raise TypeError(
-                        "Channel options can be set only when they are set to a channel type."
-                    )
+        if channel_types is not None:
+            self._channel_type = [getattr(x, "value", x) for x in channel_types]
 
-            if channel_types is not None and channel_type is not None:
-                raise InvalidArgument()
-            elif channel_type is not None:
-                if isinstance(channel_type, discord.ChannelType):
-                    self._channel_type = [getattr(channel_type, "value", 0)]
-                else:
-                    self._channel_type = [channel_type]
-            elif channel_types is not None:
-                self._channel_type = []
-                for x in channel_types:
-                    if hasattr(x, "value"):
-                        self._channel_type.append(x.value)
-                    else:
-                        self._channel_type.append(x)
-
-        if option_type is not None:
-            if min_value is not None and (int not in mro and float not in mro):
-                raise TypeError(
-                    "min_value can only be called when the parameter types are int and float."
-                )
-            if max_value is not None and (int not in mro and float not in mro):
-                raise TypeError(
-                    "max_value can only be called when the parameter types are int and float."
-                )
-        self.min_value: int | None = min_value
-        self.max_value: int | None = max_value
+        self.min_value: float | int | None = min_value
+        self.max_value: float | int | None = max_value
 
         if min_length is not None and not 0 <= min_length <= 6000:
             raise ValueError("min_length must be between 0 and 6000.")
         if max_length is not None and not 1 <= max_length <= 6000:
             raise ValueError("max_length must be between 1 and 6000.")
-        if min_length is not None and max_length is not None:
-            if min_length > max_length:
-                raise ValueError("min_length must not be greater than max_length.")
         self.min_length: int | None = min_length
         self.max_length: int | None = max_length
-        self._evaluate_type = None
-        self._check_length_type(option_type)
 
-    def _set_type(self, option_type) -> None:
-        """Set a type which was not given to the constructor."""
-        option_type = _normalize_type(option_type)
-        self._check_length_type(option_type)
-        self._type = option_type
+        if file_types is not None:
+            file_types = list(file_types)
+            if len(file_types) > 10:
+                raise ValueError("file_types can have at most 10 items.")
+            for file_type in file_types:
+                if file_type not in ("image", "video", "audio") and not (
+                    file_type.startswith(".") and len(file_type) > 1
+                ):
+                    raise ValueError(
+                        "file_types must be 'image', 'video', 'audio' or an extension "
+                        f"such as '.pdf', not {file_type!r}."
+                    )
+        self.file_types: list[str] | None = file_types
 
-    def _defer_type(self, annotation, evaluate) -> None:
-        """Keep an annotation which cannot be evaluated until the type is needed."""
-        self._type = annotation
-        self._evaluate_type = evaluate
+        self.name_localizations = _convert_localizations(name_localizations)
+        self.description_localizations = _convert_localizations(
+            description_localizations
+        )
+
+        if option_type is not None:
+            self._apply_hint(_parse_hint(option_type))
+        self._check_arguments()
+
+    # An option can be inside Annotated, and typing hashes the members of a union.
+    # Options with equal fields must not be mixed up there, so this uses the identity.
+    __hash__ = object.__hash__
+
+    def _describe(self) -> str:
+        """The option and its parameter for an error message."""
+        name = self._name or self.parameter_name
+        text = f"option {name!r}"
+        if self._parameter_location is not None:
+            text += f" ({self._parameter_location})"
+        return text
+
+    # Type hints
+    def _bind(
+        self,
+        parameter: inspect.Parameter,
+        evaluate: Callable[[], _TypeHint],
+        location: str,
+    ) -> None:
+        """Connect the option to a parameter of the command's function.
+
+        ``evaluate`` returns the parsed type hint. If it raises :exc:`TypeError`, the
+        hint is evaluated again when the type is needed: Discord sends the values, so
+        the command runs without it, and only registering it at Discord does not.
+        """
+        self.parameter_name = parameter.name
+        self._parameter_location = location
+        self._has_default = parameter.default is not parameter.empty
+        self._explicitly_required = self.required
+        self.required = self.required or not self._has_default
+        self._annotation = parameter.annotation
+        if parameter.annotation is parameter.empty:
+            self._check_arguments()
+            return
+        self._evaluate_hint = evaluate
+        try:
+            evaluate()
+        except TypeError:
+            return
+        self._resolve_type()
 
     def _resolve_type(self) -> None:
-        if self._evaluate_type is None:
+        """Apply the type hint of the parameter if that has not been possible yet."""
+        if self._evaluate_hint is None:
             return
-        self._set_type(self._evaluate_type())
-        self._evaluate_type = None
+        try:
+            hint = self._evaluate_hint()
+        except TypeError:
+            if self._type is not None:
+                return  # The type was given as an argument.
+            raise
+        # Nothing may be left half applied, since this is tried again after an error.
+        resolved = copy.copy(self)
+        resolved._evaluate_hint = None
+        resolved._apply_hint(hint)
+        resolved.required = resolved._explicitly_required or not (
+            self._has_default or hint.optional
+        )
+        resolved._check_arguments()
+        self.__dict__.update(resolved.__dict__)
 
-    def _check_length_type(self, option_type) -> None:
-        if self.min_length is None and self.max_length is None:
+    def _apply_hint(self, hint: _TypeHint) -> None:
+        for annotated in hint.options:
+            self._merge(annotated)
+        if self._type is not None:
             return
-        # Without an annotation the type is still unknown.
-        if option_type not in (None, inspect.Parameter.empty, str):
+        self._type = hint.type
+        if hint.values is None:
+            return
+        if not self.choices:
+            self.choices = [CommandOptionChoice(str(x), x) for x in hint.values]
+        for choice in self.choices:
+            if choice.value not in hint.values:
+                raise TypeError(
+                    f"The choice {choice.value!r} of {self._describe()} is not a value "
+                    "of its Literal type hint."
+                )
+
+    def _merge(self, other: "CommandOption") -> None:
+        """Take over what is given in ``other``, which comes from ``Annotated``."""
+        for attribute, (unset, argument) in _MERGED_ATTRIBUTES.items():
+            current, value = getattr(self, attribute), getattr(other, attribute)
+            if value == unset or value == current:
+                continue
+            if current != unset:
+                raise TypeError(
+                    f"{argument} of {self._describe()} is given twice with different "
+                    f"values: {current!r}, and {value!r} in Annotated."
+                )
+            setattr(self, attribute, value)
+        self.autocomplete = self.autocomplete or other.autocomplete
+        self._explicitly_required = self._explicitly_required or other.required
+
+    def _check_arguments(self) -> None:
+        """Raise if arguments cannot be used together or with the type."""
+        if self.choices and self.autocomplete:
             raise TypeError(
-                f"min_length and max_length of option {self._name!r} can only be used "
-                f"with str, not {option_type!r}."
+                f"choices and autocomplete of {self._describe()} cannot be used together."
             )
+        if self.min_length is not None and self.max_length is not None:
+            if self.min_length > self.max_length:
+                raise ValueError("min_length must not be greater than max_length.")
+
+        if self._type is None:
+            return  # Without a type hint the type is still unknown.
+        type_id = _type_id(self._type)
+        for given, type_ids, arguments, types_ in (
+            (
+                self.choices or self.autocomplete,
+                (3, 4, 10),
+                "choices and autocomplete",
+                "str, int and float",
+            ),
+            (
+                self.min_value is not None or self.max_value is not None,
+                (4, 10),
+                "min_value and max_value",
+                "int and float",
+            ),
+            (
+                self.min_length is not None or self.max_length is not None,
+                (3,),
+                "min_length and max_length",
+                "str",
+            ),
+            (self._channel_type is not None, (7,), "channel_types", "channels"),
+            (
+                self.file_types is not None,
+                (11,),
+                "file_types",
+                "discord.Attachment",
+            ),
+        ):
+            if given and type_id not in type_ids:
+                raise TypeError(
+                    f"{arguments} of {self._describe()} can only be used with {types_}, "
+                    f"not {self._type!r}."
+                )
+
+    def _receives_none(self) -> bool:
+        """Whether the function gets ``None`` when the user leaves the option out."""
+        return (
+            self.parameter_name is not None
+            and not self._has_default
+            and not self.required
+        )
 
     @classmethod
     def empty_option(cls):
@@ -274,9 +550,10 @@ class CommandOption:
     @property
     def name(self) -> str:
         """The name of the option"""
-        if self._name is None:
+        name = self._name or self.parameter_name
+        if name is None:
             raise ValueError("The name of the option must be defined.")
-        return self._name
+        return name
 
     @name.setter
     def name(self, value):
@@ -285,146 +562,169 @@ class CommandOption:
     @property
     def type(self) -> type:
         """The type of the option"""
-        if self._type is None:
+        option_type = self._annotation if self._type is None else self._type
+        if option_type is None:
             raise ValueError("The type of the option must be defined.")
-        return self._type
+        return option_type
+
+    @property
+    def _allowed_channel_types(self) -> list[int] | None:
+        if self._channel_type is not None:
+            return self._channel_type
+        return _implied_channel_types(self._type)
 
     @property
     def channel_type(self) -> list[discord.ChannelType] | None:
         """A list of channel types that are allowed for this option."""
-        if _type_id(self.type) != 7 or self._channel_type is None:
+        channel_types = self._allowed_channel_types
+        if _type_id(self.type) != 7 or channel_types is None:
             return
-        channel_type = []
-        for x in self._channel_type:
-            channel_type.append(get_enum(discord.ChannelType, x))
-        return channel_type
+        return [get_enum(discord.ChannelType, x) for x in channel_types]
 
     @property
     def _get_type_id(self) -> int:
         self._resolve_type()
         type_id = _type_id(self.type)
         if type_id is None:
+            if self.type is inspect.Parameter.empty:
+                problem = "has no type"
+            else:
+                problem = f"has type {self.type!r}"
             raise TypeError(
-                f"option type invalid: option {self._name!r} has type {self.type!r}. "
+                f"option type invalid: {self._describe()} {problem}. "
                 "Use str, int, bool, float, discord.User, discord.Member, "
                 "a discord.abc.GuildChannel subclass, discord.Thread, discord.Role, "
                 "Mentionable or discord.Attachment. The only unions allowed are with "
-                "None and discord.User | discord.Member. "
+                "None, of channels, and of users and roles. "
                 "(Subcommand and Subcommand Group, please use decorator)"
             )
         return type_id
 
     def to_dict(self) -> dict:
+        type_id = self._get_type_id
         data = {
             "name": self.name,
             "description": self.description,
-            "type": self._get_type_id,
+            "type": type_id,
             "required": self.required,
             "choices": [choice.to_dict() for choice in self.choices],
             "autocomplete": self.autocomplete,
         }
-        if self._channel_type is not None:
-            data["channel_types"] = self._channel_type
-        if self.min_value is not None:
-            data["min_value"] = self.min_value
-        if self.max_value is not None:
-            data["max_value"] = self.max_value
-        if self.min_length is not None:
-            data["min_length"] = self.min_length
-        if self.max_length is not None:
-            data["max_length"] = self.max_length
+        for key, value in (
+            ("min_value", self.min_value),
+            ("max_value", self.max_value),
+            ("min_length", self.min_length),
+            ("max_length", self.max_length),
+        ):
+            if value is not None:
+                data[key] = value
+        for key, value in (
+            ("channel_types", self._allowed_channel_types),
+            ("file_types", self.file_types),
+            ("name_localizations", self.name_localizations),
+            ("description_localizations", self.description_localizations),
+        ):
+            if value:
+                data[key] = value
         return data
+
+    def _same_fields(self, other: "CommandOption") -> bool:
+        """Compare everything that does not depend on the type."""
+        return (
+            self.name == other.name
+            and self.description == other.description
+            and self.choices == other.choices
+            and self.required == other.required
+            and self.autocomplete == other.autocomplete
+            and self.min_value == other.min_value
+            and self.max_value == other.max_value
+            and self.min_length == other.min_length
+            and self.max_length == other.max_length
+            and set(self.file_types or ()) == set(other.file_types or ())
+            and _same_localizations(self.name_localizations, other.name_localizations)
+            and _same_localizations(
+                self.description_localizations, other.description_localizations
+            )
+        )
 
     def __eq__(self, other):
         if not isinstance(other, CommandOption):
             return NotImplemented
         if self is other:
             return True
-        if not (
-            self.name == other.name
-            and self.description == other.description
-            and self.choices == other.choices
-            and self.required == other.required
-            and self.autocomplete == other.autocomplete
-        ):
-            return False
-        self._resolve_type()
-        other._resolve_type()
+        try:
+            self._resolve_type()
+            other._resolve_type()
+        except TypeError:
+            if not self._same_fields(other):
+                return False
+            raise
         # Discord only knows the type number: a fetched option has discord.User
         # or GuildChannel where the local one may have any class sharing it.
-        type_id = _type_id(self._type) or self._type
-        default_check = type_id == (_type_id(other._type) or other._type)
-        if type_id in (4, 5, 10):  # bool is an int and accepts min_value
-            default_check = (
-                default_check
-                and self.min_value == other.min_value
-                and self.max_value == other.max_value
-            )
-        elif type_id == 3:
-            default_check = (
-                default_check
-                and self.min_length == other.min_length
-                and self.max_length == other.max_length
-            )
-        elif type_id == 7:
-            default_check = default_check and self._channel_type == other._channel_type
-        return default_check
+        return (
+            self._same_fields(other)
+            and (_type_id(self._type) or self._type)
+            == (_type_id(other._type) or other._type)
+            and set(self._allowed_channel_types or ())
+            == set(other._allowed_channel_types or ())
+        )
 
     @classmethod
     def from_payload(cls, data: dict):
-        new_cls = cls.empty_option()
         tp_v = data["type"]
         if tp_v == 1:
             return ApplicationSubcommand.from_payload(data)
         if tp_v == 2:
             return ApplicationSubcommandGroup.from_payload(data)
 
-        for x in ("name", "description", "required", "autocomplete"):
-            setattr(new_cls, x, data.get(x))
+        new_cls = cls.empty_option()
+        new_cls.name = data["name"]
+        new_cls.description = data.get("description")
         # optional--default false
-        if new_cls.required is None:
-            new_cls.required = False
-        if new_cls.autocomplete is None:
-            new_cls.autocomplete = False
+        new_cls.required = data.get("required") or False
+        new_cls.autocomplete = data.get("autocomplete") or False
 
-        new_cls._type = (
-            str,
-            int,
-            bool,
-            discord.User,
-            discord.abc.GuildChannel,
-            discord.Role,
-            Mentionable,
-            float,
-            discord.Attachment,
-        )[(tp_v - 3)]
-        if new_cls.type == discord.abc.GuildChannel and "channel_types" in data.keys():
-            new_cls._channel_type = data.get("channel_types", [])
-        if (
-            new_cls.type == int or new_cls.type == float
-        ) and "min_value" in data.keys():
-            new_cls.min_value = data.get("min_value")
-        if (
-            new_cls.type == int or new_cls.type == float
-        ) and "max_value" in data.keys():
-            new_cls.max_value = data.get("max_value")
-        if new_cls.type == str:
-            new_cls.min_length = data.get("min_length")
-            new_cls.max_length = data.get("max_length")
-
-        new_cls.choices = []
-        choices = data.get("choices", [])
-        if len(choices) > 0:
-            for ch in choices:
-                new_cls.choices.append(CommandOptionChoice.from_payload(ch))
+        new_cls._type = {
+            3: str,
+            4: int,
+            5: bool,
+            6: discord.User,
+            7: discord.abc.GuildChannel,
+            8: discord.Role,
+            9: Mentionable,
+            10: float,
+            11: discord.Attachment,
+        }.get(tp_v)
+        new_cls._channel_type = data.get("channel_types")
+        for key in (
+            "min_value",
+            "max_value",
+            "min_length",
+            "max_length",
+            "file_types",
+            "name_localizations",
+            "description_localizations",
+        ):
+            setattr(new_cls, key, data.get(key))
+        new_cls.choices = [
+            CommandOptionChoice.from_payload(x) for x in data.get("choices") or []
+        ]
         return new_cls
+
+
+def _options_to_send(options: list) -> list:
+    """The options in the order Discord requires: the required ones first."""
+    for opt in options:
+        if isinstance(opt, CommandOption):
+            opt._resolve_type()
+    return sorted(options, key=lambda opt: not getattr(opt, "required", True))
 
 
 class ApplicationSubcommand:
     def __init__(
         self,
         name: str,
-        description: str = "No description.",
+        description: str = DEFAULT_DESCRIPTION,
         options: list[CommandOption] | None = None,
     ):
         self.name = name
@@ -449,7 +749,7 @@ class ApplicationSubcommand:
             "name": self.name,
             "description": self.description,
             "type": self._get_type_id,
-            "options": [opt.to_dict() for opt in self.options],
+            "options": [opt.to_dict() for opt in _options_to_send(self.options)],
         }
 
     def __eq__(self, other):
@@ -458,7 +758,7 @@ class ApplicationSubcommand:
         default_check = (
             self.name == other.name
             and self.description == other.description
-            and self.options == other.options
+            and _options_to_send(self.options) == _options_to_send(other.options)
         )
         return default_check
 
@@ -468,7 +768,7 @@ class ApplicationSubcommandGroup:
         self,
         name: str,
         options: list[ApplicationSubcommand],
-        description: str = "No description.",
+        description: str = DEFAULT_DESCRIPTION,
     ):
         self.name = name
         self.description = description
@@ -549,12 +849,11 @@ class ApplicationCommand:
     def from_payload(cls, data: dict):
         new_cls = cls(
             name=data["name"],
-            description=data["description"],
             default_member_permissions=data.get("default_member_permissions"),
             guild_id=data.get("guild_id"),
         )
 
-        for key in ("id", "application_id", "version"):
+        for key in ("id", "application_id", "version", "description"):
             value = data.get(key)
             setattr(new_cls, key, value)
         command_type = data["type"]
@@ -565,8 +864,12 @@ class ApplicationCommand:
         data = {
             "name": self.name,
             "type": self.type.value,
-            "description": self.description,
         }
+        if self.type not in (
+            ApplicationCommandType.USER,
+            ApplicationCommandType.MESSAGE,
+        ):
+            data["description"] = self.description
         if self.default_member_permissions is not None:
             data["default_member_permissions"] = self.default_member_permissions
         return data
@@ -577,16 +880,15 @@ class ApplicationCommand:
         return self.guild_id is not None
 
     def __eq__(self, other):
-        description = self.description or ""
+        if not isinstance(other, ApplicationCommand):
+            return NotImplemented
+        # Discord sends an empty description for a command without one.
         return (
             self.name == other.name
             and self.type == other.type
-            and description == other.description
+            and (self.description or "") == (other.description or "")
             and self.default_member_permissions == other.default_member_permissions
         )
-
-    def __ne__(self, other):
-        return not self.__eq__(other)
 
 
 class SlashCommand(ApplicationCommand):
@@ -614,10 +916,13 @@ class SlashCommand(ApplicationCommand):
         ] = options
 
     def __eq__(self, other):
-        return super().__eq__(other) and self.options == other.options
-
-    def __ne__(self, other):
-        return not self.__eq__(other)
+        if self is other:
+            return True
+        if not isinstance(other, SlashCommand):
+            return NotImplemented
+        return super().__eq__(other) and (
+            _options_to_send(self.options) == _options_to_send(other.options)
+        )
 
     @classmethod
     def from_payload(cls, data: dict):
@@ -629,22 +934,32 @@ class SlashCommand(ApplicationCommand):
 
     def to_register_dict(self) -> dict:
         data = super().to_register_dict()
-        data["options"] = [opt.to_dict() for opt in self.options]
+        data["options"] = [opt.to_dict() for opt in _options_to_send(self.options)]
         return data
 
 
 class UserCommand(ApplicationCommand):
-    """Represents an application command for ``User`` type."""
+    """Represents an application command for ``User`` type.
+
+    Discord does not allow a description for it.
+    """
 
     def __init__(self, **kwargs):
+        if "description" in kwargs:
+            raise TypeError("User and message commands have no description.")
         super().__init__(**kwargs)
         self.type = ApplicationCommandType.USER
 
 
 class ContextMenu(ApplicationCommand):
-    """Represents an application command for ``Context Menu`` type."""
+    """Represents an application command for ``Context Menu`` type.
+
+    Discord does not allow a description for it.
+    """
 
     def __init__(self, **kwargs):
+        if "description" in kwargs:
+            raise TypeError("User and message commands have no description.")
         super().__init__(**kwargs)
         self.type = ApplicationCommandType.MESSAGE
 
@@ -668,7 +983,7 @@ def from_payload(data: dict) -> command_types:
 def option(
     name: str = None,
     option_type: type = None,
-    description: str = "No description.",
+    description: str = DEFAULT_DESCRIPTION,
     choices: list[CommandOptionChoice] = None,
     channel_type: discord.ChannelType | int = None,
     channel_types: list[discord.ChannelType | int] = None,
@@ -678,7 +993,19 @@ def option(
     autocomplete: bool = False,
     min_length: int = None,
     max_length: int = None,
+    file_types: list[str] = None,
+    name_localizations: Mapping[discord.Locale | str, str] = None,
+    description_localizations: Mapping[discord.Locale | str, str] = None,
 ):
+    """A decorator that adds an option to a command.
+
+    An option belongs to the parameter with the same name. The options that are left
+    belong to the parameters that are left, in the order in which they are written.
+    A parameter without an option gets one from its name and type hint.
+
+    The parameters are those of :class:`CommandOption`, which also explains how an
+    option is combined with a ``CommandOption`` in the type hint of the parameter.
+    """
     options = CommandOption(
         name=name,
         option_type=option_type,
@@ -692,15 +1019,20 @@ def option(
         autocomplete=autocomplete,
         min_length=min_length,
         max_length=max_length,
+        file_types=file_types,
+        name_localizations=name_localizations,
+        description_localizations=description_localizations,
     )
 
+    # Decorators run from the bottom up, so this one is written before the others.
     def decorator(func):
-        if hasattr(func, "options") or isinstance(func, SlashCommand):
-            func.options.append(options)
+        if hasattr(func, "options"):
+            getattr(func, "base_options", func.options).insert(0, options)
         else:
-            if not hasattr(func, "__command_options__"):
-                func.__command_options__ = []
-            func.__command_options__.append(options)
+            func.__command_options__ = [
+                options,
+                *getattr(func, "__command_options__", []),
+            ]
         return func
 
     return decorator

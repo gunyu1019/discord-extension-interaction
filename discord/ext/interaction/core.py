@@ -21,6 +21,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 """
 
+import copy
 import functools
 import inspect
 import sys
@@ -29,14 +30,17 @@ import typing
 from typing import Callable, Coroutine, Any
 
 from .commands import (
+    DEFAULT_DESCRIPTION,
     ApplicationSubcommand,
     ApplicationSubcommandGroup,
     CommandOption,
     SlashCommand,
     UserCommand,
     ContextMenu,
+    _parse_hint,
+    _TypeHint,
 )
-from .utils import async_all
+from .utils import async_all, deprecated_function
 
 __all__ = [
     "Command",
@@ -46,6 +50,7 @@ __all__ = [
     "MemberCommand",
     "command",
     "user",
+    "message",
     "context",
 ]
 
@@ -92,31 +97,22 @@ class SubCommand(BaseCore, ApplicationSubcommand):
             kwargs["name"] = func.__name__
         self.parents: Command | SubCommandGroup = parents
         self.top_parents: Command = kwargs.pop("top_parents", self.parents)
-        self.parents.options.append(self)
 
-        options = kwargs.get("options")
-        if options is None:
-            options = []
-        if hasattr(func, "__command_options__"):
-            func.__command_options__.reverse()
-            options += func.__command_options__
-        self.base_options = options
-
-        # kwargs['options'] = get_signature_option(func, options)
+        self.base_options = _declared_options(func, kwargs.get("options"))
+        kwargs["options"] = self.base_options
         super().__init__(func=func, checks=checks, *args, **kwargs)
+        self.parents.options.append(self)
 
     def set_signature_option(self) -> None:
         """Since add_interaction is called and cog information is entered in parents,
         parents value is reflected and skipping_argument value is determined.
         """
-        if self.top_parents.cog is not None:
-            self.options = get_signature_option(
-                self.func, self.base_options, skipping_argument=2
-            )
-        else:
-            self.options = get_signature_option(
-                self.func, self.base_options, skipping_argument=1
-            )
+        self.options = get_signature_option(
+            self.func,
+            self.base_options,
+            skipping_argument=1 if self.top_parents.cog is None else 2,
+            command_name=_full_name(self),
+        )
 
 
 class SubCommandGroup(BaseCore, ApplicationSubcommandGroup):
@@ -126,20 +122,18 @@ class SubCommandGroup(BaseCore, ApplicationSubcommandGroup):
         if kwargs.get("name") is None:
             kwargs["name"] = func.__name__
         self.parents: Command = parents
+        kwargs["options"] = list(kwargs.get("options") or [])
         super().__init__(func=func, checks=checks, *args, **kwargs)
         self.parents.options.append(self)
 
     def subcommand(
         self,
         name: str = None,
-        description: str = "No description.",
+        description: str = DEFAULT_DESCRIPTION,
         cls: classmethod = None,
         checks=None,
         options: list[CommandOption] | None = None,
     ):
-        if options is None:
-            options = []
-
         if cls is None:
             cls = SubCommand
 
@@ -183,19 +177,14 @@ class Command(BaseCommand, SlashCommand):
         sync_command: bool = None,
         **kwargs,
     ):
-        if options is None:
-            options = []
-        if hasattr(func, "__command_options__"):
-            func.__command_options__.reverse()
-            options += func.__command_options__
-        self.base_options = options
-
-        # options = get_signature_option(func, options)
+        # As they were written; ``options`` has those of the parameters once the
+        # command is added to a client.
+        self.base_options = _declared_options(func, options)
         super().__init__(
             func=func,
             checks=checks,
             sync_command=sync_command,
-            options=options,
+            options=self.base_options,
             **kwargs,
         )
 
@@ -204,30 +193,32 @@ class Command(BaseCommand, SlashCommand):
         parents value is reflected and skipping_argument value is determined.
         """
         if self.is_subcommand:
+            declared = [x for x in self.base_options if isinstance(x, CommandOption)]
+            if declared:
+                raise TypeError(
+                    f"Command {self.name!r} has subcommands, so it cannot have the "
+                    f"options {_option_names(declared)}."
+                )
+            # Options from the parameters, if it was added before its subcommands
+            self.options = [x for x in self.options if not isinstance(x, CommandOption)]
             for opt in self.options:
                 opt.set_signature_option()
         else:
-            if self.cog is not None:
-                self.options = get_signature_option(
-                    self.func, self.base_options, skipping_argument=2
-                )
-            else:
-                self.options = get_signature_option(
-                    self.func, self.base_options, skipping_argument=1
-                )
-        return
+            self.options = get_signature_option(
+                self.func,
+                self.base_options,
+                skipping_argument=1 if self.cog is None else 2,
+                command_name=self.name,
+            )
 
     def subcommand(
         self,
         name: str = None,
-        description: str = "No description.",
+        description: str = DEFAULT_DESCRIPTION,
         cls: classmethod = None,
         checks=None,
         options: list[CommandOption] = None,
     ):
-        if options is None:
-            options = []
-
         if cls is None:
             cls = SubCommand
 
@@ -249,13 +240,10 @@ class Command(BaseCommand, SlashCommand):
     def subcommand_group(
         self,
         name: str = None,
-        description: str = "No description.",
+        description: str = DEFAULT_DESCRIPTION,
         cls: classmethod = None,
         options: list = None,
     ):
-        if options is None:
-            options = []
-
         if cls is None:
             cls = SubCommandGroup
 
@@ -289,15 +277,12 @@ decorator_command_types = Command | MemberCommand | ContextMenuCommand
 
 def command(
     name: str = None,
-    description: str = "No description.",
+    description: str = DEFAULT_DESCRIPTION,
     cls: classmethod = None,
     checks=None,
     options: list[CommandOption] = None,
     sync_command: bool = None,
 ):
-    if options is None:
-        options = []
-
     if cls is None:
         cls = Command
 
@@ -320,6 +305,10 @@ def user(
     checks=None,
     sync_command: bool = None,
 ):
+    """A decorator that creates a command for the context menu of a user.
+
+    The name may contain spaces and capital letters. It has no description.
+    """
     if cls is None:
         cls = MemberCommand
 
@@ -329,12 +318,16 @@ def user(
     return decorator
 
 
-def context(
+def message(
     name: str = None,
     cls: classmethod = None,
     checks=None,
     sync_command: bool = None,
 ):
+    """A decorator that creates a command for the context menu of a message.
+
+    The name may contain spaces and capital letters. It has no description.
+    """
     if cls is None:
         cls = ContextMenuCommand
 
@@ -342,6 +335,26 @@ def context(
         return cls(func, name=name, checks=checks, sync_command=sync_command)
 
     return decorator
+
+
+context = deprecated_function(message, "context")
+
+
+def _declared_options(func, options: list | None) -> list:
+    """The options in the order they are written: the argument, then the decorators."""
+    return [*(options or []), *getattr(func, "__command_options__", [])]
+
+
+def _option_names(options: list[CommandOption]) -> str:
+    return ", ".join(repr(x._name) if x._name else "without a name" for x in options)
+
+
+def _full_name(command) -> str:
+    """The name of a command with those of its group and top-level command."""
+    parents = getattr(command, "parents", None)
+    if parents is None:
+        return command.name
+    return f"{_full_name(parents)} {command.name}"
 
 
 def _signature_parameters(func):
@@ -372,56 +385,142 @@ def _evaluate_annotation(annotation, func):
     if typing.get_origin(annotation) in (typing.Union, types.UnionType):
         args = typing.get_args(annotation)
         return typing.Union[tuple(_evaluate_annotation(x, func) for x in args)]
+    if typing.get_origin(annotation) is typing.Annotated:
+        origin = _evaluate_annotation(annotation.__origin__, func)
+        return typing.Annotated[(origin, *annotation.__metadata__)]
     return annotation
 
 
-def _resolve_annotation(func, parameter: inspect.Parameter):
+def _resolve_annotation(func, parameter: inspect.Parameter, location: str) -> _TypeHint:
+    # Each hint on its own rather than typing.get_type_hints(), which fails if any
+    # of them does, e.g. that of ``ctx`` with a name that only type checkers know.
     try:
-        return _evaluate_annotation(parameter.annotation, inspect.unwrap(func))
+        return _parse_hint(
+            _evaluate_annotation(parameter.annotation, inspect.unwrap(func))
+        )
     except Exception as error:
         raise TypeError(
-            f"Could not resolve the annotation {parameter.annotation!r} of parameter "
-            f"{parameter.name!r} of function {func.__qualname__!r}: {error}"
+            f"Could not resolve the annotation {parameter.annotation!r} of "
+            f"{location}: {error}"
         ) from error
 
 
-def get_signature_option(func, options, skipping_argument: int = 1):
-    signature_arguments = _signature_parameters(func)
-    arguments = []
-    signature_arguments_count = len(signature_arguments) - skipping_argument
+def _match_options(
+    parameters: list[inspect.Parameter], options: list[CommandOption]
+) -> tuple[dict[str, CommandOption], list[CommandOption]]:
+    """Find the option of each parameter: by name first, the rest in written order.
 
-    if len(options) == 0 and len(signature_arguments) > skipping_argument - 1:
-        for _ in range(signature_arguments_count):
-            options.append(CommandOption.empty_option())
-    elif signature_arguments_count > len(options):
-        for _ in range(signature_arguments_count - len(options)):
-            options.append(CommandOption.empty_option())
-    elif signature_arguments_count < len(options):
-        raise TypeError("number of options and the number of arguments are different.")
+    Returns the options by parameter name, and those for which no parameter is left.
+    """
+    names = {parameter.name for parameter in parameters}
+    matched, rest = {}, []
+    for opt in options:
+        if opt._name in names and opt._name not in matched:
+            matched[opt._name] = opt
+        else:
+            rest.append(opt)
+    free = [x.name for x in parameters if x.name not in matched]
+    matched.update(zip(free, rest))
+    count = len(free)
+    return matched, rest[count:]
 
-    sign_arguments = list(signature_arguments.values())
-    for arg in sign_arguments[skipping_argument:]:
-        arguments.append(arg)
 
-    for index, opt in enumerate(options):
-        options[index].parameter_name = arguments[index].name
-        if getattr(opt, "_name") is None:
-            setattr(options[index], "_name", arguments[index].name)
-        if opt.required or arguments[index].default == arguments[index].empty:
-            options[index].required = True
-        if getattr(opt, "_type") is None:
-            evaluate = functools.partial(_resolve_annotation, func, arguments[index])
-            try:
-                option_type = evaluate()
-            except TypeError:
-                # The command runs without the type, since Discord sends the values.
-                # Only registering it needs the type, so report the error then.
-                opt._defer_type(arguments[index].annotation, evaluate)
-            else:
-                opt._set_type(option_type)
+def get_signature_option(
+    func,
+    options: list[CommandOption],
+    skipping_argument: int = 1,
+    command_name: str | None = None,
+) -> list[CommandOption]:
+    """Create the options of a command from the parameters of its function.
 
-        # Check Empty Option
-        if arguments[index].annotation in (None, "None"):
-            del options[index]
+    Parameters
+    ----------
+    func
+        The function of the command.
+    options: list[CommandOption]
+        The options that were declared. They are copied, not changed.
+    skipping_argument: int
+        The number of parameters before the first option, such as ``ctx``.
+    command_name: Optional[str]
+        The name for error messages.
 
-    return options
+    Raises
+    ------
+    TypeError
+        There are more options than parameters, two options have the same name, or an
+        option does not fit the type hint of its parameter.
+    """
+    function_name = getattr(func, "__qualname__", repr(func))
+    of_command = f"function {function_name!r}"
+    if command_name is not None:
+        of_command += f" (command {command_name!r})"
+
+    parameters = list(_signature_parameters(func).values())[skipping_argument:]
+    matched, left_over = _match_options(parameters, options)
+    if left_over:
+        raise TypeError(
+            f"There is no parameter for the options {_option_names(left_over)} "
+            f"of {of_command}."
+        )
+
+    result, names = [], set()
+    for parameter in parameters:
+        opt = copy.copy(matched.get(parameter.name)) or CommandOption.empty_option()
+        location = f"parameter {parameter.name!r} of {of_command}"
+
+        # A parameter with the type hint ``None`` is not an option.
+        if parameter.annotation in (None, "None"):
+            continue
+        opt._bind(
+            parameter,
+            functools.partial(_resolve_annotation, func, parameter, location),
+            location,
+        )
+        if opt.name in names:
+            raise TypeError(
+                f"The option name {opt.name!r} is used more than once in {of_command}."
+            )
+        names.add(opt.name)
+        result.append(opt)
+    return result
+
+
+def get_call_arguments(
+    command: Command | SubCommand, values: dict[str, Any]
+) -> dict[str, Any]:
+    """Turn the values Discord sent into the arguments of the command's function.
+
+    Parameters
+    ----------
+    command: Union[Command, SubCommand]
+        The command that is called.
+    values: dict[str, Any]
+        The values by option name.
+
+    Raises
+    ------
+    TypeError
+        The command has no option with that name.
+    """
+    for opt in command.options:
+        try:
+            opt._resolve_type()  # It may contain the name of the option.
+        except TypeError:
+            pass
+    options = {opt.name: opt for opt in command.options}
+    unknown = [name for name in values if name not in options]
+    if unknown:
+        raise TypeError(
+            f"Command {_full_name(command)!r} has no option "
+            f"{', '.join(map(repr, unknown))}. The command registered at Discord "
+            "may be out of date."
+        )
+
+    # Built anew because an option can have the name of another parameter.
+    arguments = {
+        options[name].parameter_name or name: value for name, value in values.items()
+    }
+    for opt in options.values():
+        if opt.name not in values and opt._receives_none():
+            arguments[opt.parameter_name] = None
+    return arguments
