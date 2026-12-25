@@ -289,6 +289,21 @@ def test_every_option_type(client):
     assert ctx.content.startswith("/cmd text 3 False ")
 
 
+def test_content_names_the_subcommand(client):
+    option = {"type": 4, "name": "count", "value": 3}
+    subcommand = {"type": 1, "name": "add", "options": [option]}
+    data = {"id": "1", "name": "cmd", "type": 1}
+
+    def content(*options):
+        payload = make_interaction(2, {**data, "options": list(options)})
+        value = discord.Interaction(data=payload, state=client._connection)
+        return interaction.ApplicationContext(value, client).content
+
+    assert content(subcommand) == "/cmd add 3"
+    group = {"type": 2, "name": "group", "options": [subcommand]}
+    assert content(group) == "/cmd group add 3"
+
+
 def test_options_without_cache(client):
     ctx = receive_command(
         client,

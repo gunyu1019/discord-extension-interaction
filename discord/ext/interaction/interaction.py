@@ -22,7 +22,6 @@ SOFTWARE.
 """
 
 import functools
-import logging
 import re
 from collections.abc import Iterator, Mapping
 from types import MappingProxyType
@@ -57,8 +56,6 @@ __all__ = [
     "AutocompleteContext",
     "ModalSubmitContext",
 ]
-
-log = logging.getLogger()
 
 # Followup messages of an interaction that only a user installation authorized.
 _FOLLOWUP_LIMIT = 5
@@ -584,6 +581,16 @@ class SubcommandContext(BaseApplicationContext):
         self._set_options(option.get("options", []))
 
 
+def _content_parts(options: dict[str, Any]) -> Iterator[str]:
+    """The words of a command after its name, as :attr:`content` shows them."""
+    for value in options.values():
+        if isinstance(value, SubcommandContext):
+            yield value.name
+            yield from _content_parts(value.options)
+        else:
+            yield str(value)
+
+
 class ApplicationContext(BaseApplicationContext):
     """Represents a Discord interaction response.
 
@@ -633,8 +640,7 @@ class ApplicationContext(BaseApplicationContext):
     @property
     def content(self):
         if self.application_type == 1:
-            options = [str(self.options[i]) for i in self.options.keys()]
-            return f"/{self.name} {' '.join(options)}"
+            return f"/{self.name} {' '.join(_content_parts(self.options))}"
         else:
             return f"/{self.name}"
 
