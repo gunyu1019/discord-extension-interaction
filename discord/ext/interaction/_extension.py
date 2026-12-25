@@ -21,13 +21,16 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 """
 
+import contextlib
+import dataclasses
 import importlib
 import importlib.machinery
 import importlib.util
+import logging
 import os
 import sys
 import types
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from typing import Any
 
 from .errors import (
@@ -38,6 +41,8 @@ from .errors import (
 )
 
 __all__ = []
+
+log = logging.getLogger(__name__)
 
 
 def remove_registration(registered: list, item: Any) -> None:
@@ -51,11 +56,26 @@ def remove_registration(registered: list, item: Any) -> None:
             return
 
 
+@dataclasses.dataclass(eq=False)
+class _Extension:
+    """What is remembered about a loaded extension."""
+
+    module: types.ModuleType
+    # The arguments ``setup`` was called with.
+    kwargs: dict[str, Any]
+    # Undo functions of everything ``setup`` registered, in registration order.
+    registrations: list[Callable[[], None]]
+
+
 class ExtensionMixin:
     """Loads extensions: modules with a ``setup`` function."""
 
     def _init_extensions(self) -> None:
-        self.__extensions: dict[str, types.ModuleType] = dict()
+        self.__extensions: dict[str, _Extension] = dict()
+        # Extensions whose ``setup`` is running.
+        self.__loading: set[str] = set()
+        # One list per block that is collecting registrations, the innermost last.
+        self.__recordings: list[list[Callable[[], None]]] = []
 
     def _record_registration(self, undo: Callable[[], None]) -> None:
         """Called once for everything that is registered on the client.
@@ -66,32 +86,96 @@ class ExtensionMixin:
             Removes exactly this registration. It does nothing if the registration
             is already gone, and it never sends a request to Discord.
         """
+        # Registrations outside ``setup`` and Cogs are the user's to remove.
+        if self.__recordings:
+            self.__recordings[-1].append(undo)
+
+    @contextlib.contextmanager
+    def _recording(self) -> Iterator[list[Callable[[], None]]]:
+        """Collect what is registered in the block, and undo it if the block raises.
+
+        The collected undo functions do not reach an enclosing block on their own.
+        """
+        record: list[Callable[[], None]] = []
+        self.__recordings.append(record)
+        try:
+            yield record
+        except BaseException:
+            self._undo_registrations(record)
+            raise
+        finally:
+            self.__recordings.pop()
+
+    @staticmethod
+    def _undo_registrations(record: list[Callable[[], None]]) -> None:
+        """Undo in reverse order. A failure is logged and does not stop the rest."""
+        for undo in reversed(record):
+            try:
+                undo()
+            except Exception:
+                log.exception("Failed to undo a registration")
+        record.clear()
+
+    def _discard_modules(self, key: str) -> None:
+        """Forget a module and its submodules, so that they are read again."""
+        for name in list(sys.modules):
+            if name != key and not name.startswith(key + "."):
+                continue
+            # A submodule may have been loaded as an extension of its own.
+            if name != key and any(
+                name == other or name.startswith(other + ".")
+                for other in self.__extensions
+                if other.startswith(key + ".")
+            ):
+                continue
+            del sys.modules[name]
+
+    def _remove_extension(self, key: str) -> None:
+        """Undo everything ``setup`` of a loaded extension registered and forget it."""
+        extension = self.__extensions.pop(key)
+        self._undo_registrations(extension.registrations)
+        self._discard_modules(key)
 
     def _load_from_module_spec(
-        self, spec: importlib.machinery.ModuleSpec, key: str, **kwargs
+        self,
+        spec: importlib.machinery.ModuleSpec,
+        key: str,
+        kwargs: dict[str, Any],
     ) -> None:
-        # precondition: key not in self.__extensions
+        # precondition: key is neither loaded nor being loaded
         lib = importlib.util.module_from_spec(spec)
         sys.modules[key] = lib
+        self.__loading.add(key)
         try:
-            spec.loader.exec_module(lib)  # type: ignore
-        except Exception as e:
-            del sys.modules[key]
-            raise ExtensionFailed(key, e)
+            try:
+                spec.loader.exec_module(lib)  # type: ignore
+            except Exception as e:
+                raise ExtensionFailed(key, e) from e
 
-        try:
-            setup = getattr(lib, "setup")
-        except AttributeError:
-            del sys.modules[key]
-            raise NoEntryPointError(key)
+            try:
+                setup = getattr(lib, "setup")
+            except AttributeError:
+                raise NoEntryPointError(key)
 
-        try:
-            setup(self, **kwargs)
-        except Exception as e:
-            del sys.modules[key]
-            raise ExtensionFailed(key, e) from e
-        else:
-            self.__extensions[key] = lib
+            with self._recording() as record:
+                try:
+                    setup(self, **kwargs)
+                except Exception as e:
+                    raise ExtensionFailed(key, e) from e
+        except BaseException:
+            self._discard_modules(key)
+            raise
+        finally:
+            self.__loading.discard(key)
+
+        extension = self.__extensions[key] = _Extension(lib, kwargs, record)
+
+        # Loaded from the setup of another extension: it is part of what that did.
+        def undo():
+            if self.__extensions.get(key) is extension:
+                self._remove_extension(key)
+
+        self._record_registration(undo)
 
     @staticmethod
     def _resolve_name(name: str, package: str | None) -> str:
@@ -99,6 +183,10 @@ class ExtensionMixin:
             return importlib.util.resolve_name(name, package)
         except ImportError:
             raise ExtensionNotFound(name)
+
+    def _check_not_loaded(self, name: str) -> None:
+        if name in self.__extensions or name in self.__loading:
+            raise ExtensionAlreadyLoaded(name)
 
     def load_extension(
         self, name: str, *, package: str | None = None, **kwargs
@@ -111,6 +199,8 @@ class ExtensionMixin:
          setup defined as the entry point on what to do when the extension is loaded.
         This entry point must have a single argument, the bot.
 
+        If ``setup`` fails, everything it registered is removed again.
+
         Parameters
         ----------
         name : str
@@ -122,42 +212,107 @@ class ExtensionMixin:
             e.g `.foo.test.` Defaults to None.
         kwargs :
             Additional argument values to pass to predefined setup function.
+
+        Raises
+        ------
+        ExtensionNotFound
+            The module does not exist.
+        ExtensionAlreadyLoaded
+            The extension is loaded or being loaded.
+        NoEntryPointError
+            The module has no ``setup`` function.
+        ExtensionFailed
+            Importing the module or ``setup`` raised. The error is its ``__cause__``.
         """
         name = self._resolve_name(name, package)
-        if name in self.__extensions:
-            raise ExtensionAlreadyLoaded(name)
+        self._check_not_loaded(name)
 
         spec = importlib.util.find_spec(name)
         if spec is None:
             raise ExtensionNotFound(name)
 
-        self._load_from_module_spec(spec, name, **kwargs)
-        return
+        self._load_from_module_spec(spec, name, kwargs)
 
-    def load_extensions(self, package: str, directory: str = None, **kwargs) -> None:
-        """Fetches all extensions in the specified folder.
-        They must have the setup function configured.
+    @staticmethod
+    def _import_from_directory(package: str, directory: str) -> None:
+        """Import ``package`` and its parents from ``directory``, if not yet imported.
+
+        ``directory`` does not have to be on ``sys.path`` for this.
+        """
+        path = [os.path.abspath(directory)]
+        name = ""
+        for part in package.split("."):
+            parent, name = name, f"{name}.{part}" if name else part
+            module = sys.modules.get(name)
+            if module is None:
+                spec = importlib.machinery.PathFinder.find_spec(name, path)
+                if spec is None:
+                    raise ExtensionNotFound(name)
+                module = sys.modules[name] = importlib.util.module_from_spec(spec)
+                try:
+                    if spec.loader is not None:  # None for namespace packages on 3.10
+                        spec.loader.exec_module(module)
+                except Exception as e:
+                    del sys.modules[name]
+                    raise ExtensionFailed(name, e) from e
+                if parent:
+                    setattr(sys.modules[parent], part, module)
+            path = list(module.__path__)
+
+    def load_extensions(
+        self, package: str, directory: str | None = None, **kwargs
+    ) -> None:
+        """Loads every ``.py`` file of a folder as an extension, except ``__init__.py``.
+
+        The files are loaded in the order of their names. Loading stops at the first
+        file that fails and its error is raised: that file leaves nothing behind,
+        the extensions loaded before it stay loaded, the rest are not tried.
 
         Parameters
         ----------
-        package :
-            The package name to resolve relative imports with.
+        package : str
+            The dot separated name of the package that contains the extensions.
         directory : Optional[str]
-            The path to the package address to read
-            Usually takes an absolute path value.
+            The folder that contains ``package``, usually an absolute path.
+            It does not have to be on ``sys.path``.
+            If not given, ``package`` is searched for like an import.
         kwargs :
             Additional argument values to pass to predefined setup function.
-        """
-        if directory is not None:
-            _package = os.path.join(directory, package)
-        else:
-            _package = package
-        cogs = [
-            "{0}.{1}".format(package, file[:-3])
-            for file in os.listdir(_package)
-            if file.endswith(".py")
-        ]
 
-        for cog in cogs:
-            self.load_extension(cog, **kwargs)
-        return
+        Raises
+        ------
+        ExtensionNotFound
+            There is no such package.
+        """
+        if directory is None:
+            try:
+                spec = importlib.util.find_spec(package)
+            except ModuleNotFoundError as e:
+                raise ExtensionNotFound(package) from e
+            if spec is None or spec.submodule_search_locations is None:
+                raise ExtensionNotFound(package)
+            folders = list(spec.submodule_search_locations)
+        else:
+            folder = os.path.join(directory, *package.split("."))
+            if not os.path.isdir(folder):
+                raise ExtensionNotFound(package)
+            self._import_from_directory(package, directory)
+            folders = [folder]
+
+        files = {
+            file[:-3]: folder
+            for folder in folders
+            for file in os.listdir(folder)
+            if file.endswith(".py") and file != "__init__.py"
+        }
+        for stem, folder in sorted(files.items()):
+            name = f"{package}.{stem}"
+            if directory is None:
+                self.load_extension(name, **kwargs)
+                continue
+            # The package may have been imported from another place before.
+            self._check_not_loaded(name)
+            spec = importlib.machinery.PathFinder.find_spec(name, [folder])
+            if spec is None:
+                raise ExtensionNotFound(name)
+            self._load_from_module_spec(spec, name, dict(kwargs))

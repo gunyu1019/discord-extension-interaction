@@ -22,7 +22,10 @@ SOFTWARE.
 """
 
 import asyncio
+import contextlib
+import copy
 import inspect
+import types
 from typing import Any, Collection
 
 import discord.http
@@ -34,12 +37,62 @@ from ._extension import ExtensionMixin, remove_registration
 from ._sync import SyncMixin
 from ._types import CoroutineFunction, T
 from .commands import command_types
-from .core import SubCommand, SubCommandGroup, BaseCommand, decorator_command_types
+from .core import (
+    BaseCommand,
+    BaseCore,
+    SubCommand,
+    SubCommandGroup,
+    decorator_command_types,
+)
 from .enums import ApplicationCommandType
 from .errors import CommandNotFound, CommandRegistrationError
 from .http import InteractionHTTPClient
 
 __all__ = ["Client", "AutoShardedClient"]
+
+
+def _copy_cog_item(item: BaseCore, copies: dict[int, BaseCore]) -> BaseCore:
+    """Copy a command or component of a Cog, with its subcommands.
+
+    It is a class attribute, so every instance of the Cog shares it, while
+    registering binds it to one instance.
+
+    Parameters
+    ----------
+    item: BaseCore
+        The command, subcommand, subcommand group or component to copy.
+    copies: dict[int, BaseCore]
+        ``id()`` of each original to its copy. It is filled in.
+    """
+    if id(item) in copies:
+        return copies[id(item)]
+    clone = copies[id(item)] = copy.copy(item)
+
+    options = getattr(item, "options", None)
+    if options is not None:
+        clone.options = [
+            (
+                _copy_cog_item(x, copies)
+                if isinstance(x, (SubCommand, SubCommandGroup))
+                else x
+            )
+            for x in options
+        ]
+        for child in clone.options:
+            if not isinstance(child, (SubCommand, SubCommandGroup)):
+                continue
+            child.parents = clone
+            if isinstance(clone, BaseCommand):
+                # Including the subcommands of its groups.
+                for grouped in (child, *getattr(child, "options", [])):
+                    if isinstance(grouped, SubCommand):
+                        grouped.top_parents = clone
+    if hasattr(item, "base_options"):
+        if item.base_options is options:
+            clone.base_options = clone.options
+        else:
+            clone.base_options = list(item.base_options)
+    return clone
 
 
 class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
@@ -136,12 +189,16 @@ class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
             Coroutine function to delete from bot listeners
         name : Optional[str]
             Name of the listener for the invoked event.
+            The name of ``func`` if not given.
         """
-        if name in self.extra_events:
-            try:
-                self.extra_events[name].remove(func)
-            except ValueError:
-                pass
+        name = name or func.__name__
+
+        registered = self.extra_events.get(name, [])
+        # By equality: a bound method is a new object every time it is accessed.
+        if func in registered:
+            registered.remove(func)
+            if not registered:
+                del self.extra_events[name]
 
     def listen(self, name: str = None):
         """A decorator that add a listener to discord bot.
@@ -342,33 +399,81 @@ class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
     def add_interaction_cog(self, interaction_cog: T):
         """Add a "cog" to the bot.
 
-        A cog is a class that has its own event listeners, detect_components and commands.
+        A cog is an instance of a class that has its own event listeners,
+        detect_components and commands.
+
+        The commands and components of the class are copied for the instance, and
+        the attributes of the instance are set to the copies which are registered.
 
         Parameters
         ----------
-        interaction_cog : type
+        interaction_cog : object
             The cog to register to the bot.
+
+        Raises
+        ------
+        TypeError
+            A class was passed instead of an instance.
+        CommandRegistrationError
+            A command name is already taken. Nothing of the cog stays registered.
         """
-        self._interactions_of_group.append(interaction_cog)
-        # The items of the cog record themselves below.
-        self._record_registration(
-            lambda: remove_registration(self._interactions_of_group, interaction_cog)
-        )
-        for func, attr in inspect.getmembers(interaction_cog):
-            if isinstance(attr, BaseCommand):
-                attr: decorator_command_types
-                self.add_interaction(attr, attr.sync_command, interaction_cog)
-            elif isinstance(attr, DetectComponent):
-                self.add_detect_component(attr, interaction_cog)
-            elif inspect.iscoroutinefunction(attr):
-                if hasattr(attr, "__cog_listener__") and hasattr(
-                    attr, "__cog_listener_names__"
-                ):
-                    if not attr.__cog_listener__:
-                        continue
-                    for name in attr.__cog_listener_names__:
-                        self.add_listener(attr, name=name)
-        return
+        if isinstance(interaction_cog, type):
+            raise TypeError(
+                f"add_interaction_cog() needs an instance, not the class "
+                f"{interaction_cog.__name__!r}."
+            )
+
+        copies: dict[int, BaseCore] = {}
+        attributes: list[tuple[str, BaseCore]] = []
+        with self._recording() as record:
+            self._interactions_of_group.append(interaction_cog)
+            # The items of the cog record themselves below.
+            self._record_registration(
+                lambda: remove_registration(
+                    self._interactions_of_group, interaction_cog
+                )
+            )
+            for name in dir(interaction_cog):
+                try:
+                    # getattr() would run the properties of the cog.
+                    member = inspect.getattr_static(interaction_cog, name)
+                except AttributeError:
+                    continue
+
+                if isinstance(member, (BaseCommand, SubCommand, SubCommandGroup)):
+                    attributes.append((name, member))
+                    if isinstance(member, BaseCommand):
+                        command = _copy_cog_item(member, copies)
+                        self.add_interaction(
+                            command, command.sync_command, interaction_cog
+                        )
+                elif isinstance(member, DetectComponent):
+                    attributes.append((name, member))
+                    self.add_detect_component(
+                        _copy_cog_item(member, copies), interaction_cog
+                    )
+                else:
+                    func = member
+                    if isinstance(
+                        member, (staticmethod, classmethod, types.MethodType)
+                    ):
+                        func = member.__func__
+                    if inspect.isfunction(func) and getattr(
+                        func, "__cog_listener__", False
+                    ):
+                        listener = getattr(interaction_cog, name)
+                        for event in func.__cog_listener_names__:
+                            self.add_listener(listener, name=event)
+
+        # An extension that is being loaded has to be able to undo the cog too.
+        for undo in record:
+            self._record_registration(undo)
+
+        for name, member in attributes:
+            if id(member) in copies:
+                # A cog with __slots__ keeps the originals.
+                with contextlib.suppress(AttributeError):
+                    setattr(interaction_cog, name, copies[id(member)])
 
 
 class Client(ClientBase, discord.Client):

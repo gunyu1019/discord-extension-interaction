@@ -149,9 +149,10 @@ def test_cog(client):
         ):
             pass
 
-    client.add_interaction_cog(Cog)
+    cog = Cog()
+    client.add_interaction_cog(cog)
 
-    options = Cog.cog_command.to_register_dict()["options"]
+    options = cog.cog_command.to_register_dict()["options"]
     assert [(x["name"], x["type"], x["required"]) for x in options] == [
         ("member", USER, True),
         ("thread", CHANNEL, True),
@@ -220,7 +221,7 @@ def test_subcommands(client, in_cog):
             return Commands
         """)
     if in_cog:
-        cog = namespace["build_cog"]()
+        cog = namespace["build_cog"]()()
         client.add_interaction_cog(cog)
         parent = cog.parent
     else:
@@ -328,7 +329,7 @@ def test_lazy_annotations(client):
         cog = build()
         Later = float
         """)
-    cog = namespace["cog"]
+    cog = namespace["cog"]()
 
     client.add_interaction_cog(cog)
 
