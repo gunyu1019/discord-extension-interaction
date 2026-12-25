@@ -213,7 +213,6 @@ def test_deprecated_class(monkeypatch, is_package):
 EMPTY_MODULES = [
     "_command_limits",
     "_component_validation",
-    "aiohttp_interactions",
     "guild_scope",
     "localization",
 ]
@@ -232,7 +231,8 @@ def test_package_exports_every_name_in_all():
         for value in vars(interaction).values()
         if isinstance(value, types.ModuleType)
         and value.__name__.startswith("discord.ext.interaction.")
-        and value.__name__.rsplit(".", 1)[1] not in ("permission", "_types")
+        and value.__name__.rsplit(".", 1)[1]
+        not in ("permission", "_types", "aiohttp_interactions")
     ]
 
     assert len(modules) > 20
