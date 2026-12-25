@@ -1,0 +1,55 @@
+#content ul:not(.search) p, #content ul:not(.search)>li {
+    margin-top: 0 !important;
+}
+
+.sig {
+    border-top-width: 0 !important;
+    padding: 0 !important;
+}
+
+.py.class > .sig.sig-object, 
+.py.method > .sig.sig-object,
+.py.function > .sig.sig-object, 
+.py.property > .sig.sig-object,
+.py.exception > .sig.sig-object {
+    padding: .2rem .5rem !important;
+    background: hsl(var(--border));
+    border-radius: .5rem;
+}
+
+
+.py.class > .sig.sig-object .property .pre, 
+.py.method > .sig.sig-object .property .pre,
+.py.function > .sig.sig-object .property .pre, 
+.py.property > .sig.sig-object .property .pre,
+.py.exception > .sig.sig-object .property .pre {
+    color: #f0a63c !important;
+}
+
+/* As large as the other buttons of the header. */
+header button[title="Toggle color scheme"] svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* The theme asks for "JetBrainsMono", but its font is called "JetBrains Mono". The font has no
+   Korean letters, for which browsers would fall back to a brush script. */
+:root {
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+        D2Coding, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", monospace;
+}
+
+/* Slanted Korean letters are hard to read. */
+:lang(ko) .highlight :is(.s, .s1, .s2, .sa, .sd, .c1) {
+    font-style: normal;
+}
+
+/* Long names and code would be wider than the page, above all on a phone. */
+.sig, #content dd {
+    overflow-wrap: anywhere;
+}
+
+#content :not(pre) > code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}

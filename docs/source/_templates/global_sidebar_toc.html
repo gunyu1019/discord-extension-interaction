@@ -1,0 +1,14 @@
+<nav class="table w-full min-w-full my-6 lg:my-8">
+  {{ toctree(collapse=False, includehidden=True) }}
+</nav>
+<script>
+  // The menu is longer than the window: show the entry of the current page.
+  (function () {
+    const sidebar = document.getElementById("left-sidebar");
+    const current = sidebar.querySelector("a.current");
+    if (current) {
+      const top = current.getBoundingClientRect().top - sidebar.getBoundingClientRect().top;
+      if (top > sidebar.clientHeight / 2) sidebar.scrollTop += top - sidebar.clientHeight / 4;
+    }
+  })();
+</script>

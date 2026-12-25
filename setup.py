@@ -16,7 +16,8 @@ extras_require = {
     'discordpy': install_requires,
     "http": ["PyNaCl>=1.5"],
     "test": ["pytest", "pytest-cov", "PyNaCl>=1.5"],
-    "lint": ["pycodestyle", "black"]
+    "lint": ["pycodestyle", "black"],
+    "docs": ["Sphinx", "sphinxawesome-theme", "sphinx-intl"]
 }
 
 setup(
