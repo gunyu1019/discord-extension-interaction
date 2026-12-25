@@ -1,7 +1,6 @@
 """Extensions, Cogs, listeners and client events."""
 
 import asyncio
-import contextlib
 import itertools
 import sys
 import textwrap
@@ -676,9 +675,9 @@ def test_every_event_is_received_every_way(client, event, how):
         else:
             waiting = asyncio.ensure_future(client.wait_for(event, timeout=1))
             await asyncio.sleep(0)
-        if event == "interaction_command_error":
-            # The error of a command also reaches on_error.
-            with contextlib.suppress(ValueError):
+        if event in ("interaction_command_error", "component_error"):
+            # The error of a command or a component also reaches on_error.
+            with pytest.raises(ValueError):
                 await trigger(client, event)
         else:
             await trigger(client, event)

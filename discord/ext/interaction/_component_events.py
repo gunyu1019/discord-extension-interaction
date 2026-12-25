@@ -103,6 +103,9 @@ def detect_component(
 ):
     """A decorator that transforms a function into a :class:`.DetectComponent`
 
+    ``on_component_complete`` or ``on_component_error`` follow the function. An error
+    also reaches :meth:`discord.Client.on_error`.
+
     Parameters
     ----------
     cls
@@ -147,7 +150,8 @@ def detect_modal(custom_id: CustomId = None, *, cls: type[DetectModal] = None):
     function handles does not dispatch ``on_modal``, so a
     ``client.wait_for("modal")`` does not receive it either: that waits for the
     submissions nobody else handles. ``on_modal_complete`` or ``on_modal_error``
-    follow the function. :meth:`Client.can_run` is not asked.
+    follow the function. An error also reaches :meth:`discord.Client.on_error`.
+    :meth:`Client.can_run` is not asked.
 
     Parameters
     ----------
@@ -255,6 +259,8 @@ class CustomIdRouter:
         # In the order of registration, which decides between patterns.
         self._handlers: list[DetectHandler] = []
         self._waiters: list[_Waiter] = []
+        # The event loop only keeps weak references to tasks.
+        self._tasks: set[asyncio.Task] = set()
 
     # Handlers
     def add_handler(self, handler: DetectHandler) -> None:
@@ -302,7 +308,8 @@ class CustomIdRouter:
     async def run_handlers(self, ctx: InteractionContext) -> bool:
         """Stages 3 and 4. Returns whether there was a handler, even if it failed.
 
-        Each handler dispatches its own ``_complete`` or ``_error`` event.
+        Each handler dispatches its own ``_complete`` or ``_error`` event. An error
+        also reaches ``on_error`` and does not stop the other handlers.
         """
         handlers, ctx.custom_id_match = self.find_handlers(ctx)
         for handler in handlers:
@@ -315,19 +322,19 @@ class CustomIdRouter:
         return bool(handlers)
 
     def dispatch_error(self, ctx: InteractionContext, error: Exception) -> None:
-        """Dispatch the ``_error`` event, and log the error if nobody listens to it."""
-        name = f"{self._event}_error"
-        if not (
-            hasattr(self._client, f"on_{name}")
-            or self._client.extra_events.get(f"on_{name}")
-        ):
-            log.error(
-                "Ignoring exception while handling the %s %r",
-                self._event,
-                ctx.custom_id,
-                exc_info=error,
-            )
-        self._client._connection.dispatch(name, ctx, error)
+        """Dispatch the ``_error`` event, then pass the error to ``client.on_error``."""
+        self._client._connection.dispatch(f"{self._event}_error", ctx, error)
+
+        async def fail(_):
+            raise error
+
+        # What discord.py runs event listeners with. Unlike dispatch(), this also works
+        # for a client that is not logged in, which an ``inline_handler`` can have.
+        task = asyncio.create_task(
+            self._client._run_event(fail, f"detect_{self._event}", ctx)
+        )
+        self._tasks.add(task)
+        task.add_done_callback(self._tasks.discard)
 
     # Waiters
     def wait(

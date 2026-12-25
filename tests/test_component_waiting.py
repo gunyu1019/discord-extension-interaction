@@ -190,8 +190,11 @@ def test_error_in_check_goes_to_the_waiter(client, events, specific):
 def test_cancelled_only_when_nothing_handled_it(
     client, events, callback, specific, anything
 ):
+    error = ValueError() if callback == "fails" else None
     if callback != "none":
-        add_callback(client, error=ValueError() if callback == "fails" else None)
+        add_callback(client, error=error)
+    # A waiter that accepts keeps the callback from running.
+    fails = callback == "fails" and "accepts" not in (specific, anything)
 
     async def main():
         waiting = []
@@ -200,7 +203,12 @@ def test_cancelled_only_when_nothing_handled_it(
                 accepts = mode == "accepts"
                 coro = wait(client, is_specific, check=lambda _, x=accepts: x)
                 waiting.append(asyncio.ensure_future(coro))
-        await click(client)
+        if fails:
+            with pytest.raises(ValueError) as info:
+                await click(client)
+            assert info.value is error
+        else:
+            await click(client)
         for task in waiting:
             task.cancel()
         await asyncio.gather(*waiting, return_exceptions=True)
@@ -220,9 +228,13 @@ def test_cancelled_only_when_nothing_handled_it(
 
 
 def test_failing_callback_does_not_stop_the_next_one(client, events):
-    add_callback(client, error=ValueError())
+    error = ValueError()
+    add_callback(client, error=error)
     add_callback(client)
-    run(client, click(client))
+    with pytest.raises(ValueError) as info:
+        run(client, click(client))
+
+    assert info.value is error
 
     assert events == ["component_error", "component_complete", "components"]
 

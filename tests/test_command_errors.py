@@ -76,8 +76,11 @@ def test_component_error_events(client, errors, raised):
 
     client.add_detect_component(button)
     data = {"custom_id": "button", "component_type": 2}
-    run(client, receive(client, Type.component, data, message=make_message()))
+    # The error reaches on_error after the event.
+    with pytest.raises(type(raised)) as info:
+        run(client, receive(client, Type.component, data, message=make_message()))
 
+    assert info.value is raised
     assert errors == [("component_error", raised)]
     assert cancelled == []
 

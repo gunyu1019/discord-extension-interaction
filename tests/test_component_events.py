@@ -4,6 +4,8 @@ import asyncio
 import inspect
 import logging
 import re
+import sys
+import types
 
 import discord
 import pytest
@@ -17,6 +19,7 @@ from tests.helpers import (
     make_message,
     make_user,
     run as run_client,
+    settle,
 )
 
 UNHANDLED = ["components", "components_cancelled"]
@@ -87,6 +90,17 @@ def errors_of(client, event):
 
     client.add_listener(listener, "on_" + event)
     return received
+
+
+def record_on_error(client):
+    """The calls of ``on_error`` with what ``sys.exc_info()`` returned in them."""
+    calls = []
+
+    async def on_error(event_method, *args, **kwargs):
+        calls.append((event_method, args, kwargs, sys.exc_info()))
+
+    client.on_error = on_error
+    return calls
 
 
 # Exactly one stage (12-3)
@@ -452,8 +466,10 @@ def test_every_exact_handler_runs(client, events, add):
     error = ValueError()
     calls = [add(), add(error=error), add()]
     received = errors_of(client, "component_error")
-    run(client, click(client))
+    with pytest.raises(ValueError) as info:
+        run(client, click(client))
 
+    assert info.value is error
     assert [len(x) for x in calls] == [1, 1, 1]
     assert received == [error]
     assert events == [
@@ -468,14 +484,16 @@ def test_every_exact_handler_runs(client, events, add):
 def test_b16_error_in_a_handler(client, events, add, error):
     add(error=error)
     received = errors_of(client, "component_error")
-    run(client, click(client))
+    with pytest.raises(type(error)) as info:
+        run(client, click(client))
 
+    assert info.value is error
     assert received == [error]
     assert events == ["component_error", "components"]
 
 
 @pytest.mark.parametrize("listening", [None, "listener", "method"])
-def test_error_nobody_listens_to_is_logged(client, add, caplog, listening):
+def test_error_is_logged_once(client, add, caplog, listening):
     add(error=ValueError("broken handler"))
     if listening == "listener":
         errors_of(client, "component_error")
@@ -485,10 +503,13 @@ def test_error_nobody_listens_to_is_logged(client, add, caplog, listening):
             pass
 
         client.event(on_component_error)
+    del client.on_error  # the default of discord.py
     with caplog.at_level(logging.ERROR):
         run(client, click(client))
 
-    assert ("broken handler" in caplog.text) is (listening is None)
+    [record] = [x for x in caplog.records if x.levelno >= logging.ERROR]
+    assert record.getMessage() == "Ignoring exception in detect_component"
+    assert str(record.exc_info[1]) == "broken handler"
 
 
 def test_checks_argument_is_gone():
@@ -546,8 +567,10 @@ def test_b20_can_run_fails(client, events, add):
     calls = add()
     Gate(client, error)
     received = errors_of(client, "component_error")
-    run(client, click(client))
+    with pytest.raises(ValueError) as info:
+        run(client, click(client))
 
+    assert info.value is error
     assert received == [error]
     assert events == ["component_error", "components"]
     assert calls == []
@@ -584,12 +607,83 @@ def test_can_run_is_asked_once_for_several_handlers(client, events, add):
 def test_b19_complete_only_after_a_handler_ran(client, events, add):
     add("other")
     add(component_type=interaction.Selection)
-    add(error=ValueError())
-    run(client, click(client))
+    error = ValueError()
+    add(error=error)
+    with pytest.raises(ValueError) as info:
+        run(client, click(client))
+    assert info.value is error
     Gate(client, False)
     run(client, click(client))
 
     assert "component_complete" not in events
+
+
+@pytest.mark.parametrize("listening", [False, True])
+def test_error_reaches_on_error(client, events, add, listening):
+    error = ValueError()
+    called = add(error=error)
+    received = errors_of(client, "component_error") if listening else []
+    calls = record_on_error(client)
+    run(client, click(client))
+
+    [(event_method, args, kwargs, exc_info)] = calls
+    assert (event_method, args, kwargs) == ("detect_component", (called[0],), {})
+    assert exc_info[0] is ValueError
+    assert exc_info[1] is error
+    assert exc_info[2] is not None
+    assert received == ([error] if listening else [])
+    assert events == ["component_error", "components"]
+
+
+def test_error_reaches_on_error_without_a_login():
+    # An inline_handler can call process_components() on such a client.
+    client = interaction.Client(intents=discord.Intents.none())
+    calls = record_on_error(client)
+    error, completed = ValueError(), []
+
+    @interaction.detect_component(custom_id="button")
+    async def fails(ctx):
+        raise error
+
+    @interaction.detect_component(custom_id="button")
+    async def works(ctx):
+        completed.append(ctx)
+
+    client.add_detect_component(fails)
+    client.add_detect_component(works)
+    ctx = types.SimpleNamespace(custom_id="button", component_type=2)
+
+    async def main():
+        assert await client.process_components(ctx)
+        await settle()
+
+    asyncio.run(main())
+
+    assert completed == [ctx]
+    assert [exc_info[1] for *_, exc_info in calls] == [error]
+
+
+def test_failing_handler_does_not_stop_the_next_one(client, events, add):
+    error = ValueError()
+    failed = add(error=error)
+    completed = add()
+    calls = record_on_error(client)
+    run(client, click(client))
+
+    assert len(failed) == len(completed) == 1
+    assert [exc_info[1] for *_, exc_info in calls] == [error]
+    assert events == ["component_error", "component_complete", "components"]
+
+
+@pytest.mark.parametrize("result", [False, commands.NotOwner()])
+def test_rejection_does_not_reach_on_error(client, events, add, result):
+    add()
+    Gate(client, result)
+    calls = record_on_error(client)
+    run(client, click(client))
+
+    assert calls == []
+    assert events == ["component_permission_error", "components"]
 
 
 # discord.ui (B-15)

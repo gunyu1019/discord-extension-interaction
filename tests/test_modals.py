@@ -3,6 +3,7 @@
 import asyncio
 import logging
 import re
+import sys
 
 import discord
 import pytest
@@ -444,20 +445,48 @@ def test_error_of_a_handler(client, events, add):
         received.append((ctx.custom_id, error))
 
     client.add_listener(on_modal_error)
-    run(client, submit(client))
+    with pytest.raises(ValueError) as info:
+        run(client, submit(client))
 
+    assert info.value is error
     assert received == [("modal", error)]
     assert events == ["modal_error"]
 
 
-def test_unhandled_error_is_logged(client, add, caplog):
+@pytest.mark.parametrize("listening", [False, True])
+def test_error_reaches_on_error(client, events, add, listening):
+    error = ValueError("nope")
+    called = add(error=error)
+    calls = []
+
+    async def on_error(event_method, *args, **kwargs):
+        calls.append((event_method, args, kwargs, sys.exc_info()))
+
+    async def on_modal_error(ctx, error):
+        pass
+
+    client.on_error = on_error
+    if listening:
+        client.add_listener(on_modal_error)
+    run(client, submit(client))
+
+    [(event_method, args, kwargs, exc_info)] = calls
+    assert (event_method, args, kwargs) == ("detect_modal", (called[0],), {})
+    assert exc_info[0] is ValueError
+    assert exc_info[1] is error
+    assert exc_info[2] is not None
+    assert events == ["modal_error"]
+
+
+def test_error_is_logged_once(client, add, caplog):
     add(error=ValueError("nope"))
+    del client.on_error  # the default of discord.py
 
     with caplog.at_level(logging.ERROR):
         run(client, submit(client))
 
-    [record] = [x for x in caplog.records if x.exc_info]
-    assert "modal" in record.getMessage()
+    [record] = [x for x in caplog.records if x.levelno >= logging.ERROR]
+    assert record.getMessage() == "Ignoring exception in detect_modal"
     assert record.exc_info[0] is ValueError
 
 
