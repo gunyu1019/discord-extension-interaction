@@ -14,7 +14,8 @@ install_requires = ['discord.py>=2.7.1,<3']
 
 extras_require = {
     'discordpy': install_requires,
-    "test": ["pytest", "pytest-cov"],
+    "http": ["PyNaCl>=1.5"],
+    "test": ["pytest", "pytest-cov", "PyNaCl>=1.5"],
     "lint": ["pycodestyle", "black"]
 }
 
@@ -44,6 +45,7 @@ setup(
         'Programming Language :: Python :: 3.11',
         'Programming Language :: Python :: 3.12',
         'Programming Language :: Python :: 3.13',
+        'Programming Language :: Python :: 3.14',
         'Topic :: Internet',
         'Topic :: Software Development :: Libraries',
         'Topic :: Software Development :: Libraries :: Python Modules',
