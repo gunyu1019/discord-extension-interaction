@@ -100,7 +100,6 @@ class ClientBase(
         await super(ClientBase, self).setup_hook()
         for func in self._multiple_setup_hook:
             await func()
-        return
 
     # Listener
     def add_listener(self, func: CoroutineFunction, name: str = None):
@@ -187,7 +186,6 @@ class ClientBase(
         self._record_registration(
             lambda: remove_registration(self._multiple_setup_hook, func)
         )
-        return
 
     def remove_setup_hook(self, func: CoroutineFunction):
         """Delete a setup_hook function from multi_setup_hook.
@@ -201,7 +199,6 @@ class ClientBase(
             self._multiple_setup_hook.remove(func)
         except ValueError:
             pass
-        return
 
     def multiple_setup_hook(self):
         """A decorator that add a setup_hook to discord bot."""

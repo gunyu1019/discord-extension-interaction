@@ -173,10 +173,6 @@ class _ComparesByPayload:
         # Components.__eq__ only looks at the type and fails for other objects.
         return False if isinstance(other, Components) else NotImplemented
 
-    def __ne__(self, other):
-        result = self.__eq__(other)
-        return result if result is NotImplemented else not result
-
 
 class _Component(_ComparesByPayload, Components):
     """A component that is compared by its payload and checks its ``id``."""

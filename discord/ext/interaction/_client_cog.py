@@ -179,12 +179,8 @@ class CogMixin:
                 scope = self._set_global_scope(interaction_cog)
             # The items of the cog record themselves below.
             for name in _member_names(interaction_cog):
-                try:
-                    # getattr() would run the properties of the cog.
-                    member = inspect.getattr_static(interaction_cog, name)
-                except AttributeError:
-                    continue
-
+                # getattr() would run the properties of the cog.
+                member = inspect.getattr_static(interaction_cog, name)
                 if isinstance(member, (BaseCommand, SubCommand, SubCommandGroup)):
                     attributes.append((name, member))
                     if isinstance(member, BaseCommand):

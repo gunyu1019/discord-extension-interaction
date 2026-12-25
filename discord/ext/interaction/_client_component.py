@@ -332,7 +332,6 @@ class ComponentEventMixin:
         if _parent is not None:
             detect_component.cog = _parent
         self._component_router.add_handler(detect_component)
-        return
 
     def get_detect_component(self) -> dict[CustomId, list[DetectComponent]]:
         """Get all of detect_components
@@ -365,7 +364,6 @@ class ComponentEventMixin:
             Nothing is registered for the custom_id.
         """
         self._component_router.remove_handler(custom_id, detect_component)
-        return
 
     def wait_for_component(
         self, custom_id: CustomId | Collection[CustomId], check=None, timeout=None

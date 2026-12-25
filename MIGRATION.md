@@ -102,6 +102,7 @@ async def on_interaction_command(ctx: interaction.ApplicationContext):
 
 ### Other names
 * `enums.Locale`: use `discord.Locale`. The member names are the same.
+* `message.MessageCommand` is gone. `message.MessageSendable`: use `interaction.MessageTransferable`.
 * No longer importable from this package: `BaseCommand`, `Callable`, `discord`, `functools`, `inspect` and the errors of
   `discord.ext.commands` (`CommandError`, `MissingPermissions`, `NotOwner`, ...). Import those from discord.py.
 * **0.7.0**: remove `super().on_ready()` and `super().on_socket_raw_receive()` calls; the base client does not define these.

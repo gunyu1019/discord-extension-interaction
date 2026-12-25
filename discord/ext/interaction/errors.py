@@ -128,8 +128,6 @@ class ExtensionNotLoaded(ExtensionError):
 class AlreadyDeferred(Exception):
     """Occurs when a defer is called while a defer is already called."""
 
-    pass
-
 
 class CheckFailure(discord.DiscordException):
     """:meth:`Client.can_run` rejected a command or component.

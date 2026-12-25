@@ -93,11 +93,7 @@ def _type_id(option_type) -> int | None:
         return 9 if type_ids <= {6, 8, 9} else None
 
     mro = getattr(option_type, "__mro__", ())
-    if ApplicationSubcommand in mro:
-        return 1
-    elif ApplicationSubcommandGroup in mro:
-        return 2
-    elif str == option_type:
+    if str == option_type:
         return 3
     elif int == option_type:
         return 4

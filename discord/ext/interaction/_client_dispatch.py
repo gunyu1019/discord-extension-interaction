@@ -337,7 +337,6 @@ class DispatchMixin:
             raise error
         else:
             _state.dispatch("command_complete", ctx)
-        return
 
     async def on_interaction_command(self, ctx: ApplicationContext):
         """Dispatched for every application command that is received.
@@ -351,7 +350,6 @@ class DispatchMixin:
         ``@client.event``, call :meth:`process_interaction` there.
         """
         await self.process_interaction(ctx)
-        return
 
     async def can_run(self, ctx: ApplicationContext | ComponentsContext) -> bool:
         """The condition for every command and component. Override it to add one.

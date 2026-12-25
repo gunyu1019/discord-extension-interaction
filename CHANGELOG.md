@@ -45,6 +45,7 @@ Entries marked *0.7.0* were already released in 0.7.0.
 ### Removed
 * `checks.py` and `on_command_permission_error`.
 * `on_command`: use `on_interaction_command`.
+* `MessageCommand` and `MessageSendable` of the module `message`, which nothing used.
 * `enums.Locale`.
 * `on_payload_receive` and `on_interaction_create` (*0.7.0*).
 

@@ -21,7 +21,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 """
 
-import asyncio
 import copy
 import secrets
 from typing import Any
@@ -32,7 +31,7 @@ from discord.state import ConnectionState
 from discord.utils import MISSING, get_slots
 
 from .base import Components, from_payload
-from .errors import InvalidArgument, AlreadyDeferred
+from .errors import InvalidArgument
 from .http import handler_message_parameter
 from .interactive_component import Button, Selection
 from .layout_component import ActionRow
@@ -326,113 +325,6 @@ class Message(discord.Message):
         return await self.send(content, reference=self, **kwargs)
 
 
-class MessageCommand(Message):
-    """The message command represents the context.
-
-    Notes
-    -----
-    MessageCommand was officially disabled in v0.1.
-    There are cases where this is used via an override.
-    However, it is usually not available.
-    """
-
-    def __init__(
-        self,
-        *,
-        state: ConnectionState,
-        channel: discord.TextChannel | discord.DMChannel | discord.GroupChannel,
-        data: dict[str, Any]
-    ):
-        super().__init__(state=state, channel=channel, data=data)
-        options = self.content.split()
-
-        if len(options) >= 1:
-            self.name = options[0]
-        else:
-            self.name = None
-
-        if len(options) >= 2:
-            self.options = self.content.split()[1:]
-        else:
-            self.options = []
-
-        self.deferred = False
-        self.deferred_task: asyncio.Task | None = None
-
-    @staticmethod
-    def _typing_done_callback(fut: asyncio.Future) -> None:
-        # just retrieve any exception and call it a day
-        try:
-            fut.exception()
-        except (asyncio.CancelledError, Exception):
-            pass
-
-    async def _do_deferred(self) -> None:
-        for count in range(0, 300, 10):
-            await super().channel.typing()
-            if not self.deferred:
-                break
-            await asyncio.sleep(10)
-
-    async def defer(self, _: bool = None) -> None:
-        if self.deferred:
-            raise AlreadyDeferred()
-        self.deferred = True
-        self.deferred_task = self._state.loop.create_task(self._do_deferred())
-        self.deferred_task.add_done_callback(self._typing_done_callback)
-        return
-
-    async def send(
-        self,
-        content=None,
-        *,
-        tts: bool = False,
-        embed: discord.Embed = None,
-        embeds: list[discord.Embed] = None,
-        file: discord.File = None,
-        files: list[discord.File] = None,
-        allowed_mentions: discord.AllowedMentions = None,
-        components: list[ActionRow | Button | Selection] = None,
-        reference: (
-            discord.Message | discord.MessageReference | discord.PartialMessage
-        ) = None,
-        mention_author: bool = None,
-        stickers: list[discord.Sticker | int] = MISSING,
-        suppress_embeds: bool = False,
-        poll: discord.Poll = MISSING,
-        silent: bool = False,
-        nonce: str | int = None,
-        delete_after: float = None
-    ) -> Message | None:
-        self.deferred = False
-        if self.deferred_task is not None:
-            if not self.deferred_task.cancelled():
-                self.deferred_task.cancel()
-        # handler_message_parameter only treats MISSING as "not passed".
-        embed = MISSING if embed is None else embed
-        embeds = MISSING if embeds is None else embeds
-        file = MISSING if file is None else file
-        files = MISSING if files is None else files
-        return await super().send(
-            content=content,
-            tts=tts,
-            embed=embed,
-            embeds=embeds,
-            file=file,
-            files=files,
-            allowed_mentions=allowed_mentions,
-            components=components,
-            reference=reference,
-            mention_author=mention_author,
-            stickers=stickers,
-            suppress_embeds=suppress_embeds,
-            poll=poll,
-            silent=silent,
-            nonce=nonce,
-            delete_after=delete_after,
-        )
-
-
 class MessageTransferable:
     """Use :class:`discord.Message` in ``discord-extension-interaction`` to send a message.
     Usage is the same as ``send()`` in :class:`discord.Message`.
@@ -536,12 +428,6 @@ class MessageTransferable:
         return ret
 
 
-class MessageSendable(MessageTransferable):
-    """It will be deprecated."""
-
-    pass
-
-
 class MessageEditable:
     """Use :class:`discord.Message` in ``discord-extension-interaction`` to edit a message.
     Usage is the same as ``edit()`` in :class:`discord.Message`.
@@ -590,7 +476,7 @@ class MessageEditable:
         """
         stickers = _check_stickers(stickers)
         if attachment is not MISSING:
-            if attachment is not MISSING and attachments is not MISSING:
+            if attachments is not MISSING:
                 raise InvalidArgument()
             attachments = [attachment]
         # As in discord.py, the client's default only applies if content changes.

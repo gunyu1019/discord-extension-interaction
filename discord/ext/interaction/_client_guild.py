@@ -85,13 +85,6 @@ class GuildCommandMixin:
             *(x.command for x in self._scoped_commands if guild_id in x.scope._guilds),
         ]
 
-    def _get_command_guilds(self) -> list[int]:
-        """The IDs of all guilds in which this client has commands."""
-        guilds = dict.fromkeys(self._static_guild_commands)
-        for x in self._scoped_commands:
-            guilds.update(x.scope._guilds)
-        return list(guilds)
-
     def _get_all_guild_commands(self) -> list[ApplicationCommand]:
         """Each command that was added for guilds, whether or not it is in one now."""
         commands = [x.command for x in self._scoped_commands]
