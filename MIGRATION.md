@@ -29,8 +29,16 @@ can still be imported from there throughout 1.x, without a warning. Import it fr
 
 ## Removed
 
+### `discord.ext.commands`
+The package is independent of `discord.ext.commands` and does not import it. A client that is also a `commands.Bot`
+(`class Bot(commands.Bot, interaction.Client)`) is not supported: use `interaction.Client` or `interaction.AutoShardedClient`.
+
+The errors are classes of this package now. `except commands.ExtensionError`, `commands.CommandNotFound` or
+`commands.CheckFailure` does not catch them: use the class of the same name in `interaction`.
+`CommandNotFound` is a `discord.DiscordException`, no longer a `commands.CommandError`.
+
 ### Checks
-All of `checks.py` is gone: `check`, `check_any`, `CheckFailure`, `has_role`, `has_any_role`, `bot_has_role`, `bot_has_any_role`,
+All of `checks.py` is gone: `check`, `check_any`, `has_role`, `has_any_role`, `bot_has_role`, `bot_has_any_role`,
 `has_permissions`, `bot_has_permissions`, `has_guild_permissions`, `bot_has_guild_permissions`, `dm_only`, `guild_only`, `is_owner`
 (`Client.is_owner(user)` stays), `is_nsfw`, the `checks=` argument (also of `detect_component`) and `on_command_permission_error`.
 Check or permission decorators of discord.py on commands and handlers are a `TypeError`.
@@ -53,7 +61,8 @@ async def purge(ctx: interaction.ApplicationContext):
 ```
 
 A condition for every command and component goes into `Client.can_run`.
-A rejection is a `discord.ext.commands.CheckFailure`, passed to `on_interaction_command_error` or `on_component_permission_error`.
+A rejection is an `interaction.CheckFailure`, which `can_run` may also raise itself. It is passed to
+`on_interaction_command_error` or `on_component_permission_error`. A `commands.CheckFailure` raised there is an error like any other.
 
 ```python
 import discord
@@ -73,9 +82,8 @@ client = Bot(intents=discord.Intents.default())
 `ctx.envelope` is a read-only copy of the raw data of a received interaction.
 For raw gateway frames, pass `enable_debug_events=True` and use `on_socket_raw_receive`.
 
-`on_command` is gone, because `discord.ext.commands.Bot` uses that name for its prefix commands. Listen to
-`on_interaction_command`, which also fires for a command the client does not have (`ctx.is_context` is `False` then), as
-long as it has another one of that type.
+`on_command` is gone. Listen to `on_interaction_command`, which also fires for a command the client does not have
+(`ctx.is_context` is `False` then), as long as it has another one of that type.
 Add it as a listener: with `@client.event` or as a method of a subclass it replaces what runs the command, unless it
 calls `await client.process_interaction(ctx)`.
 
@@ -195,9 +203,7 @@ through `on_command_sync_error` and `SyncResult.failures`; `register_command`, `
 raise `CommandLimitError`. `followup_remaining` does not count follow-ups sent through `ctx.interaction.followup`.
 
 ### Extensions
-* The `interaction.Extension*` errors are subclasses of discord.py's. In `class Bot(commands.Bot, interaction.Client)`
-  `load_extension`, `add_listener` and `listen` are discord.py's: put `interaction.Client` first. The listeners of a cog are
-  removed with the cog in both orders.
+* The `interaction.Extension*` errors are subclasses of `interaction.ExtensionError`.
 * An exception in `teardown` is logged and the unload continues. `teardown` is not called when `setup` failed.
 * `sync_command=False` does not protect a global command from a later synchronization that deletes what is missing in the code.
 * Setup hooks added by a reload are not executed.

@@ -30,7 +30,6 @@ import types
 from typing import Any, Callable, Mapping
 
 import discord
-from discord.ext import commands
 
 from ._types import T
 from .component_events import DetectComponent, DetectModal
@@ -114,7 +113,6 @@ class CogMixin:
 
         The values are the instances given to :meth:`add_interaction_cog`. Each has a
         ``scope``: the :class:`GuildScope` it declares, otherwise a :class:`GlobalScope`.
-        The cogs of :class:`discord.ext.commands.Bot` are not included.
         """
         return types.MappingProxyType(self._cogs)
 
@@ -170,13 +168,6 @@ class CogMixin:
         if scope is not None:
             _check_scope(scope)
 
-        # The add_listener() of discord.py does not record what it adds.
-        mro = type(self).__mro__
-        bot_base = commands.bot.BotBase
-        records_listeners = not (
-            bot_base in mro and mro.index(bot_base) < mro.index(CogMixin)
-        )
-
         copies: dict[int, BaseCore] = {}
         attributes: list[tuple[str, BaseCore]] = []
         with self._recording() as record:
@@ -225,8 +216,6 @@ class CogMixin:
                         listener = getattr(interaction_cog, name)
                         for event in func.__cog_listener_names__:
                             self.add_listener(listener, name=event)
-                            if not records_listeners:
-                                self._record_listener(listener, event)
 
         # An extension that is being loaded has to be able to undo the cog too.
         for undo in record:

@@ -26,7 +26,6 @@ import inspect
 from typing import Any, Collection
 
 import discord.http
-from discord.ext import commands
 
 from ._client_cog import CogMixin
 from ._client_command import CommandMixin
@@ -94,10 +93,6 @@ class ClientBase(
         ev = "on_" + event_name
         if handler is not None:
             self._schedule_event(handler, ev, *args, **kwargs)  # type: ignore
-
-        # The bots of discord.ext.commands dispatch ``extra_events`` themselves.
-        if isinstance(self, (commands.Bot, commands.AutoShardedBot)):
-            return
         for event in self.extra_events.get(ev, []):
             self._schedule_event(event, ev, *args, **kwargs)  # type: ignore
 
@@ -126,11 +121,6 @@ class ClientBase(
             self.extra_events[name].append(func)
         else:
             self.extra_events[name] = [func]
-
-        self._record_listener(func, name)
-
-    def _record_listener(self, func: CoroutineFunction, name: str) -> None:
-        """Record how to undo adding ``func`` to ``extra_events[name]``."""
 
         def undo():
             registered = self.extra_events.get(name, [])
@@ -173,9 +163,7 @@ class ClientBase(
         """
 
         def decorator(func: CoroutineFunction) -> CoroutineFunction:
-            # discord.py's add_listener(), which is used if commands.Bot is the first
-            # base class, does not take ``None`` as "no name".
-            self.add_listener(func, name or func.__name__)
+            self.add_listener(func, name)
             return func
 
         return decorator
@@ -243,7 +231,6 @@ class ClientBase(
         """
         if self.owner_id:
             return user.id == self.owner_id
-        # commands.Bot starts with an empty set, which also means "not fetched yet".
         if not self.owner_ids:
             app: discord.AppInfo = await self.application_info()
             if not app.team:

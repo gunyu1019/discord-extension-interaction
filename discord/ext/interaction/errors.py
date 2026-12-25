@@ -24,7 +24,6 @@ SOFTWARE.
 from typing import Any
 
 import discord
-from discord.ext import commands
 
 __all__ = [
     "InvalidArgument",
@@ -35,22 +34,17 @@ __all__ = [
     "ComponentFieldError",
     "DuplicateComponentError",
     "MissingAttachmentError",
+    "CheckFailure",
     "CommandLimitError",
     "CommandRegistrationError",
     "CommandNotFound",
+    "ExtensionError",
     "ExtensionFailed",
     "ExtensionNotLoaded",
     "ExtensionNotFound",
     "ExtensionAlreadyLoaded",
     "NoEntryPointError",
 ]
-
-
-def load_extension_consider_inheritance(name: str):
-    try:
-        return getattr(commands, name)
-    except (ModuleNotFoundError, AttributeError):
-        return getattr(discord, name)
 
 
 class InvalidArgument(discord.DiscordException):
@@ -65,26 +59,70 @@ class InvalidArgument(discord.DiscordException):
         )
 
 
-class ExtensionFailed(load_extension_consider_inheritance("ExtensionFailed")):
-    pass
+class ExtensionError(discord.DiscordException):
+    """The base exception for errors of extensions.
+
+    Parameters
+    ----------
+    message: str
+        What is wrong.
+    name: str
+        The name of the extension.
+    """
+
+    def __init__(self, message: str, *, name: str):
+        # Bots send errors to channels: a name must not mention everyone there.
+        message = message.replace("@everyone", "@\u200beveryone")
+        super().__init__(message.replace("@here", "@\u200bhere"))
+        self.name: str = name
 
 
-class NoEntryPointError(load_extension_consider_inheritance("NoEntryPointError")):
-    pass
+class ExtensionFailed(ExtensionError):
+    """The module of an extension, or its ``setup`` function, raised an error.
+
+    Parameters
+    ----------
+    name: str
+        The name of the extension.
+    original: Exception
+        The error that was raised. It is also the ``__cause__``.
+    """
+
+    def __init__(self, name: str, original: Exception):
+        super().__init__(
+            f"Extension {name!r} raised an error: "
+            f"{type(original).__name__}: {original}",
+            name=name,
+        )
+        self.original: Exception = original
 
 
-class ExtensionNotFound(load_extension_consider_inheritance("ExtensionNotFound")):
-    pass
+class NoEntryPointError(ExtensionError):
+    """An extension has no ``setup`` function."""
+
+    def __init__(self, name: str):
+        super().__init__(f"Extension {name!r} has no 'setup' function.", name=name)
 
 
-class ExtensionAlreadyLoaded(
-    load_extension_consider_inheritance("ExtensionAlreadyLoaded")
-):
-    pass
+class ExtensionNotFound(ExtensionError):
+    """The module of an extension does not exist."""
+
+    def __init__(self, name: str):
+        super().__init__(f"Extension {name!r} could not be loaded or found.", name=name)
 
 
-class ExtensionNotLoaded(load_extension_consider_inheritance("ExtensionNotLoaded")):
-    pass
+class ExtensionAlreadyLoaded(ExtensionError):
+    """An extension is already loaded."""
+
+    def __init__(self, name: str):
+        super().__init__(f"Extension {name!r} is already loaded.", name=name)
+
+
+class ExtensionNotLoaded(ExtensionError):
+    """An extension is not loaded."""
+
+    def __init__(self, name: str):
+        super().__init__(f"Extension {name!r} has not been loaded.", name=name)
 
 
 class AlreadyDeferred(Exception):
@@ -93,27 +131,30 @@ class AlreadyDeferred(Exception):
     pass
 
 
-class CommandRegistrationError(commands.CommandRegistrationError):
-    """An exception raised when the command can't be added
-    because the name is already taken by a different command.
+class CheckFailure(discord.DiscordException):
+    """:meth:`Client.can_run` rejected a command or component.
 
-    This inherits from :exc:`discord.ClientException`
+    It is raised when ``can_run`` returns ``False``. ``can_run`` can also raise it, or a
+    subclass, to tell the error handler the reason.
     """
 
-    pass
 
+class CommandRegistrationError(discord.ClientException):
+    """A command can't be added, because another command has the same name.
 
-class CommandNotFound(commands.CommandNotFound):
-    """Exception raised when a command is attempted to be invoked
-    but no command under that name is found.
-
-    This is not raised for invalid subcommands, rather just the
-    initial main command that is attempted to be invoked.
-
-    This inherits from :exc:`CommandError`.
+    Parameters
+    ----------
+    name: str
+        The name of the command.
     """
 
-    pass
+    def __init__(self, name: str):
+        super().__init__(f"The command {name} is already an existing command.")
+        self.name: str = name
+
+
+class CommandNotFound(discord.DiscordException):
+    """The client has no such command."""
 
 
 class ComponentError(discord.DiscordException, ValueError):

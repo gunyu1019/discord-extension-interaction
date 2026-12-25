@@ -7,7 +7,7 @@
 
 # Introduce
 Application commands, message components and modals are supported through [discord.py](https://github.com/Rapptz/discord.py). <br/>
-Based on discord.ext.commands, compatible with existing frames.
+It is independent of `discord.ext.commands`: use `interaction.Client` instead of `commands.Bot`.
 
 
 #### Compatibility list

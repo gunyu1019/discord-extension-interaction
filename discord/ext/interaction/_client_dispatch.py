@@ -28,7 +28,6 @@ from collections.abc import Callable, Iterable, Mapping
 from typing import Any
 
 import discord
-from discord.ext import commands
 from discord.state import ConnectionState
 
 from ._types import CoroutineFunction
@@ -48,6 +47,7 @@ from .decorator_command import (
     get_localized_callback,
 )
 from .enums import ApplicationCommandType
+from .errors import CheckFailure
 from .message import Message
 
 __all__ = []
@@ -143,8 +143,8 @@ class DispatchMixin:
     ) -> bool:
         """Whether an interaction is for a command of this client that the tree lacks.
 
-        A ``commands.Bot`` has a :class:`~discord.app_commands.CommandTree`, which would
-        report every such command as an error, and whose ``on_error`` may respond to it.
+        A :class:`~discord.app_commands.CommandTree` of this client would report every
+        such command as an error, and its ``on_error`` may respond to it.
         """
         if tree is None or payload.get("type") not in (2, 4):
             return False
@@ -368,7 +368,7 @@ class DispatchMixin:
                 ctx.parents = func.cog
 
             if not await self.can_run(ctx):
-                raise commands.CheckFailure("The global check functions failed.")
+                raise CheckFailure("The global check functions failed.")
             callback = get_localized_callback(func, ctx.locale)
             if ctx.application_type == ApplicationCommandType.CHAT_INPUT.value:
                 await callback(ctx, **get_call_arguments(func, values))
@@ -398,7 +398,7 @@ class DispatchMixin:
     async def can_run(self, ctx: ApplicationContext | ComponentsContext) -> bool:
         """The condition for every command and component. Override it to add one.
 
-        ``False``, or a raised :exc:`discord.ext.commands.CheckFailure`, stops the
+        ``False``, or a raised :exc:`CheckFailure`, stops the
         handler. The default allows everything.
         """
         return True

@@ -32,7 +32,6 @@ from collections.abc import Callable, Collection
 from typing import Any
 
 import discord
-from discord.ext import commands
 
 from ._types import _Coroutine
 from .component_events import (
@@ -43,6 +42,7 @@ from .component_events import (
     _is_custom_id,
 )
 from .contexts import ComponentsContext, InteractionContext, ModalSubmitContext
+from .errors import CheckFailure
 from .utils import remove_registration
 
 __all__ = []
@@ -526,8 +526,8 @@ class ComponentEventMixin:
         """Ask :meth:`can_run`, and dispatch the matching event if it rejects."""
         try:
             if not await self.can_run(ctx):
-                raise commands.CheckFailure("The global check functions failed.")
-        except commands.CheckFailure as error:
+                raise CheckFailure("The global check functions failed.")
+        except CheckFailure as error:
             self._connection.dispatch("component_permission_error", ctx, error)
         except Exception as error:
             self._component_router.dispatch_error(ctx, error)

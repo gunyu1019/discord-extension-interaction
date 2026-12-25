@@ -30,6 +30,8 @@ Entries marked *0.7.0* were already released in 0.7.0.
 
 ### Changed
 * discord.py 2.7.1 or newer, below 3; events are received through discord.py (*0.7.0*).
+* The package no longer uses `discord.ext.commands`. Its errors are classes of its own, with the new
+  `ExtensionError` and `CheckFailure`. A client that is also a `commands.Bot` is not supported.
 * `add_interaction`, `listen`, `interaction.context` and `ModalContext` are renamed; the old names are deprecated.
 * `ctx.target` is a property; the method is `ctx.resolve_target`.
 * `ctx.edit()` and `ctx.update()` change only what is passed.
@@ -41,7 +43,7 @@ Entries marked *0.7.0* were already released in 0.7.0.
 
 ### Removed
 * `checks.py` and `on_command_permission_error`.
-* `on_command`, which has the name of an event of `commands.Bot`: use `on_interaction_command`.
+* `on_command`: use `on_interaction_command`.
 * `enums.Locale`.
 * `on_payload_receive` and `on_interaction_create` (*0.7.0*).
 
