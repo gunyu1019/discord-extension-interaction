@@ -283,7 +283,7 @@ def test_handler_added_to_one_instance_is_not_shared(client):
     assert sent(http) == [{"method": "method"}]
 
     client.delete_interaction(first.cmd, sync_command=False)
-    client.add_interaction_cog(second)
+    client.add_interaction_cog(second, name="second")
     events = listen(client, "autocomplete")
     assert request(client, payload(focused("query"))).calls == []
     assert len(events) == 1

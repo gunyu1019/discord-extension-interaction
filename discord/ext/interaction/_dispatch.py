@@ -155,6 +155,10 @@ class DispatchMixin:
         an argument of the event, since ``on_error`` receives those.
         """
         handler = self.__handlers.get(event_name)
+        if event_name == "guild_remove" and args:
+            # Not in a handler, which would run after commands that are received now.
+            # An outage dispatches ``guild_unavailable`` instead.
+            self._forget_guild(args[0].id)
         if event_name == "interaction":
             inspected = None
             if args and (
@@ -212,16 +216,21 @@ class DispatchMixin:
         # A command type that is newer than this package.
         if ctx.application_type > len(self._interactions):
             return
-        if len(self._interactions[ctx.application_type - 1]) != 0:
+        if self._interactions[ctx.application_type - 1] or any(
+            x.type == ctx.application_type for x in self._get_all_guild_commands()
+        ):
             self._connection.dispatch("interaction_command", ctx)
 
     async def _receive_autocomplete(self, ctx: AutocompleteContext) -> None:
         """Everything that happens for an autocomplete request the client received.
 
         The handler of the focused option runs if there is one, otherwise
-        ``on_autocomplete`` is dispatched.
+        ``on_autocomplete`` is dispatched. A command of a guild that this client does not
+        have there (any more) is ignored.
         """
         found = self._find_invoked_command(ctx)
+        if found is None and ctx.command_guild_id is not None:
+            return
         if found is not None and isinstance(found[0], _Autocompletable):
             command = found[0]
             for focused in ctx.option_focused:
@@ -267,7 +276,13 @@ class DispatchMixin:
         :class:`AutocompleteContext`.
         """
         registered = self._interactions[ctx.application_type - 1]
-        if ctx.application_type == ApplicationCommandType.PRIMARY_ENTRY_POINT:
+        if ctx.command_guild_id is not None:
+            # Where it is registered, not where it is used: a global command can have
+            # the same name.
+            command = self._find_guild_command(
+                ctx.command_guild_id, ctx.application_type, ctx.name
+            )
+        elif ctx.application_type == ApplicationCommandType.PRIMARY_ENTRY_POINT:
             # An application has only one, whatever its name is.
             command = next(iter(registered.values()), None)
         else:

@@ -213,7 +213,6 @@ def test_deprecated_class(monkeypatch, is_package):
 EMPTY_MODULES = [
     "_command_limits",
     "_component_validation",
-    "guild_scope",
     "localization",
 ]
 

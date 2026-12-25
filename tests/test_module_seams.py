@@ -408,7 +408,7 @@ def registrations(client):
         {k: list(v) for k, v in client.get_detect_component().items()},
         {k: list(v) for k, v in client.extra_events.items()},
         list(client._multiple_setup_hook),
-        list(client._interactions_of_group),
+        list(client.cog),
     )
 
 
@@ -426,7 +426,9 @@ REGISTER = {
     "component": lambda client: client.add_detect_component(make_detect_component()),
     "listener": lambda client: client.add_listener(listener_function, "on_event"),
     "setup hook": lambda client: client.add_setup_hook(listener_function),
-    "cog": lambda client: client.add_interaction_cog(object()),
+    "cog": lambda client: client.add_interaction_cog(
+        object(), name=f"cog {len(client.cog)}"
+    ),
 }
 
 
@@ -480,7 +482,8 @@ def test_undoing_a_cog_in_reverse_order(client, undo_log):
 
     before = registrations(client)
     client.add_interaction_cog(Cog())
-    assert len(undo_log) == 4
+    # The cog, its scope, and the three items.
+    assert len(undo_log) == 5
     for undo in reversed(undo_log):
         undo()
 

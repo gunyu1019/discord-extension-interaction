@@ -48,6 +48,7 @@ from .enums import (
     ApplicationContextType,
     ApplicationIntegrationType,
 )
+from .guild_scope import GlobalScope, GuildScope, _check_scope
 from .localization import (
     _candidates,
     _check_description,
@@ -638,7 +639,16 @@ class SubCommandGroup(_Localizable, BaseCore, ApplicationSubcommandGroup):
 
 
 class BaseCommand(BaseCore):
-    def __init__(self, func: Callable, sync_command: bool = None, *args, **kwargs):
+    def __init__(
+        self,
+        func: Callable,
+        sync_command: bool = None,
+        *args,
+        scope: GuildScope | GlobalScope = None,
+        **kwargs,
+    ):
+        if scope is not None:
+            _check_scope(scope)
         if kwargs.get("name") is None:
             kwargs["name"] = func.__name__
         for field, value in getattr(func, "__command_permissions__", {}).items():
@@ -647,6 +657,8 @@ class BaseCommand(BaseCore):
             kwargs[field] = value
         super().__init__(func, *args, **kwargs)
         self.sync_command: bool = sync_command
+        # Read when the command is added to a client.
+        self.scope: GuildScope | GlobalScope | None = scope
 
 
 class Command(_Autocompletable, _LocalizedCommand, BaseCommand, SlashCommand):
@@ -874,6 +886,7 @@ def command(
     integration_types: Iterable[ApplicationIntegrationType | int] = None,
     name_localizations: Mapping[discord.Locale | str, str] = None,
     description_localizations: Mapping[discord.Locale | str, str] = None,
+    scope: GuildScope | GlobalScope = None,
 ):
     """A decorator that creates a slash command.
 
@@ -883,6 +896,9 @@ def command(
 
     Translations of the name and description are given here, or with
     :meth:`Command.localization`, but not both for the same language.
+
+    With a :class:`GuildScope` as ``scope`` the command is registered only in the guilds
+    of that scope. It takes precedence over the ``scope`` of a cog.
     """
     if cls is None:
         cls = Command
@@ -900,6 +916,7 @@ def command(
             integration_types=integration_types,
             name_localizations=name_localizations,
             description_localizations=description_localizations,
+            scope=scope,
         )
 
     return decorator
@@ -915,10 +932,12 @@ def user(
     contexts: Iterable[ApplicationContextType | int] = None,
     integration_types: Iterable[ApplicationIntegrationType | int] = None,
     name_localizations: Mapping[discord.Locale | str, str] = None,
+    scope: GuildScope | GlobalScope = None,
 ):
     """A decorator that creates a command for the context menu of a user.
 
     The name may contain spaces and capital letters. It has no description.
+    ``scope`` is the same as for :func:`command`.
     """
     if cls is None:
         cls = MemberCommand
@@ -933,6 +952,7 @@ def user(
             contexts=contexts,
             integration_types=integration_types,
             name_localizations=name_localizations,
+            scope=scope,
         )
 
     return decorator
@@ -948,10 +968,12 @@ def message(
     contexts: Iterable[ApplicationContextType | int] = None,
     integration_types: Iterable[ApplicationIntegrationType | int] = None,
     name_localizations: Mapping[discord.Locale | str, str] = None,
+    scope: GuildScope | GlobalScope = None,
 ):
     """A decorator that creates a command for the context menu of a message.
 
     The name may contain spaces and capital letters. It has no description.
+    ``scope`` is the same as for :func:`command`.
     """
     if cls is None:
         cls = ContextMenuCommand
@@ -966,6 +988,7 @@ def message(
             contexts=contexts,
             integration_types=integration_types,
             name_localizations=name_localizations,
+            scope=scope,
         )
 
     return decorator

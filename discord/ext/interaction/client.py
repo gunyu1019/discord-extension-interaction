@@ -26,7 +26,7 @@ import contextlib
 import copy
 import inspect
 import types
-from typing import Any, Collection
+from typing import Any, Collection, Mapping
 
 import discord.http
 from discord.ext import commands
@@ -50,6 +50,7 @@ from .core import (
 )
 from .enums import ActivityHandler, ApplicationCommandType
 from .errors import CommandNotFound, CommandRegistrationError
+from .guild_scope import GlobalScope, GuildCommandMixin, GuildScope, _check_scope
 from .http import InteractionHTTPClient
 from .utils import deprecated_method
 
@@ -100,7 +101,9 @@ def _copy_cog_item(item: BaseCore, copies: dict[int, BaseCore]) -> BaseCore:
     return clone
 
 
-class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
+class ClientBase(
+    DispatchMixin, ComponentEventMixin, SyncMixin, GuildCommandMixin, ExtensionMixin
+):
     _connection: discord.state.ConnectionState
     loop: asyncio.AbstractEventLoop
     http: discord.http.HTTPClient
@@ -116,7 +119,7 @@ class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
         **options,
     ):
         super().__init__(intents=intents, **options)
-        self._interactions_of_group = []
+        self._cogs: dict[str, Any] = {}
         # One for each ApplicationCommandType, in the order of their values.
         self._interactions: list[
             dict[str, decorator_command_types | ActivityCommand]
@@ -131,6 +134,7 @@ class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
         # Each mixin sets up its own state here instead of in an __init__, because
         # it may need what the __init__ of discord.py has created.
         self._init_sync(global_sync_command)
+        self._init_guild_commands()
         self._init_component_events()
         self._init_extensions()
         self._init_dispatch()
@@ -311,6 +315,9 @@ class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
         it will be synchronized with Discord and
         registered to a command in the Discord application if one does not exist.
 
+        A command whose ``scope`` is a :class:`GuildScope` is added to that scope and
+        registered in its guilds, now and whenever a guild is added.
+
         Parameters
         ----------
         command : Union[Command, MemberCommand, ContextMenuCommand]
@@ -320,9 +327,9 @@ class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
             If it's not in the Discord application command list,
             it will automatically add the command to the register_command function.
 
-            The default value is None,
-            which means that if it is None,
-            it will follow the synchronization status ``global_sync_command`` attribute set by discord bot client.
+            If it is None, the ``sync_command`` the command was declared with is used.
+            If that is None too, it will follow the ``global_sync_command`` attribute of
+            the client, except that a command with a :class:`GuildScope` is synchronized.
         _parent
             These parameters is used for cog.
 
@@ -330,16 +337,30 @@ class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
         --------
             If a command synchronization request is made before the Discord Bot is ready,
             it will wait and synchronize the command when it is ready.
+
+        Raises
+        ------
+        CommandRegistrationError
+            The name is already taken, for a command with a :class:`GuildScope` in the
+            scope or in one of its guilds. The same name globally and in a guild is
+            allowed.
+        TypeError
+            A command with a :class:`GuildScope` has permissions that a guild command
+            can not have.
         """
         if command.type == ApplicationCommandType.PRIMARY_ENTRY_POINT:
             raise TypeError(
                 "Add the entry point command of an Activity with add_activity_command()."
             )
 
-        if sync_command is None:
-            sync_command = self.global_sync_command
+        scope = command.scope if isinstance(command.scope, GuildScope) else None
+        sync_command = self._resolve_sync_command(
+            command, sync_command, scope is not None or self.global_sync_command
+        )
 
-        if command.name in self._interactions[command.type.value - 1]:
+        if scope is not None:
+            self._check_scoped_command(command, scope)
+        elif command.name in self._interactions[command.type.value - 1]:
             raise CommandRegistrationError(command.name)
 
         if _parent is not None:
@@ -357,7 +378,19 @@ class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
 
         if command.type == ApplicationCommandType.CHAT_INPUT:
             command.set_signature_option()
-        self._add_to_registry(command, sync_command)
+        if scope is not None:
+            self._add_scoped_command(command, scope, sync_command)
+        else:
+            self._add_to_registry(command, sync_command)
+
+    @staticmethod
+    def _resolve_sync_command(
+        command: command_types, sync_command: bool | None, default: bool
+    ) -> bool:
+        """Whether to synchronize: the argument, the declaration, then the default."""
+        if sync_command is None:
+            sync_command = getattr(command, "sync_command", None)
+        return default if sync_command is None else sync_command
 
     def _add_to_registry(
         self, command: decorator_command_types | ActivityCommand, sync_command: bool
@@ -440,11 +473,15 @@ class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
 
     def get_interaction(self):
         """Get all interaction command included Application Command, User Command,
-        Context Menu Command and the entry point command of an Activity
+        Context Menu Command and the entry point command of an Activity.
+
+        The commands of guilds are included, each of them once.
         """
         result = []
         for x in self._interactions:
             result += x.values()
+        known = {id(x) for x in result}
+        result += [x for x in self._get_all_guild_commands() if id(x) not in known]
         return result
 
     def delete_interaction(self, command: command_types, sync_command: bool = None):
@@ -453,6 +490,9 @@ class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
         If sync_command is True
         it will be synchronized with Discord and
         Delete the command if it exists in Discord.
+
+        A command that was added for guilds is removed from all of them. A command that
+        is both global and in guilds is only removed as a global command.
 
         Parameters
         ----------
@@ -463,27 +503,42 @@ class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
             If it's not in the Discord application command list,
             it will automatically add the command to the delete_command function.
 
-            The default value is None,
-            which means that if it is None,
-            it will follow the synchronization status ``global_sync_command`` attribute set by discord bot client.
+            If it is None, the ``sync_command`` the command was declared with is used.
+            If that is None too, it will follow the ``global_sync_command`` attribute of
+            the client, except that a command with a :class:`GuildScope` is synchronized.
 
         Warnings
         --------
             If a command synchronization request is made before the Discord Bot is ready,
             it will wait and synchronize the command when it is ready.
         """
-        if sync_command is None:
-            sync_command = self.global_sync_command
-
-        if command.name not in self._interactions[command.type.value - 1]:
+        registered = self._interactions[command.type.value - 1]
+        if registered.get(command.name) is not command:
+            wanted = self._resolve_sync_command(command, sync_command, True)
+            if self._delete_scoped_command(
+                command, wanted
+            ) or self._delete_static_command(command, wanted):
+                return
+        has_scope = isinstance(getattr(command, "scope", None), GuildScope)
+        if has_scope or command.name not in registered:
             raise CommandNotFound(f'Command "{command.name}" is not found')
 
-        self._interactions[command.type.value - 1].pop(command.name)
+        registered.pop(command.name)
 
-        if sync_command:
+        if self._resolve_sync_command(command, sync_command, self.global_sync_command):
             self._request_command_sync(command, registered=False)
 
-    def add_interaction_cog(self, interaction_cog: T):
+    @property
+    def cog(self) -> Mapping[str, Any]:
+        """The registered cogs by name, read-only.
+
+        The values are the instances given to :meth:`add_interaction_cog`. Each has a
+        ``scope``: the :class:`GuildScope` it declares, otherwise a :class:`GlobalScope`.
+        The cogs of :class:`discord.ext.commands.Bot` are not included.
+        """
+        return types.MappingProxyType(self._cogs)
+
+    def add_interaction_cog(self, interaction_cog: T, name: str | None = None):
         """Add a "cog" to the bot.
 
         A cog is an instance of a class that has its own event listeners,
@@ -492,15 +547,24 @@ class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
         The commands and components of the class are copied for the instance, and
         the attributes of the instance are set to the copies which are registered.
 
+        If the cog has a :class:`GuildScope` in its attribute ``scope``, its commands
+        belong to that scope, except those declared with a ``scope`` of their own.
+        Without the attribute they are global, and ``scope`` of the instance is set to a
+        :class:`GlobalScope`. Assigning another scope later has no effect.
+
         Parameters
         ----------
         interaction_cog : object
             The cog to register to the bot.
+        name : str | None
+            The key in :attr:`cog`. The name of the class if not given.
 
         Raises
         ------
         TypeError
-            A class was passed instead of an instance.
+            A class was passed instead of an instance, or ``scope`` is not a scope.
+        discord.ClientException
+            There is already a cog with this name.
         CommandRegistrationError
             A command name is already taken. Nothing of the cog stays registered.
         """
@@ -510,16 +574,28 @@ class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
                 f"{interaction_cog.__name__!r}."
             )
 
+        if name is None:
+            name = type(interaction_cog).__name__
+        elif not isinstance(name, str):
+            raise TypeError(f"name must be a str, not {name!r}")
+        if name in self._cogs:
+            raise discord.ClientException(
+                f"There is already a cog named {name!r}. Use "
+                "add_interaction_cog(cog, name=...) to give it another name."
+            )
+        scope = getattr(interaction_cog, "scope", None)
+        if scope is not None:
+            _check_scope(scope)
+
         copies: dict[int, BaseCore] = {}
         attributes: list[tuple[str, BaseCore]] = []
         with self._recording() as record:
-            self._interactions_of_group.append(interaction_cog)
+            if isinstance(scope, GuildScope):
+                scope._attach(self)
+            self._add_cog(name, interaction_cog)
+            if scope is None:
+                scope = self._set_global_scope(interaction_cog)
             # The items of the cog record themselves below.
-            self._record_registration(
-                lambda: remove_registration(
-                    self._interactions_of_group, interaction_cog
-                )
-            )
             for name in dir(interaction_cog):
                 try:
                     # getattr() would run the properties of the cog.
@@ -531,6 +607,8 @@ class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
                     attributes.append((name, member))
                     if isinstance(member, BaseCommand):
                         command = _copy_cog_item(member, copies)
+                        if command.scope is None:
+                            command.scope = scope
                         self.add_interaction_command(
                             command, command.sync_command, interaction_cog
                         )
@@ -566,6 +644,33 @@ class ClientBase(DispatchMixin, ComponentEventMixin, SyncMixin, ExtensionMixin):
                 # A cog with __slots__ keeps the originals.
                 with contextlib.suppress(AttributeError):
                     setattr(interaction_cog, name, copies[id(member)])
+
+    def _add_cog(self, name: str, interaction_cog: Any) -> None:
+        self._cogs[name] = interaction_cog
+
+        def undo():
+            if self._cogs.get(name) is interaction_cog:
+                del self._cogs[name]
+
+        self._record_registration(undo)
+
+    def _set_global_scope(self, interaction_cog: Any) -> GlobalScope:
+        """Give a cog that declares no scope the attribute ``scope``."""
+        scope = GlobalScope()
+        try:
+            interaction_cog.scope = scope
+        except AttributeError:
+            # With __slots__. For the class it means the same.
+            with contextlib.suppress(AttributeError, TypeError):
+                type(interaction_cog).scope = scope
+            return scope
+
+        def undo():
+            if getattr(interaction_cog, "scope", None) is scope:
+                del interaction_cog.scope
+
+        self._record_registration(undo)
+        return scope
 
 
 class Client(ClientBase, discord.Client):

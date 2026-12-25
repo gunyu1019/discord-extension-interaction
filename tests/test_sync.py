@@ -412,11 +412,14 @@ def test_given_commands_leave_the_rest_of_the_guild_alone(client):
         },
     )
     same, new = command("same"), command("new")
+    given = [same, command("changed", "New."), new]
+    for x in given:
+        client.add_interaction_guild_command(x, GUILD_ID)
 
     result = run(
         client,
         client._synchronize_commands(
-            [same, command("changed", "New."), new],
+            given,
             guild_id=GUILD_ID,
             delete=[command("drop"), command("gone"), command("same")],
         ),

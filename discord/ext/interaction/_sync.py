@@ -241,6 +241,8 @@ class SyncMixin:
         # Commands added or removed before the client is ready.
         self._sync_before_ready_register: list[command_types] = []
         self._sync_before_ready_popping: list[command_types] = []
+        # The same for guilds. ``True`` if the command was added, ``False`` if removed.
+        self._guild_sync_queue: dict[CommandKey, tuple[ApplicationCommand, bool]] = {}
 
     # Application ID (from store data)
     async def _application_id(self):
@@ -349,7 +351,9 @@ class SyncMixin:
             for x in data
             if x["type"] in list(ApplicationCommandType)
         )
-        self._fetch_interactions[guild_id] = result
+        # The bot may have left the guild since the request was sent.
+        if guild_id is None or not self._has_left_guild(guild_id):
+            self._fetch_interactions[guild_id] = result
         return result
 
     def _store_command(self, data: dict, guild_id: int | None) -> None:
@@ -718,7 +722,7 @@ class SyncMixin:
     def _local_commands(self, guild_id: int | None) -> list[ApplicationCommand]:
         """The commands in the code that belong to a scope."""
         if guild_id is not None:
-            return []
+            return self._get_guild_commands(guild_id)
         return [x for commands in self._interactions for x in commands.values()]
 
     def _is_registered(self, command: ApplicationCommand) -> bool:
@@ -730,8 +734,12 @@ class SyncMixin:
 
         Commands can be added and removed while requests are in flight.
         """
-        if item.key.guild_id is not None:
-            return True
+        guild_id = item.key.guild_id
+        if guild_id is not None:
+            local = self._find_guild_command(guild_id, item.key.type, item.key.name)
+            if item.operation is SyncOperation.delete:
+                return local is None and not self._has_left_guild(guild_id)
+            return item.local is None or local is item.local
         if item.operation is SyncOperation.delete:
             return all(
                 _command_key(x, None) != item.key for x in self._local_commands(None)
@@ -963,6 +971,10 @@ class SyncMixin:
         removed = [
             x for x in self._sync_before_ready_popping if not self._is_registered(x)
         ]
+        guilds: dict[int, list[tuple[ApplicationCommand, bool]]] = {}
+        for key, change in self._guild_sync_queue.items():
+            guilds.setdefault(key.guild_id, []).append(change)
+        self._guild_sync_queue.clear()
         self._sync_before_ready_register.clear()
         self._sync_before_ready_popping.clear()
 
@@ -978,4 +990,67 @@ class SyncMixin:
             )
         if first:
             for guild_id in [x for x in self._sync_policies if x is not None]:
+                guilds.pop(guild_id, None)
                 await self.apply_sync_commands(guild_id)
+        for guild_id, changes in guilds.items():
+            await self._sync_guild_commands(guild_id, changes)
+
+    # Guild commands
+    def _request_guild_sync(
+        self, guild_id: int, command: ApplicationCommand, registered: bool
+    ) -> None:
+        """:meth:`_request_command_sync` for a command that was added to or removed from
+        one guild."""
+        if self.is_ready():
+            self._schedule_event(
+                self._sync_guild_commands,
+                "sync_command",
+                guild_id,
+                [(command, registered)],
+                use_cached=True,
+            )
+        else:
+            self._guild_sync_queue[_command_key(command, guild_id)] = (
+                command,
+                registered,
+            )
+
+    async def _sync_guild_commands(
+        self,
+        guild_id: int,
+        changes: list[tuple[ApplicationCommand, bool]],
+        use_cached: bool = False,
+    ) -> None:
+        """Sync commands that were added or removed, unless that was undone since."""
+        commands, delete = [], []
+        for command, registered in changes:
+            local = self._find_guild_command(guild_id, command.type, command.name)
+            if registered and local is command:
+                commands.append(command)
+            elif (
+                not registered and local is None and not self._has_left_guild(guild_id)
+            ):
+                delete.append(command)
+        if commands or delete:
+            await self._synchronize_commands(
+                commands,
+                guild_id=guild_id,
+                delete=delete,
+                policy=self._sync_policies.get(guild_id),
+                use_cached=use_cached,
+            )
+
+    async def _sync_guild_scope(
+        self, guild_id: int, commands: Iterable[ApplicationCommand], registered: bool
+    ) -> SyncResult:
+        """Sync the commands of a scope that a guild was added to or removed from."""
+        for command in commands:
+            key = _command_key(command, guild_id)
+            if self._guild_sync_queue.get(key, (None,))[0] is command:
+                del self._guild_sync_queue[key]  # Not once more when ready.
+        return await self._synchronize_commands(
+            commands if registered else (),
+            guild_id=guild_id,
+            delete=() if registered else commands,
+            policy=self._sync_policies.get(guild_id),
+        )

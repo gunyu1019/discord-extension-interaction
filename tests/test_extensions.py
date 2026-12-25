@@ -57,7 +57,7 @@ def registered(client):
         sorted(client.get_detect_component()),
         sorted(client.extra_events),
         len(client._multiple_setup_hook),
-        len(client._interactions_of_group),
+        len(client.cog),
     )
 
 
