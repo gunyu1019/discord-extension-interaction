@@ -807,6 +807,90 @@ def test_cog_with_a_pattern(client, events):
     assert cog.polls == ["7"]
 
 
+ITEM = re.compile(r"item:.*")
+SPECIAL = re.compile(r"item:special:.*")
+
+
+class PatternCog:
+    def __init__(self):
+        self.calls = []
+
+    # Not in alphabetical order.
+    @interaction.detect_component(custom_id=SPECIAL)
+    async def special(self, ctx):
+        self.calls.append("special")
+
+    @interaction.detect_component(custom_id=ITEM)
+    async def anything(self, ctx):
+        self.calls.append("anything")
+
+
+def clicked(client, cog):
+    cog.calls.clear()
+    run(client, click(client, "item:special:1"))
+    return cog.calls
+
+
+def test_cog_patterns_are_tried_in_the_written_order(client):
+    cog = PatternCog()
+    client.add_interaction_cog(cog)
+
+    assert clicked(client, cog) == ["special"]
+
+
+def test_cog_keeps_the_order_when_it_is_added_again(client):
+    cog = PatternCog()
+    client.add_interaction_cog(cog)
+    client.remove_interaction_cog("PatternCog")
+    client.add_interaction_cog(cog)
+
+    assert clicked(client, cog) == ["special"]
+
+
+def test_cog_override_takes_its_own_place(client):
+    calls = []
+
+    class Base:
+        # Against the alphabetical order.
+        @interaction.detect_component(custom_id=ITEM)
+        async def a_overridden(self, ctx):
+            calls.append("base")
+
+        @interaction.detect_component(custom_id=SPECIAL)
+        async def b_kept(self, ctx):
+            calls.append("kept")
+
+    class Cog(Base):
+        @interaction.detect_component(custom_id=ITEM)
+        async def a_overridden(self, ctx):
+            calls.append("override")
+
+    client.add_interaction_cog(Cog())
+    run(client, click(client, "item:special:1"))
+
+    assert calls == ["kept"]
+
+
+def test_cog_with_slots_keeps_the_written_order(client):
+    calls = []
+
+    class Cog:
+        __slots__ = ()
+
+        @interaction.detect_component(custom_id=SPECIAL)
+        async def special(self, ctx):
+            calls.append("special")
+
+        @interaction.detect_component(custom_id=ITEM)
+        async def anything(self, ctx):
+            calls.append("anything")
+
+    client.add_interaction_cog(Cog())
+    run(client, click(client, "item:special:1"))
+
+    assert calls == ["special"]
+
+
 def test_registration_is_recorded_for_patterns(client, add):
     log = []
     client._record_registration = log.append

@@ -526,6 +526,25 @@ def test_cog_registers_its_modal_handlers(client):
     assert called == [cog]
 
 
+def test_cog_modal_patterns_are_tried_in_the_written_order(client):
+    called = []
+
+    class Cog:
+        # Not in alphabetical order.
+        @interaction.detect_modal(custom_id=re.compile(r"item:special:.*"))
+        async def special(self, ctx):
+            called.append("special")
+
+        @interaction.detect_modal(custom_id=re.compile(r"item:.*"))
+        async def anything(self, ctx):
+            called.append("anything")
+
+    client.add_interaction_cog(Cog())
+    run(client, submit(client, "item:special:1"))
+
+    assert called == ["special"]
+
+
 def test_failed_extension_setup_removes_the_handler(client, tmp_path, monkeypatch):
     (tmp_path / "broken_modal_extension.py").write_text(
         "from discord.ext import interaction\n"

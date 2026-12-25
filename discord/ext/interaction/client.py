@@ -103,6 +103,22 @@ def _copy_cog_item(item: BaseCore, copies: dict[int, BaseCore]) -> BaseCore:
     return clone
 
 
+def _member_names(obj: Any) -> list[str]:
+    """The names of the attributes of ``obj``, in the order they are written.
+
+    Those of base classes come first, and an overridden name takes the place of the
+    override. The names which only the instance has come last.
+    """
+    names: dict[str, None] = {}
+    for cls in reversed(type(obj).__mro__):
+        for name in vars(cls):
+            names.pop(name, None)
+            names[name] = None
+    # A name that is known keeps its place: registering a cog sets its copies on it.
+    names.update(dict.fromkeys(getattr(obj, "__dict__", ())))
+    return list(names)
+
+
 @dataclasses.dataclass(eq=False)
 class _ScopeUse:
     """What a GuildScope is used for, to find the one that replaces it in a reload."""
@@ -744,6 +760,9 @@ class ClientBase(
         The commands and components of the class are copied for the instance, and
         the attributes of the instance are set to the copies which are registered.
 
+        They are registered in the order they are written, those of base classes first.
+        If the patterns of several handlers match a ``custom_id``, the first one wins.
+
         If the cog has a :class:`GuildScope` in its attribute ``scope``, its commands
         belong to that scope, except those declared with a ``scope`` of their own.
         Without the attribute they are global, and ``scope`` of the instance is set to a
@@ -801,7 +820,7 @@ class ClientBase(
             if scope is None:
                 scope = self._set_global_scope(interaction_cog)
             # The items of the cog record themselves below.
-            for name in dir(interaction_cog):
+            for name in _member_names(interaction_cog):
                 try:
                     # getattr() would run the properties of the cog.
                     member = inspect.getattr_static(interaction_cog, name)
