@@ -309,11 +309,9 @@ class ExtensionMixin:
     ) -> None:
         """Loads an extension.
 
-        An extension is a python module that contains commands, cogs, or listeners.
-
-        An extension must have a global function,
-         setup defined as the entry point on what to do when the extension is loaded.
-        This entry point must have a single argument, the bot.
+        An extension is a Python module that contains commands, cogs or listeners. It
+        needs a function ``setup``, which is called with the client and adds them to it.
+        ``setup`` is not a coroutine function.
 
         If ``setup`` fails, everything it registered is removed again.
 
@@ -323,14 +321,13 @@ class ExtensionMixin:
         Parameters
         ----------
         name : str
-            The extension name to load. It must be dot separated like regular Python imports if accessing a submodule.
-            e.g. `foo.test` if you want to import `foo/test.py`.
+            The name of the module, with dots as in an import:
+            ``foo.test`` for the file ``foo/test.py``.
         package : Optional[str]
-            The package name to resolve relative imports with.
-            This is required when loading an extension using a relative path,
-            e.g `.foo.test.` Defaults to None.
-        kwargs :
-            Additional argument values to pass to predefined setup function.
+            The package that a relative name belongs to.
+            It is required for a name like ``.foo.test``.
+        **kwargs
+            More arguments for ``setup``.
 
         Raises
         ------
@@ -565,8 +562,8 @@ class ExtensionMixin:
             The folder that contains ``package``, usually an absolute path.
             It does not have to be on ``sys.path``.
             If not given, ``package`` is searched for like an import.
-        kwargs :
-            Additional argument values to pass to predefined setup function.
+        **kwargs
+            More arguments for each ``setup``.
 
         Raises
         ------

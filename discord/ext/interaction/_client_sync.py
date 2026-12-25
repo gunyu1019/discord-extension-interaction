@@ -272,20 +272,29 @@ class SyncMixin:
         *,
         scope: discord.abc.Snowflake | int | None = None,
     ):
-        """
-        Register application commands with Discord Bot.
+        """Register a command at Discord.
+
+        This does not add it to the client, which only runs the commands of
+        :meth:`add_interaction_command` and :meth:`add_interaction_guild_command`.
 
         Parameters
         ----------
         command: ApplicationCommand
-            Application Command to register with discord bot.
+            The command to register.
         scope: discord.Guild | int | None
             The guild to register the command in. A global command if not given.
+
+        Returns
+        -------
+        dict
+            The command as Discord sent it back.
 
         Raises
         ------
         CommandRegistrationError
             The scope already has a command of this type and name.
+        CommandLimitError
+            The command exceeds a limit of Discord.
         """
         guild_id = _scope_id(scope)
         fetched = await self._fetch_command_cached(guild_id)
@@ -329,21 +338,29 @@ class SyncMixin:
         *,
         scope: discord.abc.Snowflake | int | None = None,
     ):
-        """Edit application commands with Discord Bot.
+        """Make a registered command at Discord match the given one.
 
         Parameters
         ----------
         command : ApplicationCommand
-            Application Command to edit with discord bot.
+            The command with the new values.
         command_id : Optional[int]
-            Edit application command's id. If not given, the command is looked up by name.
+            The ID of the registered command. If not given, the command is looked up by
+            its name.
         scope: discord.Guild | int | None
             The guild the command is registered in. A global command if not given.
+
+        Returns
+        -------
+        dict
+            The command as Discord sent it back.
 
         Raises
         ------
         CommandNotFound
             The command is not registered in the scope.
+        CommandLimitError
+            The command exceeds a limit of Discord.
         """
         guild_id = _scope_id(scope)
         command_id = await self._find_command(command, command_id, guild_id)
@@ -356,14 +373,17 @@ class SyncMixin:
         *,
         scope: discord.abc.Snowflake | int | None = None,
     ):
-        """Delete application commands with Discord Bot.
+        """Delete a registered command at Discord.
+
+        This does not remove it from the client; :meth:`delete_interaction` does.
 
         Parameters
         ----------
         command : ApplicationCommand
-            Application Command to delete with discord bot.
+            The command to delete.
         command_id : Optional[int]
-            Delete application command's id. If not given, the command is looked up by name.
+            The ID of the registered command. If not given, the command is looked up by
+            its name.
         scope: discord.Guild | int | None
             The guild the command is registered in. A global command if not given.
 
@@ -377,7 +397,7 @@ class SyncMixin:
         await self._delete_remote(command, command_id, guild_id)
 
     async def fetch_commands(self) -> list[dict[str, command_types]]:
-        """Fetch and update all global commands registered in discord to discord bot.
+        """Fetch all global commands that are registered at Discord.
 
         Returns
         -------
@@ -415,23 +435,24 @@ class SyncMixin:
         *,
         scope: discord.abc.Snowflake | int | None = None,
     ) -> command_types:
-        """Fetches and updates the application commands specified in the discord to the client.
+        """Fetch one registered command by its ID.
 
         Parameters
         ----------
         command_id : int
-            ID of application command to load
-        use_cached : Optional[bool]
-            Look for it in preloaded application command list.
-            If application command list is not found in preloaded list, it is automatically updated.
+            The ID of the command.
+        use_cached : bool
+            Whether to look among the commands that were fetched before. They are fetched
+            if there are none. A command that is not among them is requested on its own.
         command_type : Optional[ApplicationCommandType]
-            Application Command Type to look for in the cache. All types if not given.
+            The type to look for among the fetched commands. All types if not given.
         scope: discord.Guild | int | None
             The guild the command is registered in. A global command if not given.
 
         Returns
         -------
-            Retrieves application command data registered in discord.
+        ApplicationCommand
+            The command as it is registered at Discord.
         """
         guild_id = _scope_id(scope)
         if use_cached:

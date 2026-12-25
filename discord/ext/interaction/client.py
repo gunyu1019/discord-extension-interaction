@@ -97,19 +97,34 @@ class ClientBase(
             self._schedule_event(event, ev, *args, **kwargs)  # type: ignore
 
     async def setup_hook(self):
+        """Called once when the bot starts, after the login and before it connects.
+
+        It awaits the functions of :meth:`add_setup_hook`. A subclass that overrides it
+        has to call ``await super().setup_hook()``, or these functions are not called.
+        """
         await super(ClientBase, self).setup_hook()
         for func in self._multiple_setup_hook:
             await func()
 
     # Listener
     def add_listener(self, func: CoroutineFunction, name: str = None):
-        """Add a listener for discord bot event call.
+        """Add a function that is called when an event happens.
+
+        An event can have any number of listeners. They are called in addition to the
+        function of ``@client.event`` and to the method of a subclass.
 
         Parameters
         ----------
         func
-            Coroutine function to call when an event is called in Discord Bot
-        name
+            The coroutine function to call, with the arguments of the event.
+        name : Optional[str]
+            The name of the event, e.g. ``on_ready``.
+            The name of ``func`` if not given.
+
+        Raises
+        ------
+        TypeError
+            ``func`` is not a coroutine function.
         """
         name = name or func.__name__
 
@@ -130,14 +145,14 @@ class ClientBase(
         self._record_registration(undo)
 
     def remove_listener(self, func: CoroutineFunction, name: str = None):
-        """Delete a listener for discord bot event call.
+        """Remove a listener. Nothing happens if there is no such listener.
 
         Parameters
         ----------
         func
-            Coroutine function to delete from bot listeners
+            The function that was added.
         name : Optional[str]
-            Name of the listener for the invoked event.
+            The name of the event it was added for.
             The name of ``func`` if not given.
         """
         name = name or func.__name__
@@ -150,15 +165,15 @@ class ClientBase(
                 del self.extra_events[name]
 
     def listener(self, name: str = None):
-        """A decorator that add a listener to discord bot.
+        """A decorator that adds a listener, as :meth:`add_listener` does.
 
-        A subclass that overrides the 0.6.2 name ``listen`` is not called by it;
-        override ``listener`` instead.
+        It needs the parentheses: ``@client.listener()``.
 
         Parameters
         ----------
         name : Optional[str]
-            Name of the listener for the invoked event.
+            The name of the event, e.g. ``on_ready``.
+            The name of the function if not given.
         """
 
         def decorator(func: CoroutineFunction) -> CoroutineFunction:
@@ -167,20 +182,21 @@ class ClientBase(
 
         return decorator
 
-    # 0.6.2 name, kept for 1.x.
+    # 0.6.2 name, kept for 1.x. A subclass that overrides it is not called by listener().
     listen = deprecated_method("listener", "listen")
 
     # Multiple setup_hook
     def add_setup_hook(self, func: CoroutineFunction):
-        """Add a setup_hook
+        """Add a function that is called once when the bot starts.
 
-        Unlike the setup_hook in class:discord.Client,
-        when discord bot ready to setup, it calls all the registered corutine functions at the same time.
+        The functions are awaited one after another in the order they were added, after
+        the login and before the bot connects to Discord. If one raises an exception, the
+        rest are not called and the bot does not start.
 
         Parameters
         ----------
         func
-            Coroutine function to call when setting up the loop
+            The coroutine function to call, without arguments.
         """
         self._multiple_setup_hook.append(func)
         self._record_registration(
@@ -188,12 +204,14 @@ class ClientBase(
         )
 
     def remove_setup_hook(self, func: CoroutineFunction):
-        """Delete a setup_hook function from multi_setup_hook.
+        """Remove a function that was added with :meth:`add_setup_hook`.
+
+        Nothing happens if there is no such function.
 
         Parameters
         ----------
         func
-            Coroutine function to call when setting up the loop
+            The function that was added.
         """
         try:
             self._multiple_setup_hook.remove(func)
@@ -201,7 +219,10 @@ class ClientBase(
             pass
 
     def multiple_setup_hook(self):
-        """A decorator that add a setup_hook to discord bot."""
+        """A decorator that adds a function, as :meth:`add_setup_hook` does.
+
+        It needs the parentheses: ``@client.multiple_setup_hook()``.
+        """
 
         def decorator(func: CoroutineFunction) -> CoroutineFunction:
             self.add_setup_hook(func)
@@ -243,8 +264,47 @@ class ClientBase(
 
 
 class Client(ClientBase, discord.Client):
+    """A Discord bot with application commands, components and modals.
+
+    It is a :class:`discord.Client`, so the events, methods and attributes of that class
+    are available too.
+
+    Parameters
+    ----------
+    global_sync_command: bool
+        Whether to make the global commands at Discord match the code when the bot is
+        ready for the first time. New commands are registered, changed ones edited, and
+        those that are not in the code **deleted**.
+    intents: discord.Intents
+        The groups of events the bot receives. Commands, components and modals are
+        received with any intents.
+    **options
+        Any other argument of :class:`discord.Client`.
+
+    Attributes
+    ----------
+    global_sync_command: bool
+        The value of the argument. It is also the default of ``sync_command`` for global
+        commands that are added or deleted.
+    ignore_component_custom_id: list[str | re.Pattern]
+        The ``custom_id`` of components that are handled in another way:
+        ``on_components_cancelled`` is not dispatched for them. A pattern has to match
+        the whole ``custom_id``.
+    owner_id: int | None
+        The ID of the user that :meth:`is_owner` accepts.
+    owner_ids: Collection[int] | None
+        The IDs of the users that :meth:`is_owner` accepts, if there are several.
+    """
+
     pass
 
 
 class AutoShardedClient(ClientBase, discord.AutoShardedClient):
+    """A :class:`Client` that splits its connection into shards.
+
+    It is meant for bots in a large number of guilds. It is a
+    :class:`discord.AutoShardedClient`, and has the same arguments, attributes and methods
+    as :class:`Client`. Commands are synchronized once, not once for each shard.
+    """
+
     pass

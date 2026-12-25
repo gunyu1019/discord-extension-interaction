@@ -314,6 +314,23 @@ class DispatchMixin:
         return command, values
 
     async def process_interaction(self, ctx: ApplicationContext):
+        """Run the command that was used.
+
+        :meth:`on_interaction_command` does this for every command the client receives.
+        :meth:`can_run` is asked first. ``on_command_complete`` or
+        ``on_interaction_command_error`` follows. An error of the command is raised here
+        as well. Nothing happens if the client does not have the command.
+
+        Parameters
+        ----------
+        ctx : ApplicationContext
+            The context of the command.
+
+        Raises
+        ------
+        CheckFailure
+            :meth:`can_run` rejected the command.
+        """
         _state: ConnectionState = self._connection
         found = self._find_invoked_command(ctx)
         if found is None:
@@ -354,7 +371,18 @@ class DispatchMixin:
     async def can_run(self, ctx: ApplicationContext | ComponentsContext) -> bool:
         """The condition for every command and component. Override it to add one.
 
-        ``False``, or a raised :exc:`CheckFailure`, stops the
-        handler. The default allows everything.
+        ``False``, or a raised :exc:`CheckFailure`, stops the handler:
+        ``on_interaction_command_error`` or ``on_component_permission_error`` is
+        dispatched instead. The default allows everything. Modals are not checked.
+
+        Parameters
+        ----------
+        ctx : Union[ApplicationContext, ComponentsContext]
+            The context of the command or component.
+
+        Returns
+        -------
+        bool
+            Whether the command or component may be handled.
         """
         return True

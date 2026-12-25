@@ -117,10 +117,10 @@ class CogMixin:
         return types.MappingProxyType(self._cogs)
 
     def add_interaction_cog(self, interaction_cog: T, name: str | None = None):
-        """Add a "cog" to the bot.
+        """Add a cog to the client.
 
-        A cog is an instance of a class that has its own event listeners,
-        detect_components, detect_modals and commands.
+        A cog is an instance of a class that has commands, listeners, and
+        :func:`detect_component` and :func:`detect_modal` functions as its methods.
 
         The commands and components of the class are copied for the instance, and
         the attributes of the instance are set to the copies which are registered.
@@ -136,7 +136,7 @@ class CogMixin:
         Parameters
         ----------
         interaction_cog : object
-            The cog to register to the bot.
+            The cog to add.
         name : str | None
             The key in :attr:`cog`. The name of the class if not given.
 

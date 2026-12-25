@@ -89,14 +89,11 @@ class CommandMixin:
     def add_interaction_command(
         self, command: decorator_command_types, sync_command: bool = None, _parent=None
     ):
-        """Add interaction command to discord bot
+        """Add a command to the client, so that the client runs it.
 
-        A subclass that overrides the 0.6.2 name ``add_interaction`` is not called by it;
-        override ``add_interaction_command`` instead.
-
-        If sync_command is True,
-        it will be synchronized with Discord and
-        registered to a command in the Discord application if one does not exist.
+        If it is synchronized, it is also registered at Discord, or edited there if it is
+        different: right away, or once the client is ready. A failure dispatches
+        ``on_command_sync_error(command, error)``.
 
         A command whose ``scope`` is a :class:`GuildScope` is added to that scope and
         registered in its guilds, now and whenever a guild is added.
@@ -104,22 +101,13 @@ class CommandMixin:
         Parameters
         ----------
         command : Union[Command, MemberCommand, ContextMenuCommand]
-            Application commands to register
+            The command to add.
         sync_command : Optional[bool]
-            It synchronizes with Discord.
-            If it's not in the Discord application command list,
-            it will automatically add the command to the register_command function.
+            Whether to synchronize the command.
 
             If it is None, the ``sync_command`` the command was declared with is used.
-            If that is None too, it will follow the ``global_sync_command`` attribute of
-            the client, except that a command with a :class:`GuildScope` is synchronized.
-        _parent
-            These parameters is used for cog.
-
-        Warnings
-        --------
-            If a command synchronization request is made before the Discord Bot is ready,
-            it will wait and synchronize the command when it is ready.
+            If that is None too, it is :attr:`global_sync_command`, except that a command
+            with a :class:`GuildScope` is synchronized.
 
         Raises
         ------
@@ -129,8 +117,9 @@ class CommandMixin:
             allowed.
         TypeError
             A command with a :class:`GuildScope` has permissions that a guild command
-            can not have.
+            can not have, or the command is an :class:`ActivityCommand`.
         """
+        # ``_parent`` is the cog that the command belongs to.
         if command.type == ApplicationCommandType.PRIMARY_ENTRY_POINT:
             raise TypeError(
                 "Add the entry point command of an Activity with add_activity_command()."
@@ -406,14 +395,17 @@ class CommandMixin:
             sync_command = self.global_sync_command
         self._add_to_registry(command, sync_command)
 
-    # 0.6.2 name, kept for 1.x.
+    # 0.6.2 name, kept for 1.x. A subclass that overrides it is not called by
+    # add_interaction_command().
     add_interaction = deprecated_method("add_interaction_command", "add_interaction")
 
     def get_interaction(self):
-        """Get all interaction command included Application Command, User Command,
-        Context Menu Command and the entry point command of an Activity.
+        """Get all commands that were added to the client.
 
-        The commands of guilds are included, each of them once.
+        Returns
+        -------
+        list[Union[Command, MemberCommand, ContextMenuCommand, ActivityCommand]]
+            The commands of guilds are included, each of them once.
         """
         result = []
         for x in self._interactions:
@@ -423,11 +415,10 @@ class CommandMixin:
         return result
 
     def delete_interaction(self, command: command_types, sync_command: bool = None):
-        """Remove interaction command from discord bot
+        """Remove a command from the client, so that the client does not run it any more.
 
-        If sync_command is True
-        it will be synchronized with Discord and
-        Delete the command if it exists in Discord.
+        If it is synchronized, it is also deleted at Discord: right away, or once the
+        client is ready.
 
         A command that was added for guilds is removed from all of them. A command that
         is both global and in guilds is only removed as a global command.
@@ -435,20 +426,18 @@ class CommandMixin:
         Parameters
         ----------
         command : Union[Command, MemberCommand, ContextMenuCommand]
-            Application commands to delete
+            The command to remove.
         sync_command : Optional[bool]
-            It synchronizes with Discord.
-            If it's not in the Discord application command list,
-            it will automatically add the command to the delete_command function.
+            Whether to delete the command at Discord too.
 
             If it is None, the ``sync_command`` the command was declared with is used.
-            If that is None too, it will follow the ``global_sync_command`` attribute of
-            the client, except that a command with a :class:`GuildScope` is synchronized.
+            If that is None too, it is :attr:`global_sync_command`, except that a command
+            of guilds is deleted.
 
-        Warnings
-        --------
-            If a command synchronization request is made before the Discord Bot is ready,
-            it will wait and synchronize the command when it is ready.
+        Raises
+        ------
+        CommandNotFound
+            The client does not have the command.
         """
         registered = self._interactions[command.type.value - 1]
         if registered.get(command.name) is not command:
