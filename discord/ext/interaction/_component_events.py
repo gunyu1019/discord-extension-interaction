@@ -71,12 +71,6 @@ class DetectHandler(BaseCore):
     def __init__(self, func, custom_id: CustomId):
         if not _is_custom_id(custom_id):
             raise TypeError("custom_id must be a str or a compiled str pattern.")
-        # Dropping the checks silently would open the handler to everyone.
-        if getattr(func, "__commands_checks__", None):
-            raise TypeError(
-                "Check decorators are not supported here: check the permissions "
-                "in the function, or override Client.can_run."
-            )
         self.custom_id = custom_id
         super().__init__(func=func)
 

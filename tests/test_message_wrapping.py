@@ -107,7 +107,7 @@ def test_disabled_select_is_kept(client):
     assert wrapped.components[0].components[0].disabled is True
 
 
-def test_unsupported_types_are_dropped(client):
+def test_components_of_every_kind_are_wrapped(client):
     # discord.py fills in the limits, the raw data leaves them out if they are 1.
     limits = {"min_values": 1, "max_values": 1}
     selects = [

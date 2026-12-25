@@ -22,7 +22,6 @@ SOFTWARE.
 """
 
 import functools
-import inspect
 import json
 import sys
 import warnings
@@ -118,12 +117,3 @@ def get_enum(cls, val):
 
 def to_json(obj):
     return json.dumps(obj, separators=(",", ":"), ensure_ascii=False)
-
-
-async def async_all(gen, *, check=inspect.isawaitable):
-    for elem in gen:
-        if check(elem):
-            elem = await elem
-        if not elem:
-            return False
-    return True
