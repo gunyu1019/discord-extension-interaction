@@ -274,7 +274,8 @@ def attributes(value):
     """
     if isinstance(value, list):
         return [attributes(x) for x in value]
-    if type(value).__module__.startswith("discord.ext.interaction.components"):
+    in_package = type(value).__module__.startswith("discord.ext.interaction.")
+    if in_package and hasattr(value, "to_dict"):
         data = {k: attributes(v) for k, v in vars(value).items() if k != "_received"}
         return type(value).__name__, data
     return value
@@ -288,6 +289,7 @@ def test_layout_components_without_raw_data(client):
     wrapped = Message.from_message(source)
 
     assert len(wrapped.components) == len(LAYOUT)
+    assert "id" in attributes(wrapped.components)[0][1]
     assert attributes(wrapped.components) == attributes(direct.components)
 
 
