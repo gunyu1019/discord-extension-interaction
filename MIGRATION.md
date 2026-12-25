@@ -32,6 +32,7 @@ can still be imported from there throughout 1.x, without a warning. Import it fr
 ### `discord.ext.commands`
 The package is independent of `discord.ext.commands` and does not import it. A client that is also a `commands.Bot`
 (`class Bot(commands.Bot, interaction.Client)`) is not supported: use `interaction.Client` or `interaction.AutoShardedClient`.
+Neither is a `discord.app_commands.CommandTree` of the client: declare all commands with this package.
 
 The errors are classes of this package now. `except commands.ExtensionError`, `commands.CommandNotFound` or
 `commands.CheckFailure` does not catch them: use the class of the same name in `interaction`.

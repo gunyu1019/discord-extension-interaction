@@ -1,46 +1,15 @@
 """discord.py and this package in one client: neither of them disturbs the other."""
 
 import asyncio
-import logging
 
 import discord
-from discord import app_commands
 from discord.ext import interaction
 
-from ..mock_discord import autocomplete, command, component, message, modal, option
+from ..mock_discord import command, component, message, modal
 
 
 async def no_delay(shard_id, *, initial=False):
     """Replaces ``before_identify_hook``, which waits for 5 seconds."""
-
-
-async def test_command_tree(client, mock_discord, caplog):
-    tree = app_commands.CommandTree(client)
-
-    @tree.command(description="A command of discord.py")
-    async def native(received: discord.Interaction, text: str):
-        await received.response.send_message(f"discord.py {text}")
-
-    @native.autocomplete("text")
-    async def complete(received: discord.Interaction, current: str):
-        return [app_commands.Choice(name=current, value=current)]
-
-    @interaction.command(description="A command of this package")
-    async def ours(ctx):
-        await ctx.send("interaction")
-
-    client.add_interaction_command(ours)
-    async with mock_discord.run(client):
-        response = await mock_discord.interact(command("native", option("text", "a")))
-        assert response["data"]["content"] == "discord.py a"
-        response = await mock_discord.interact(
-            autocomplete("native", option("text", "b", focused=True))
-        )
-        assert response["data"]["choices"] == [{"name": "b", "value": "b"}]
-        response = await mock_discord.interact(command("ours"))
-        assert response["data"]["content"] == "interaction"
-    # The tree reports a command that it does not know as an error.
-    assert not [x for x in caplog.records if x.levelno >= logging.ERROR]
 
 
 async def test_views(client, mock_discord):
@@ -132,25 +101,6 @@ async def test_modals(client, mock_discord):
             response = await mock_discord.interact(modal(custom_id, name))
             assert response["data"]["content"] == receiver
     assert unhandled == ["other"]
-
-
-async def test_synchronization_with_a_command_tree(client, mock_discord):
-    """The commands of the tree are kept if it is synchronized first."""
-    tree = app_commands.CommandTree(client)
-
-    @tree.command(description="A command of discord.py")
-    async def native(received: discord.Interaction):
-        pass
-
-    @interaction.command(description="A command of this package", sync_command=True)
-    async def ours(ctx):
-        pass
-
-    client.add_setup_hook(tree.sync)
-    client.add_interaction_command(ours)
-    async with mock_discord.run(client):
-        await mock_discord.wait_for("POST", "/applications/1/commands")
-    assert [x["name"] for x in mock_discord.commands[None]] == ["native", "ours"]
 
 
 async def test_new_session(client, mock_discord):
