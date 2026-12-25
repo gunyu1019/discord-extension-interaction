@@ -128,12 +128,8 @@ def test_unsupported_types_are_dropped(client):
 
     direct, wrapped = build_both(client, raw)
 
-    # Without the raw data only rows, buttons and string selects are converted.
-    assert len(wrapped.components) == 5
-    assert all(type(x) is interaction.ActionRow for x in wrapped.components)
-    assert [x.components for x in wrapped.components[:4]] == [[]] * 4
-    # The raw data also gives the layout components.
-    layout = [type(x).__name__ for x in direct.components[:4]]
+    assert dump(wrapped.components) == dump(direct.components)
+    layout = [type(x).__name__ for x in wrapped.components[:4]]
     assert layout == ["TextDisplay", "Section", "Separator", "Container"]
 
 

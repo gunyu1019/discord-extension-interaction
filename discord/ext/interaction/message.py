@@ -25,20 +25,13 @@ import asyncio
 import copy
 import secrets
 from typing import Any
-from collections.abc import Callable, Sequence
+from collections.abc import Sequence
 
 import discord
 from discord.state import ConnectionState
 from discord.utils import MISSING, get_slots
 
-from .components import (
-    ActionRow,
-    Button,
-    Components,
-    Selection,
-    SelectOption,
-    from_payload,
-)
+from .components import ActionRow, Button, Components, Selection, from_payload
 from .errors import InvalidArgument, AlreadyDeferred
 from .http import handler_message_parameter
 
@@ -55,56 +48,112 @@ def _convert_emoji(emoji: discord.PartialEmoji) -> dict[str, Any]:
     return data
 
 
-def _convert_action_row(component: discord.ActionRow) -> ActionRow:
-    return ActionRow(components=_convert_components(component.children))
+def _media_payload(media: discord.UnfurledMediaItem) -> dict[str, Any]:
+    # discord.py serializes only the URL, but what was received should be readable.
+    fields = {
+        "proxy_url": media.proxy_url,
+        "height": media.height,
+        "width": media.width,
+        "placeholder": media.placeholder,
+        "content_type": media.content_type,
+        "flags": media.flags.value or None,
+        "attachment_id": media.attachment_id,
+    }
+    return {"url": media.url, **{k: v for k, v in fields.items() if v is not None}}
 
 
-def _convert_button(component: discord.Button) -> Button:
-    return Button(
-        style=component.style.value,
-        label=component.label,
-        emoji=None if component.emoji is None else _convert_emoji(component.emoji),
-        custom_id=component.custom_id,
-        url=component.url,
-        disabled=component.disabled,
-    )
+def _component_payload(component: discord.Component) -> dict[str, Any]:
+    """The JSON of a component parsed by discord.py, as far as it is still known."""
+    if isinstance(
+        component, (discord.ActionRow, discord.SectionComponent, discord.Container)
+    ):
+        # Built here, so that the children are completed as well.
+        payload = {
+            "type": component.type.value,
+            "components": [_component_payload(x) for x in component.children],
+        }
+        if component.id is not None:
+            payload["id"] = component.id
+        if isinstance(component, discord.SectionComponent):
+            # None if discord.py does not know its type.
+            if component.accessory is not None:
+                payload["accessory"] = _component_payload(component.accessory)
+        elif isinstance(component, discord.Container):
+            payload["spoiler"] = component.spoiler
+            if component.accent_colour is not None:
+                payload["accent_color"] = component.accent_colour.value
+        return payload
 
-
-def _convert_select_option(option: discord.SelectOption) -> SelectOption:
-    return SelectOption(
-        label=option.label,
-        value=option.value,
-        description=option.description,
-        emoji=None if option.emoji is None else _convert_emoji(option.emoji),
-        default=option.default,
-    )
-
-
-def _convert_selection(component: discord.SelectMenu) -> Selection:
-    return Selection(
-        custom_id=component.custom_id,
-        options=[_convert_select_option(x) for x in component.options],
-        disabled=component.disabled,
-        placeholder=component.placeholder,
-        min_values=component.min_values,
-        max_values=component.max_values,
-    )
-
-
-# Component types without a converter are dropped, as ``from_payload`` does.
-_COMPONENT_CONVERTERS: dict[discord.ComponentType, Callable[[Any], Components]] = {
-    discord.ComponentType.action_row: _convert_action_row,
-    discord.ComponentType.button: _convert_button,
-    discord.ComponentType.string_select: _convert_selection,
-}
+    payload = component.to_dict()
+    if isinstance(component, discord.Button) and component.emoji is not None:
+        payload["emoji"] = _convert_emoji(component.emoji)
+    elif isinstance(component, discord.SelectMenu):
+        for data, option in zip(payload.get("options", []), component.options):
+            if option.emoji is not None:
+                data["emoji"] = _convert_emoji(option.emoji)
+        # Discord sends IDs as strings; discord.py's to_dict() gives integers.
+        for data in payload.get("default_values", []):
+            data["id"] = str(data["id"])
+    elif isinstance(component, discord.ThumbnailComponent):
+        payload["media"] = _media_payload(component.media)
+    elif isinstance(component, discord.MediaGalleryComponent):
+        for data, item in zip(payload["items"], component.items):
+            data["media"] = _media_payload(item.media)
+    elif isinstance(component, discord.FileComponent):
+        payload["file"] = _media_payload(component.media)
+        payload["name"] = component.name
+        payload["size"] = component.size
+    return payload
 
 
 def _convert_components(components: Sequence[discord.Component]) -> list[Components]:
+    # Types this package has no class for are dropped, as by ``from_payload``.
+    return from_payload([_component_payload(x) for x in components])
+
+
+class _MessageSnapshot(discord.MessageSnapshot):
+    """A forwarded message whose components are this package's objects."""
+
+    __slots__ = ("_source",)
+
+    @classmethod
+    def _wrap(
+        cls, source: discord.MessageSnapshot, data: dict[str, Any] | None
+    ) -> "_MessageSnapshot":
+        self = cls.__new__(cls)
+        for slot in get_slots(type(source)):
+            if hasattr(source, slot):
+                setattr(self, slot, getattr(source, slot))
+        self._source = source
+        if data is None:
+            self.components = _convert_components(source.components)
+        else:
+            self.components = from_payload(data.get("components", []))
+        return self
+
+    @property
+    def cached_message(self) -> discord.Message | None:
+        # discord.py finds it by comparing components with its cached messages.
+        return self._source.cached_message
+
+
+def _wrap_snapshots(
+    snapshots: Sequence[discord.MessageSnapshot], data: dict[str, Any] | None
+) -> list[discord.MessageSnapshot]:
+    raw = [] if data is None else data.get("message_snapshots") or []
     return [
-        _COMPONENT_CONVERTERS[x.type](x)
-        for x in components
-        if x.type in _COMPONENT_CONVERTERS
+        _MessageSnapshot._wrap(x, raw[i]["message"] if i < len(raw) else None)
+        for i, x in enumerate(snapshots)
     ]
+
+
+def _check_stickers(stickers):
+    if stickers is MISSING or stickers is None:
+        return stickers
+    stickers = list(stickers)
+    if len(stickers) > 3:
+        raise ValueError("stickers has a maximum of 3 elements.")
+    return stickers
 
 
 class Message(discord.Message):
@@ -114,7 +163,8 @@ class Message(discord.Message):
     Attributes
     ----------
     components: list[Component]
-        A list of components in the message.
+        A list of components in the message. Referenced messages and forwarded
+        snapshots (``message_snapshots``) hold them too.
     """
 
     def __init__(
@@ -130,6 +180,7 @@ class Message(discord.Message):
             data["message_reference"]["channel_id"] = channel.id
         super().__init__(state=state, channel=channel, data=data)
         self.components = from_payload(data.get("components", []))
+        self.message_snapshots = _wrap_snapshots(self.message_snapshots, data)
 
     @classmethod
     def from_message(
@@ -167,6 +218,9 @@ class Message(discord.Message):
             self.components = _convert_components(getattr(message, "components", []))
         else:
             self.components = from_payload(data.get("components", []))
+        self.message_snapshots = _wrap_snapshots(
+            getattr(message, "message_snapshots", []), data
+        )
 
         reference = self.reference
         if reference is not None and isinstance(reference.resolved, discord.Message):
@@ -184,22 +238,22 @@ class Message(discord.Message):
         *,
         tts: bool = False,
         embed: discord.Embed = MISSING,
-        embeds: list[discord.Embed] = MISSING,
-        file: discord.File | None = MISSING,
-        files: list[discord.File] | None = MISSING,
+        embeds: Sequence[discord.Embed] = MISSING,
+        file: discord.File = MISSING,
+        files: list[discord.File] = MISSING,
         allowed_mentions: discord.AllowedMentions = MISSING,
-        components: list[ActionRow, Button, Selection] | None = MISSING,
+        components: list[ActionRow | Button | Selection] = MISSING,
         reference: (
             discord.Message | discord.MessageReference | discord.PartialMessage
         ) = None,
         mention_author: bool = None,
-        stickers: list[discord.Sticker, int] | None = MISSING,
+        stickers: list[discord.Sticker | int] = MISSING,
         suppress_embeds: bool = False,
         poll: discord.Poll = MISSING,
         silent: bool = False,
         nonce: str | int = None,
         delete_after: float = None
-    ):
+    ) -> "Message":
         channel = MessageTransferable(state=self._state, channel=self.channel)
         return await channel.send(
             content=content,
@@ -262,6 +316,8 @@ class Message(discord.Message):
             return await super().reply(content, **kwargs)
         if kwargs.pop("view", None) is not None:
             raise TypeError("Cannot mix components and view keyword arguments.")
+        if content is None:
+            content = MISSING
         return await self.send(content, reference=self, **kwargs)
 
 
@@ -332,7 +388,9 @@ class MessageCommand(Message):
         files: list[discord.File] = None,
         allowed_mentions: discord.AllowedMentions = None,
         components: list[ActionRow | Button | Selection] = None,
-        reference: Message | discord.MessageReference | discord.PartialMessage = None,
+        reference: (
+            discord.Message | discord.MessageReference | discord.PartialMessage
+        ) = None,
         mention_author: bool = None,
         stickers: list[discord.Sticker | int] = MISSING,
         suppress_embeds: bool = False,
@@ -380,7 +438,7 @@ class MessageTransferable:
     @client.event
     async def on_message(message):
         state = getattr(client, "_connection")  # For private attributes
-        message_send = interaction.MessageSendable(state, message.channel)
+        message_send = interaction.MessageTransferable(state, message.channel)
         await message_send.send("Hello World")
     """
 
@@ -399,7 +457,9 @@ class MessageTransferable:
         files: list[discord.File] = MISSING,
         allowed_mentions: discord.AllowedMentions = MISSING,
         components: list[ActionRow | Button | Selection] = MISSING,
-        reference: Message | discord.MessageReference | discord.PartialMessage = None,
+        reference: (
+            discord.Message | discord.MessageReference | discord.PartialMessage
+        ) = None,
         mention_author: bool = None,
         stickers: list[discord.Sticker | int] = MISSING,
         suppress_embeds: bool = False,
@@ -407,7 +467,20 @@ class MessageTransferable:
         silent: bool = False,
         nonce: str | int = None,
         delete_after: float = None
-    ):
+    ) -> "Message":
+        """Sends a message to the channel.
+
+        The arguments are those of :meth:`discord.abc.Messageable.send`, with
+        ``components`` of this package instead of ``view``.
+
+        Raises
+        ------
+        TypeError
+            ``reference`` is not a message or a message reference.
+        ValueError
+            More than 3 stickers or 10 embeds were passed.
+        """
+        stickers = _check_stickers(stickers)
         if reference is not None:
             try:
                 reference_dict = reference.to_message_reference_dict()
@@ -496,6 +569,19 @@ class MessageEditable:
         stickers: list[discord.Sticker] = MISSING,
         delete_after: float = None
     ) -> "Message":
+        """Edits the message. Only the passed fields are changed.
+
+        Returns
+        -------
+        Message
+            The edited message.
+
+        Raises
+        ------
+        ValueError
+            More than 3 stickers or 10 embeds were passed.
+        """
+        stickers = _check_stickers(stickers)
         if attachment is not MISSING:
             if attachment is not MISSING and attachments is not MISSING:
                 raise InvalidArgument()
