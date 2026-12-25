@@ -37,6 +37,7 @@ from .errors import (
     ExtensionAlreadyLoaded,
     ExtensionFailed,
     ExtensionNotFound,
+    ExtensionNotLoaded,
     NoEntryPointError,
 )
 
@@ -56,26 +57,90 @@ def remove_registration(registered: list, item: Any) -> None:
             return
 
 
+class _SourceLoader(importlib.machinery.SourceFileLoader):
+    """Always compiles the source.
+
+    A cached ``.pyc`` counts as current if the size and the time in whole seconds of the
+    source are the same, so a file that is edited twice in a second would be stale.
+    """
+
+    def get_code(self, fullname: str) -> types.CodeType:
+        path = self.get_filename(fullname)
+        return self.source_to_code(self.get_data(path), path)
+
+
+def _skip_bytecode(spec: importlib.machinery.ModuleSpec) -> None:
+    # Not for subclasses, which may transform the source.
+    if type(spec.loader) is importlib.machinery.SourceFileLoader:
+        spec.loader = _SourceLoader(spec.loader.name, spec.loader.path)
+
+
+class _SubmoduleFinder:
+    """Makes the submodules of an extension compile from their source too."""
+
+    def __init__(self, key: str):
+        self._prefix = key + "."
+
+    def find_spec(self, fullname, path=None, target=None):
+        if not fullname.startswith(self._prefix):
+            return None
+        for finder in list(sys.meta_path):
+            if isinstance(finder, _SubmoduleFinder):
+                continue
+            spec = finder.find_spec(fullname, path, target)
+            if spec is not None:
+                _skip_bytecode(spec)
+                return spec
+        return None
+
+
+@contextlib.contextmanager
+def _fresh_submodules(key: str) -> Iterator[None]:
+    finder = _SubmoduleFinder(key)
+    sys.meta_path.insert(0, finder)
+    try:
+        yield
+    finally:
+        with contextlib.suppress(ValueError):
+            sys.meta_path.remove(finder)
+
+
 @dataclasses.dataclass(eq=False)
 class _Extension:
-    """What is remembered about a loaded extension."""
+    """What is remembered about a loaded extension.
+
+    A reload changes the object instead of replacing it, because the extension that
+    loaded it identifies it by the object.
+    """
 
     module: types.ModuleType
     # The arguments ``setup`` was called with.
     kwargs: dict[str, Any]
     # Undo functions of everything ``setup`` registered, in registration order.
     registrations: list[Callable[[], None]]
+    # Where the file is, if it can not be found like an import.
+    folder: str | None = None
+
+
+# An extension and the entries of ``sys.modules`` that belonged to it.
+_Removed = tuple[_Extension, dict[str, types.ModuleType]]
 
 
 class ExtensionMixin:
-    """Loads extensions: modules with a ``setup`` function."""
+    """Loads, unloads and reloads extensions: modules with a ``setup`` function."""
 
     def _init_extensions(self) -> None:
         self.__extensions: dict[str, _Extension] = dict()
-        # Extensions whose ``setup`` is running.
+        # Extensions whose code, ``setup`` or ``teardown`` is running.
         self.__loading: set[str] = set()
         # One list per block that is collecting registrations, the innermost last.
         self.__recordings: list[list[Callable[[], None]]] = []
+        # While an extension is removed for a reload: the extensions it had loaded.
+        self.__removed: dict[str, _Removed] | None = None
+        # While a reload is rolled back: the same, to be used instead of the files.
+        self.__restorable: dict[str, _Removed] | None = None
+        # While this is set, added and removed commands request no synchronization.
+        self._command_syncs_held: bool = False
 
     def _record_registration(self, undo: Callable[[], None]) -> None:
         """Called once for everything that is registered on the client.
@@ -116,8 +181,9 @@ class ExtensionMixin:
                 log.exception("Failed to undo a registration")
         record.clear()
 
-    def _discard_modules(self, key: str) -> None:
-        """Forget a module and its submodules, so that they are read again."""
+    def _take_modules(self, key: str) -> dict[str, types.ModuleType]:
+        """Remove a module and its submodules from ``sys.modules`` and return them."""
+        taken = {}
         for name in list(sys.modules):
             if name != key and not name.startswith(key + "."):
                 continue
@@ -128,47 +194,109 @@ class ExtensionMixin:
                 if other.startswith(key + ".")
             ):
                 continue
-            del sys.modules[name]
+            taken[name] = sys.modules.pop(name)
+        return taken
 
-    def _remove_extension(self, key: str) -> None:
-        """Undo everything ``setup`` of a loaded extension registered and forget it."""
+    def _remove_extension(
+        self, key: str, undone: Callable[[], None] | None = None
+    ) -> dict[str, types.ModuleType]:
+        """Undo what ``setup`` registered, call ``teardown`` and forget the modules.
+
+        ``undone`` is called before ``teardown``. Returns the modules.
+        """
         extension = self.__extensions.pop(key)
-        self._undo_registrations(extension.registrations)
-        self._discard_modules(key)
-
-    def _load_from_module_spec(
-        self,
-        spec: importlib.machinery.ModuleSpec,
-        key: str,
-        kwargs: dict[str, Any],
-    ) -> None:
-        # precondition: key is neither loaded nor being loaded
-        lib = importlib.util.module_from_spec(spec)
-        sys.modules[key] = lib
+        reloading = key in self.__loading
         self.__loading.add(key)
         try:
-            try:
+            self._undo_registrations(extension.registrations)
+            if undone is not None:
+                undone()
+            teardown = getattr(extension.module, "teardown", None)
+            if teardown is not None:
+                try:
+                    teardown(self)
+                except Exception:
+                    log.exception('teardown of the extension "%s" failed', key)
+        finally:
+            if not reloading:
+                self.__loading.discard(key)
+            modules = self._take_modules(key)
+        if self.__removed is not None:
+            self.__removed[key] = (extension, modules)
+        return modules
+
+    @staticmethod
+    def _find_spec(key: str, folder: str | None) -> importlib.machinery.ModuleSpec:
+        # The file may be newer than what the import system knows about its folder.
+        importlib.invalidate_caches()
+        if folder is None:
+            spec = importlib.util.find_spec(key)
+        else:
+            # The package may have been imported from another place before.
+            spec = importlib.machinery.PathFinder.find_spec(key, [folder])
+        if spec is None:
+            raise ExtensionNotFound(key)
+        return spec
+
+    @staticmethod
+    def _execute_module(
+        spec: importlib.machinery.ModuleSpec, key: str
+    ) -> types.ModuleType:
+        """Run the file of an extension. The caller cleans up ``sys.modules``."""
+        _skip_bytecode(spec)
+        lib = importlib.util.module_from_spec(spec)
+        sys.modules[key] = lib
+        try:
+            with _fresh_submodules(key):
                 spec.loader.exec_module(lib)  # type: ignore
+        except Exception as e:
+            raise ExtensionFailed(key, e) from e
+        if not hasattr(lib, "setup"):
+            raise NoEntryPointError(key)
+        return lib
+
+    def _run_setup(
+        self,
+        key: str,
+        module: types.ModuleType,
+        kwargs: dict[str, Any],
+        replaced_scopes: Any = None,
+    ) -> list[Callable[[], None]]:
+        """Call ``setup`` and return the undo functions of what it registered.
+
+        ``replaced_scopes`` are those of the version that is being reloaded.
+        """
+        with self._recording() as record:
+            try:
+                with _fresh_submodules(key):
+                    module.setup(self, **kwargs)
+                if replaced_scopes is not None:
+                    self._inherit_guilds(replaced_scopes)
             except Exception as e:
                 raise ExtensionFailed(key, e) from e
+        return record
 
-            try:
-                setup = getattr(lib, "setup")
-            except AttributeError:
-                raise NoEntryPointError(key)
-
-            with self._recording() as record:
-                try:
-                    setup(self, **kwargs)
-                except Exception as e:
-                    raise ExtensionFailed(key, e) from e
+    def _load(self, key: str, kwargs: dict[str, Any], folder: str | None) -> None:
+        self._check_not_loaded(key)
+        restored = (self.__restorable or {}).pop(key, None)
+        spec = self._find_spec(key, folder) if restored is None else None
+        self.__loading.add(key)
+        try:
+            if restored is None:
+                module = self._execute_module(spec, key)
+            else:
+                previous, modules = restored
+                module, folder = previous.module, previous.folder
+                sys.modules.update(modules)
+            record = self._run_setup(key, module, kwargs)
         except BaseException:
-            self._discard_modules(key)
+            self._take_modules(key)
             raise
         finally:
             self.__loading.discard(key)
 
-        extension = self.__extensions[key] = _Extension(lib, kwargs, record)
+        extension = _Extension(module, kwargs, record, folder)
+        self.__extensions[key] = extension
 
         # Loaded from the setup of another extension: it is part of what that did.
         def undo():
@@ -201,6 +329,9 @@ class ExtensionMixin:
 
         If ``setup`` fails, everything it registered is removed again.
 
+        An optional function ``teardown``, with the client as its only argument, is
+        called when the extension is unloaded. It is not a coroutine function either.
+
         Parameters
         ----------
         name : str
@@ -224,14 +355,184 @@ class ExtensionMixin:
         ExtensionFailed
             Importing the module or ``setup`` raised. The error is its ``__cause__``.
         """
-        name = self._resolve_name(name, package)
-        self._check_not_loaded(name)
+        self._load(self._resolve_name(name, package), kwargs, None)
 
-        spec = importlib.util.find_spec(name)
-        if spec is None:
-            raise ExtensionNotFound(name)
+    def _get_loaded(self, name: str, package: str | None) -> tuple[str, _Extension]:
+        try:
+            key = self._resolve_name(name, package)
+        except ExtensionNotFound:
+            raise ExtensionNotLoaded(name)
+        if key not in self.__extensions or key in self.__loading:
+            raise ExtensionNotLoaded(key)
+        return key, self.__extensions[key]
 
-        self._load_from_module_spec(spec, name, kwargs)
+    def unload_extension(
+        self,
+        name: str,
+        *,
+        package: str | None = None,
+        sync_command: bool | None = None,
+    ) -> None:
+        """Unloads an extension.
+
+        Everything that its ``setup`` registered is removed in reverse order, including
+        the extensions it loaded. Then its ``teardown(client)`` is called, if there is
+        one, and the module and its submodules are forgotten, so that loading it again
+        reads the files again.
+
+        What was registered after ``setup`` is not removed; ``teardown`` can do that. An
+        exception in ``teardown`` is logged and the extension is unloaded nevertheless.
+
+        Functions that are running and :meth:`wait_for_component` are not stopped.
+
+        Parameters
+        ----------
+        name : str
+            The name of the extension, as for :meth:`load_extension`.
+        package : Optional[str]
+            The package name to resolve relative imports with.
+        sync_command : Optional[bool]
+            Whether to delete the commands of the extension at Discord, right away or
+            once the client is ready. If it is None, the commands that were synchronized
+            when they were added are deleted: global commands depending on their
+            ``sync_command`` and ``global_sync_command``, commands of guilds in all of
+            their guilds.
+
+            ``False`` does not protect a global command from a later synchronization that
+            deletes everything that is not in the code, like the one of
+            ``global_sync_command`` when the client becomes ready.
+
+        Raises
+        ------
+        ExtensionNotLoaded
+            The extension is not loaded.
+        """
+        key, _ = self._get_loaded(name, package)
+        before = self._get_command_state()
+        self._remove_extension(
+            key, lambda: self._request_changed_commands(before, sync_command)
+        )
+
+    def reload_extension(self, name: str, *, package: str | None = None) -> None:
+        """Loads the changed code of an extension without restarting the bot.
+
+        The new file is executed first. If that works, the extension is unloaded as in
+        :meth:`unload_extension` and the new ``setup`` is called with the arguments the
+        extension was loaded with. If it fails, the previous ``setup`` is called again.
+        In both cases of a failure nothing is sent to Discord.
+
+        Only the differences are sent to Discord: changed commands are edited, missing
+        ones deleted and new ones created, for the commands that are synchronized. The
+        permissions that were set in a guild are kept, unless a command is renamed.
+
+        The guilds of a :class:`GuildScope` are kept. The scope of a cog is recognized
+        by the name of the cog, any other scope by the type and name of its commands.
+
+        The extension and its submodules are read again, other modules it imports are not.
+        An autocomplete handler or a translation that the extension adds to a command of
+        such a module stays on that command. Adding it again fails, and so does the
+        reload; define it next to the command instead.
+
+        Functions added with :meth:`add_setup_hook` are only called when the bot starts.
+
+        Parameters
+        ----------
+        name : str
+            The name of the extension, as for :meth:`load_extension`.
+        package : Optional[str]
+            The package name to resolve relative imports with.
+
+        Raises
+        ------
+        ExtensionNotLoaded
+            The extension is not loaded.
+        ExtensionNotFound
+            The file does not exist any more. Nothing was changed.
+        NoEntryPointError
+            The new code has no ``setup`` function. Nothing was changed.
+        ExtensionFailed
+            The new code or its ``setup`` raised. The error is its ``__cause__``. The
+            previous version is active again. If its ``setup`` fails too, that is logged
+            and the extension is not loaded any more.
+        """
+        key, extension = self._get_loaded(name, package)
+        self.__loading.add(key)
+        try:
+            self._reload(key, extension)
+        finally:
+            self.__loading.discard(key)
+
+    def _reload(self, key: str, extension: _Extension) -> None:
+        old_modules = self._take_modules(key)
+        try:
+            spec = self._find_spec(key, extension.folder)
+            module = self._execute_module(spec, key)
+        finally:
+            new_modules = self._take_modules(key)
+            sys.modules.update(old_modules)
+
+        before, scopes = self._get_command_state(), self._get_scope_uses()
+        outer, self.__removed = self.__removed, {}
+        try:
+            with self._hold_command_syncs():
+                old_modules = self._remove_extension(key)
+            removed = self.__removed
+        finally:
+            self.__removed = outer
+        scopes = self._get_replaced_scopes(scopes)
+
+        sys.modules.update(new_modules)
+        try:
+            with self._hold_command_syncs():
+                record = self._run_setup(key, module, extension.kwargs, scopes)
+        except BaseException:
+            self._take_modules(key)
+            sys.modules.update(old_modules)
+            self._restore_extension(key, extension, removed, scopes, before)
+            raise
+        extension.module, extension.registrations = module, record
+        self.__extensions[key] = extension
+        self._request_changed_commands(before)
+
+    def _restore_extension(
+        self,
+        key: str,
+        extension: _Extension,
+        removed: dict[str, _Removed],
+        scopes: Any,
+        before: dict,
+    ) -> None:
+        """Call the previous ``setup`` again after the new one failed."""
+        scopes.restore()
+        outer, self.__restorable = self.__restorable, removed
+        try:
+            with self._hold_command_syncs():
+                extension.registrations = self._run_setup(
+                    key, extension.module, extension.kwargs, scopes
+                )
+        except Exception:
+            log.exception(
+                'The previous version of the extension "%s" could not be restored. '
+                "It is not loaded any more.",
+                key,
+            )
+            self._take_modules(key)
+            return
+        finally:
+            self.__restorable = outer
+        self.__extensions[key] = extension
+        # What waits for the client to be ready may have waited for replaced objects.
+        if not self.is_ready():
+            self._request_changed_commands(before)
+
+    @contextlib.contextmanager
+    def _hold_command_syncs(self) -> Iterator[None]:
+        """Request no synchronization for commands that are added or removed."""
+        outer, self._command_syncs_held = self._command_syncs_held, True
+        try:
+            yield
+        finally:
+            self._command_syncs_held = outer
 
     @staticmethod
     def _import_from_directory(package: str, directory: str) -> None:
@@ -284,6 +585,13 @@ class ExtensionMixin:
         ExtensionNotFound
             There is no such package.
         """
+        if self.__restorable is not None:
+            # A reload is undone: not what the folder contains now, but what it did.
+            for name in sorted(self.__restorable):
+                if name.rpartition(".")[0] == package:
+                    self.load_extension(name, **kwargs)
+            return
+
         if directory is None:
             try:
                 spec = importlib.util.find_spec(package)
@@ -309,10 +617,5 @@ class ExtensionMixin:
             name = f"{package}.{stem}"
             if directory is None:
                 self.load_extension(name, **kwargs)
-                continue
-            # The package may have been imported from another place before.
-            self._check_not_loaded(name)
-            spec = importlib.machinery.PathFinder.find_spec(name, [folder])
-            if spec is None:
-                raise ExtensionNotFound(name)
-            self._load_from_module_spec(spec, name, dict(kwargs))
+            else:
+                self._load(name, dict(kwargs), folder)
