@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 03:54+0900\n"
+"POT-Creation-Date: 2026-12-27 17:20+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -20,11 +20,735 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/guide_guild_commands.rst:2
+#: ../repo/docs/source/guide_guild_commands.rst:2
 msgid "Guild commands"
 msgstr "서버 명령어"
 
-#: ../../source/guide_guild_commands.rst:4
-msgid "This page is not written yet."
-msgstr "아직 준비 중인 페이지입니다."
+#: ../repo/docs/source/guide_guild_commands.rst:6
+msgid ""
+"This guide shows how to register commands only in certain servers, and "
+"how to add and remove servers while the bot is running."
+msgstr "정해진 서버에만 명령어를 등록하는 방법과 봇이 실행되는 동안 서버를 추가하고 빼는 방법을 알아봅니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:8
+msgid ""
+"A *global command* is available in every server that the bot is in. A "
+"*guild command* only exists in the servers that you choose, and only "
+"their members see it."
+msgstr ""
+"*전역 명령어*\\ 는 봇이 들어가 있는 모든 서버에서 쓸 수 있습니다. *서버 명령어*\\ 는 고른 서버에만 등록되며, 그 서버의"
+" 멤버에게만 보입니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:11
+msgid "Choosing a way"
+msgstr "방법 고르기"
+
+#: ../repo/docs/source/guide_guild_commands.rst:17
+msgid "What you need"
+msgstr "하려는 일"
+
+#: ../repo/docs/source/guide_guild_commands.rst:18
+msgid "What to use"
+msgstr "사용할 것"
+
+#: ../repo/docs/source/guide_guild_commands.rst:19
+msgid "Commands for one or a few fixed servers, such as the server of your staff"
+msgstr "운영진 서버처럼 정해진 서버 한두 곳에서만 쓰는 명령어"
+
+#: ../repo/docs/source/guide_guild_commands.rst:20
+msgid ":meth:`Client.add_interaction_guild_command`"
+msgstr ":meth:`Client.add_interaction_guild_command`"
+
+#: ../repo/docs/source/guide_guild_commands.rst:21
+msgid "A new command that you try out before everyone gets it"
+msgstr "모두에게 공개하기 전에 시험해 볼 새 명령어"
+
+#: ../repo/docs/source/guide_guild_commands.rst:22
+msgid ":meth:`Client.add_interaction_guild_command` with your test server"
+msgstr "테스트 서버를 넣은 :meth:`Client.add_interaction_guild_command`"
+
+#: ../repo/docs/source/guide_guild_commands.rst:23
+msgid "Commands that each server can switch on and off"
+msgstr "서버마다 켜고 끌 수 있는 명령어"
+
+#: ../repo/docs/source/guide_guild_commands.rst:24
+msgid ":class:`GuildScope`"
+msgstr ":class:`GuildScope`"
+
+#: ../repo/docs/source/guide_guild_commands.rst:26
+msgid ""
+"Guild commands do not need ``global_sync_command=True``, which is about "
+"global commands only."
+msgstr "``global_sync_command=True``\\ 는 전역 명령어에만 쓰는 설정이므로 서버 명령어에는 필요하지 않습니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:29
+msgid "Commands for fixed servers"
+msgstr "정해진 서버에 등록하기"
+
+#: ../repo/docs/source/guide_guild_commands.rst:31
+#, python-brace-format
+msgid ""
+"STAFF_SERVER = 123456789012345678\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Show how many servers use the bot\")\n"
+"async def usage(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(f\"I am in {len(client.guilds)} servers.\", "
+"hidden=True)\n"
+"\n"
+"\n"
+"client.add_interaction_guild_command(usage, STAFF_SERVER)"
+msgstr ""
+"STAFF_SERVER = 123456789012345678\n"
+"\n"
+"\n"
+"@interaction.command(description=\"봇이 들어가 있는 서버의 수를 보여 줍니다\")\n"
+"async def usage(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(f\"서버 {len(client.guilds)}곳에 들어가 있습니다.\", hidden=True)"
+"\n"
+"\n"
+"\n"
+"client.add_interaction_guild_command(usage, STAFF_SERVER)"
+
+#: ../repo/docs/source/guide_guild_commands.rst:43
+msgid "``/usage`` is now in the command list of this server and nowhere else."
+msgstr "이제 이 서버의 명령어 목록에만 ``/usage``\\ 가 보입니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:45
+msgid ""
+"The number is the ID of the server. Turn on **Developer Mode** under "
+"**Advanced** in your Discord settings, then right-click the server and "
+"choose **Copy Server ID**. Every method on this page takes an ID or a "
+":class:`discord.Guild`."
+msgstr ""
+"숫자는 서버의 ID입니다. 디스코드 사용자 설정의 **고급**\\ 에서 **개발자 모드**\\ 를 켠 뒤, 서버를 마우스 오른쪽 "
+"버튼으로 누르고 **서버 ID 복사하기**\\ 를 고르세요. 이 페이지의 메서드에는 모두 서버 ID나 "
+":class:`discord.Guild`\\ 를 넘길 수 있습니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:48
+msgid ""
+"The command is registered when the bot is ready, or right away if it is "
+"running."
+msgstr "명령어는 봇이 준비되면 등록됩니다. 봇이 이미 실행 중이면 바로 등록됩니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:49
+msgid "For several servers, call the method once for each of them."
+msgstr "서버가 여러 곳이면 서버마다 한 번씩 부릅니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:50
+msgid ""
+":meth:`Client.remove_interaction_guild_command` with the same arguments "
+"takes the command away while the bot is running."
+msgstr ""
+"봇이 실행되는 동안 명령어를 빼려면 같은 인수로 "
+":meth:`Client.remove_interaction_guild_command`\\ 를 부릅니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:51
+msgid ""
+"Use either this method or :meth:`Client.add_interaction_command`. With "
+"both, the members of the server see the command twice."
+msgstr ""
+":meth:`Client.add_interaction_command`\\ 와 함께 쓰지 말고 둘 중 하나만 고르세요. 둘 다 부르면"
+" 그 서버의 멤버에게 같은 명령어가 두 개 보입니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:54
+msgid "Trying out new commands"
+msgstr "새 명령어 시험하기"
+
+#: ../repo/docs/source/guide_guild_commands.rst:56
+msgid ""
+"Only the members of your test server see a command that you add there, so"
+" you can try it before everyone gets it."
+msgstr "테스트 서버에만 추가한 명령어는 그 서버의 멤버에게만 보입니다. 모두에게 공개하기 전에 먼저 써 볼 수 있습니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:58
+msgid ""
+"TEST_SERVER = 234567890123456789\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Ask the members a quiz question\")\n"
+"async def quiz(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(\"Which planet is the largest?\")\n"
+"\n"
+"\n"
+"client.add_interaction_guild_command(quiz, TEST_SERVER)\n"
+"client.set_sync_command(interaction.SyncCommand(), scope=TEST_SERVER)"
+msgstr ""
+"TEST_SERVER = 234567890123456789\n"
+"\n"
+"\n"
+"@interaction.command(description=\"멤버에게 퀴즈를 냅니다\")\n"
+"async def quiz(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(\"태양계에서 가장 큰 행성은 무엇일까요?\")\n"
+"\n"
+"\n"
+"client.add_interaction_guild_command(quiz, TEST_SERVER)\n"
+"client.set_sync_command(interaction.SyncCommand(), scope=TEST_SERVER)"
+
+#: ../repo/docs/source/guide_guild_commands.rst:71
+msgid ""
+"Once it is finished, replace ``add_interaction_guild_command(quiz, "
+"TEST_SERVER)`` with ``add_interaction_command(quiz)``, and it is a global"
+" command."
+msgstr ""
+"명령어를 완성하면 ``add_interaction_guild_command(quiz, TEST_SERVER)``\\ 를 "
+"``add_interaction_command(quiz)``\\ 로 바꾸세요. 그러면 전역 명령어가 됩니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:73
+msgid ""
+"Keep the last line. At every start, it deletes the commands of the test "
+"server that are not in the code any more. Without it, the test server "
+"would still show the old ``/quiz`` next to the global one, because "
+"``global_sync_command=True`` never deletes guild commands. "
+":doc:`guide_synchronization` explains ``SyncCommand``."
+msgstr ""
+"마지막 줄은 그대로 두세요. 봇을 시작할 때마다 테스트 서버의 명령어 가운데 코드에 없는 것을 삭제하는 줄입니다. "
+"``global_sync_command=True``\\ 는 서버 명령어를 삭제하지 않으므로, 이 줄이 없으면 테스트 서버에 예전 "
+"``/quiz``\\ 와 전역 ``/quiz``\\ 가 함께 보입니다. ``SyncCommand``\\ 는 "
+":doc:`guide_synchronization`\\ 에서 설명합니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:78
+msgid "Commands that servers switch on"
+msgstr "서버마다 켜고 끄기"
+
+#: ../repo/docs/source/guide_guild_commands.rst:80
+msgid ""
+"A :class:`GuildScope` connects a set of servers with a set of commands. "
+"You declare the commands with ``scope=``. When you add a server later, it"
+" gets all of them."
+msgstr ""
+":class:`GuildScope`\\ 는 여러 서버와 여러 명령어를 하나로 묶습니다. 명령어에 ``scope=``\\ 를 적어 "
+"두면, 나중에 서버를 추가할 때 그 서버에 모든 명령어가 등록됩니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:83
+#, python-brace-format
+msgid ""
+"music = interaction.GuildScope()\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Play a song\", scope=music)\n"
+"async def play(ctx: interaction.ApplicationContext, title: str):\n"
+"    await ctx.send(f\"Now playing: {title}\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Stop the music\", scope=music)\n"
+"async def stop(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(\"The music has stopped.\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(play)\n"
+"client.add_interaction_command(stop)"
+msgstr ""
+"music = interaction.GuildScope()\n"
+"\n"
+"\n"
+"@interaction.command(description=\"노래를 재생합니다\", scope=music)\n"
+"async def play(ctx: interaction.ApplicationContext, title: str):\n"
+"    await ctx.send(f\"재생 중: {title}\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"음악을 멈춥니다\", scope=music)\n"
+"async def stop(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(\"음악을 멈췄습니다.\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(play)\n"
+"client.add_interaction_command(stop)"
+
+#: ../repo/docs/source/guide_guild_commands.rst:101
+msgid ""
+"No server has these commands yet, because the scope is empty. With "
+"``interaction.GuildScope([STAFF_SERVER, TEST_SERVER])`` it begins with "
+"two servers, which get the commands when the bot is ready."
+msgstr ""
+"아직 ``GuildScope``\\ 가 비어 있으므로 이 명령어는 어느 서버에도 없습니다. "
+"``interaction.GuildScope([STAFF_SERVER, TEST_SERVER])``\\ 처럼 서버를 미리 넣으면, "
+"봇이 준비되었을 때 두 서버에 명령어가 등록됩니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:104
+msgid "This global command lets each server decide for itself."
+msgstr "음악 기능을 쓸지 서버마다 정할 수 있도록 전역 명령어를 하나 만듭니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:106
+msgid ""
+"@interaction.command(name=\"music\", description=\"Turn the music "
+"commands on or off\")\n"
+"@interaction.permission.guild_only()\n"
+"@interaction.permission.has_permission(manage_guild=True)\n"
+"async def switch_music(ctx: interaction.ApplicationContext, enabled: "
+"bool):\n"
+"    await ctx.defer(hidden=True)\n"
+"    if enabled:\n"
+"        result = await music.add_guild(ctx.guild_id)\n"
+"    else:\n"
+"        result = await music.remove_guild(ctx.guild_id)\n"
+"    for failed in result.failures:\n"
+"        print(failed.item.key.name, failed.error)\n"
+"    if result.failures:\n"
+"        await ctx.send(\"Something went wrong. Please try it again "
+"later.\")\n"
+"    else:\n"
+"        await ctx.send(\"Music is on.\" if enabled else \"Music is "
+"off.\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(switch_music)"
+msgstr ""
+"@interaction.command(name=\"music\", description=\"음악 명령어를 켜거나 끕니다\")\n"
+"@interaction.permission.guild_only()\n"
+"@interaction.permission.has_permission(manage_guild=True)\n"
+"async def switch_music(ctx: interaction.ApplicationContext, enabled: "
+"bool):\n"
+"    await ctx.defer(hidden=True)\n"
+"    if enabled:\n"
+"        result = await music.add_guild(ctx.guild_id)\n"
+"    else:\n"
+"        result = await music.remove_guild(ctx.guild_id)\n"
+"    for failed in result.failures:\n"
+"        print(failed.item.key.name, failed.error)\n"
+"    if result.failures:\n"
+"        await ctx.send(\"문제가 생겼습니다. 나중에 다시 시도해 주세요.\")\n"
+"    else:\n"
+"        await ctx.send(\"음악 기능을 켰습니다.\" if enabled else \"음악 기능을 껐습니다.\")"
+"\n"
+"\n"
+"\n"
+"client.add_interaction_command(switch_music)"
+
+#: ../repo/docs/source/guide_guild_commands.rst:127
+msgid ""
+"Both methods send several requests to Discord, so the command defers its "
+"response first. The table shows what happens in two servers A and B."
+msgstr ""
+"두 메서드는 디스코드에 요청을 여러 번 보내므로 먼저 응답을 지연합니다. 서버 A와 B가 있을 때 각 서버에서 일어나는 일은 다음과"
+" 같습니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:134
+msgid "What you do"
+msgstr "하는 일"
+
+#: ../repo/docs/source/guide_guild_commands.rst:135
+msgid "Server A"
+msgstr "서버 A"
+
+#: ../repo/docs/source/guide_guild_commands.rst:136
+msgid "Server B"
+msgstr "서버 B"
+
+#: ../repo/docs/source/guide_guild_commands.rst:137
+msgid "``await music.add_guild(A)``"
+msgstr "``await music.add_guild(A)``"
+
+#: ../repo/docs/source/guide_guild_commands.rst:138
+#: ../repo/docs/source/guide_guild_commands.rst:142
+msgid "``/play`` and ``/stop`` appear"
+msgstr "``/play``\\ 와 ``/stop``\\ 이 생김"
+
+#: ../repo/docs/source/guide_guild_commands.rst:139
+#: ../repo/docs/source/guide_guild_commands.rst:141
+#: ../repo/docs/source/guide_guild_commands.rst:148
+msgid "Nothing"
+msgstr "변화 없음"
+
+#: ../repo/docs/source/guide_guild_commands.rst:140
+msgid "``await music.add_guild(B)``"
+msgstr "``await music.add_guild(B)``"
+
+#: ../repo/docs/source/guide_guild_commands.rst:143
+msgid "Adding ``/skip`` with ``scope=music`` to the client"
+msgstr "``scope=music``\\ 인 ``/skip``\\ 을 클라이언트에 추가"
+
+#: ../repo/docs/source/guide_guild_commands.rst:144
+#: ../repo/docs/source/guide_guild_commands.rst:145
+msgid "``/skip`` appears"
+msgstr "``/skip``\\ 이 생김"
+
+#: ../repo/docs/source/guide_guild_commands.rst:146
+msgid "``await music.remove_guild(A)``"
+msgstr "``await music.remove_guild(A)``"
+
+#: ../repo/docs/source/guide_guild_commands.rst:147
+msgid "All three disappear"
+msgstr "세 명령어가 모두 사라짐"
+
+#: ../repo/docs/source/guide_guild_commands.rst:150
+msgid ""
+"After :meth:`GuildScope.remove_guild`, the bot does not run the commands "
+"there any more, even if Discord could not delete them."
+msgstr ""
+":meth:`GuildScope.remove_guild`\\ 를 부른 뒤에는 디스코드에서 삭제하지 못했더라도 봇이 그 서버의 "
+"명령어를 실행하지 않습니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:151
+msgid ""
+"``music.guilds`` is a tuple with the IDs of the servers, and "
+"``music.commands`` a tuple with the commands."
+msgstr "``music.guilds``\\ 는 서버 ID가, ``music.commands``\\ 는 명령어가 들어 있는 튜플입니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:154
+msgid "When a command could not be registered"
+msgstr "등록하지 못했을 때"
+
+#: ../repo/docs/source/guide_guild_commands.rst:156
+msgid ""
+":meth:`GuildScope.add_guild` and :meth:`GuildScope.remove_guild` return a"
+" :class:`SyncResult`. Its list ``failures`` has an entry for each command"
+" that failed, with the name in ``item.key.name`` and the reason in "
+"``error``. The other commands are registered or deleted nevertheless."
+msgstr ""
+":meth:`GuildScope.add_guild`\\ 와 :meth:`GuildScope.remove_guild`\\ 는 "
+":class:`SyncResult`\\ 를 반환합니다. 실패한 명령어는 ``failures`` 리스트에 하나씩 들어 있습니다. "
+"``item.key.name``\\ 은 명령어의 이름, ``error``\\ 는 실패한 이유입니다. 하나가 실패해도 나머지 명령어는"
+" 그대로 등록하거나 삭제합니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:159
+msgid ""
+"Nothing is tried again on its own. Call the same method again: "
+"``add_guild()`` registers what is missing, and ``remove_guild()`` deletes"
+" what is left. The failures are also logged, and they dispatch an event "
+"that :doc:`guide_synchronization` describes."
+msgstr ""
+"실패한 명령어를 자동으로 다시 시도하지는 않습니다. 같은 메서드를 다시 부르면 ``add_guild()``\\ 는 빠진 명령어를 "
+"등록하고, ``remove_guild()``\\ 는 남은 명령어를 삭제합니다. 실패하면 로그가 남고 이벤트도 발생합니다. 이 "
+"이벤트는 :doc:`guide_synchronization`\\ 에서 설명합니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:162
+msgid "Two mistakes raise an exception instead, and the server is not added."
+msgstr "다음 두 가지 실수는 예외가 발생하며, 서버도 추가되지 않습니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:164
+msgid ""
+":exc:`CommandRegistrationError`: the server already has another command "
+"of your bot with the same name."
+msgstr ":exc:`CommandRegistrationError`: 그 서버에 이름이 같은 다른 명령어가 이미 있습니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:165
+msgid ""
+"``RuntimeError``: the bot is not logged in yet. The earliest place for "
+"``add_guild()`` is a function with ``@client.multiple_setup_hook()``. "
+"Servers that you know before go into ``GuildScope([...])``."
+msgstr ""
+"``RuntimeError``: 봇이 아직 로그인하지 않았습니다. ``add_guild()``\\ 는 "
+"``@client.multiple_setup_hook()``\\ 을 붙인 함수에서부터 부를 수 있습니다. 미리 알고 있는 서버는 "
+"``GuildScope([...])``\\ 에 넣으세요."
+
+#: ../repo/docs/source/guide_guild_commands.rst:168
+msgid "Guild commands in a cog"
+msgstr "Cog에서 사용하기"
+
+#: ../repo/docs/source/guide_guild_commands.rst:170
+msgid ""
+"With an attribute ``scope`` in the class, all commands of a cog belong to"
+" that scope."
+msgstr "클래스에 ``scope`` 속성을 두면 Cog의 모든 명령어가 그 ``GuildScope``\\ 에 들어갑니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:172
+#, python-brace-format
+msgid ""
+"class Birthdays:\n"
+"    scope = interaction.GuildScope()\n"
+"\n"
+"    @interaction.command(description=\"Tell the bot your birthday\")\n"
+"    async def birthday(\n"
+"        self, ctx: interaction.ApplicationContext, month: int, day: int\n"
+"    ):\n"
+"        await ctx.send(f\"Saved: {month}/{day}\", hidden=True)\n"
+"\n"
+"\n"
+"client.add_interaction_cog(Birthdays())"
+msgstr ""
+"class Birthdays:\n"
+"    scope = interaction.GuildScope()\n"
+"\n"
+"    @interaction.command(description=\"봇에게 생일을 알려 줍니다\")\n"
+"    async def birthday(\n"
+"        self, ctx: interaction.ApplicationContext, month: int, day: int\n"
+"    ):\n"
+"        await ctx.send(f\"저장했습니다: {month}월 {day}일\", hidden=True)\n"
+"\n"
+"\n"
+"client.add_interaction_cog(Birthdays())"
+
+#: ../repo/docs/source/guide_guild_commands.rst:186
+msgid "Other parts of the bot reach the scope through :attr:`Client.cog`."
+msgstr "봇의 다른 코드에서는 :attr:`Client.cog`\\ 로 ``scope``\\ 를 꺼냅니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:188
+msgid ""
+"async def turn_on_birthdays(guild: discord.Guild):\n"
+"    await client.cog[\"Birthdays\"].scope.add_guild(guild)"
+msgstr ""
+"async def turn_on_birthdays(guild: discord.Guild):\n"
+"    await client.cog[\"Birthdays\"].scope.add_guild(guild)"
+
+#: ../repo/docs/source/guide_guild_commands.rst:193
+msgid ""
+"A command of the cog with its own ``scope=`` uses that one. "
+"``scope=interaction.GlobalScope()`` makes it a global command."
+msgstr ""
+"명령어에 ``scope=``\\ 를 따로 적으면 그것을 우선합니다. "
+"``scope=interaction.GlobalScope()``\\ 를 적으면 전역 명령어가 됩니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:194
+msgid ""
+"Without the attribute, the commands are global. ``scope`` is a "
+":class:`GlobalScope` then, which has no ``add_guild()``."
+msgstr ""
+"속성이 없으면 전역 명령어입니다. 이때 ``scope``\\ 는 :class:`GlobalScope`\\ 이며 "
+"``add_guild()``\\ 가 없습니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:195
+msgid ""
+"The attribute has to be there before ``add_interaction_cog()``. Assigning"
+" another scope later has no effect."
+msgstr ""
+"``add_interaction_cog()``\\ 를 부르기 전에 속성을 정해야 합니다. 나중에 다른 객체로 바꾸어도 반영되지 "
+"않습니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:196
+msgid ""
+"Reloading an :doc:`extension <guide_extensions>` keeps the servers of its"
+" scopes."
+msgstr ":doc:`확장 <guide_extensions>`\\ 을 다시 불러와도 ``GuildScope``\\ 의 서버는 그대로 남습니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:199
+msgid "Keeping the servers after a restart"
+msgstr "다시 시작한 뒤에도 서버 유지하기"
+
+#: ../repo/docs/source/guide_guild_commands.rst:201
+msgid ""
+"A ``GuildScope`` does not save its servers. After a restart, it only has "
+"those that you give to it. If servers can be added while the bot is "
+"running, save their IDs yourself, for example in a file."
+msgstr ""
+"``GuildScope``\\ 는 서버 목록을 저장하지 않습니다. 봇을 다시 시작하면 코드에서 넣은 서버만 들어 있습니다. 실행 "
+"중에 서버를 추가한다면 서버 ID를 파일 등에 직접 저장해 두세요."
+
+#: ../repo/docs/source/guide_guild_commands.rst:204
+msgid ""
+"import json\n"
+"import pathlib\n"
+"\n"
+"MUSIC_FILE = pathlib.Path(\"music_servers.json\")\n"
+"\n"
+"\n"
+"def load_servers() -> list[int]:\n"
+"    if MUSIC_FILE.exists():\n"
+"        return json.loads(MUSIC_FILE.read_text())\n"
+"    return []\n"
+"\n"
+"\n"
+"def save_servers():\n"
+"    MUSIC_FILE.write_text(json.dumps(music.guilds))\n"
+"\n"
+"\n"
+"music = interaction.GuildScope(load_servers())"
+msgstr ""
+"import json\n"
+"import pathlib\n"
+"\n"
+"MUSIC_FILE = pathlib.Path(\"music_servers.json\")\n"
+"\n"
+"\n"
+"def load_servers() -> list[int]:\n"
+"    if MUSIC_FILE.exists():\n"
+"        return json.loads(MUSIC_FILE.read_text())\n"
+"    return []\n"
+"\n"
+"\n"
+"def save_servers():\n"
+"    MUSIC_FILE.write_text(json.dumps(music.guilds))\n"
+"\n"
+"\n"
+"music = interaction.GuildScope(load_servers())"
+
+#: ../repo/docs/source/guide_guild_commands.rst:224
+msgid ""
+"The last line replaces ``music = interaction.GuildScope()``. Call "
+"``save_servers()`` after each ``add_guild()`` and ``remove_guild()``, and"
+" in a listener for ``on_guild_remove``."
+msgstr ""
+"``music = interaction.GuildScope()``\\ 를 마지막 줄로 바꾸어 넣습니다. "
+"``save_servers()``\\ 는 ``add_guild()``\\ 와 ``remove_guild()``\\ 를 부른 "
+"다음마다, 그리고 ``on_guild_remove`` 리스너에서 부르세요."
+
+#: ../repo/docs/source/guide_guild_commands.rst:226
+msgid ""
+"If your data can only be read with ``await``, as from many databases, "
+"call ``add_guild()`` for each server in a function with "
+":meth:`@client.multiple_setup_hook() <Client.multiple_setup_hook>` "
+"instead."
+msgstr ""
+"데이터베이스처럼 ``await``\\ 로만 읽을 수 있는 곳에 저장했다면, 대신 "
+":meth:`@client.multiple_setup_hook() <Client.multiple_setup_hook>`\\ 을 붙인"
+" 함수에서 서버마다 ``add_guild()``\\ 를 부르세요."
+
+#: ../repo/docs/source/guide_guild_commands.rst:228
+msgid ""
+"At every start, the client compares the commands of the scope with each "
+"of its servers, one server after the other. Only what is new or different"
+" is sent. A command that you have renamed or removed in the code stays in"
+" the servers, but the bot does not answer to it. Put these lines below "
+"the one that creates the scope to delete such commands at the start."
+msgstr ""
+"봇을 시작할 때마다 클라이언트는 서버를 하나씩 돌며 등록된 명령어를 코드와 비교하고, 새로 생기거나 달라진 명령어만 보냅니다. "
+"코드에서 이름을 바꾸거나 지운 명령어는 서버에 그대로 남아 있지만 봇이 응답하지 않습니다. 이런 명령어를 시작할 때 삭제하려면 "
+"``GuildScope``\\ 를 만드는 줄 아래에 다음 코드를 넣으세요."
+
+#: ../repo/docs/source/guide_guild_commands.rst:231
+msgid ""
+"for server in music.guilds:\n"
+"    client.set_sync_command(interaction.SyncCommand(), scope=server)"
+msgstr ""
+"for server in music.guilds:\n"
+"    client.set_sync_command(interaction.SyncCommand(), scope=server)"
+
+#: ../repo/docs/source/guide_guild_commands.rst:237
+msgid "When the bot leaves a server"
+msgstr "봇이 서버에서 나갔을 때"
+
+#: ../repo/docs/source/guide_guild_commands.rst:243
+msgid "What happens"
+msgstr "상황"
+
+#: ../repo/docs/source/guide_guild_commands.rst:244
+msgid "What the client does"
+msgstr "클라이언트가 하는 일"
+
+#: ../repo/docs/source/guide_guild_commands.rst:245
+msgid "The bot is removed from a server, or the server is deleted"
+msgstr "봇이 서버에서 추방되거나 나감, 또는 서버가 삭제됨"
+
+#: ../repo/docs/source/guide_guild_commands.rst:246
+msgid ""
+"It removes the server from every scope, and the commands of "
+"``add_interaction_guild_command()`` too. You do not call "
+"``remove_guild()``."
+msgstr ""
+"모든 ``GuildScope``\\ 에서 그 서버를 뺍니다. ``add_interaction_guild_command()``\\ 로"
+" 추가한 명령어도 정리합니다. ``remove_guild()``\\ 를 부르지 않아도 됩니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:247
+msgid "The bot is invited to the server again"
+msgstr "봇이 서버에 다시 초대됨"
+
+#: ../repo/docs/source/guide_guild_commands.rst:248
+msgid ""
+"Nothing. Call ``add_guild()`` in a listener for ``on_guild_join`` if the "
+"server should get the commands back."
+msgstr ""
+"아무것도 하지 않습니다. 명령어를 다시 등록하려면 ``on_guild_join`` 리스너에서 ``add_guild()``\\ 를 "
+"부르세요."
+
+#: ../repo/docs/source/guide_guild_commands.rst:249
+msgid "A server is not available for a while, because Discord has an outage"
+msgstr "디스코드 장애로 서버를 잠시 쓸 수 없음"
+
+#: ../repo/docs/source/guide_guild_commands.rst:250
+msgid "Nothing. The server stays in the scope."
+msgstr "아무것도 하지 않습니다. 서버는 ``GuildScope``\\ 에 그대로 남습니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:252
+msgid ""
+"The first row needs the intent ``guilds``, which is part of "
+"``discord.Intents.default()``. If the bot is removed while it is offline,"
+" it does not notice. The registration in that server fails at the next "
+"start, so remove its ID from your data."
+msgstr ""
+"첫 번째 동작에는 ``guilds`` 인텐트가 필요하며, ``discord.Intents.default()``\\ 에 들어 "
+"있습니다. 봇이 꺼져 있는 동안 추방되면 클라이언트는 알 수 없습니다. 다음에 시작할 때 그 서버의 등록이 실패하므로 저장해 둔 "
+"ID를 지우세요."
+
+#: ../repo/docs/source/guide_guild_commands.rst:256
+msgid "Commands with the same name"
+msgstr "이름이 같은 명령어"
+
+#: ../repo/docs/source/guide_guild_commands.rst:258
+msgid ""
+"A global command and a guild command may have the same name. The guild "
+"command does not replace the global one. The members of the server see "
+"both, and the bot runs the one that they choose."
+msgstr ""
+"전역 명령어와 서버 명령어는 이름이 같아도 됩니다. 서버 명령어가 전역 명령어를 대신하지는 않습니다. 서버 멤버에게는 둘 다 "
+"보이고, 봇은 사용자가 고른 쪽을 실행합니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:259
+msgid ""
+"If one function is used for both, ``ctx.command_guild_id`` tells them "
+"apart. It is the ID of the server for the guild command, and ``None`` for"
+" the global one."
+msgstr ""
+"함수 하나를 양쪽에 쓴다면 ``ctx.command_guild_id``\\ 로 구별합니다. 서버 명령어이면 서버 ID, 전역 "
+"명령어이면 ``None``\\ 입니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:260
+msgid ""
+"Two scopes may have a command of the same name as long as no server is in"
+" both. Each server then has its own version of the command."
+msgstr ""
+"두 ``GuildScope``\\ 에 함께 들어 있는 서버가 없다면 명령어 이름이 같아도 됩니다. 이렇게 하면 서버마다 내용이 다른"
+" 명령어를 만들 수 있습니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:261
+msgid ""
+"Otherwise the server would have the name twice. The line that would cause"
+" it raises a :exc:`CommandRegistrationError`, whether it adds a command "
+"or a server."
+msgstr ""
+"같은 서버에 같은 이름이 두 번 들어갈 수는 없습니다. 명령어를 추가하든 서버를 추가하든, 이름이 겹치는 순간 "
+":exc:`CommandRegistrationError`\\ 가 발생합니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:264
+msgid "Limits and rules"
+msgstr "제한과 규칙"
+
+#: ../repo/docs/source/guide_guild_commands.rst:266
+msgid ""
+"Each server can have 100 slash commands, 15 user commands and 15 message "
+"commands of its own. Global commands do not count."
+msgstr "서버마다 슬래시 명령어 100개, 사용자 명령어 15개, 메시지 명령어 15개까지 등록할 수 있습니다. 전역 명령어는 세지 않습니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:267
+msgid ""
+"Discord allows 200 new commands per server and day. Switching a scope "
+"with 10 commands off and on creates 10 of them."
+msgstr ""
+"디스코드는 하루에 서버마다 명령어를 200개까지 새로 만들 수 있게 합니다. 명령어가 10개인 ``GuildScope``\\ 를 "
+"껐다 켜면 10개를 새로 만든 것으로 셉니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:268
+msgid ""
+"``guild_only()``, ``has_permission()`` and ``nsfw()`` work as for global "
+"commands, see :doc:`guide_permissions`."
+msgstr ""
+"``guild_only()``, ``has_permission()``, ``nsfw()``\\ 는 전역 명령어와 똑같이 쓸 수 "
+"있습니다. :doc:`guide_permissions`\\ 를 참고하세요."
+
+#: ../repo/docs/source/guide_guild_commands.rst:269
+msgid ""
+"``context()`` with ``dm`` or ``private``, and ``install()``, are for "
+"global commands only. Adding such a command raises a ``TypeError``."
+msgstr ""
+"``dm``\\ 이나 ``private``\\ 을 허용하는 ``context()``\\ 와 ``install()``\\ 은 전역 "
+"명령어에만 쓸 수 있습니다. 서버 명령어로 추가하면 ``TypeError``\\ 가 발생합니다."
+
+#: ../repo/docs/source/guide_guild_commands.rst:272
+msgid "See also"
+msgstr "함께 보기"
+
+#: ../repo/docs/source/guide_guild_commands.rst:274
+msgid ""
+":doc:`guide_synchronization`: how the client changes commands at Discord,"
+" and what happens after a failure"
+msgstr ":doc:`guide_synchronization`: 디스코드의 명령어를 바꾸는 과정과 실패했을 때의 처리"
+
+#: ../repo/docs/source/guide_guild_commands.rst:275
+msgid ":doc:`guide_permissions`: who can see a command in a server"
+msgstr ":doc:`guide_permissions`: 서버에서 명령어를 볼 수 있는 사람"
+
+#: ../repo/docs/source/guide_guild_commands.rst:276
+msgid ""
+":doc:`api_sync`: all methods of ``GuildScope`` and the attributes of "
+"``SyncResult``"
+msgstr ":doc:`api_sync`: ``GuildScope``\\ 의 모든 메서드와 ``SyncResult``\\ 의 속성"
 
