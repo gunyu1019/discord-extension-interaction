@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 03:54+0900\n"
+"POT-Creation-Date: 2026-12-27 13:31+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -20,11 +20,892 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/tutorial_select_menus.rst:2
+#: ../repo/docs/source/tutorial_select_menus.rst:2
 msgid "Using select menus"
 msgstr "선택 메뉴 사용하기"
 
-#: ../../source/tutorial_select_menus.rst:4
-msgid "This page is not written yet."
-msgstr "아직 준비 중인 페이지입니다."
+#: ../repo/docs/source/tutorial_select_menus.rst:6
+msgid ""
+"In this chapter you add two commands that let the user choose from a "
+"menu. With ``/praise`` the user chooses a member, and the bot praises "
+"that member in the channel. With ``/order`` the user chooses a drink, and"
+" the command itself waits for the choice."
+msgstr ""
+"이번 장에서는 메뉴에서 고르게 하는 명령어를 두 개 추가합니다. ``/praise``\\ 에서 멤버를 고르면 봇이 채널에서 그 "
+"멤버를 칭찬합니다. ``/order``\\ 에서는 음료를 고르며, 고를 때까지 명령어가 직접 기다립니다."
+
+#: ../repo/docs/source/tutorial_select_menus.rst:11
+msgid "The code"
+msgstr "코드"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:13
+msgid ""
+"Start with ``/praise``. Put the command and the function for its menu "
+"below ``light_off``."
+msgstr "먼저 ``/praise``\\ 를 만듭니다. 명령어와 메뉴를 처리하는 함수를 ``light_off`` 아래에 넣으세요."
+
+#: ../repo/docs/source/tutorial_select_menus.rst:15
+#, python-brace-format
+msgid ""
+"@interaction.command(description=\"Praise a member\")\n"
+"async def praise(ctx: interaction.ApplicationContext):\n"
+"    menu = interaction.UserSelection(\"praise_member\", "
+"placeholder=\"Choose a member\")\n"
+"    await ctx.send(\"Who did a good job?\", components=[menu], "
+"hidden=True)\n"
+"\n"
+"\n"
+"@interaction.detect_component(custom_id=\"praise_member\")\n"
+"async def praise_member(ctx: interaction.ComponentsContext):\n"
+"    member = ctx.resolved_values[0]\n"
+"    await ctx.send(f\"Well done, {member.mention}!\")"
+msgstr ""
+"@interaction.command(description=\"멤버를 칭찬합니다\")\n"
+"async def praise(ctx: interaction.ApplicationContext):\n"
+"    menu = interaction.UserSelection(\"praise_member\", placeholder=\"멤버를"
+" 고르세요\")\n"
+"    await ctx.send(\"누구를 칭찬할까요?\", components=[menu], hidden=True)\n"
+"\n"
+"\n"
+"@interaction.detect_component(custom_id=\"praise_member\")\n"
+"async def praise_member(ctx: interaction.ComponentsContext):\n"
+"    member = ctx.resolved_values[0]\n"
+"    await ctx.send(f\"{member.mention}님, 정말 잘했어요!\")"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:28
+msgid "Add both to the client, right above ``client.run()``."
+msgstr "두 함수를 클라이언트에 추가합니다. 아래 코드는 ``client.run()`` 바로 위에 넣으세요."
+
+#: ../repo/docs/source/tutorial_select_menus.rst:30
+msgid ""
+"client.add_interaction_command(praise)\n"
+"client.add_detect_component(praise_member)"
+msgstr ""
+"client.add_interaction_command(praise)\n"
+"client.add_detect_component(praise_member)"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:36
+msgid "Run it"
+msgstr "실행하기"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:38
+msgid ""
+"Restart the bot and use ``/praise``. The bot asks \"Who did a good "
+"job?\", and below the text is a menu with the words \"Choose a member\". "
+"Only you see this message."
+msgstr ""
+"봇을 다시 실행하고 ``/praise``\\ 를 사용해 보세요. 봇이 \"누구를 칭찬할까요?\"라고 묻고, 그 아래에 \"멤버를 "
+"고르세요\"라고 적힌 메뉴가 나타납니다. 이 메시지는 본인에게만 보입니다."
+
+#: ../repo/docs/source/tutorial_select_menus.rst:41
+msgid ""
+"Open the menu and choose a member, for example yourself. The bot sends "
+"\"Well done\" with the name of the member. This is a new message, and "
+"everyone in the channel sees it."
+msgstr ""
+"메뉴를 열고 멤버를 한 명 고르세요. 자기 자신을 골라도 됩니다. 봇이 고른 멤버의 이름과 함께 \"정말 잘했어요!\"라고 "
+"보냅니다. 이번에는 새 메시지이고, 채널에 있는 모두에게 보입니다."
+
+#: ../repo/docs/source/tutorial_select_menus.rst:45
+msgid "How it works"
+msgstr "코드 살펴보기"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:48
+msgid "The menu"
+msgstr "메뉴"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:50
+msgid ""
+"A *select menu* is a component that lets users choose from a list. Like a"
+" button, it has a ``custom_id``, which is the first argument here. The "
+"``placeholder`` is what the menu shows as long as nothing is chosen."
+msgstr ""
+"*선택 메뉴*\\ 는 목록에서 고르게 하는 컴포넌트입니다. 버튼처럼 ``custom_id``\\ 가 있으며, 여기서는 첫 번째 "
+"인수입니다. ``placeholder``\\ 는 아직 아무것도 고르지 않았을 때 메뉴에 보이는 글자입니다."
+
+#: ../repo/docs/source/tutorial_select_menus.rst:54
+msgid ""
+"There are five kinds of menus. You write the list of a "
+":class:`Selection`, and Discord fills the others."
+msgstr "메뉴는 다섯 종류입니다. :class:`Selection`\\ 의 목록은 직접 적고, 나머지 메뉴의 목록은 디스코드가 채웁니다."
+
+#: ../repo/docs/source/tutorial_select_menus.rst:60
+msgid "Menu"
+msgstr "메뉴"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:61
+msgid "What users choose from"
+msgstr "고를 수 있는 것"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:62
+msgid "What ``ctx.resolved_values`` has"
+msgstr "``ctx.resolved_values``\\ 에 담기는 것"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:63
+msgid ":class:`Selection`"
+msgstr ":class:`Selection`"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:64
+msgid "Your own options, at most 25"
+msgstr "직접 적은 선택지, 최대 25개"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:65
+msgid "The strings of ``ctx.values``"
+msgstr "``ctx.values``\\ 의 문자열 그대로"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:66
+msgid ":class:`UserSelection`"
+msgstr ":class:`UserSelection`"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:67
+msgid "Users"
+msgstr "사용자"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:68
+msgid ":class:`discord.Member`"
+msgstr ":class:`discord.Member`"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:69
+msgid ":class:`RoleSelection`"
+msgstr ":class:`RoleSelection`"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:70
+msgid "Roles"
+msgstr "역할"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:71
+msgid ":class:`discord.Role`"
+msgstr ":class:`discord.Role`"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:72
+msgid ":class:`MentionableSelection`"
+msgstr ":class:`MentionableSelection`"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:73
+msgid "Users and roles"
+msgstr "사용자와 역할"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:74
+msgid ":class:`discord.Member` or :class:`discord.Role`"
+msgstr ":class:`discord.Member` 또는 :class:`discord.Role`"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:75
+msgid ":class:`ChannelSelection`"
+msgstr ":class:`ChannelSelection`"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:76
+msgid "Channels"
+msgstr "채널"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:77
+msgid "The channel, such as a :class:`discord.TextChannel`"
+msgstr ":class:`discord.TextChannel` 같은 채널"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:79
+msgid "A menu always takes a whole line, so it needs no :class:`ActionRow`."
+msgstr "메뉴는 항상 한 줄을 모두 차지하므로 :class:`ActionRow`\\ 에 담지 않아도 됩니다."
+
+#: ../repo/docs/source/tutorial_select_menus.rst:82
+msgid "What the user has chosen"
+msgstr "고른 값"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:84
+msgid ""
+"``ctx.values`` is a list of strings. In a menu of members, these are the "
+"IDs of the chosen members. ``ctx.resolved_values`` has the members "
+"themselves, so ``praise_member`` can use ``member.mention``."
+msgstr ""
+"``ctx.values``\\ 는 문자열 리스트입니다. 멤버를 고르는 메뉴라면 고른 멤버의 ID가 들어 있습니다. "
+"``ctx.resolved_values``\\ 에는 멤버 객체가 들어 있어서 ``praise_member``\\ 에서 "
+"``member.mention``\\ 을 쓸 수 있습니다."
+
+#: ../repo/docs/source/tutorial_select_menus.rst:87
+msgid ""
+"Both are lists, because a menu can allow more than one choice. The limit "
+"is 1 if you do not change it, so there is one item, and ``[0]`` takes it."
+" With ``max_values=3`` in the menu, users can choose up to three members."
+msgstr ""
+"둘 다 리스트인 이유는 메뉴에서 여러 개를 고르게 할 수도 있기 때문입니다. 따로 정하지 않으면 하나만 고를 수 있으므로 항목도 "
+"하나이고, ``[0]``\\ 으로 꺼냅니다. 메뉴에 ``max_values=3``\\ 을 넣으면 세 명까지 고를 수 있습니다."
+
+#: ../repo/docs/source/tutorial_select_menus.rst:92
+msgid "Two messages"
+msgstr "메시지가 두 개인 이유"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:94
+msgid ""
+"Only the user of ``/praise`` needs the menu, so the command sends it with"
+" ``hidden=True``. The praise is for everyone. That is why "
+"``praise_member`` sends a new message with ``ctx.send()``, without "
+"``hidden``. ``ctx.update()`` would change the hidden message instead, and"
+" nobody else would see the praise."
+msgstr ""
+"메뉴는 ``/praise``\\ 를 사용한 사람에게만 필요하므로 ``hidden=True``\\ 로 보냅니다. 칭찬은 모두가 봐야 "
+"합니다. 그래서 ``praise_member``\\ 는 ``hidden`` 없이 ``ctx.send()``\\ 로 새 메시지를 "
+"보냅니다. ``ctx.update()``\\ 를 쓰면 본인에게만 보이는 메시지가 바뀌어서 다른 사람은 칭찬을 볼 수 없습니다."
+
+#: ../repo/docs/source/tutorial_select_menus.rst:99
+msgid "Wait for a choice in the command"
+msgstr "명령어에서 바로 기다리기"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:101
+msgid ""
+"``/order`` asks a question and goes on with the answer in the same "
+"function. Put it below ``praise_member``, and add it to the client. It "
+"needs no ``detect_component`` function."
+msgstr ""
+"``/order``\\ 는 질문을 하고, 같은 함수에서 그 답을 이어서 처리합니다. ``praise_member`` 아래에 넣고 "
+"클라이언트에 추가하세요. ``detect_component`` 함수는 필요 없습니다."
+
+#: ../repo/docs/source/tutorial_select_menus.rst:104
+#, python-brace-format
+msgid ""
+"@interaction.command(description=\"Order a drink\")\n"
+"async def order(ctx: interaction.ApplicationContext):\n"
+"    menu = interaction.Selection(\n"
+"        \"drink\",\n"
+"        options=[\n"
+"            interaction.SelectOption(\"Coffee\", \"coffee\"),\n"
+"            interaction.SelectOption(\"Green tea\", \"green tea\"),\n"
+"            interaction.SelectOption(\"Orange juice\", \"orange juice\"),"
+"\n"
+"        ],\n"
+"        placeholder=\"Choose a drink\",\n"
+"    )\n"
+"    message = await ctx.send(\"What would you like to drink?\", "
+"components=[menu])\n"
+"\n"
+"    def check(selected: interaction.ComponentsContext) -> bool:\n"
+"        return selected.message.id == message.id and selected.author == "
+"ctx.author\n"
+"\n"
+"    try:\n"
+"        selected = await client.wait_for_component(\"drink\", "
+"check=check, timeout=30)\n"
+"    except asyncio.TimeoutError:\n"
+"        await ctx.edit(content=\"You did not order anything.\", "
+"components=[])\n"
+"        return\n"
+"    await selected.update(f\"One {selected.values[0]}, please!\", "
+"components=[])\n"
+"\n"
+"\n"
+"client.add_interaction_command(order)"
+msgstr ""
+"@interaction.command(description=\"음료를 주문합니다\")\n"
+"async def order(ctx: interaction.ApplicationContext):\n"
+"    menu = interaction.Selection(\n"
+"        \"drink\",\n"
+"        options=[\n"
+"            interaction.SelectOption(\"커피\", \"커피\"),\n"
+"            interaction.SelectOption(\"녹차\", \"녹차\"),\n"
+"            interaction.SelectOption(\"오렌지 주스\", \"오렌지 주스\"),\n"
+"        ],\n"
+"        placeholder=\"음료를 고르세요\",\n"
+"    )\n"
+"    message = await ctx.send(\"무엇을 마실까요?\", components=[menu])\n"
+"\n"
+"    def check(selected: interaction.ComponentsContext) -> bool:\n"
+"        return selected.message.id == message.id and selected.author == "
+"ctx.author\n"
+"\n"
+"    try:\n"
+"        selected = await client.wait_for_component(\"drink\", "
+"check=check, timeout=30)\n"
+"    except asyncio.TimeoutError:\n"
+"        await ctx.edit(content=\"주문하지 않았습니다.\", components=[])\n"
+"        return\n"
+"    await selected.update(f\"{selected.values[0]} 한 잔 주문했습니다!\", "
+"components=[])\n"
+"\n"
+"\n"
+"client.add_interaction_command(order)"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:132
+msgid ""
+"Restart the bot, use ``/order`` and choose **Green tea**. The text of the"
+" message changes to \"One green tea, please!\", and the menu disappears."
+msgstr ""
+"봇을 다시 실행하고 ``/order``\\ 를 사용한 뒤 **녹차**\\ 를 고르세요. 메시지의 내용이 \"녹차 한 잔 "
+"주문했습니다!\"로 바뀌고 메뉴는 사라집니다."
+
+#: ../repo/docs/source/tutorial_select_menus.rst:135
+msgid ""
+"Use the command again, but do not choose anything. After 30 seconds, the "
+"message changes to \"You did not order anything.\""
+msgstr "이번에는 명령어를 다시 사용하고 아무것도 고르지 마세요. 30초가 지나면 메시지가 \"주문하지 않았습니다.\"로 바뀝니다."
+
+#: ../repo/docs/source/tutorial_select_menus.rst:139
+msgid "Your own options"
+msgstr "선택지 직접 적기"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:141
+msgid "interaction.SelectOption(\"Green tea\", \"green tea\")"
+msgstr "interaction.SelectOption(\"녹차\", \"녹차\")"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:145
+msgid ""
+"A :class:`SelectOption` has a label, which the user sees, and a value, "
+"which the bot receives in ``selected.values``. They can be the same. Here"
+" the value is in small letters, so that it fits into the bot's sentence."
+msgstr ""
+":class:`SelectOption`\\ 의 첫 번째 인수는 사용자에게 보이는 글자이고, 두 번째 인수는 봇이 "
+"``selected.values``\\ 로 받는 값입니다. 여기서는 둘이 같지만 다르게 적어도 됩니다."
+
+#: ../repo/docs/source/tutorial_select_menus.rst:149
+msgid "Waiting"
+msgstr "기다리기"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:151
+msgid ""
+"selected = await client.wait_for_component(\"drink\", check=check, "
+"timeout=30)"
+msgstr ""
+"selected = await client.wait_for_component(\"drink\", check=check, "
+"timeout=30)"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:155
+msgid ""
+"At :meth:`Client.wait_for_component`, the function waits until someone "
+"uses a component with the ``custom_id`` ``drink``. Then it continues, and"
+" all of its variables are still there. ``selected`` is a new context, the"
+" one of the choice. It is the same kind as the ``ctx`` of a "
+"``detect_component`` function."
+msgstr ""
+"함수는 :meth:`Client.wait_for_component`\\ 에서 누군가 ``custom_id``\\ 가 "
+"``drink``\\ 인 컴포넌트를 사용할 때까지 기다립니다. 그런 다음 이어서 실행되므로 앞에서 만든 변수를 그대로 쓸 수 "
+"있습니다. ``selected``\\ 는 메뉴에서 고를 때 새로 생긴 컨텍스트입니다. ``detect_component`` 함수가 "
+"받는 ``ctx``\\ 와 같은 종류입니다."
+
+#: ../repo/docs/source/tutorial_select_menus.rst:159
+msgid "You know two ways to receive a component now."
+msgstr "이제 컴포넌트를 처리하는 방법을 두 가지 배웠습니다."
+
+#: ../repo/docs/source/tutorial_select_menus.rst:166
+msgid "``detect_component``"
+msgstr "``detect_component``"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:167
+msgid "``wait_for_component``"
+msgstr "``wait_for_component``"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:168
+msgid "Variables of the command"
+msgstr "명령어의 변수"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:169
+msgid "Not available"
+msgstr "쓸 수 없음"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:170
+msgid "Available"
+msgstr "쓸 수 있음"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:171
+msgid "After a restart"
+msgstr "봇을 다시 실행한 뒤"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:172
+msgid "Still answers old messages"
+msgstr "예전 메시지에도 계속 답함"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:173
+msgid "Nobody waits any more"
+msgstr "더 이상 기다리지 않음"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:174
+msgid "Good for"
+msgstr "알맞은 곳"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:175
+msgid "Messages that stay in the channel, like the one of ``/light``"
+msgstr "``/light``\\ 처럼 채널에 계속 남는 메시지"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:176
+msgid "A question to one user, like the one of ``/order``"
+msgstr "``/order``\\ 처럼 한 사람에게 하는 질문"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:179
+msgid "Whose choice counts"
+msgstr "누가 골랐는지 확인하기"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:181
+msgid ""
+"Everyone in the channel sees the menu, and the menu of every ``/order`` "
+"has the same ``custom_id``. Without ``check``, the function would "
+"continue with whoever chooses first, even in the menu of another "
+"``/order``."
+msgstr ""
+"메뉴는 채널에 있는 모두에게 보이고, ``/order``\\ 를 사용할 때마다 ``custom_id``\\ 가 같은 메뉴가 "
+"생깁니다. ``check``\\ 가 없으면 누구든 먼저 고른 사람의 값으로 함수가 이어집니다. 다른 ``/order``\\ 의 "
+"메뉴에서 골라도 마찬가지입니다."
+
+#: ../repo/docs/source/tutorial_select_menus.rst:184
+msgid ""
+"The client calls ``check`` when someone chooses a drink. With ``True`` "
+"the function continues, with ``False`` it keeps waiting."
+msgstr ""
+"누군가 음료를 고르면 클라이언트가 ``check``\\ 를 부릅니다. ``True``\\ 를 반환하면 함수가 이어지고, "
+"``False``\\ 를 반환하면 계속 기다립니다."
+
+#: ../repo/docs/source/tutorial_select_menus.rst:186
+msgid ""
+"``selected.message.id == message.id``: the choice comes from the menu of "
+"this ``/order``. ``message`` is the message with the menu, because "
+"``ctx.send()`` returns what it has sent."
+msgstr ""
+"``selected.message.id == message.id``: 이번 ``/order``\\ 의 메뉴에서 골랐는지 확인합니다."
+" ``ctx.send()``\\ 는 보낸 메시지를 반환하므로 ``message``\\ 가 바로 메뉴가 있는 메시지입니다."
+
+#: ../repo/docs/source/tutorial_select_menus.rst:187
+msgid ""
+"``selected.author == ctx.author``: the choice comes from the user of the "
+"command."
+msgstr "``selected.author == ctx.author``: 명령어를 사용한 사람이 골랐는지 확인합니다."
+
+#: ../repo/docs/source/tutorial_select_menus.rst:189
+msgid ""
+"``check`` is an ordinary function without ``async``. It is defined inside"
+" of the command, so that it can use ``message`` and ``ctx``. Write "
+"``check=check`` without parentheses, because the client calls the "
+"function, not you."
+msgstr ""
+"``check``\\ 는 ``async``\\ 가 없는 일반 함수입니다. ``message``\\ 와 ``ctx``\\ 를 쓸 수 "
+"있도록 명령어 안에서 만듭니다. 함수는 클라이언트가 부르므로 괄호 없이 ``check=check``\\ 라고 적으세요."
+
+#: ../repo/docs/source/tutorial_select_menus.rst:192
+msgid ""
+"If someone else chooses a drink, nothing answers, and Discord tells that "
+"person that the interaction failed. In :doc:`tutorial_errors` you add an "
+"answer for that."
+msgstr ""
+"다른 사람이 음료를 고르면 아무 응답도 하지 않으므로, 그 사람에게는 상호작용에 실패했다고 나옵니다. 이때 보낼 답은 "
+":doc:`tutorial_errors`\\ 에서 추가합니다."
+
+#: ../repo/docs/source/tutorial_select_menus.rst:196
+msgid "If nobody chooses"
+msgstr "아무도 고르지 않을 때"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:198
+msgid ""
+"Some users never choose. Without a ``timeout``, the function would wait "
+"for them until the bot stops. After 30 seconds, ``wait_for_component`` "
+"raises ``asyncio.TimeoutError`` instead, and ``except`` catches it."
+msgstr ""
+"사용자가 끝까지 고르지 않을 수도 있습니다. ``timeout``\\ 이 없으면 함수는 봇이 멈출 때까지 기다립니다. 여기서는 "
+"30초가 지나면 ``wait_for_component``\\ 에서 ``asyncio.TimeoutError``\\ 가 발생하고, "
+"``except``\\ 가 이 오류를 처리합니다."
+
+#: ../repo/docs/source/tutorial_select_menus.rst:201
+msgid ""
+":meth:`ctx.edit() <InteractionContext.edit>` changes the answer of the "
+"command. ``components=[]`` removes the menu, because nobody waits for a "
+"choice any more. Keep the ``timeout`` below 15 minutes. ``ctx.edit()`` "
+"does not work after that time."
+msgstr ""
+":meth:`ctx.edit() <InteractionContext.edit>`\\ 는 명령어가 보낸 답을 수정합니다. 더 이상 "
+"기다리지 않으므로 ``components=[]``\\ 로 메뉴도 없앱니다. ``timeout``\\ 은 15분보다 짧게 정하세요. "
+"15분이 지나면 ``ctx.edit()``\\ 를 쓸 수 없습니다."
+
+#: ../repo/docs/source/tutorial_select_menus.rst:206
+msgid "Answering the choice"
+msgstr "고른 뒤에 응답하기"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:208
+msgid ""
+"Discord waits for a response to the choice, as it does for a button. "
+"``ctx`` can not give it, because it belongs to the command, which has its"
+" answer already. ``selected`` belongs to the choice, so the last line of "
+"the command uses ``selected.update()``."
+msgstr ""
+"메뉴에서 고르면 디스코드는 버튼을 눌렀을 때처럼 응답을 기다립니다. ``ctx``\\ 는 명령어의 컨텍스트이고 명령어에는 이미 "
+"답했으므로 이 응답에 쓸 수 없습니다. 메뉴에서 고른 것에는 ``selected``\\ 로 응답해야 합니다. 그래서 명령어의 마지막"
+" 줄에서 ``selected.update()``\\ 를 부릅니다."
+
+#: ../repo/docs/source/tutorial_select_menus.rst:213
+msgid "Complete code"
+msgstr "전체 코드"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:215
+msgid "bot.py"
+msgstr "bot.py"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:215
+#, python-brace-format
+msgid ""
+"import asyncio\n"
+"import os\n"
+"import random\n"
+"\n"
+"import discord\n"
+"from discord.ext import interaction\n"
+"\n"
+"intents = discord.Intents.default()\n"
+"client = interaction.Client(global_sync_command=True, intents=intents)\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Say hello to the bot\")\n"
+"async def hello(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(\"Hello!\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Show who used the command\")\n"
+"async def whoami(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(f\"You are {ctx.author.display_name}.\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Get a fortune that only you can see\")"
+"\n"
+"async def fortune(ctx: interaction.ApplicationContext):\n"
+"    result = random.choice([\"Great luck\", \"Good luck\", \"A quiet "
+"day\"])\n"
+"    await ctx.send(f\"Your fortune: {result}\", hidden=True)\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Let the bot choose your lunch\")\n"
+"async def lunch(ctx: interaction.ApplicationContext):\n"
+"    await ctx.defer()\n"
+"    await asyncio.sleep(5)  # Something that takes a while.\n"
+"    menu = random.choice([\"noodles\", \"curry\", \"a sandwich\"])\n"
+"    await ctx.send(f\"How about {menu}?\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Roll a die\")\n"
+"@interaction.option(\n"
+"    name=\"sides\", description=\"Number of sides\", min_value=2, "
+"max_value=100\n"
+")\n"
+"async def roll(ctx: interaction.ApplicationContext, sides: int = 6):\n"
+"    await ctx.send(f\"You rolled {random.randint(1, sides)}.\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Buy a member a coffee\")\n"
+"@interaction.option(name=\"member\", description=\"Who gets the coffee\")"
+"\n"
+"@interaction.option(\n"
+"    name=\"size\",\n"
+"    description=\"Size of the cup\",\n"
+"    choices=[\n"
+"        interaction.CommandOptionChoice(\"Small\", \"small\"),\n"
+"        interaction.CommandOptionChoice(\"Large\", \"large\"),\n"
+"    ],\n"
+")\n"
+"async def coffee(\n"
+"    ctx: interaction.ApplicationContext, member: discord.Member, size: "
+"str\n"
+"):\n"
+"    await ctx.send(f\"{member.mention}, here is a {size} coffee for "
+"you.\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Control the light\")\n"
+"async def light(ctx: interaction.ApplicationContext):\n"
+"    buttons = interaction.ActionRow(\n"
+"        [\n"
+"            interaction.Button(discord.ButtonStyle.success, \"On\", "
+"custom_id=\"light_on\"),\n"
+"            interaction.Button(\n"
+"                discord.ButtonStyle.danger, \"Off\", "
+"custom_id=\"light_off\"\n"
+"            ),\n"
+"        ]\n"
+"    )\n"
+"    await ctx.send(\"The light is off.\", components=[buttons])\n"
+"\n"
+"\n"
+"@interaction.detect_component(custom_id=\"light_on\")\n"
+"async def light_on(ctx: interaction.ComponentsContext):\n"
+"    await ctx.update(\"The light is on.\")\n"
+"\n"
+"\n"
+"@interaction.detect_component(custom_id=\"light_off\")\n"
+"async def light_off(ctx: interaction.ComponentsContext):\n"
+"    await ctx.update(\"The light is off.\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Praise a member\")\n"
+"async def praise(ctx: interaction.ApplicationContext):\n"
+"    menu = interaction.UserSelection(\"praise_member\", "
+"placeholder=\"Choose a member\")\n"
+"    await ctx.send(\"Who did a good job?\", components=[menu], "
+"hidden=True)\n"
+"\n"
+"\n"
+"@interaction.detect_component(custom_id=\"praise_member\")\n"
+"async def praise_member(ctx: interaction.ComponentsContext):\n"
+"    member = ctx.resolved_values[0]\n"
+"    await ctx.send(f\"Well done, {member.mention}!\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Order a drink\")\n"
+"async def order(ctx: interaction.ApplicationContext):\n"
+"    menu = interaction.Selection(\n"
+"        \"drink\",\n"
+"        options=[\n"
+"            interaction.SelectOption(\"Coffee\", \"coffee\"),\n"
+"            interaction.SelectOption(\"Green tea\", \"green tea\"),\n"
+"            interaction.SelectOption(\"Orange juice\", \"orange juice\"),"
+"\n"
+"        ],\n"
+"        placeholder=\"Choose a drink\",\n"
+"    )\n"
+"    message = await ctx.send(\"What would you like to drink?\", "
+"components=[menu])\n"
+"\n"
+"    def check(selected: interaction.ComponentsContext) -> bool:\n"
+"        return selected.message.id == message.id and selected.author == "
+"ctx.author\n"
+"\n"
+"    try:\n"
+"        selected = await client.wait_for_component(\"drink\", "
+"check=check, timeout=30)\n"
+"    except asyncio.TimeoutError:\n"
+"        await ctx.edit(content=\"You did not order anything.\", "
+"components=[])\n"
+"        return\n"
+"    await selected.update(f\"One {selected.values[0]}, please!\", "
+"components=[])\n"
+"\n"
+"\n"
+"client.add_interaction_command(hello)\n"
+"client.add_interaction_command(whoami)\n"
+"client.add_interaction_command(fortune)\n"
+"client.add_interaction_command(lunch)\n"
+"client.add_interaction_command(roll)\n"
+"client.add_interaction_command(coffee)\n"
+"client.add_interaction_command(light)\n"
+"client.add_detect_component(light_on)\n"
+"client.add_detect_component(light_off)\n"
+"client.add_interaction_command(praise)\n"
+"client.add_detect_component(praise_member)\n"
+"client.add_interaction_command(order)\n"
+"client.run(os.environ[\"DISCORD_TOKEN\"])"
+msgstr ""
+"import asyncio\n"
+"import os\n"
+"import random\n"
+"\n"
+"import discord\n"
+"from discord.ext import interaction\n"
+"\n"
+"intents = discord.Intents.default()\n"
+"client = interaction.Client(global_sync_command=True, intents=intents)\n"
+"\n"
+"\n"
+"@interaction.command(description=\"봇에게 인사합니다\")\n"
+"async def hello(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(\"안녕하세요!\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"명령어를 사용한 사람을 보여 줍니다\")\n"
+"async def whoami(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(f\"{ctx.author.display_name}님이 사용했습니다.\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"본인에게만 보이는 운세를 뽑습니다\")\n"
+"async def fortune(ctx: interaction.ApplicationContext):\n"
+"    result = random.choice([\"큰 행운\", \"작은 행운\", \"평온한 하루\"])\n"
+"    await ctx.send(f\"오늘의 운세: {result}\", hidden=True)\n"
+"\n"
+"\n"
+"@interaction.command(description=\"봇이 점심 메뉴를 골라 줍니다\")\n"
+"async def lunch(ctx: interaction.ApplicationContext):\n"
+"    await ctx.defer()\n"
+"    await asyncio.sleep(5)  # 시간이 오래 걸리는 작업\n"
+"    menu = random.choice([\"국수\", \"카레\", \"샌드위치\"])\n"
+"    await ctx.send(f\"{menu} 어떠세요?\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"주사위를 굴립니다\")\n"
+"@interaction.option(\n"
+"    name=\"sides\", description=\"주사위 면의 수\", min_value=2, max_value=100\n"
+")\n"
+"async def roll(ctx: interaction.ApplicationContext, sides: int = 6):\n"
+"    await ctx.send(f\"주사위 결과: {random.randint(1, sides)}\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"멤버에게 커피를 사 줍니다\")\n"
+"@interaction.option(name=\"member\", description=\"커피를 받을 멤버\")\n"
+"@interaction.option(\n"
+"    name=\"size\",\n"
+"    description=\"컵 크기\",\n"
+"    choices=[\n"
+"        interaction.CommandOptionChoice(\"작은 컵\", \"작은\"),\n"
+"        interaction.CommandOptionChoice(\"큰 컵\", \"큰\"),\n"
+"    ],\n"
+")\n"
+"async def coffee(\n"
+"    ctx: interaction.ApplicationContext, member: discord.Member, size: "
+"str\n"
+"):\n"
+"    await ctx.send(f\"{member.mention}님, {size} 컵 커피가 나왔습니다.\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"전등을 켜고 끕니다\")\n"
+"async def light(ctx: interaction.ApplicationContext):\n"
+"    buttons = interaction.ActionRow(\n"
+"        [\n"
+"            interaction.Button(discord.ButtonStyle.success, \"켜기\", "
+"custom_id=\"light_on\"),\n"
+"            interaction.Button(\n"
+"                discord.ButtonStyle.danger, \"끄기\", "
+"custom_id=\"light_off\"\n"
+"            ),\n"
+"        ]\n"
+"    )\n"
+"    await ctx.send(\"전등이 꺼져 있습니다.\", components=[buttons])\n"
+"\n"
+"\n"
+"@interaction.detect_component(custom_id=\"light_on\")\n"
+"async def light_on(ctx: interaction.ComponentsContext):\n"
+"    await ctx.update(\"전등이 켜져 있습니다.\")\n"
+"\n"
+"\n"
+"@interaction.detect_component(custom_id=\"light_off\")\n"
+"async def light_off(ctx: interaction.ComponentsContext):\n"
+"    await ctx.update(\"전등이 꺼져 있습니다.\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"멤버를 칭찬합니다\")\n"
+"async def praise(ctx: interaction.ApplicationContext):\n"
+"    menu = interaction.UserSelection(\"praise_member\", placeholder=\"멤버를"
+" 고르세요\")\n"
+"    await ctx.send(\"누구를 칭찬할까요?\", components=[menu], hidden=True)\n"
+"\n"
+"\n"
+"@interaction.detect_component(custom_id=\"praise_member\")\n"
+"async def praise_member(ctx: interaction.ComponentsContext):\n"
+"    member = ctx.resolved_values[0]\n"
+"    await ctx.send(f\"{member.mention}님, 정말 잘했어요!\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"음료를 주문합니다\")\n"
+"async def order(ctx: interaction.ApplicationContext):\n"
+"    menu = interaction.Selection(\n"
+"        \"drink\",\n"
+"        options=[\n"
+"            interaction.SelectOption(\"커피\", \"커피\"),\n"
+"            interaction.SelectOption(\"녹차\", \"녹차\"),\n"
+"            interaction.SelectOption(\"오렌지 주스\", \"오렌지 주스\"),\n"
+"        ],\n"
+"        placeholder=\"음료를 고르세요\",\n"
+"    )\n"
+"    message = await ctx.send(\"무엇을 마실까요?\", components=[menu])\n"
+"\n"
+"    def check(selected: interaction.ComponentsContext) -> bool:\n"
+"        return selected.message.id == message.id and selected.author == "
+"ctx.author\n"
+"\n"
+"    try:\n"
+"        selected = await client.wait_for_component(\"drink\", "
+"check=check, timeout=30)\n"
+"    except asyncio.TimeoutError:\n"
+"        await ctx.edit(content=\"주문하지 않았습니다.\", components=[])\n"
+"        return\n"
+"    await selected.update(f\"{selected.values[0]} 한 잔 주문했습니다!\", "
+"components=[])\n"
+"\n"
+"\n"
+"client.add_interaction_command(hello)\n"
+"client.add_interaction_command(whoami)\n"
+"client.add_interaction_command(fortune)\n"
+"client.add_interaction_command(lunch)\n"
+"client.add_interaction_command(roll)\n"
+"client.add_interaction_command(coffee)\n"
+"client.add_interaction_command(light)\n"
+"client.add_detect_component(light_on)\n"
+"client.add_detect_component(light_off)\n"
+"client.add_interaction_command(praise)\n"
+"client.add_detect_component(praise_member)\n"
+"client.add_interaction_command(order)\n"
+"client.run(os.environ[\"DISCORD_TOKEN\"])"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:351
+msgid "Common mistakes"
+msgstr "자주 하는 실수"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:357
+msgid "What you see"
+msgstr "증상"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:358
+msgid "What to do"
+msgstr "해결 방법"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:359
+msgid "The bot answers, but Discord shows that the interaction failed"
+msgstr "봇은 답했는데 디스코드에 상호작용에 실패했다고 나옵니다"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:360
+msgid ""
+"The code uses ``ctx.send()`` or ``ctx.edit()`` after the choice. Use "
+"``selected.update()`` or ``selected.send()``."
+msgstr ""
+"고른 뒤에 ``ctx.send()``\\ 나 ``ctx.edit()``\\ 를 썼습니다. ``selected.update()``\\"
+" 나 ``selected.send()``\\ 를 쓰세요."
+
+#: ../repo/docs/source/tutorial_select_menus.rst:361
+msgid "``TypeError: check must not be a coroutine function.``"
+msgstr "``TypeError: check must not be a coroutine function.``"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:362
+msgid "Remove the ``async`` before ``def check``."
+msgstr "``def check`` 앞의 ``async``\\ 를 지우세요."
+
+#: ../repo/docs/source/tutorial_select_menus.rst:363
+msgid "``AttributeError: 'coroutine' object has no attribute 'update'``"
+msgstr "``AttributeError: 'coroutine' object has no attribute 'update'``"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:364
+msgid "The ``await`` before ``client.wait_for_component()`` is missing."
+msgstr "``client.wait_for_component()`` 앞에 ``await``\\ 가 빠졌습니다."
+
+#: ../repo/docs/source/tutorial_select_menus.rst:365
+msgid "``TimeoutError``, and the menu is still there"
+msgstr "``TimeoutError``\\ 가 나오고 메뉴가 그대로 남아 있습니다"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:366
+msgid ""
+"Nobody has chosen in time. Catch the error with ``except "
+"asyncio.TimeoutError``."
+msgstr "정해진 시간 안에 아무도 고르지 않았습니다. ``except asyncio.TimeoutError``\\ 로 오류를 처리하세요."
+
+#: ../repo/docs/source/tutorial_select_menus.rst:367
+msgid "The text changes, but the menu is still there"
+msgstr "내용은 바뀌는데 메뉴가 그대로 남아 있습니다"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:368
+msgid "``components=[]`` is missing in ``ctx.edit()`` or ``selected.update()``."
+msgstr "``ctx.edit()``\\ 나 ``selected.update()``\\ 에 ``components=[]``\\ 가 빠졌습니다."
+
+#: ../repo/docs/source/tutorial_select_menus.rst:369
+msgid "``selected.values == \"coffee\"`` is never ``True``"
+msgstr "``selected.values == \"커피\"``\\ 가 항상 ``False``\\ 입니다"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:370
+msgid ""
+"``selected.values`` is a list. Compare its first item, "
+"``selected.values[0]``."
+msgstr "``selected.values``\\ 는 리스트입니다. 첫 번째 항목인 ``selected.values[0]``\\ 과 비교하세요."
+
+#: ../repo/docs/source/tutorial_select_menus.rst:371
+msgid "``ComponentLimitError: ... Selection has 26 options; the limit is 25.``"
+msgstr "``ComponentLimitError: ... Selection has 26 options; the limit is 25.``"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:372
+msgid "Remove some options, or split them into two menus."
+msgstr "선택지를 줄이거나 메뉴 두 개로 나누세요."
+
+#: ../repo/docs/source/tutorial_select_menus.rst:375
+msgid "Next chapter"
+msgstr "다음 장"
+
+#: ../repo/docs/source/tutorial_select_menus.rst:377
+msgid ""
+"A menu only offers what is on its list. What if users should write "
+"something in their own words? In :doc:`tutorial_modals` the bot opens a "
+"window with text fields for that."
+msgstr ""
+"메뉴에서는 목록에 있는 것만 고를 수 있습니다. 사용자가 직접 글을 쓰게 하려면 어떻게 해야 할까요? "
+":doc:`tutorial_modals`\\ 에서는 봇이 글을 입력하는 창을 엽니다."
 
