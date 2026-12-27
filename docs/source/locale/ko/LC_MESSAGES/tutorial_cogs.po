@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 13:26+0900\n"
+"POT-Creation-Date: 2026-12-27 20:37+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -20,35 +20,39 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../repo/docs/source/tutorial_cogs.rst:2
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:2
 msgid "Splitting the code into files"
-msgstr "코드를 파일로 나누기"
+msgstr "코드를 파일로 분리하기"
 
-#: ../repo/docs/source/tutorial_cogs.rst:6
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:6
 msgid ""
-"In this chapter you split ``bot.py``, which has more than 200 lines by "
-"now, into several files. Commands that belong together move into a file "
-"of their own, so that you find them again when the bot grows. At the end,"
-" the bot does exactly the same as before. Only the code looks different."
+"Splits ``bot.py`` into multiple files by feature, using cogs and "
+"extensions. The behavior of the bot does not change."
+msgstr "Cog와 확장을 사용하여 ``bot.py``\\ 를 기능별 파일로 분리합니다. 봇의 동작은 변경되지 않습니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:8
+msgid "**Cog** - A class that groups related commands, listeners and handlers"
+msgstr "**Cog** - 관련 있는 명령어, 리스너, 핸들러를 묶는 클래스"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:9
+msgid ""
+"**Extension** - A Python file that is loaded with "
+":meth:`Client.load_extension`"
+msgstr "**확장(Extension)** - :meth:`Client.load_extension`\\ 으로 불러오는 파이썬 파일"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:12
+msgid "Creating an extension"
+msgstr "확장 생성하기"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:14
+msgid ""
+"Move the ``/clean`` command to a separate file. Create the folder "
+"``cogs`` next to ``bot.py``, and the file ``moderation.py`` in it."
 msgstr ""
-"``bot.py``\\ 가 어느새 200줄을 넘었습니다. 이번 장에서는 이 파일을 여러 개로 나눕니다. 관련 있는 명령어끼리 한 "
-"파일에 모아 두면 봇이 커져도 원하는 코드를 쉽게 찾을 수 있습니다. 봇의 동작은 그대로이고 코드의 모습만 달라집니다."
+"먼저 ``/clean`` 명령어를 별도의 파일로 옮깁니다. ``bot.py``\\ 와 같은 위치에 ``cogs`` 폴더를 생성하고,"
+" 폴더 안에 ``moderation.py`` 파일을 생성합니다."
 
-#: ../repo/docs/source/tutorial_cogs.rst:11
-msgid "The code"
-msgstr "코드"
-
-#: ../repo/docs/source/tutorial_cogs.rst:13
-msgid "You begin with one command, ``/clean``. The others follow when that works."
-msgstr "먼저 ``/clean`` 명령어 하나만 옮기고, 잘 동작하면 나머지도 옮깁니다."
-
-#: ../repo/docs/source/tutorial_cogs.rst:15
-msgid ""
-"Create a folder ``cogs`` next to ``bot.py``, and the file "
-"``moderation.py`` in it."
-msgstr "``bot.py`` 옆에 ``cogs`` 폴더를 만들고, 그 안에 ``moderation.py`` 파일을 만듭니다."
-
-#: ../repo/docs/source/tutorial_cogs.rst:17
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:16
 msgid ""
 "my-bot/\n"
 "├── bot.py\n"
@@ -60,23 +64,20 @@ msgstr ""
 "└── cogs/\n"
 "    └── moderation.py"
 
-#: ../repo/docs/source/tutorial_cogs.rst:24
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:23
 msgid ""
-"Copy the function ``clean`` with its decorators into the new file. It "
-"goes into a class, so it is indented by four more spaces, and it gets "
-"``self`` as its first parameter."
-msgstr ""
-"``clean`` 함수를 데코레이터까지 새 파일에 복사합니다. 클래스 안에 넣으므로 네 칸 더 들여쓰고, 첫 번째 매개변수로 "
-"``self``\\ 를 추가합니다."
+"Move the function ``clean`` including its decorators into a class, and "
+"add ``self`` as the first parameter."
+msgstr "``clean`` 함수를 데코레이터와 함께 클래스 안으로 옮기고, 첫 번째 매개변수로 ``self``\\ 를 추가합니다."
 
-#: ../repo/docs/source/tutorial_cogs.rst:27
-#: ../repo/docs/source/tutorial_cogs.rst:88
-#: ../repo/docs/source/tutorial_cogs.rst:377
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:25
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:72
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:355
 msgid "cogs/moderation.py"
 msgstr "cogs/moderation.py"
 
-#: ../repo/docs/source/tutorial_cogs.rst:27
-#: ../repo/docs/source/tutorial_cogs.rst:377
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:25
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:355
 #, python-brace-format
 msgid ""
 "from discord.ext import interaction\n"
@@ -128,85 +129,55 @@ msgstr ""
 "def setup(client: interaction.Client):\n"
 "    client.add_interaction_cog(Moderation())"
 
-#: ../repo/docs/source/tutorial_cogs.rst:52
-msgid "Then change two things in ``bot.py``."
-msgstr "그런 다음 ``bot.py``\\ 에서 두 군데를 고칩니다."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:50
+msgid "Change ``bot.py`` as follows. The remaining code does not change."
+msgstr "``bot.py``\\ 를 다음과 같이 수정합니다. 나머지 코드는 변경하지 않습니다."
 
-#: ../repo/docs/source/tutorial_cogs.rst:54
-msgid "Delete the function ``clean`` with its decorators."
-msgstr "``clean`` 함수를 데코레이터까지 지웁니다."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:52
+msgid "Delete the function ``clean`` including its decorators."
+msgstr "``clean`` 함수와 데코레이터를 삭제합니다."
 
-#: ../repo/docs/source/tutorial_cogs.rst:55
-msgid "Replace the line ``client.add_interaction_command(clean)`` with this one:"
-msgstr "``client.add_interaction_command(clean)`` 줄을 다음 줄로 바꿉니다."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:53
+msgid "Replace ``client.add_interaction_command(clean)`` with the following line."
+msgstr "``client.add_interaction_command(clean)``\\ 을 다음 코드로 변경합니다."
 
-#: ../repo/docs/source/tutorial_cogs.rst:57
-#: ../repo/docs/source/tutorial_cogs.rst:192
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:55
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:170
 msgid "bot.py"
 msgstr "bot.py"
 
-#: ../repo/docs/source/tutorial_cogs.rst:57
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:55
 msgid "client.load_extension(\"cogs.moderation\")"
 msgstr "client.load_extension(\"cogs.moderation\")"
 
-#: ../repo/docs/source/tutorial_cogs.rst:62
-msgid "Everything else in ``bot.py`` stays as it is."
-msgstr "``bot.py``\\ 의 나머지 코드는 그대로 둡니다."
-
-#: ../repo/docs/source/tutorial_cogs.rst:65
-msgid "Run it"
-msgstr "실행하기"
-
-#: ../repo/docs/source/tutorial_cogs.rst:67
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:60
 msgid ""
-"Restart the bot with ``python bot.py`` as before and use ``/clean``. It "
-"does the same as in :doc:`tutorial_permissions`, and the other commands "
-"work too."
+"Restart the bot with ``python bot.py`` and run ``/clean``. It works in "
+"the same way as in :doc:`tutorial_permissions`. The name, description and"
+" options are unchanged, so the command on Discord is not modified."
 msgstr ""
-"지금까지처럼 ``python bot.py``\\ 로 봇을 다시 실행하고 ``/clean``\\ 을 사용해 보세요. "
-":doc:`tutorial_permissions`\\ 에서 만든 그대로 동작하고, 다른 명령어도 모두 잘 됩니다."
+"``python bot.py``\\ 로 봇을 다시 실행하고 ``/clean``\\ 을 사용하면 "
+":doc:`tutorial_permissions`\\ 와 동일하게 동작합니다. 명령어의 이름, 설명, 옵션이 같으므로 디스코드에 "
+"등록된 명령어는 변경되지 않습니다."
 
-#: ../repo/docs/source/tutorial_cogs.rst:70
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:64
+msgid "Defining a cog"
+msgstr "Cog 정의하기"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:66
 msgid ""
-"Discord does not notice the move. The name, the description and the "
-"options of ``/clean`` are the same, so the synchronization has nothing to"
-" change."
+"A cog is a regular class. Its methods use the same decorators as "
+"functions. The first parameter is ``self``, followed by ``ctx`` and the "
+"options."
 msgstr ""
-"디스코드에서는 달라지는 것이 없습니다. ``/clean``\\ 의 이름과 설명, 옵션이 그대로라서 동기화할 때 고칠 부분이 없기 "
-"때문입니다."
+"Cog는 일반 클래스이며, 메서드에 함수와 동일한 데코레이터를 사용합니다. 첫 번째 매개변수는 ``self``\\ 이고, 그다음에 "
+"``ctx``\\ 와 옵션을 정의합니다."
 
-#: ../repo/docs/source/tutorial_cogs.rst:74
-msgid "How it works"
-msgstr "코드 살펴보기"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:70
+msgid "Loading an extension"
+msgstr "확장 불러오기"
 
-#: ../repo/docs/source/tutorial_cogs.rst:77
-msgid "The cog"
-msgstr "Cog"
-
-#: ../repo/docs/source/tutorial_cogs.rst:79
-msgid ""
-"The class ``Moderation`` is a *cog*: it groups the commands of one topic."
-" Listeners and the functions for buttons, select menus and modals can be "
-"in it too."
-msgstr ""
-"``Moderation`` 클래스처럼 한 가지 주제의 명령어를 모아 둔 클래스를 *Cog*\\ 라고 합니다. 리스너나 버튼, 선택 "
-"메뉴, 모달을 처리하는 함수도 함께 넣을 수 있습니다."
-
-#: ../repo/docs/source/tutorial_cogs.rst:82
-msgid ""
-"A cog is an ordinary class, and its methods have the decorators you "
-"already know. As in every method, the first parameter is ``self``, the "
-"object that the method belongs to. ``ctx`` comes second, and the options "
-"follow."
-msgstr ""
-"Cog는 평범한 클래스이고, 메서드에는 이미 알고 있는 데코레이터를 그대로 붙입니다. 다른 메서드와 마찬가지로 첫 번째 매개변수는 "
-"객체 자신을 가리키는 ``self``\\ 입니다. ``ctx``\\ 는 두 번째로 오고, 그 뒤에 옵션이 이어집니다."
-
-#: ../repo/docs/source/tutorial_cogs.rst:86
-msgid "Loading the file"
-msgstr "파일 불러오기"
-
-#: ../repo/docs/source/tutorial_cogs.rst:88
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:72
 msgid ""
 "def setup(client: interaction.Client):\n"
 "    client.add_interaction_cog(Moderation())"
@@ -214,81 +185,76 @@ msgstr ""
 "def setup(client: interaction.Client):\n"
 "    client.add_interaction_cog(Moderation())"
 
-#: ../repo/docs/source/tutorial_cogs.rst:94
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:78
 msgid ""
 ":meth:`Client.load_extension` imports the file and calls its function "
-"``setup``. A file that is loaded like this is called an *extension*. The "
-"variable ``client`` only exists in ``bot.py``, so ``setup`` receives the "
-"client as an argument. It is a normal function, without ``async``."
+"``setup`` with the client. ``setup`` must be a regular function without "
+"``async``."
 msgstr ""
-":meth:`Client.load_extension`\\ 은 파일을 가져온 다음 그 안의 ``setup`` 함수를 부릅니다. 이렇게"
-" 불러오는 파일을 *확장*\\ 이라고 합니다. ``client`` 변수는 ``bot.py``\\ 에만 있으므로 ``setup``\\"
-" 이 클라이언트를 인수로 받습니다. ``setup``\\ 은 ``async``\\ 가 없는 일반 함수입니다."
+":meth:`Client.load_extension`\\ 은 파일을 불러온 뒤 ``setup`` 함수를 호출하고 클라이언트를 인수로"
+" 전달합니다. ``setup``\\ 은 ``async``\\ 를 사용하지 않는 일반 함수여야 합니다."
 
-#: ../repo/docs/source/tutorial_cogs.rst:98
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:81
 msgid ""
-":meth:`Client.add_interaction_cog` adds everything in the cog at once. It"
-" needs an object, not the class, so do not forget the parentheses in "
-"``Moderation()``."
+"The name of the file is specified in the same way as in an import "
+"statement: ``cogs/moderation.py`` is ``cogs.moderation``. The folder "
+"``cogs`` must be in the same location as ``bot.py``."
 msgstr ""
-":meth:`Client.add_interaction_cog`\\ 는 Cog에 있는 것을 한꺼번에 추가합니다. 클래스가 아니라 "
-"객체를 넘겨야 하므로 ``Moderation()``\\ 의 괄호를 빠뜨리지 마세요."
+"파일 이름은 import 구문과 같은 형식으로 지정합니다. ``cogs/moderation.py``\\ 는 "
+"``cogs.moderation``\\ 으로 작성합니다. ``cogs`` 폴더는 ``bot.py``\\ 와 같은 위치에 있어야 "
+"합니다."
 
-#: ../repo/docs/source/tutorial_cogs.rst:100
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:82
 msgid ""
-"You write the name of the file as in an import: ``cogs.moderation`` "
-"stands for ``cogs/moderation.py``. Python looks for the folder ``cogs`` "
-"next to ``bot.py``."
+":meth:`Client.add_interaction_cog` registers all commands, listeners and "
+"handlers of the cog. An instance (``Moderation()``) must be passed, not "
+"the class."
 msgstr ""
-"파일 이름은 ``import`` 문처럼 적습니다. ``cogs/moderation.py``\\ 라면 "
-"``cogs.moderation``\\ 입니다. 파이썬은 ``bot.py`` 옆에서 ``cogs`` 폴더를 찾습니다."
+":meth:`Client.add_interaction_cog`\\ 는 Cog에 포함된 명령어, 리스너, 핸들러를 모두 등록합니다. "
+"클래스를 그대로 전달할 수 없으며 ``Moderation()``\\ 과 같이 인스턴스를 전달해야 합니다."
 
-#: ../repo/docs/source/tutorial_cogs.rst:103
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:83
 msgid ""
-"If the line with ``load_extension`` is missing, the client does not know "
-"the commands of the file, and the synchronization deletes them at "
-"Discord."
-msgstr ""
-"``load_extension`` 줄이 없으면 클라이언트는 그 파일의 명령어를 알지 못합니다. 그러면 동기화할 때 디스코드에서 그 "
-"명령어가 삭제됩니다."
+"If ``load_extension`` is not called, the commands of the file are not "
+"registered and are deleted from Discord during the synchronization."
+msgstr "``load_extension``\\ 을 호출하지 않으면 파일의 명령어가 등록되지 않으며, 동기화할 때 디스코드에서도 삭제됩니다."
 
-#: ../repo/docs/source/tutorial_cogs.rst:106
-msgid "Move the rest"
-msgstr "나머지 옮기기"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:86
+msgid "Moving the remaining code"
+msgstr "나머지 코드 분리하기"
 
-#: ../repo/docs/source/tutorial_cogs.rst:108
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:88
 msgid ""
-"Move the other functions in the same way, one file at a time. For each "
-"file, delete the functions and their ``client.add_...`` lines in "
-"``bot.py`` and add a line with ``client.load_extension()``. The bot works"
-" after every file, so restart it each time and try something that you "
-"have moved."
+"Move the remaining functions in the same way. For each file, delete the "
+"functions and their ``client.add_...`` lines from ``bot.py``, and add a "
+"``client.load_extension()`` line. The bot can be run after each file, so "
+"check the result step by step."
 msgstr ""
-"나머지 함수도 같은 방법으로 한 파일씩 옮깁니다. 파일을 하나 만들 때마다 ``bot.py``\\ 에서 옮긴 함수와 "
-"``client.add_...`` 줄을 지우고, ``client.load_extension()`` 줄을 추가합니다. 한 파일만 옮긴"
-" 상태에서도 봇은 정상으로 동작합니다. 그때마다 다시 실행해서 옮긴 기능을 사용해 보세요."
+"나머지 함수도 같은 방법으로 분리합니다. 파일마다 옮긴 함수와 ``client.add_...``\\ 를 ``bot.py``\\ 에서"
+" 삭제하고 ``client.load_extension()``\\ 을 추가합니다. 파일 단위로 봇을 실행할 수 있으므로 단계별로 "
+"동작을 확인합니다."
 
-#: ../repo/docs/source/tutorial_cogs.rst:116
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:95
 msgid "File"
 msgstr "파일"
 
-#: ../repo/docs/source/tutorial_cogs.rst:117
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:96
 msgid "Class"
 msgstr "클래스"
 
-#: ../repo/docs/source/tutorial_cogs.rst:118
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:97
 msgid "Functions"
 msgstr "함수"
 
-#: ../repo/docs/source/tutorial_cogs.rst:119
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:98
 msgid "``cogs/basic.py``"
 msgstr "``cogs/basic.py``"
 
-#: ../repo/docs/source/tutorial_cogs.rst:120
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:99
 msgid "``Basic``"
 msgstr "``Basic``"
 
-#: ../repo/docs/source/tutorial_cogs.rst:121
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:100
 msgid ""
 "``hello``, ``whoami``, ``fortune``, ``lunch``, ``roll``, ``coffee``, "
 "``divide``"
@@ -296,83 +262,81 @@ msgstr ""
 "``hello``, ``whoami``, ``fortune``, ``lunch``, ``roll``, ``coffee``, "
 "``divide``"
 
-#: ../repo/docs/source/tutorial_cogs.rst:122
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:101
 msgid "``cogs/panels.py``"
 msgstr "``cogs/panels.py``"
 
-#: ../repo/docs/source/tutorial_cogs.rst:123
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:102
 msgid "``Panels``"
 msgstr "``Panels``"
 
-#: ../repo/docs/source/tutorial_cogs.rst:124
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:103
 msgid ""
-"``light``, ``praise``, ``order``, ``feedback`` and the functions for "
-"their buttons, select menu and modal"
-msgstr ""
-"``light``, ``praise``, ``order``, ``feedback``\\ 과 그 버튼, 선택 메뉴, 모달을 처리하는 "
-"함수"
+"``light``, ``praise``, ``order``, ``feedback`` and the handlers of their "
+"components and modal"
+msgstr "``light``, ``praise``, ``order``, ``feedback``\\ 과 컴포넌트, 모달의 핸들러"
 
-#: ../repo/docs/source/tutorial_cogs.rst:125
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:104
 msgid "``cogs/errors.py``"
 msgstr "``cogs/errors.py``"
 
-#: ../repo/docs/source/tutorial_cogs.rst:126
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:105
 msgid "``Errors``"
 msgstr "``Errors``"
 
-#: ../repo/docs/source/tutorial_cogs.rst:127
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:106
 msgid "``report_error`` and the three listeners"
-msgstr "``report_error``\\ 와 리스너 세 개"
+msgstr "``report_error``\\ 와 리스너 3개"
 
-#: ../repo/docs/source/tutorial_cogs.rst:129
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:108
 msgid ""
-"Each file imports what it uses at the top, and has a function ``setup`` "
-"below the class. This is what changes in the code that you move:"
+"Import the required modules at the top of each file, and define ``setup``"
+" below the class. The following parts of the code must be changed."
 msgstr ""
-"파일마다 맨 위에서 필요한 모듈을 가져오고, 클래스 아래에 ``setup`` 함수를 둡니다. 옮기는 코드에서는 다음 부분이 "
-"달라집니다."
+"각 파일의 상단에서 필요한 모듈을 불러오고, 클래스 아래에 ``setup`` 함수를 정의합니다. 옮긴 코드에서 변경해야 하는 부분은"
+" 다음과 같습니다."
 
-#: ../repo/docs/source/tutorial_cogs.rst:136
-msgid "In one file"
-msgstr "한 파일일 때"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:115
+msgid "``bot.py``"
+msgstr "``bot.py``"
 
-#: ../repo/docs/source/tutorial_cogs.rst:137
-msgid "In a cog"
-msgstr "Cog에서"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:116
+msgid "Cog"
+msgstr "Cog"
 
-#: ../repo/docs/source/tutorial_cogs.rst:138
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:117
 msgid "``async def hello(ctx: ...)``"
 msgstr "``async def hello(ctx: ...)``"
 
-#: ../repo/docs/source/tutorial_cogs.rst:139
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:118
 msgid "``async def hello(self, ctx: ...)``"
 msgstr "``async def hello(self, ctx: ...)``"
 
-#: ../repo/docs/source/tutorial_cogs.rst:140
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:119
 msgid "``@client.listener()``"
 msgstr "``@client.listener()``"
 
-#: ../repo/docs/source/tutorial_cogs.rst:141
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:120
 msgid "``@interaction.listener()``"
 msgstr "``@interaction.listener()``"
 
-#: ../repo/docs/source/tutorial_cogs.rst:142
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:121
 msgid "``await report_error(ctx, error)``"
 msgstr "``await report_error(ctx, error)``"
 
-#: ../repo/docs/source/tutorial_cogs.rst:143
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:122
 msgid "``await self.report_error(ctx, error)``"
 msgstr "``await self.report_error(ctx, error)``"
 
-#: ../repo/docs/source/tutorial_cogs.rst:144
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:123
 msgid "``await client.wait_for_component(...)``"
 msgstr "``await client.wait_for_component(...)``"
 
-#: ../repo/docs/source/tutorial_cogs.rst:145
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:124
 msgid "``await self.client.wait_for_component(...)``"
 msgstr "``await self.client.wait_for_component(...)``"
 
-#: ../repo/docs/source/tutorial_cogs.rst:146
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:125
 msgid ""
 "``client.add_interaction_command(...)``, "
 "``client.add_detect_component(...)``, ``client.add_detect_modal(...)``"
@@ -380,39 +344,38 @@ msgstr ""
 "``client.add_interaction_command(...)``, "
 "``client.add_detect_component(...)``, ``client.add_detect_modal(...)``"
 
-#: ../repo/docs/source/tutorial_cogs.rst:147
-msgid "Not needed, because ``client.add_interaction_cog()`` adds everything"
-msgstr "필요 없음. ``client.add_interaction_cog()``\\ 가 모두 추가합니다"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:126
+msgid "Not required. Registered by ``client.add_interaction_cog()``"
+msgstr "필요 없음. ``client.add_interaction_cog()``\\ 에서 등록"
 
-#: ../repo/docs/source/tutorial_cogs.rst:149
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:128
 msgid ""
-"There is no ``client`` yet when Python reads the class. That is why "
-"listeners have the decorator :func:`@interaction.listener <listener>` "
-"here. It marks the method, and the client begins to call it when the cog "
-"is added."
+"The ``client`` is not available when the class is defined. In a cog, use "
+":func:`@interaction.listener <listener>` to define a listener. It is "
+"registered when the cog is added."
 msgstr ""
-"파이썬이 클래스를 읽는 시점에는 아직 ``client``\\ 가 없습니다. 그래서 리스너에는 "
-":func:`@interaction.listener <listener>` 데코레이터를 붙입니다. 이 데코레이터는 메서드에 표시만 해"
-" 두고, Cog를 추가하면 그때부터 클라이언트가 메서드를 부릅니다."
+"클래스를 정의하는 시점에는 ``client``\\ 를 사용할 수 없습니다. Cog에서는 "
+":func:`@interaction.listener <listener>`\\ 로 리스너를 정의하며, Cog를 추가할 때 리스너가 "
+"등록됩니다."
 
-#: ../repo/docs/source/tutorial_cogs.rst:153
-msgid "The client in a cog"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:131
+msgid "Using the client in a cog"
 msgstr "Cog에서 클라이언트 사용하기"
 
-#: ../repo/docs/source/tutorial_cogs.rst:155
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:133
 msgid ""
-"``/order`` needs the client to wait for the select menu. The cog receives"
-" it when it is created and keeps it as ``self.client``."
+"``/order`` requires the client for ``wait_for_component()``. Pass the "
+"client when the cog is created and store it as ``self.client``."
 msgstr ""
-"``/order``\\ 가 선택 메뉴를 기다리려면 클라이언트가 필요합니다. Cog를 만들 때 클라이언트를 받아서 "
-"``self.client``\\ 에 보관합니다."
+"``/order``\\ 에서 ``wait_for_component()``\\ 를 호출하려면 클라이언트가 필요합니다. Cog를 생성할"
+" 때 클라이언트를 전달하고 ``self.client``\\ 에 저장합니다."
 
-#: ../repo/docs/source/tutorial_cogs.rst:158
-#: ../repo/docs/source/tutorial_cogs.rst:274
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:136
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:252
 msgid "cogs/panels.py"
 msgstr "cogs/panels.py"
 
-#: ../repo/docs/source/tutorial_cogs.rst:158
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:136
 msgid ""
 "class Panels:\n"
 "    def __init__(self, client: interaction.Client):\n"
@@ -434,30 +397,29 @@ msgstr ""
 "def setup(client: interaction.Client):\n"
 "    client.add_interaction_cog(Panels(client))"
 
-#: ../repo/docs/source/tutorial_cogs.rst:171
-msgid "The other cogs do not use the client, so they have no ``__init__``."
-msgstr "다른 Cog는 클라이언트를 쓰지 않으므로 ``__init__``\\ 이 없습니다."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:149
+msgid "Cogs that do not use the client do not require ``__init__``."
+msgstr "클라이언트를 사용하지 않는 Cog에는 ``__init__``\\ 을 정의하지 않아도 됩니다."
 
-#: ../repo/docs/source/tutorial_cogs.rst:174
-msgid "All files at once"
-msgstr "한 번에 모두 불러오기"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:152
+msgid "Loading all files"
+msgstr "폴더의 모든 파일 불러오기"
 
-#: ../repo/docs/source/tutorial_cogs.rst:176
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:154
 msgid ""
-"``client.load_extensions(\"cogs\")`` loads all files of the folder. It "
-"can replace the four lines with ``client.load_extension()``. A changed "
-"file can even be loaded again while the bot is running. "
-":doc:`guide_extensions` shows how."
+"``client.load_extensions(\"cogs\")`` loads all files of a folder and can "
+"replace the four ``client.load_extension()`` calls. To reload a file "
+"while the bot is running, see :doc:`guide_extensions`."
 msgstr ""
-"``client.load_extensions(\"cogs\")``\\ 는 폴더에 있는 파일을 모두 불러옵니다. "
-"``client.load_extension()`` 네 줄을 이 한 줄로 바꿔도 됩니다. 봇을 끄지 않고 수정한 파일만 다시 불러올 "
-"수도 있습니다. 방법은 :doc:`guide_extensions`\\ 에서 설명합니다."
+"``client.load_extensions(\"cogs\")``\\ 는 폴더에 있는 모든 파일을 불러옵니다. "
+"``client.load_extension()``\\ 을 네 번 호출하는 대신 사용할 수 있습니다. 봇을 종료하지 않고 파일을 다시"
+" 불러오는 방법은 :doc:`guide_extensions`\\ 를 참고합니다."
 
-#: ../repo/docs/source/tutorial_cogs.rst:180
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:158
 msgid "Complete code"
 msgstr "전체 코드"
 
-#: ../repo/docs/source/tutorial_cogs.rst:182
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:160
 msgid ""
 "my-bot/\n"
 "├── bot.py\n"
@@ -475,7 +437,7 @@ msgstr ""
 "    ├── moderation.py\n"
 "    └── panels.py"
 
-#: ../repo/docs/source/tutorial_cogs.rst:192
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:170
 msgid ""
 "import os\n"
 "\n"
@@ -507,11 +469,11 @@ msgstr ""
 "\n"
 "client.run(os.environ[\"DISCORD_TOKEN\"])"
 
-#: ../repo/docs/source/tutorial_cogs.rst:210
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:188
 msgid "cogs/basic.py"
 msgstr "cogs/basic.py"
 
-#: ../repo/docs/source/tutorial_cogs.rst:210
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:188
 #, python-brace-format
 msgid ""
 "import asyncio\n"
@@ -648,7 +610,7 @@ msgstr ""
 "def setup(client: interaction.Client):\n"
 "    client.add_interaction_cog(Basic())"
 
-#: ../repo/docs/source/tutorial_cogs.rst:274
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:252
 #, python-brace-format
 msgid ""
 "import asyncio\n"
@@ -870,11 +832,11 @@ msgstr ""
 "def setup(client: interaction.Client):\n"
 "    client.add_interaction_cog(Panels(client))"
 
-#: ../repo/docs/source/tutorial_cogs.rst:402
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:380
 msgid "cogs/errors.py"
 msgstr "cogs/errors.py"
 
-#: ../repo/docs/source/tutorial_cogs.rst:402
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:380
 msgid ""
 "import discord\n"
 "from discord.ext import interaction\n"
@@ -948,19 +910,19 @@ msgstr ""
 "def setup(client: interaction.Client):\n"
 "    client.add_interaction_cog(Errors())"
 
-#: ../repo/docs/source/tutorial_cogs.rst:439
-msgid "Common mistakes"
-msgstr "자주 하는 실수"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:417
+msgid "Troubleshooting"
+msgstr "문제 해결"
 
-#: ../repo/docs/source/tutorial_cogs.rst:445
-msgid "What you see"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:423
+msgid "Symptom"
 msgstr "증상"
 
-#: ../repo/docs/source/tutorial_cogs.rst:446
-msgid "What to do"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:424
+msgid "Solution"
 msgstr "해결 방법"
 
-#: ../repo/docs/source/tutorial_cogs.rst:447
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:425
 msgid ""
 "``ExtensionNotFound: Extension '...' could not be loaded or found.`` or "
 "``ModuleNotFoundError: No module named 'cogs...'``"
@@ -968,16 +930,16 @@ msgstr ""
 "``ExtensionNotFound: Extension '...' could not be loaded or found.`` 또는 "
 "``ModuleNotFoundError: No module named 'cogs...'``"
 
-#: ../repo/docs/source/tutorial_cogs.rst:448
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:426
 msgid ""
-"Write the name with a dot and without ``.py``: ``\"cogs.moderation\"``. "
-"If it is right, check the name of the file and that the folder ``cogs`` "
-"is next to ``bot.py``."
+"Specify the name with a dot and without ``.py``, such as "
+"``\"cogs.moderation\"``. Check the name of the file and that the folder "
+"``cogs`` is in the same location as ``bot.py``."
 msgstr ""
-"``\"cogs.moderation\"``\\ 처럼 점으로 잇고 ``.py`` 없이 적으세요. 맞게 적었다면 파일 이름이 같은지, "
-"``cogs`` 폴더가 ``bot.py`` 옆에 있는지 확인하세요."
+"``\"cogs.moderation\"``\\ 과 같이 점으로 구분하고 ``.py``\\ 를 제외하여 지정합니다. 파일 이름과 "
+"``cogs`` 폴더가 ``bot.py``\\ 와 같은 위치에 있는지도 확인합니다."
 
-#: ../repo/docs/source/tutorial_cogs.rst:449
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:427
 msgid ""
 "``NoEntryPointError: Extension 'cogs.moderation' has no 'setup' "
 "function.``"
@@ -985,23 +947,23 @@ msgstr ""
 "``NoEntryPointError: Extension 'cogs.moderation' has no 'setup' "
 "function.``"
 
-#: ../repo/docs/source/tutorial_cogs.rst:450
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:428
 msgid ""
-"Add the function ``setup`` at the end of the file. It is not part of the "
-"class, so it is not indented."
-msgstr "파일 끝에 ``setup`` 함수를 추가하세요. 클래스에 속한 함수가 아니므로 들여쓰지 않습니다."
+"Define the function ``setup`` at the end of the file, outside of the "
+"class."
+msgstr "파일의 마지막에 ``setup`` 함수를 정의합니다. 클래스 밖에 정의해야 합니다."
 
-#: ../repo/docs/source/tutorial_cogs.rst:451
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:429
 msgid "``ExtensionFailed: Extension 'cogs.moderation' raised an error: ...``"
 msgstr "``ExtensionFailed: Extension 'cogs.moderation' raised an error: ...``"
 
-#: ../repo/docs/source/tutorial_cogs.rst:452
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:430
 msgid ""
-"There is an error in this file. The end of the message says which one. "
+"An error occurred in the file. The cause is at the end of the message. "
 "The next three rows are examples."
-msgstr "이 파일에 오류가 있습니다. 어떤 오류인지는 메시지 끝에 나옵니다. 아래 세 줄이 그 예입니다."
+msgstr "파일에서 오류가 발생했습니다. 원인은 메시지의 마지막 부분에 표시됩니다. 다음 세 항목은 발생할 수 있는 오류의 예입니다."
 
-#: ../repo/docs/source/tutorial_cogs.rst:453
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:431
 msgid ""
 "``... TypeError: add_interaction_cog() needs an instance, not the class "
 "'Moderation'.``"
@@ -1009,19 +971,19 @@ msgstr ""
 "``... TypeError: add_interaction_cog() needs an instance, not the class "
 "'Moderation'.``"
 
-#: ../repo/docs/source/tutorial_cogs.rst:454
-msgid "The parentheses are missing. Write ``Moderation()``."
-msgstr "괄호가 빠졌습니다. ``Moderation()``\\ 이라고 적으세요."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:432
+msgid "The parentheses are missing. Pass ``Moderation()``."
+msgstr "괄호가 누락되었습니다. ``Moderation()``\\ 을 전달합니다."
 
-#: ../repo/docs/source/tutorial_cogs.rst:455
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:433
 msgid "``... NameError: name 'client' is not defined``"
 msgstr "``... NameError: name 'client' is not defined``"
 
-#: ../repo/docs/source/tutorial_cogs.rst:456
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:434
 msgid "Replace ``@client.listener()`` with ``@interaction.listener()``."
-msgstr "``@client.listener()``\\ 를 ``@interaction.listener()``\\ 로 바꾸세요."
+msgstr "``@client.listener()``\\ 를 ``@interaction.listener()``\\ 로 변경합니다."
 
-#: ../repo/docs/source/tutorial_cogs.rst:457
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:435
 msgid ""
 "``... CommandRegistrationError: The command clean is already an existing "
 "command.``"
@@ -1029,41 +991,43 @@ msgstr ""
 "``... CommandRegistrationError: The command clean is already an existing "
 "command.``"
 
-#: ../repo/docs/source/tutorial_cogs.rst:458
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:436
 msgid ""
-"The command is still in ``bot.py``. Delete the function there, and the "
-"line that adds it."
-msgstr "같은 명령어가 ``bot.py``\\ 에도 남아 있습니다. ``bot.py``\\ 에서 함수와 추가하는 줄을 지우세요."
+"The command is also registered in ``bot.py``. Delete the function and its"
+" registration from ``bot.py``."
+msgstr "같은 명령어가 ``bot.py``\\ 에도 등록되어 있습니다. ``bot.py``\\ 에서 함수와 등록 코드를 삭제합니다."
 
-#: ../repo/docs/source/tutorial_cogs.rst:459
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:437
 msgid "``TypeError: Basic.hello() takes 1 positional argument but 2 were given``"
 msgstr "``TypeError: Basic.hello() takes 1 positional argument but 2 were given``"
 
-#: ../repo/docs/source/tutorial_cogs.rst:460
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:438
 msgid "``self`` is missing as the first parameter of the method."
-msgstr "메서드의 첫 번째 매개변수 ``self``\\ 가 빠졌습니다."
+msgstr "메서드의 첫 번째 매개변수 ``self``\\ 가 누락되었습니다."
 
-#: ../repo/docs/source/tutorial_cogs.rst:463
-msgid "Next chapter"
-msgstr "다음 장"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:441
+msgid "Next steps"
+msgstr "다음 단계"
 
-#: ../repo/docs/source/tutorial_cogs.rst:465
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:443
 msgid ""
-"This was the last chapter. Your bot has commands with options, buttons, "
-"select menus and a modal, it checks permissions, and it tells users when "
-"something goes wrong."
-msgstr ""
-"튜토리얼은 여기까지입니다. 이제 봇은 옵션이 있는 명령어와 버튼, 선택 메뉴, 모달을 갖추었고, 권한을 확인하며, 문제가 생기면 "
-"사용자에게 알려 줍니다."
+"This is the last chapter of the tutorial. For details on each feature, "
+"see the guides."
+msgstr "튜토리얼의 마지막 단계입니다. 기능별 상세 사용 방법은 가이드를 참고합니다."
 
-#: ../repo/docs/source/tutorial_cogs.rst:467
-msgid ""
-"From here on, the guides explain one feature each. Begin with "
-":doc:`guide_commands`. :doc:`guide_components_v2` and "
-":doc:`guide_extensions` are good ideas after that. If something does not "
-"work, look for it in :doc:`faq`."
-msgstr ""
-"다음은 기능을 하나씩 자세히 설명하는 가이드입니다. :doc:`guide_commands`\\ 부터 읽어 보세요. 그다음으로는 "
-":doc:`guide_components_v2`\\ 와 :doc:`guide_extensions`\\ 을 권합니다. 잘 안 되는 "
-"것이 있으면 :doc:`faq`\\ 에서 찾아보세요."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:445
+msgid ":doc:`guide_commands` - Types of commands and subcommands"
+msgstr ":doc:`guide_commands` - 명령어의 종류와 하위 명령어"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:446
+msgid ":doc:`guide_components_v2` - Layouts of messages"
+msgstr ":doc:`guide_components_v2` - 메시지 레이아웃 구성"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:447
+msgid ":doc:`guide_extensions` - Loading, unloading and reloading extensions"
+msgstr ":doc:`guide_extensions` - 확장 불러오기, 해제, 다시 불러오기"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:448
+msgid ":doc:`faq` - Common errors and solutions"
+msgstr ":doc:`faq` - 자주 발생하는 오류와 해결 방법"
 
