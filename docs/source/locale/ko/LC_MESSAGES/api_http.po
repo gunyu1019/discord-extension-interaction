@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 13:10+0900\n"
+"POT-Creation-Date: 2026-12-27 21:03+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -20,36 +20,36 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/api_http.rst:2
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_http.rst:2
 msgid "HTTP interactions"
-msgstr "HTTP 수신"
+msgstr "HTTP 상호작용"
 
-#: ../../source/api_http.rst:6
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_http.rst:6
 msgid ""
-"A bot usually receives interactions through its connection to the "
-"gateway. With this class, a web server of `aiohttp "
-"<https://docs.aiohttp.org/en/stable/>`__ receives them instead."
+"By default, a bot receives interactions through its gateway connection. "
+"With this class, interactions are received by an `aiohttp "
+"<https://docs.aiohttp.org/en/stable/>`__ web server instead."
 msgstr ""
-"봇은 보통 게이트웨이 연결로 인터랙션을 받습니다. 이 클래스를 쓰면 `aiohttp "
-"<https://docs.aiohttp.org/en/stable/>`__ 웹 서버로 인터랙션을 받을 수 있습니다."
+"봇은 기본적으로 게이트웨이 연결을 통해 상호작용을 수신합니다. 이 클래스를 사용하면 `aiohttp "
+"<https://docs.aiohttp.org/en/stable/>`__ 웹 서버로 상호작용을 수신할 수 있습니다."
 
-#: ../../source/api_http.rst:10
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_http.rst:9
 msgid "Installation"
 msgstr "설치"
 
-#: ../../source/api_http.rst:12
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_http.rst:11
 msgid ""
-"The class needs the ``http`` extra, and it is not part of "
-"``discord.ext.interaction`` itself but imported from its own module."
+"The extra ``http`` is required. The class is not included in "
+"``discord.ext.interaction`` and must be imported from its own module."
 msgstr ""
-"``http`` 추가 의존성을 설치해야 합니다. 이 클래스는 ``discord.ext.interaction``\\ 이 아니라 별도의"
-" 모듈에서 불러옵니다."
+"``http`` 추가 의존성이 필요합니다. 이 클래스는 ``discord.ext.interaction``\\ 에 포함되지 않으므로 "
+"별도의 모듈에서 불러와야 합니다."
 
-#: ../../source/api_http.rst:14
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_http.rst:13
 msgid "python -m pip install -U \"discord-extension-interaction[http]\""
 msgstr "python -m pip install -U \"discord-extension-interaction[http]\""
 
-#: ../../source/api_http.rst:18
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_http.rst:17
 msgid ""
 "from discord.ext.interaction.aiohttp_interactions import "
 "AiohttpInteractionAdapter"
@@ -57,24 +57,22 @@ msgstr ""
 "from discord.ext.interaction.aiohttp_interactions import "
 "AiohttpInteractionAdapter"
 
-#: ../../source/api_http.rst:23
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_http.rst:22
 msgid "Adapter"
 msgstr "어댑터"
 
 #: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:1 of
-msgid ""
-"Receives interactions through an aiohttp web server instead of the "
-"gateway."
-msgstr "게이트웨이 대신 aiohttp 웹 서버로 인터랙션을 받습니다."
+msgid "Receives interactions with an aiohttp web server instead of the gateway."
+msgstr "게이트웨이 대신 aiohttp 웹 서버로 상호작용을 수신합니다."
 
 #: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:3 of
 msgid ""
-"Set the public HTTPS address of the route as the \"Interactions Endpoint "
-"URL\" in the Discord Developer Portal. Discord then sends every "
-"interaction there, and none to the gateway."
+"Set the public HTTPS URL of the route as the \"Interactions Endpoint "
+"URL\" in the Discord Developer Portal. All interactions are then sent to "
+"this URL instead of the gateway."
 msgstr ""
-"외부에서 접속할 수 있는 HTTPS 주소를 Developer Portal의 \"Interactions Endpoint URL\"에 "
-"입력하세요. 그러면 디스코드가 모든 인터랙션을 그 주소로 보내고, 게이트웨이로는 보내지 않습니다."
+"외부에서 접근할 수 있는 HTTPS URL을 Developer Portal의 \"Interactions Endpoint URL\"에"
+" 설정합니다. 설정하면 모든 상호작용이 게이트웨이 대신 해당 URL로 전송됩니다."
 
 #: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:7 of
 msgid ""
@@ -108,262 +106,266 @@ msgstr ""
 
 #: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:23 of
 msgid ""
-"Received interactions run the same commands, component and modal "
-"handlers, ``wait_for`` calls, Views and events as those of the gateway. "
-"The request is answered with ``202`` and no body as soon as they are "
-"scheduled, and the context responds through Discord's callback endpoint. "
-"The process has to keep running after the request, which some serverless "
-"platforms do not allow; use ``inline_handler`` there."
+"Interactions are passed to the same commands, handlers, ``wait_for`` "
+"calls, Views and events as with the gateway. The adapter responds to the "
+"request with ``202`` and an empty body as soon as the processing is "
+"scheduled, and the context sends its response to the callback endpoint of"
+" Discord. The process must therefore keep running after the request. On "
+"serverless platforms that do not support this, use ``inline_handler``."
 msgstr ""
-"받은 인터랙션은 게이트웨이로 받을 때와 똑같이 명령어, 컴포넌트와 모달 함수, ``wait_for``, View, 이벤트로 "
-"전달됩니다. 처리할 작업을 예약하면 곧바로 본문 없는 ``202``\\ 로 요청에 답하고, 실제 응답은 컨텍스트가 디스코드의 콜백 "
-"주소로 보냅니다. 따라서 요청에 답한 뒤에도 프로세스가 계속 실행되어야 합니다. 이것을 허용하지 않는 서버리스 환경에서는 "
-"``inline_handler``\\ 를 쓰세요."
+"상호작용은 게이트웨이와 동일하게 명령어, 핸들러, ``wait_for``, View, 이벤트로 전달됩니다. 어댑터는 처리가 예약되면"
+" 즉시 본문 없는 ``202``\\ 로 요청에 응답하고, 컨텍스트의 응답은 디스코드의 콜백 엔드포인트로 전송됩니다. 따라서 요청에 "
+"응답한 뒤에도 프로세스가 계속 실행되어야 합니다. 이를 지원하지 않는 서버리스 환경에서는 ``inline_handler``\\ 를 "
+"사용합니다."
 
 #: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:30 of
 msgid ""
-"The client has to be logged in with :meth:`discord.Client.login`, in the "
-"event loop of the web server. It never becomes ready: there is no "
-"``on_ready``, :meth:`~discord.Client.wait_until_ready` waits forever, no "
-"guild is in the cache and commands are not synchronized automatically."
+"The client must be logged in with :meth:`discord.Client.login` in the "
+"event loop of the web server. It does not become ready: ``on_ready`` is "
+"not dispatched, :meth:`~discord.Client.wait_until_ready` waits "
+"indefinitely, the cache contains no guilds, and commands are not "
+"synchronized automatically."
 msgstr ""
-"웹 서버의 이벤트 루프에서 :meth:`discord.Client.login`\\ 으로 로그인해야 합니다. 이 클라이언트는 준비 "
-"상태가 되지 않습니다. ``on_ready``\\ 가 발생하지 않고, "
-":meth:`~discord.Client.wait_until_ready`\\ 는 끝나지 않으며, 캐시에 서버가 없고, 명령어도 "
+"클라이언트는 웹 서버의 이벤트 루프에서 :meth:`discord.Client.login`\\ 으로 로그인해야 합니다. 클라이언트가"
+" 준비 상태가 되지 않으므로 ``on_ready``\\ 가 발생하지 않고, "
+":meth:`~discord.Client.wait_until_ready`\\ 는 무한히 대기하며, 캐시에 서버가 없고, 명령어가 "
 "자동으로 동기화되지 않습니다."
 
 #: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:35 of
-msgid "Responses to requests, none of which has a body unless noted:"
-msgstr "요청에 대한 응답은 다음과 같습니다. 따로 적지 않은 응답에는 본문이 없습니다."
+msgid "Status codes of the responses. The body is empty unless noted otherwise."
+msgstr "응답의 상태 코드입니다. 별도로 명시하지 않은 경우 본문은 비어 있습니다."
 
 #: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:38 of
 msgid "``200``"
 msgstr "``200``"
 
 #: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:38 of
-msgid "PONG for a PING, or the result of ``inline_handler`` (JSON body)."
-msgstr "PING에 대한 PONG이거나 ``inline_handler``\\ 의 결과입니다. 본문은 JSON입니다."
+msgid ""
+"PONG in response to a PING, or the result of ``inline_handler`` (JSON "
+"body)."
+msgstr "PING에 대한 PONG 응답 또는 ``inline_handler``\\ 의 결과(JSON 본문)"
 
-#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:39 of
+#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:40 of
 msgid "``202``"
 msgstr "``202``"
 
-#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:39 of
-msgid "The interaction was accepted."
-msgstr "인터랙션을 받았습니다."
-
 #: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:40 of
+msgid "The interaction was accepted."
+msgstr "상호작용을 수신한 경우"
+
+#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:41 of
 msgid "``400``"
 msgstr "``400``"
 
-#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:40 of
-msgid "Signed by Discord, but not an interaction, or the request is broken."
-msgstr "디스코드의 서명은 맞지만 인터랙션이 아니거나, 요청이 손상되었습니다."
-
 #: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:41 of
+msgid ""
+"The signature is valid, but the request is not an interaction or is "
+"malformed."
+msgstr "서명은 올바르지만 상호작용이 아니거나 형식이 올바르지 않은 요청인 경우"
+
+#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:43 of
 msgid "``401``"
 msgstr "``401``"
 
-#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:41 of
-msgid ""
-"The signature is missing, malformed or wrong, the timestamp is too far "
-"from the current time, or the interaction was received before."
-msgstr "서명이 없거나 형식이 틀리거나 맞지 않습니다. 시각이 현재와 너무 다르거나 이미 받은 인터랙션인 경우도 포함합니다."
-
 #: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:43 of
+msgid ""
+"The signature is missing or invalid, the timestamp differs too much from "
+"the current time, or the interaction was already received."
+msgstr "서명이 없거나 올바르지 않은 경우, 타임스탬프가 현재 시각과 크게 다른 경우, 이미 수신한 상호작용인 경우"
+
+#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:45 of
 msgid "``408``"
 msgstr "``408``"
 
-#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:43 of
-msgid "The body did not arrive within 3 seconds."
-msgstr "3초 안에 본문이 도착하지 않았습니다."
+#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:45 of
+msgid "The body was not received within 3 seconds."
+msgstr "3초 이내에 본문을 수신하지 못한 경우"
 
-#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:44 of
+#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:46 of
 msgid "``413``"
 msgstr "``413``"
 
-#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:44 of
-msgid "The body is larger than ``max_body_size``."
-msgstr "본문이 ``max_body_size``\\ 보다 큽니다."
+#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:46 of
+msgid "The body exceeds ``max_body_size``."
+msgstr "본문이 ``max_body_size``\\ 를 초과한 경우"
 
-#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:45 of
+#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:47 of
 msgid "``500``"
 msgstr "``500``"
 
-#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:45 of
+#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:47 of
 msgid ""
 "The interaction could not be processed, or ``inline_handler`` failed or "
-"ran out of time before anything was sent."
-msgstr "인터랙션을 처리하지 못했거나, 응답을 보내기 전에 ``inline_handler``\\ 가 실패하거나 시간이 초과되었습니다."
+"timed out before sending a response."
+msgstr "상호작용을 처리하지 못했거나, ``inline_handler``\\ 가 응답을 전송하기 전에 실패하거나 시간을 초과한 경우"
 
-#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:47 of
+#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:49 of
 msgid "``503``"
 msgstr "``503``"
 
-#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:47 of
-msgid "The client is not logged in in this event loop, or is closed."
-msgstr "클라이언트가 이 이벤트 루프에서 로그인하지 않았거나 종료되었습니다."
+#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:49 of
+msgid "The client is closed or not logged in in this event loop."
+msgstr "클라이언트가 이 이벤트 루프에서 로그인하지 않았거나 종료된 경우"
 
-#: ../../source/api_http.rst
 msgid "Parameters"
 msgstr "매개변수"
 
-#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:50 of
-msgid "The client that has the commands."
-msgstr "명령어를 가지고 있는 클라이언트입니다."
-
 #: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:52 of
+msgid "The client on which the commands are registered."
+msgstr "명령어가 등록된 클라이언트입니다."
+
+#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:54 of
 msgid ""
 "The \"Public Key\" of the application in the Discord Developer Portal, as"
-" hexadecimal characters or as 32 bytes."
+" a hexadecimal string or 32 bytes."
 msgstr ""
-"Developer Portal에 있는 애플리케이션의 \"Public Key\"입니다. 16진수 문자열이나 32바이트 값으로 "
+"Developer Portal에 있는 애플리케이션의 \"Public Key\"입니다. 16진수 문자열 또는 32바이트 값으로 "
 "전달합니다."
 
-#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:55 of
+#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:57 of
 #, python-brace-format
 msgid ""
-"A coroutine function that gets the context of every interaction and "
-"returns the whole `interaction response "
+"A coroutine function that receives the context of each interaction and "
+"returns the complete `interaction response "
 "<https://docs.discord.com/developers/interactions/receiving-and-"
-"responding>`__, e.g. ``{\"type\": 4, \"data\": {\"content\": \"Hi\"}}``, "
-"which becomes the body of the HTTP response. No registered command, "
-"component handler, View or event runs. The raw interaction is "
-"``ctx.envelope``.  It may also respond through the context and return "
-"``None``. If it does both, the returned value is dropped, since an "
-"interaction has one initial response. After a value was returned, "
-"``ctx.send()`` sends a followup message or completes the deferral, for "
-"example in a task the handler has started.  It has 2.5 seconds, as "
-"Discord waits for 3. After that it is cancelled and the user sees that "
-"the application did not respond, unless it had responded through the "
-"context. This and its exceptions are reported to ``client.on_error`` with"
-" the event name ``\"inline_handler\"``."
+"responding>`__, such as ``{\"type\": 4, \"data\": {\"content\": "
+"\"Hi\"}}``, which is sent as the body of the HTTP response. Registered "
+"commands, handlers, Views and events are not executed. The raw data of "
+"the interaction is available as ``ctx.envelope``.  The function can also "
+"respond through the context and return ``None``. If it does both, the "
+"return value is ignored, as an interaction has only one first response. "
+"After a value is returned, ``ctx.send()`` sends a follow-up or completes "
+"the deferred response, for example in a task started by the function.  "
+"The time limit is 2.5 seconds, as Discord waits for 3 seconds. After "
+"that, the function is cancelled, and Discord displays that the "
+"application did not respond, unless a response was sent through the "
+"context. Timeouts and exceptions are passed to ``client.on_error`` with "
+"the event name ``\"inline_handler\"``."
 msgstr ""
-"모든 인터랙션의 컨텍스트를 받아 `인터랙션 응답 "
+"각 상호작용의 컨텍스트를 인수로 받아 전체 `상호작용 응답 "
 "<https://docs.discord.com/developers/interactions/receiving-and-"
-"responding>`__ 전체를 반환하는 코루틴 함수입니다. ``{\"type\": 4, \"data\": "
-"{\"content\": \"Hi\"}}``\\ 처럼 반환하면 그대로 HTTP 응답의 본문이 됩니다. 이 함수를 지정하면 등록한 "
-"명령어, 컴포넌트 함수, View, 이벤트는 실행되지 않습니다. 인터랙션의 원본 데이터는 ``ctx.envelope``\\ 에 "
-"있습니다. 컨텍스트로 직접 응답하고 ``None``\\ 을 반환해도 됩니다. 첫 응답은 한 번뿐이므로 둘 다 하면 반환한 값은 "
-"버립니다. 값을 반환한 뒤에 핸들러가 시작한 작업 등에서 ``ctx.send()``\\ 를 호출하면 후속 메시지를 보내거나 지연한 "
-"응답을 마칩니다. 디스코드가 3초를 기다리므로 이 함수에는 2.5초가 주어집니다. 시간이 지나면 함수를 취소하며, 컨텍스트로 "
-"응답하지 않았다면 사용자에게 애플리케이션이 응답하지 않았다고 표시됩니다. 시간 초과와 함수에서 난 예외는 "
+"responding>`__\\ 을 반환하는 코루틴 함수입니다. ``{\"type\": 4, \"data\": "
+"{\"content\": \"Hi\"}}``\\ 와 같은 반환값이 HTTP 응답의 본문으로 전송됩니다. 등록된 명령어, 핸들러, "
+"View, 이벤트는 실행되지 않습니다. 상호작용의 원본 데이터는 ``ctx.envelope``\\ 로 가져옵니다. 컨텍스트로 "
+"응답하고 ``None``\\ 을 반환할 수도 있습니다. 첫 응답은 한 번만 전송할 수 있으므로 두 가지를 모두 수행하면 반환값은 "
+"무시됩니다. 값을 반환한 뒤 함수에서 시작한 작업 등에서 ``ctx.send()``\\ 를 호출하면 후속 메시지를 전송하거나 지연한"
+" 응답을 완료합니다. 디스코드의 제한 시간이 3초이므로 함수의 제한 시간은 2.5초입니다. 시간을 초과하면 함수가 취소되며, "
+"컨텍스트로 응답하지 않은 경우 디스코드에 애플리케이션이 응답하지 않았다고 표시됩니다. 시간 초과와 예외는 "
 "``\"inline_handler\"``\\ 라는 이벤트 이름으로 ``client.on_error``\\ 에 전달됩니다."
 
-#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:55 of
+#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:57 of
 #, python-brace-format
 msgid ""
-"A coroutine function that gets the context of every interaction and "
-"returns the whole `interaction response "
+"A coroutine function that receives the context of each interaction and "
+"returns the complete `interaction response "
 "<https://docs.discord.com/developers/interactions/receiving-and-"
-"responding>`__, e.g. ``{\"type\": 4, \"data\": {\"content\": \"Hi\"}}``, "
-"which becomes the body of the HTTP response. No registered command, "
-"component handler, View or event runs. The raw interaction is "
-"``ctx.envelope``."
+"responding>`__, such as ``{\"type\": 4, \"data\": {\"content\": "
+"\"Hi\"}}``, which is sent as the body of the HTTP response. Registered "
+"commands, handlers, Views and events are not executed. The raw data of "
+"the interaction is available as ``ctx.envelope``."
 msgstr ""
-"모든 인터랙션의 컨텍스트를 받아 `인터랙션 응답 "
+"각 상호작용의 컨텍스트를 인수로 받아 전체 `상호작용 응답 "
 "<https://docs.discord.com/developers/interactions/receiving-and-"
-"responding>`__ 전체를 반환하는 코루틴 함수입니다. ``{\"type\": 4, \"data\": "
-"{\"content\": \"Hi\"}}``\\ 처럼 반환하면 그대로 HTTP 응답의 본문이 됩니다. 이 함수를 지정하면 등록한 "
-"명령어, 컴포넌트 함수, View, 이벤트는 실행되지 않습니다. 인터랙션의 원본 데이터는 ``ctx.envelope``\\ 에 "
-"있습니다."
+"responding>`__\\ 을 반환하는 코루틴 함수입니다. ``{\"type\": 4, \"data\": "
+"{\"content\": \"Hi\"}}``\\ 와 같은 반환값이 HTTP 응답의 본문으로 전송됩니다. 등록된 명령어, 핸들러, "
+"View, 이벤트는 실행되지 않습니다. 상호작용의 원본 데이터는 ``ctx.envelope``\\ 로 가져옵니다."
 
-#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:62 of
+#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:64 of
 msgid ""
-"It may also respond through the context and return ``None``. If it does "
-"both, the returned value is dropped, since an interaction has one initial"
-" response. After a value was returned, ``ctx.send()`` sends a followup "
-"message or completes the deferral, for example in a task the handler has "
-"started."
+"The function can also respond through the context and return ``None``. If"
+" it does both, the return value is ignored, as an interaction has only "
+"one first response. After a value is returned, ``ctx.send()`` sends a "
+"follow-up or completes the deferred response, for example in a task "
+"started by the function."
 msgstr ""
-"컨텍스트로 직접 응답하고 ``None``\\ 을 반환해도 됩니다. 첫 응답은 한 번뿐이므로 둘 다 하면 반환한 값은 버립니다. 값을"
-" 반환한 뒤에 핸들러가 시작한 작업 등에서 ``ctx.send()``\\ 를 호출하면 후속 메시지를 보내거나 지연한 응답을 "
-"마칩니다."
+"컨텍스트로 응답하고 ``None``\\ 을 반환할 수도 있습니다. 첫 응답은 한 번만 전송할 수 있으므로 두 가지를 모두 수행하면 "
+"반환값은 무시됩니다. 값을 반환한 뒤 함수에서 시작한 작업 등에서 ``ctx.send()``\\ 를 호출하면 후속 메시지를 "
+"전송하거나 지연한 응답을 완료합니다."
 
-#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:67 of
+#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:69 of
 msgid ""
-"It has 2.5 seconds, as Discord waits for 3. After that it is cancelled "
-"and the user sees that the application did not respond, unless it had "
-"responded through the context. This and its exceptions are reported to "
-"``client.on_error`` with the event name ``\"inline_handler\"``."
+"The time limit is 2.5 seconds, as Discord waits for 3 seconds. After "
+"that, the function is cancelled, and Discord displays that the "
+"application did not respond, unless a response was sent through the "
+"context. Timeouts and exceptions are passed to ``client.on_error`` with "
+"the event name ``\"inline_handler\"``."
 msgstr ""
-"디스코드가 3초를 기다리므로 이 함수에는 2.5초가 주어집니다. 시간이 지나면 함수를 취소하며, 컨텍스트로 응답하지 않았다면 "
-"사용자에게 애플리케이션이 응답하지 않았다고 표시됩니다. 시간 초과와 함수에서 난 예외는 ``\"inline_handler\"``\\"
-" 라는 이벤트 이름으로 ``client.on_error``\\ 에 전달됩니다."
+"디스코드의 제한 시간이 3초이므로 함수의 제한 시간은 2.5초입니다. 시간을 초과하면 함수가 취소되며, 컨텍스트로 응답하지 않은 "
+"경우 디스코드에 애플리케이션이 응답하지 않았다고 표시됩니다. 시간 초과와 예외는 ``\"inline_handler\"``\\ 라는 "
+"이벤트 이름으로 ``client.on_error``\\ 에 전달됩니다."
 
-#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:72 of
+#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:74 of
 msgid ""
-"How many seconds the signed timestamp may differ from the clock of this "
-"server, in both directions. Anyone who gets hold of a signed request "
-"could send it again, so old ones are refused. Discord names no limit. The"
-" default of five minutes tolerates a clock that is slightly wrong; a "
-"repeated interaction within that time is refused by its ID. IDs are "
-"remembered in this adapter only, so a lower value is useful with several "
-"server processes."
+"The maximum difference in seconds between the signed timestamp and the "
+"clock of the server, in both directions. Older requests are rejected to "
+"prevent replay attacks. Discord does not specify a limit. The default of "
+"5 minutes tolerates small deviations of the clock, and interactions that "
+"are repeated within this time are rejected by their ID. The IDs are "
+"stored only in this adapter, so a lower value is recommended if multiple "
+"server processes are used."
 msgstr ""
-"서명된 시각과 이 서버의 시계가 몇 초까지 달라도 되는지 정합니다. 서명된 요청을 가로챈 사람이 다시 보낼 수 있으므로 오래된 "
-"요청은 거부합니다. 디스코드가 정한 기준은 없습니다. 기본값인 5분은 시계가 조금 틀려도 괜찮은 정도이며, 그 시간 안에 다시 온 "
-"인터랙션은 ID로 걸러 냅니다. ID는 이 어댑터 안에서만 기억하므로 서버 프로세스가 여러 개라면 값을 줄이는 것이 좋습니다."
+"서명된 타임스탬프와 서버 시계의 최대 허용 차이(초)입니다. 재전송 공격을 방지하기 위해 오래된 요청은 거부됩니다. 디스코드에서 "
+"정한 기준은 없습니다. 기본값인 5분은 시계의 작은 오차를 허용하며, 이 시간 안에 반복된 상호작용은 ID로 구분하여 거부합니다. "
+"ID는 어댑터에만 저장되므로 여러 서버 프로세스를 사용하는 경우 더 작은 값을 권장합니다."
 
-#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:79 of
+#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:81 of
 msgid ""
-"The largest accepted body in bytes, whatever the ``client_max_size`` of "
-"the web application is. Discord sends uploaded files as links, so the "
-"default of 1 MiB is far more than an interaction needs."
+"The maximum size of the body in bytes, regardless of ``client_max_size`` "
+"of the web application. Discord sends uploaded files as links, so the "
+"default of 1 MiB is sufficient."
 msgstr ""
-"받아들일 본문의 최대 크기(바이트)입니다. 웹 애플리케이션의 ``client_max_size``\\ 와는 관계없습니다. 디스코드는 "
-"올린 파일을 링크로 보내므로 기본값인 1MiB면 충분합니다."
+"본문의 최대 크기(바이트)입니다. 웹 애플리케이션의 ``client_max_size``\\ 와 관계없이 적용됩니다. 디스코드는 "
+"업로드된 파일을 링크로 전송하므로 기본값인 1MiB로 충분합니다."
 
-#: ../../source/api_http.rst
 msgid "Raises"
 msgstr "예외"
 
-#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:84 of
+#: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:86 of
 msgid "The public key or a limit is invalid."
-msgstr "공개 키나 제한값이 올바르지 않습니다."
+msgstr "공개 키 또는 제한값이 올바르지 않은 경우"
 
 #: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter.register:1
 #: of
-msgid "Receive the interactions that are posted to a path of a web application."
-msgstr "웹 애플리케이션의 지정한 경로로 들어오는 인터랙션을 받습니다."
+msgid "Add a route to a web application that receives interactions."
+msgstr "웹 애플리케이션에 상호작용을 수신하는 경로를 추가합니다."
 
 #: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter.register:3
 #: of
-msgid "The application to add the route to."
+msgid "The application to which the route is added."
 msgstr "경로를 추가할 웹 애플리케이션입니다."
 
 #: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter.register:5
 #: of
-msgid "The path of the \"Interactions Endpoint URL\", e.g. ``\"/interactions\"``."
-msgstr "\"Interactions Endpoint URL\"의 경로입니다. 예: ``\"/interactions\"``"
+msgid ""
+"The path of the \"Interactions Endpoint URL\", such as "
+"``\"/interactions\"``."
+msgstr "\"Interactions Endpoint URL\"의 경로입니다(예: ``\"/interactions\"``)."
 
 #: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter.handle:1
 #: of
-msgid "The request handler, for applications that do their own routing."
-msgstr "요청을 처리하는 함수입니다. 라우팅을 직접 하는 애플리케이션에서 씁니다."
+msgid "The request handler, for applications that define their own routes."
+msgstr "경로를 직접 정의하는 애플리케이션에서 사용하는 요청 핸들러입니다."
 
 #: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter.handle:3
 #: of
 msgid ""
-"Nothing in front of it may change the body, since the signature covers "
-"its exact bytes."
-msgstr "서명은 본문의 바이트를 그대로 검사하므로 이 함수보다 앞에서 본문을 바꾸면 안 됩니다."
+"The body must not be modified before the handler is called, as the "
+"signature is verified with the original bytes."
+msgstr "서명은 원본 바이트로 검증하므로 핸들러가 호출되기 전에 본문을 변경하지 않아야 합니다."
 
 #: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter.handle:6
 #: of
-msgid "The request, which does not have to be verified yet."
+msgid "The request. It does not need to be verified in advance."
 msgstr "처리할 요청입니다. 미리 검증하지 않아도 됩니다."
 
-#: ../../source/api_http.rst
 msgid "Returns"
-msgstr "반환"
+msgstr "반환값"
 
 #: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter.handle:9
 #: of
-msgid "The response to return."
-msgstr "그대로 반환할 응답입니다."
+msgid "The response to the request."
+msgstr "요청에 대한 응답입니다."
 
-#: ../../source/api_http.rst
 msgid "Return type"
-msgstr "반환 형식"
+msgstr "반환 타입"
 
