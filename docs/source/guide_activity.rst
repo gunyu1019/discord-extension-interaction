@@ -3,32 +3,31 @@ Activities
 
 .. currentmodule:: discord.ext.interaction
 
-An Activity is a web app that runs inside Discord, for example a game that friends play together.
-Users open it from the App Launcher with a special command, the *entry point command*.
+An Activity is a web application that runs inside Discord, such as a multiplayer game. Users launch it from the App Launcher with the *entry point command*.
 
-This guide shows how to define that command, and how to open the Activity from other commands and from buttons.
-The web app itself is not made with this package. Discord explains it in `Building an Activity <https://docs.discord.com/developers/activities/building-an-activity>`__.
+This guide describes how to define the entry point command and how to launch the Activity from commands and components.
+For the development of the web application, see `Building an Activity <https://docs.discord.com/developers/activities/building-an-activity>`__ in the Discord documentation.
 
 .. note::
 
-   This part of the package has not been tried with a real Activity yet.
+   This feature has not been tested with a real Activity.
 
-Before you start
-----------------
+Enabling Activities
+-------------------
 
-Open your application in the `Developer Portal <https://discord.com/developers/applications>`__, choose **Settings** below **Activities** and turn on **Enable Activities**.
+In the `Developer Portal <https://discord.com/developers/applications>`__, select the application, open **Settings** under **Activities** and enable **Enable Activities**.
 
-Discord then creates an entry point command with the name "Launch", which opens the Activity without your bot.
-If that is all you need, your code does not have to mention it.
+Discord then creates the entry point command "Launch", which launches the Activity without the bot.
+If the default command is sufficient, no code is required.
 
 .. photo:: activity-app-launcher
 
-   An entry point command in the App Launcher
+   The entry point command in the App Launcher
 
 Defining the entry point command
 --------------------------------
 
-With a command of your own, you choose the name and the description.
+Define an entry point command to change its name and description.
 
 .. code-block:: python
 
@@ -40,20 +39,28 @@ With a command of your own, you choose the name and the description.
 
    client.add_activity_command(play)
 
-When the commands are synchronized, "Launch" becomes ``play``. Discord still opens the Activity itself, so there is no function.
+After the synchronization, "Launch" is changed to ``play``. The Activity is launched by Discord, so a function is not required.
 
-* :class:`ActivityCommand` is an object and not a decorator, and it has its own method, :meth:`Client.add_activity_command`.
-* It has no options. Translations and the places where it can be used are arguments, such as ``name_localizations`` and ``contexts``. See :doc:`guide_localization` and :doc:`guide_permissions`.
+* :class:`ActivityCommand` is created as an object, not with a decorator, and is registered with :meth:`Client.add_activity_command`.
+* Options are not supported. Translations and places are specified with arguments such as ``name_localizations`` and ``contexts``. See :doc:`guide_localization` and :doc:`guide_permissions`.
 
-Choosing who opens the Activity
--------------------------------
+Selecting the launch method
+---------------------------
 
-The argument ``handler`` is an :class:`ActivityHandler`.
+Specify an :class:`ActivityHandler` as the argument ``handler``.
 
-* ``DISCORD_LAUNCH_ACTIVITY``: Discord opens the Activity and sends a message to the channel. Your bot is not told. Choose it if the command always opens the Activity.
-* ``APP_HANDLER``: your function runs and has to answer. Choose it if something has to happen first, or if you want to send a message of your own. This is the default.
+.. list-table::
+   :header-rows: 1
+   :widths: 36 64
 
-With ``APP_HANDLER``, pass a function as the second argument. It is written without ``@interaction.command``, and ``ctx`` is its only argument.
+   * - Value
+     - Description
+   * - ``DISCORD_LAUNCH_ACTIVITY``
+     - Discord launches the Activity and sends a message to the channel. No event is sent to the bot. Suitable if the command only launches the Activity.
+   * - ``APP_HANDLER``
+     - Calls a function of the bot, which must respond (default). Suitable if additional processing or a custom message is required.
+
+For ``APP_HANDLER``, pass a function as the second argument. It is defined without ``@interaction.command`` and receives only ``ctx``.
 
 .. code-block:: python
 
@@ -73,12 +80,12 @@ With ``APP_HANDLER``, pass a function as the second argument. It is written with
    )
    client.add_activity_command(quiz, open_quiz)
 
-Permissions such as ``@interaction.permission.guild_only()`` are written above the function.
+Permission decorators such as ``@interaction.permission.guild_only()`` can be used on the function.
 
-Opening the Activity from a command or a button
------------------------------------------------
+Launching from commands and components
+--------------------------------------
 
-:meth:`ctx.launch_activity() <InteractionContext.launch_activity>` works in every command, and in the functions for buttons, menus and modals.
+:meth:`ctx.launch_activity() <InteractionContext.launch_activity>` launches the Activity from commands, component handlers and modal handlers.
 
 .. code-block:: python
 
@@ -98,45 +105,45 @@ Opening the Activity from a command or a button
    client.add_interaction_command(invite)
    client.add_detect_component(join_quiz)
 
-``/invite`` sends the button, and the Activity opens for whoever presses it.
+``/invite`` sends a message with a button. The Activity is launched for the user who clicks the button.
 
-* ``launch_activity()`` has to be the first answer. After ``ctx.send()`` or ``ctx.defer()`` it raises a ``RuntimeError``.
-* After it, ``ctx.send()`` sends a :doc:`follow-up message <guide_responses>`.
-* It returns a :class:`discord.InteractionCallbackResponse`. Its ``activity_id`` is the ID of the running instance.
+* ``launch_activity()`` must be the first response. After ``ctx.send()`` or ``ctx.defer()``, a ``RuntimeError`` is raised.
+* A subsequent ``ctx.send()`` sends a :doc:`follow-up <guide_responses>`.
+* The return value is a :class:`discord.InteractionCallbackResponse`. Its ``activity_id`` is the ID of the launched instance.
 
-What synchronization does
--------------------------
+Synchronization
+---------------
 
-An application has only one entry point command. If Discord has one already, it is edited to match your code, whatever its name is. Otherwise yours is registered.
+Each application has only one entry point command. If one is already registered on Discord, it is edited regardless of its name. Otherwise a new one is registered.
 
-It is **never deleted**, also if your code has none.
-:meth:`Client.overwrite_commands` and :meth:`Client.delete_interaction` keep it at Discord as well. Only :meth:`Client.delete_command` deletes it.
+The entry point command is **not deleted** by the synchronization, even if it is not defined in the code.
+It is also kept by :meth:`Client.overwrite_commands` and :meth:`Client.delete_interaction`. To delete it, use :meth:`Client.delete_command`.
 
-Do not remove a command with ``APP_HANDLER`` from your code without a replacement. It stays at Discord, but nobody answers it any more. Change it to ``DISCORD_LAUNCH_ACTIVITY`` instead.
+If a command with ``APP_HANDLER`` is removed from the code, it remains on Discord without a function that responds to it. Change it to ``DISCORD_LAUNCH_ACTIVITY`` instead of removing it.
 
-Limits and errors
------------------
+Errors
+------
 
-The entry point command is always global. A server can not have one of its own.
+The entry point command is always a global command and cannot be registered for a server.
 
 .. list-table::
    :header-rows: 1
    :widths: 56 44
 
-   * - Mistake
+   * - Cause
      - Error
-   * - Adding a second entry point command
+   * - A second entry point command is registered
      - :exc:`CommandRegistrationError`
-   * - ``APP_HANDLER`` without an ``async`` function, or ``DISCORD_LAUNCH_ACTIVITY`` with a function
+   * - ``APP_HANDLER`` without an asynchronous function, or ``DISCORD_LAUNCH_ACTIVITY`` with a function
      - ``TypeError``
-   * - Adding it with ``add_interaction_command()`` or ``add_interaction_guild_command()``
+   * - The command is registered with ``add_interaction_command()`` or ``add_interaction_guild_command()``
      - ``TypeError``
-   * - ``launch_activity()`` when there is an answer already, or in an autocomplete function
+   * - ``launch_activity()`` is called after a response or in an autocomplete function
      - ``RuntimeError``
 
 See also
 --------
 
-* :meth:`Client.add_activity_command` and :class:`ActivityCommand`: all arguments
-* :doc:`guide_synchronization`: when commands are sent to Discord
-* :doc:`guide_components`: more about buttons
+* :meth:`Client.add_activity_command` and :class:`ActivityCommand` - Reference of the arguments
+* :doc:`guide_synchronization` - Synchronizing commands with Discord
+* :doc:`guide_components` - Buttons and other components
