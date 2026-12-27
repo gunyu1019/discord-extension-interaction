@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 13:05+0900\n"
+"POT-Creation-Date: 2026-12-27 21:03+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -20,162 +20,167 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/api_commands.rst:2
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_commands.rst:2
 msgid "Commands"
 msgstr "명령어"
 
-#: ../../source/api_commands.rst:6
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_commands.rst:6
 msgid ""
-"Commands are defined by decorating a function, and added to the bot with "
-":meth:`Client.add_interaction_command`. The classes on this page are what"
-" the decorators make of the function."
+"Commands are defined with decorators and registered with "
+":meth:`Client.add_interaction_command`. The decorators return objects of "
+"the classes on this page."
 msgstr ""
-"명령어는 함수에 데코레이터를 붙여 정의하고 :meth:`Client.add_interaction_command`\\ 로 봇에 "
-"추가합니다. 데코레이터는 함수를 이 페이지에 있는 클래스의 객체로 바꿉니다."
+"명령어는 데코레이터로 정의하고 :meth:`Client.add_interaction_command`\\ 로 등록합니다. 데코레이터는"
+" 이 문서에서 설명하는 클래스의 객체를 반환합니다."
 
-#: ../../source/api_commands.rst:10
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_commands.rst:9
 msgid "Decorators"
 msgstr "데코레이터"
 
 #: discord.ext.interaction.decorator_command.command:1 of
-msgid "A decorator that creates a slash command."
-msgstr "슬래시 명령어를 만드는 데코레이터입니다."
+msgid "A decorator that defines a slash command."
+msgstr "슬래시 명령어를 정의하는 데코레이터입니다."
 
 #: discord.ext.interaction.decorator_command.command:3 of
 msgid ""
 "``nsfw``, ``default_member_permissions``, ``contexts`` and "
-"``integration_types`` can be given here or with the decorators of "
-":mod:`~discord.ext.interaction.permission`, but not both for the same "
-"field."
+"``integration_types`` can be specified as arguments or with the "
+"decorators of :mod:`~discord.ext.interaction.permission`, but not both "
+"for the same field."
 msgstr ""
 "``nsfw``, ``default_member_permissions``, ``contexts``, "
-"``integration_types``\\ 는 여기에서 지정하거나 "
-":mod:`~discord.ext.interaction.permission`\\ 의 데코레이터로 지정합니다. 같은 항목을 양쪽에서 "
-"지정할 수는 없습니다."
+"``integration_types``\\ 는 인수 또는 "
+":mod:`~discord.ext.interaction.permission`\\ 의 데코레이터로 지정합니다. 같은 항목을 중복하여 "
+"지정할 수 없습니다."
 
 #: discord.ext.interaction.decorator_command.command:7 of
 msgid ""
-"Translations of the name and description are given here, or with "
-":meth:`Command.localization`, but not both for the same language."
+"Translations of the name and description can be specified as arguments or"
+" with :meth:`Command.localization`, but not both for the same language."
 msgstr ""
-"이름과 설명의 번역은 여기에서 지정하거나 :meth:`Command.localization`\\ 으로 지정합니다. 같은 언어를 "
-"양쪽에서 지정할 수는 없습니다."
+"이름과 설명의 번역은 인수 또는 :meth:`Command.localization`\\ 으로 지정합니다. 같은 언어를 중복하여 "
+"지정할 수 없습니다."
 
-#: ../../source/api_commands.rst
 msgid "Parameters"
 msgstr "매개변수"
 
 #: discord.ext.interaction.decorator_command.command:10 of
 msgid ""
-"The name of the command; max 32 characters, in lowercase and without "
-"spaces. The name of the function if not given."
-msgstr "명령어의 이름입니다. 최대 32자이며, 영문은 소문자만 쓰고 공백은 넣을 수 없습니다. 지정하지 않으면 함수 이름을 씁니다."
+"The name of the command. Max. 32 characters, lowercase and without "
+"spaces. Defaults to the name of the function."
+msgstr "명령어의 이름입니다. 최대 32자이며, 영문은 소문자만 사용할 수 있고 공백은 사용할 수 없습니다. 기본값은 함수 이름입니다."
 
 #: discord.ext.interaction.decorator_command.command:13 of
-msgid "The description of the command; max 100 characters."
+msgid "The description of the command. Max. 100 characters."
 msgstr "명령어의 설명입니다. 최대 100자입니다."
 
-#: discord.ext.interaction.decorator_command.Command.subcommand:10
+#: discord.ext.interaction.decorator_command.Command.subcommand:11
 #: discord.ext.interaction.decorator_command.Command.subcommand_group:10
 #: discord.ext.interaction.decorator_command.SubCommandGroup.subcommand:7
 #: discord.ext.interaction.decorator_command.command:15
-#: discord.ext.interaction.decorator_command.message:9
-#: discord.ext.interaction.decorator_command.user:8 of
-msgid "The class to construct with. You usually don't change ``cls``."
-msgstr "객체를 만들 때 쓸 클래스입니다. 보통은 바꿀 필요가 없습니다."
+#: discord.ext.interaction.decorator_command.message:10
+#: discord.ext.interaction.decorator_command.user:10 of
+msgid "The class of the created object. Changing it is usually not required."
+msgstr "생성할 객체의 클래스입니다. 일반적으로 변경할 필요가 없습니다."
 
-#: discord.ext.interaction.decorator_command.Command.subcommand:11
+#: discord.ext.interaction.decorator_command.Command.subcommand:12
 #: discord.ext.interaction.decorator_command.SubCommandGroup.subcommand:8
 #: discord.ext.interaction.decorator_command.command:16 of
-msgid "The options, if they are not given with :func:`option`."
-msgstr ":func:`option`\\ 을 쓰지 않고 옵션을 지정할 때 씁니다."
+msgid "The options, if they are not defined with :func:`option`."
+msgstr "옵션입니다. :func:`option`\\ 을 사용하지 않는 경우에 지정합니다."
 
 #: discord.ext.interaction.decorator_command.command:18 of
 msgid ""
-"Whether to register the command at Discord when it is added to a client. "
+"Whether to register the command on Discord when it is added to a client. "
 "See :meth:`Client.add_interaction_command`."
 msgstr ""
-"클라이언트에 추가할 때 디스코드에도 등록할지 정합니다. :meth:`Client.add_interaction_command`\\ 를"
-" 참고하세요."
+"클라이언트에 추가할 때 디스코드에도 등록할지 여부입니다. :meth:`Client.add_interaction_command`\\ "
+"를 참고합니다."
 
-#: discord.ext.interaction.application_command.ApplicationCommand:62
+#: discord.ext.interaction.application_command.ApplicationCommand:63
 #: discord.ext.interaction.decorator_command.command:21 of
 msgid "Whether the command is age-restricted."
-msgstr "연령 제한 명령어인지 정합니다."
+msgstr "연령 제한 명령어인지 여부입니다."
 
 #: discord.ext.interaction.decorator_command.command:23 of
-msgid "The permissions a member needs to see the command."
-msgstr "명령어를 보려면 서버 멤버에게 필요한 권한입니다."
+msgid "The permissions required to view the command."
+msgstr "명령어를 보는 데 필요한 멤버의 권한입니다."
 
-#: discord.ext.interaction.application_command.ApplicationCommand:68
+#: discord.ext.interaction.application_command.ApplicationCommand:69
 #: discord.ext.interaction.decorator_command.command:25 of
-msgid "Where the command can be used. Global commands only."
-msgstr "명령어를 사용할 수 있는 곳입니다. 전역 명령어에만 쓸 수 있습니다."
+msgid "The places in which the command can be used. Only for global commands."
+msgstr "명령어를 사용할 수 있는 장소입니다. 전역 명령어에만 적용됩니다."
 
-#: discord.ext.interaction.application_command.ApplicationCommand:74
+#: discord.ext.interaction.application_command.ApplicationCommand:75
 #: discord.ext.interaction.decorator_command.command:27 of
-msgid "The installations that have the command. Global commands only."
-msgstr "명령어를 제공할 설치 유형입니다. 전역 명령어에만 쓸 수 있습니다."
+msgid ""
+"The installation types for which the command is available. Only for "
+"global commands."
+msgstr "명령어를 제공할 설치 방식입니다. 전역 명령어에만 적용됩니다."
 
 #: discord.ext.interaction.command_option.option:46
-#: discord.ext.interaction.decorator_command.Command.subcommand:13
+#: discord.ext.interaction.decorator_command.Command.subcommand:14
 #: discord.ext.interaction.decorator_command.Command.subcommand_group:14
 #: discord.ext.interaction.decorator_command.SubCommandGroup.subcommand:10
-#: discord.ext.interaction.decorator_command.command:29 of
+#: discord.ext.interaction.decorator_command.command:30 of
 #, python-brace-format
-msgid "The name in other languages, e.g. ``{\"ko\": \"...\"}``."
-msgstr "다른 언어로 보여 줄 이름입니다. 예: ``{\"ko\": \"...\"}``"
+msgid "The translations of the name, such as ``{\"ko\": \"...\"}``."
+msgstr "이름의 번역입니다. ``{\"ko\": \"...\"}`` 형식으로 지정합니다."
 
-#: discord.ext.interaction.application_command.ActivityCommand:20
-#: discord.ext.interaction.command_option.ApplicationSubcommand:29
+#: discord.ext.interaction.application_command.ActivityCommand:22
+#: discord.ext.interaction.command_option.ApplicationSubcommand:30
 #: discord.ext.interaction.command_option.ApplicationSubcommandGroup:30
 #: discord.ext.interaction.command_option.option:48
-#: discord.ext.interaction.decorator_command.Command.subcommand:15
+#: discord.ext.interaction.decorator_command.Command.subcommand:16
 #: discord.ext.interaction.decorator_command.Command.subcommand_group:16
 #: discord.ext.interaction.decorator_command.SubCommandGroup.subcommand:12
-#: discord.ext.interaction.decorator_command.command:31 of
-msgid "The description in other languages."
-msgstr "다른 언어로 보여 줄 설명입니다."
+#: discord.ext.interaction.decorator_command.command:32 of
+msgid "The translations of the description."
+msgstr "설명의 번역입니다."
 
-#: discord.ext.interaction.decorator_command.command:33 of
+#: discord.ext.interaction.decorator_command.command:34 of
 msgid ""
-"With a :class:`GuildScope` the command is registered only in the guilds "
-"of that scope. It takes precedence over the ``scope`` of a cog."
+"If a :class:`GuildScope` is specified, the command is registered only in "
+"the guilds of the scope. Takes precedence over the ``scope`` of a cog."
 msgstr ""
-":class:`GuildScope`\\ 를 지정하면 그 범위에 속한 서버에만 명령어를 등록합니다. Cog의 ``scope``\\ "
-"보다 우선합니다."
+":class:`GuildScope`\\ 를 지정하면 해당 범위의 서버에만 명령어가 등록됩니다. Cog의 ``scope``\\ 보다 "
+"우선 적용됩니다."
 
 #: discord.ext.interaction.decorator_command.user:1 of
-msgid "A decorator that creates a command for the context menu of a user."
-msgstr "사용자를 우클릭하면 나오는 메뉴의 명령어를 만드는 데코레이터입니다."
-
-#: discord.ext.interaction.decorator_command.user:3 of
 msgid ""
-"The function receives a :class:`UserCommandContext`. The command has no "
-"description."
-msgstr "함수는 :class:`UserCommandContext`\\ 를 받습니다. 이 명령어에는 설명이 없습니다."
+"A decorator that defines a user command, which is displayed in the "
+"context menu of a user."
+msgstr "사용자의 컨텍스트 메뉴에 표시되는 사용자 명령어를 정의하는 데코레이터입니다."
 
-#: discord.ext.interaction.decorator_command.message:6
-#: discord.ext.interaction.decorator_command.user:5 of
+#: discord.ext.interaction.decorator_command.user:4 of
 msgid ""
-"The name of the command; max 32 characters. It may contain spaces and "
-"capital letters. The name of the function if not given."
-msgstr "명령어의 이름입니다. 최대 32자이며, 공백과 대문자를 쓸 수 있습니다. 지정하지 않으면 함수 이름을 씁니다."
+"The function receives a :class:`UserCommandContext`. User commands do not"
+" have a description."
+msgstr "함수에 :class:`UserCommandContext`\\ 가 전달됩니다. 사용자 명령어에는 설명이 없습니다."
 
-#: discord.ext.interaction.decorator_command.message:10
-#: discord.ext.interaction.decorator_command.user:9 of
-msgid "The same as for :func:`command`, as are the arguments that follow."
-msgstr ":func:`command`\\ 와 같습니다. 뒤에 오는 인수도 마찬가지입니다."
+#: discord.ext.interaction.decorator_command.message:7
+#: discord.ext.interaction.decorator_command.user:7 of
+msgid ""
+"The name of the command. Max. 32 characters. Can contain spaces and "
+"uppercase letters. Defaults to the name of the function."
+msgstr "명령어의 이름입니다. 최대 32자이며 공백과 대문자를 사용할 수 있습니다. 기본값은 함수 이름입니다."
+
+#: discord.ext.interaction.decorator_command.message:11
+#: discord.ext.interaction.decorator_command.user:11 of
+msgid "Same as in :func:`command`. This also applies to the following arguments."
+msgstr ":func:`command`\\ 와 동일합니다. 이후의 인수도 같습니다."
 
 #: discord.ext.interaction.decorator_command.message:1 of
-msgid "A decorator that creates a command for the context menu of a message."
-msgstr "메시지를 우클릭하면 나오는 메뉴의 명령어를 만드는 데코레이터입니다."
-
-#: discord.ext.interaction.decorator_command.message:3 of
 msgid ""
-"The function receives a :class:`MessageCommandContext`. The command has "
-"no description."
-msgstr "함수는 :class:`MessageCommandContext`\\ 를 받습니다. 이 명령어에는 설명이 없습니다."
+"A decorator that defines a message command, which is displayed in the "
+"context menu of a message."
+msgstr "메시지의 컨텍스트 메뉴에 표시되는 메시지 명령어를 정의하는 데코레이터입니다."
+
+#: discord.ext.interaction.decorator_command.message:4 of
+msgid ""
+"The function receives a :class:`MessageCommandContext`. Message commands "
+"do not have a description."
+msgstr "함수에 :class:`MessageCommandContext`\\ 가 전달됩니다. 메시지 명령어에는 설명이 없습니다."
 
 #: discord.ext.interaction.command_option.option:1 of
 msgid "A decorator that adds an option to a command."
@@ -183,151 +188,150 @@ msgstr "명령어에 옵션을 추가하는 데코레이터입니다."
 
 #: discord.ext.interaction.command_option.option:3 of
 msgid ""
-"An option belongs to the parameter with the same name. The options that "
-"are left belong to the parameters that are left, in the order in which "
-"they are written. A parameter without an option gets one from its name "
-"and type hint."
+"An option is assigned to the parameter with the same name. The remaining "
+"options are assigned to the remaining parameters in the order of "
+"definition. For parameters without an option, an option is created from "
+"the name and the type hint."
 msgstr ""
-"옵션은 이름이 같은 매개변수와 연결됩니다. 이름이 맞지 않아 남은 옵션은 적힌 순서대로 남은 매개변수와 연결됩니다. 옵션을 지정하지"
-" 않은 매개변수는 이름과 타입 힌트로 옵션이 만들어집니다."
+"옵션은 이름이 같은 매개변수에 연결됩니다. 나머지 옵션은 정의된 순서대로 남은 매개변수에 연결됩니다. 옵션을 지정하지 않은 "
+"매개변수는 이름과 타입 힌트로 옵션이 생성됩니다."
 
 #: discord.ext.interaction.command_option.option:7 of
 msgid ""
-":class:`CommandOption` explains how an option is combined with a "
-"``CommandOption`` in the type hint of the parameter."
+"For the combination with a ``CommandOption`` in the type hint of the "
+"parameter, see :class:`CommandOption`."
 msgstr ""
-"매개변수의 타입 힌트에 있는 ``CommandOption``\\ 과 함께 쓰는 방법은 :class:`CommandOption`\\ "
-"에서 설명합니다."
+"매개변수의 타입 힌트에 지정한 ``CommandOption``\\ 과 함께 사용하는 방법은 "
+":class:`CommandOption`\\ 을 참고합니다."
 
 #: discord.ext.interaction.command_option.option:10 of
 msgid ""
-"The name of the option; max 32 characters, in lowercase and without "
-"spaces. The name of the parameter if not given."
-msgstr "옵션의 이름입니다. 최대 32자이며, 영문은 소문자만 쓰고 공백은 넣을 수 없습니다. 지정하지 않으면 매개변수 이름을 씁니다."
+"The name of the option. Max. 32 characters, lowercase and without spaces."
+" Defaults to the name of the parameter."
+msgstr "옵션의 이름입니다. 최대 32자이며, 영문은 소문자만 사용할 수 있고 공백은 사용할 수 없습니다. 기본값은 매개변수 이름입니다."
 
 #: discord.ext.interaction.command_option.option:13 of
 msgid ""
-"The type of the option. That of the type hint if not given: :class:`str`,"
-" :class:`int`, :class:`float`, :class:`bool`, :class:`discord.User`, "
-":class:`discord.Member`, a class of channels, :class:`discord.Thread`, "
-":class:`discord.Role`, :class:`Mentionable` or "
+"The type of the option. Defaults to the type hint. Supported types: "
+":class:`str`, :class:`int`, :class:`float`, :class:`bool`, "
+":class:`discord.User`, :class:`discord.Member`, channel classes, "
+":class:`discord.Thread`, :class:`discord.Role`, :class:`Mentionable` and "
 ":class:`discord.Attachment`."
 msgstr ""
-"옵션의 유형입니다. 지정하지 않으면 타입 힌트를 따릅니다. :class:`str`, :class:`int`, "
+"옵션의 타입입니다. 기본값은 타입 힌트입니다. 지원하는 타입은 :class:`str`, :class:`int`, "
 ":class:`float`, :class:`bool`, :class:`discord.User`, "
 ":class:`discord.Member`, 채널 클래스, :class:`discord.Thread`, "
 ":class:`discord.Role`, :class:`Mentionable`, "
-":class:`discord.Attachment`\\ 를 쓸 수 있습니다."
+":class:`discord.Attachment`\\ 입니다."
 
 #: discord.ext.interaction.command_option.CommandOption:15
-#: discord.ext.interaction.command_option.option:18 of
-msgid "The description of the option; max 100 characters."
+#: discord.ext.interaction.command_option.option:19 of
+msgid "The description of the option. Max. 100 characters."
 msgstr "옵션의 설명입니다. 최대 100자입니다."
 
-#: discord.ext.interaction.command_option.option:20 of
+#: discord.ext.interaction.command_option.option:21 of
 msgid ""
-"The choices for a ``str``, ``int`` or ``float``; max 25. The user can "
-"only pick one of them. They cannot be used together with "
+"The choices of a ``str``, ``int`` or ``float`` option. Max. 25. Only "
+"these values can be selected. Cannot be used together with "
 "``autocomplete``."
 msgstr ""
-"``str``, ``int``, ``float`` 옵션의 선택지입니다. 최대 25개이며, 사용자는 이 중에서만 고를 수 있습니다. "
-"``autocomplete``\\ 와 함께 쓸 수 없습니다."
+"``str``, ``int``, ``float`` 옵션의 선택지입니다. 최대 25개이며, 지정한 값만 선택할 수 있습니다. "
+"``autocomplete``\\ 와 함께 사용할 수 없습니다."
 
-#: discord.ext.interaction.command_option.option:23 of
-msgid "The only kind of channel that can be chosen."
-msgstr "선택할 수 있는 채널 종류입니다. 하나만 지정할 때 씁니다."
+#: discord.ext.interaction.command_option.option:24 of
+msgid "The type of channel that can be selected."
+msgstr "선택할 수 있는 채널의 종류입니다."
 
-#: discord.ext.interaction.command_option.option:25 of
+#: discord.ext.interaction.command_option.option:26 of
 msgid ""
-"The kinds of channel that can be chosen. It cannot be used together with "
-"``channel_type``. If neither is given, the type hint decides: a "
-":class:`discord.VoiceChannel` allows voice channels only."
+"The types of channels that can be selected. Cannot be used together with "
+"``channel_type``. If both are omitted, the types are determined by the "
+"type hint. For example, :class:`discord.VoiceChannel` allows only voice "
+"channels."
 msgstr ""
-"선택할 수 있는 채널 종류입니다. ``channel_type``\\ 과 함께 쓸 수 없습니다. 둘 다 지정하지 않으면 타입 힌트를 "
-"따릅니다. 예를 들어 :class:`discord.VoiceChannel`\\ 이면 음성 채널만 선택할 수 있습니다."
+"선택할 수 있는 채널의 종류 목록입니다. ``channel_type``\\ 과 함께 사용할 수 없습니다. 둘 다 생략하면 타입 "
+"힌트에 따라 결정됩니다. 예를 들어 :class:`discord.VoiceChannel`\\ 은 음성 채널만 허용합니다."
 
-#: discord.ext.interaction.command_option.option:29 of
-msgid "The smallest ``int`` or ``float`` that is allowed."
-msgstr "입력할 수 있는 가장 작은 ``int`` 또는 ``float`` 값입니다."
+#: discord.ext.interaction.command_option.option:30 of
+msgid "The minimum value of an ``int`` or ``float`` option."
+msgstr "``int``, ``float`` 옵션의 최솟값입니다."
 
-#: discord.ext.interaction.command_option.option:31 of
-msgid "The largest ``int`` or ``float`` that is allowed."
-msgstr "입력할 수 있는 가장 큰 ``int`` 또는 ``float`` 값입니다."
+#: discord.ext.interaction.command_option.option:32 of
+msgid "The maximum value of an ``int`` or ``float`` option."
+msgstr "``int``, ``float`` 옵션의 최댓값입니다."
 
-#: discord.ext.interaction.command_option.option:33 of
+#: discord.ext.interaction.command_option.option:34 of
 msgid ""
-"Whether the option is required although its parameter has a default value"
-" or an ``Optional`` type hint. Without both, an option is always "
-"required."
+"Whether the option is required even if the parameter has a default value "
+"or an ``Optional`` type hint. Otherwise an option is always required."
 msgstr ""
-"매개변수에 기본값이나 ``Optional`` 타입 힌트가 있어도 반드시 입력하게 할지 정합니다. 둘 다 없는 옵션은 언제나 "
+"매개변수에 기본값이나 ``Optional`` 타입 힌트가 있어도 필수 옵션으로 지정할지 여부입니다. 둘 다 없는 옵션은 항상 "
 "필수입니다."
 
-#: discord.ext.interaction.command_option.option:36 of
-msgid ""
-"Whether the bot suggests values while the user types. See "
-":meth:`Command.autocomplete`."
-msgstr "사용자가 입력하는 동안 봇이 값을 추천할지 정합니다. :meth:`Command.autocomplete`\\ 를 참고하세요."
+#: discord.ext.interaction.command_option.option:37 of
+msgid "Whether the option uses autocomplete. See :meth:`Command.autocomplete`."
+msgstr "자동완성을 사용할지 여부입니다. :meth:`Command.autocomplete`\\ 를 참고합니다."
 
 #: discord.ext.interaction.command_option.option:39 of
-msgid "The smallest length of a ``str``; 0 to 6000."
-msgstr "``str`` 옵션의 최소 길이입니다. 0~6000입니다."
+msgid "The minimum length of a ``str`` option, from 0 to 6000."
+msgstr "``str`` 옵션의 최소 길이입니다(0~6000)."
 
 #: discord.ext.interaction.command_option.option:41 of
-msgid "The largest length of a ``str``; 1 to 6000."
-msgstr "``str`` 옵션의 최대 길이입니다. 1~6000입니다."
+msgid "The maximum length of a ``str`` option, from 1 to 6000."
+msgstr "``str`` 옵션의 최대 길이입니다(1~6000)."
 
 #: discord.ext.interaction.command_option.option:43 of
 msgid ""
-"The files that can be chosen for a :class:`discord.Attachment`; max 10. "
-"Each is ``image``, ``video``, ``audio`` or an extension such as ``.pdf``."
+"The file types allowed for a :class:`discord.Attachment` option. Max. 10."
+" Each is ``image``, ``video``, ``audio`` or an extension such as "
+"``.pdf``."
 msgstr ""
-":class:`discord.Attachment` 옵션에서 선택할 수 있는 파일입니다. 최대 10개이며, ``image``, "
-"``video``, ``audio`` 또는 ``.pdf`` 같은 확장자를 적습니다."
+":class:`discord.Attachment` 옵션에서 허용할 파일 형식입니다. 최대 10개이며, ``image``, "
+"``video``, ``audio`` 또는 ``.pdf``\\ 와 같은 확장자를 지정합니다."
 
-#: ../../source/api_commands.rst
 msgid "Raises"
 msgstr "예외"
 
 #: discord.ext.interaction.command_option.option:51 of
 msgid ""
-"An argument cannot be used with the type, or ``choices`` and "
-"``autocomplete`` are     used together. If the type comes from the type "
-"hint, this is only known when the     command is added to a client."
+"An argument is not supported for the type, or ``choices`` and "
+"``autocomplete``     are used together. If the type is determined by the "
+"type hint, the exception is     raised when the command is added to a "
+"client."
 msgstr ""
-"유형에 맞지 않는 인수를 썼거나 ``choices``\\ 와 ``autocomplete``\\ 를 함께 썼습니다. 타입 힌트로 "
-"유형이 정해지는 경우에는 명령어를 클라이언트에 추가할 때 발생합니다."
+"타입에서 지원하지 않는 인수를 지정하거나 ``choices``\\ 와 ``autocomplete``\\ 를 함께 사용한 경우. 타입"
+" 힌트로 타입이 결정되는 경우에는 명령어를 클라이언트에 추가할 때 발생합니다."
 
 #: discord.ext.interaction.command_option.option:52 of
 msgid "A length or a file type is invalid."
-msgstr "길이나 파일 유형이 올바르지 않습니다."
+msgstr "길이 또는 파일 형식이 올바르지 않은 경우"
 
 #: discord.ext.interaction.command_option.option:53 of
 msgid "``channel_type`` and ``channel_types`` are used together."
-msgstr "``channel_type``\\ 과 ``channel_types``\\ 를 함께 썼습니다."
+msgstr "``channel_type``\\ 과 ``channel_types``\\ 를 함께 사용한 경우"
 
-#: ../../source/api_commands.rst:19
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_commands.rst:18
 msgid "Command classes"
 msgstr "명령어 클래스"
 
-#: ../../source/api_commands.rst:21
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_commands.rst:20
 msgid ""
-"You do not create objects of these classes yourself. Their methods are "
-"decorators that add something to a command."
-msgstr "이 클래스의 객체는 직접 만들지 않습니다. 메서드는 명령어에 무언가를 더하는 데코레이터입니다."
+"Objects of these classes are created by the decorators. The methods are "
+"decorators that add further elements to a command."
+msgstr "이 클래스의 객체는 데코레이터로 생성됩니다. 메서드는 명령어에 하위 명령어, 자동완성, 번역 등을 추가하는 데코레이터입니다."
 
 #: discord.ext.interaction.decorator_command.Command:1 of
-msgid "A slash command, made by :func:`command`."
-msgstr ":func:`command`\\ 가 만드는 슬래시 명령어입니다."
+msgid "A slash command created by :func:`command`."
+msgstr ":func:`command`\\ 로 생성된 슬래시 명령어입니다."
 
 #: discord.ext.interaction.decorator_command.Command:3 of
-msgid "Besides the attributes below it has those of :class:`SlashCommand`."
-msgstr "아래 속성 외에 :class:`SlashCommand`\\ 의 속성도 있습니다."
+msgid "Also has the attributes of :class:`SlashCommand`."
+msgstr ":class:`SlashCommand`\\ 의 속성도 포함합니다."
 
 #: discord.ext.interaction.decorator_command.Command:7
 #: discord.ext.interaction.decorator_command.ContextMenuCommand:7
 #: discord.ext.interaction.decorator_command.MemberCommand:7 of
-msgid "The ``sync_command`` the command was declared with."
+msgid "The value of ``sync_command`` specified in the declaration of the command."
 msgstr "명령어를 정의할 때 지정한 ``sync_command`` 값입니다."
 
 #: discord.ext.interaction.application_command.ApplicationCommand
@@ -342,9 +346,9 @@ msgstr "명령어를 정의할 때 지정한 ``sync_command`` 값입니다."
 #: discord.ext.interaction.decorator_command.SubCommand
 #: discord.ext.interaction.decorator_command.SubCommandGroup of
 msgid "type"
-msgstr "유형"
+msgstr "타입"
 
-#: discord.ext.interaction.application_command.ApplicationCommand:64
+#: discord.ext.interaction.application_command.ApplicationCommand:65
 #: discord.ext.interaction.decorator_command.Command:9
 #: discord.ext.interaction.decorator_command.ContextMenuCommand:9
 #: discord.ext.interaction.decorator_command.MemberCommand:9 of
@@ -354,8 +358,10 @@ msgstr "Optional[bool]"
 #: discord.ext.interaction.decorator_command.Command:13
 #: discord.ext.interaction.decorator_command.ContextMenuCommand:13
 #: discord.ext.interaction.decorator_command.MemberCommand:13 of
-msgid "The scope the command was declared with, or that of its cog."
-msgstr "명령어를 정의할 때 지정한 범위입니다. 지정하지 않았다면 Cog의 범위입니다."
+msgid ""
+"The scope specified in the declaration of the command, or the scope of "
+"the cog."
+msgstr "명령어를 정의할 때 지정한 범위입니다. 지정하지 않은 경우 Cog의 범위입니다."
 
 #: discord.ext.interaction.decorator_command.Command:15
 #: discord.ext.interaction.decorator_command.ContextMenuCommand:15
@@ -366,13 +372,13 @@ msgstr "Optional[Union[GuildScope, GlobalScope]]"
 #: discord.ext.interaction.decorator_command.Command:19
 #: discord.ext.interaction.decorator_command.ContextMenuCommand:19
 #: discord.ext.interaction.decorator_command.MemberCommand:19 of
-msgid "The cog that the command belongs to."
+msgid "The cog to which the command belongs."
 msgstr "명령어가 속한 Cog입니다."
 
 #: discord.ext.interaction.decorator_command.Command:21
 #: discord.ext.interaction.decorator_command.ContextMenuCommand:21
 #: discord.ext.interaction.decorator_command.MemberCommand:21
-#: discord.ext.interaction.decorator_command.SubCommand:39
+#: discord.ext.interaction.decorator_command.SubCommand:40
 #: discord.ext.interaction.decorator_command.SubCommandGroup:33 of
 msgid "Optional[object]"
 msgstr "Optional[object]"
@@ -383,21 +389,21 @@ msgstr "하위 명령어를 추가하는 데코레이터입니다."
 
 #: discord.ext.interaction.decorator_command.Command.subcommand:3 of
 msgid ""
-"A command with subcommands cannot be used itself: its function never "
-"runs, and it cannot have options. Permissions and the scope are those of "
-"the command."
+"A command with subcommands cannot be used itself: its function is not "
+"executed, and it cannot have options. The permissions and the scope of "
+"the command apply to all subcommands."
 msgstr ""
-"하위 명령어가 있는 명령어는 그 자체로 사용할 수 없습니다. 함수가 실행되지 않으며 옵션도 둘 수 없습니다. 권한과 범위는 상위 "
-"명령어의 것을 따릅니다."
+"하위 명령어가 있는 명령어는 단독으로 사용할 수 없습니다. 함수가 실행되지 않으며 옵션을 정의할 수 없습니다. 명령어의 권한과 "
+"범위는 모든 하위 명령어에 적용됩니다."
 
-#: discord.ext.interaction.decorator_command.Command.subcommand:6
+#: discord.ext.interaction.decorator_command.Command.subcommand:7
 #: discord.ext.interaction.decorator_command.SubCommandGroup.subcommand:3 of
-msgid "The name of the subcommand. The name of the function if not given."
-msgstr "하위 명령어의 이름입니다. 지정하지 않으면 함수 이름을 씁니다."
+msgid "The name of the subcommand. Defaults to the name of the function."
+msgstr "하위 명령어의 이름입니다. 기본값은 함수 이름입니다."
 
-#: discord.ext.interaction.decorator_command.Command.subcommand:8
+#: discord.ext.interaction.decorator_command.Command.subcommand:9
 #: discord.ext.interaction.decorator_command.SubCommandGroup.subcommand:5 of
-msgid "The description of the subcommand; max 100 characters."
+msgid "The description of the subcommand. Max. 100 characters."
 msgstr "하위 명령어의 설명입니다. 최대 100자입니다."
 
 #: discord.ext.interaction.decorator_command.Command.subcommand_group:1 of
@@ -406,208 +412,209 @@ msgstr "하위 명령어 그룹을 추가하는 데코레이터입니다."
 
 #: discord.ext.interaction.decorator_command.Command.subcommand_group:3 of
 msgid ""
-"The function is only needed for its name and never runs. A group cannot "
-"contain another group."
-msgstr "함수는 이름을 정하는 데만 쓰이고 실행되지 않습니다. 그룹 안에 다른 그룹을 넣을 수는 없습니다."
+"The function specifies only the name and is not executed. Groups cannot "
+"be nested."
+msgstr "함수는 이름을 지정하는 용도로만 사용되며 실행되지 않습니다. 그룹 안에 다른 그룹을 추가할 수 없습니다."
 
 #: discord.ext.interaction.decorator_command.Command.subcommand_group:6 of
-msgid "The name of the group. The name of the function if not given."
-msgstr "그룹의 이름입니다. 지정하지 않으면 함수 이름을 씁니다."
+msgid "The name of the group. Defaults to the name of the function."
+msgstr "그룹의 이름입니다. 기본값은 함수 이름입니다."
 
 #: discord.ext.interaction.decorator_command.Command.subcommand_group:8 of
-msgid "The description of the group; max 100 characters."
+msgid "The description of the group. Max. 100 characters."
 msgstr "그룹의 설명입니다. 최대 100자입니다."
 
 #: discord.ext.interaction.decorator_command.Command.subcommand_group:11 of
 msgid ""
-"Subcommands that exist already. You usually add them with "
+"Existing subcommands. Subcommands are usually added with "
 ":meth:`SubCommandGroup.subcommand`."
-msgstr "이미 만들어 둔 하위 명령어입니다. 보통은 :meth:`SubCommandGroup.subcommand`\\ 로 추가합니다."
+msgstr "이미 생성된 하위 명령어입니다. 일반적으로 :meth:`SubCommandGroup.subcommand`\\ 로 추가합니다."
 
 #: discord.ext.interaction.Command.is_subcommand:1 of
 msgid "Whether the command has subcommands or groups."
-msgstr "하위 명령어나 그룹이 있는지를 나타냅니다."
+msgstr "하위 명령어 또는 그룹이 있는지 여부입니다."
 
 #: discord.ext.interaction.decorator_command._Autocompletable.autocomplete:1 of
-msgid "A decorator that sets the autocomplete handler of an option."
-msgstr "옵션의 자동완성 핸들러를 정하는 데코레이터입니다."
+msgid "A decorator that defines the autocomplete handler of an option."
+msgstr "옵션의 자동완성 핸들러를 정의하는 데코레이터입니다."
 
 #: discord.ext.interaction.decorator_command._Autocompletable.autocomplete:3 of
 msgid ""
-"The handler is called with the :class:`AutocompleteContext`, after "
-"``self`` for a command of a cog. While the user types in that option, "
-"only this handler runs: ``on_autocomplete`` is not dispatched."
+"The handler receives the :class:`AutocompleteContext`, preceded by "
+"``self`` in a cog. For this option, only the handler is called, and "
+"``on_autocomplete`` is not dispatched."
 msgstr ""
-"핸들러는 :class:`AutocompleteContext`\\ 를 인수로 받습니다. Cog의 명령어라면 ``self`` 다음에 "
-"받습니다. 사용자가 이 옵션을 입력하는 동안에는 이 핸들러만 실행되며, ``on_autocomplete`` 이벤트는 발생하지 "
-"않습니다."
+"핸들러에는 :class:`AutocompleteContext`\\ 가 전달됩니다. Cog에서는 첫 번째 매개변수가 "
+"``self``\\ 입니다. 해당 옵션에서는 이 핸들러만 호출되며 ``on_autocomplete`` 이벤트가 발생하지 않습니다."
 
 #: discord.ext.interaction.decorator_command._Autocompletable.autocomplete:7 of
 msgid ""
-"It responds with :meth:`AutocompleteContext.autocomplete`, or returns the"
-" choices: a list or other iterable of :class:`CommandOptionChoice`, or of"
-" :class:`str`, :class:`int` and :class:`float`, which are both the name "
-"and the value of a choice. The return value is ignored if the handler has"
-" already responded. If it returns ``None`` without responding, nothing is"
-" sent and Discord tells the user that loading the options failed; return "
-"``[]`` to show that there are none."
+"The handler responds with :meth:`AutocompleteContext.autocomplete` or "
+"returns the choices as an iterable of :class:`CommandOptionChoice`, "
+":class:`str`, :class:`int` or :class:`float`. For the latter three, the "
+"value is used as both the name and the value. The return value is ignored"
+" if the handler has already responded. If the handler returns ``None`` "
+"without responding, Discord displays that the options could not be "
+"loaded. To display an empty list, return ``[]``."
 msgstr ""
-":meth:`AutocompleteContext.autocomplete`\\ 로 응답하거나 선택지를 반환합니다. "
-":class:`CommandOptionChoice`\\ 의 리스트를 반환하며, :class:`str`, :class:`int`, "
-":class:`float`\\ 를 넣으면 그 값이 선택지의 이름이자 값이 됩니다. 이미 응답했다면 반환값은 무시합니다. 응답하지 "
-"않고 ``None``\\ 을 반환하면 아무것도 보내지 않아 디스코드가 옵션을 불러오지 못했다고 표시합니다. 추천할 것이 없으면 "
-"``[]``\\ 를 반환하세요."
+":meth:`AutocompleteContext.autocomplete`\\ 로 응답하거나 "
+":class:`CommandOptionChoice`, :class:`str`, :class:`int`, "
+":class:`float`\\ 의 리스트로 선택지를 반환합니다. 그 외의 값은 이름과 값으로 함께 사용됩니다. 이미 응답한 경우 "
+"반환값은 무시됩니다. 응답하지 않고 ``None``\\ 을 반환하면 디스코드에 옵션을 불러오지 못했다고 표시됩니다. 추천할 값이 "
+"없으면 ``[]``\\ 를 반환합니다."
 
-#: discord.ext.interaction.decorator_command._Autocompletable.autocomplete:15
+#: discord.ext.interaction.decorator_command._Autocompletable.autocomplete:14
 #: of
 msgid ""
-"Errors, including more than 25 choices and a response Discord rejects, "
-"are dispatched as ``on_autocomplete_error(ctx, error)``, and logged if "
-"nothing listens to it. :meth:`Client.can_run` is not asked."
+"Errors, including more than 25 choices and responses rejected by Discord,"
+" are dispatched as ``on_autocomplete_error(ctx, error)``. If no listener "
+"is registered, they are logged. :meth:`Client.can_run` is not applied."
 msgstr ""
-"오류가 나면 ``on_autocomplete_error(ctx, error)`` 이벤트가 발생합니다. 선택지가 25개를 넘거나 "
-"디스코드가 응답을 거부한 경우도 포함합니다. 이 이벤트를 받는 곳이 없으면 로그를 남깁니다. "
-":meth:`Client.can_run`\\ 은 확인하지 않습니다."
+"선택지가 25개를 초과하거나 디스코드에서 응답을 거부한 경우를 포함하여 오류가 발생하면 "
+"``on_autocomplete_error(ctx, error)`` 이벤트가 발생합니다. 등록된 리스너가 없으면 로그에 기록됩니다."
+" :meth:`Client.can_run`\\ 은 적용되지 않습니다."
 
-#: discord.ext.interaction.decorator_command._Autocompletable.autocomplete:19
+#: discord.ext.interaction.decorator_command._Autocompletable.autocomplete:18
 #: of
 msgid ""
-"The function is returned unchanged, so it can handle several options. A "
-"decorator that wraps it has to be written below this one to take effect."
+"The function is returned unchanged, so it can be used for multiple "
+"options. Other decorators that wrap the function must be placed below "
+"this decorator."
 msgstr ""
-"함수를 바꾸지 않고 그대로 돌려주므로 함수 하나로 여러 옵션을 처리할 수 있습니다. 함수를 감싸는 다른 데코레이터는 이 "
-"데코레이터보다 아래에 적어야 적용됩니다."
+"함수를 변경하지 않고 그대로 반환하므로 하나의 함수를 여러 옵션에 사용할 수 있습니다. 함수를 감싸는 다른 데코레이터는 이 "
+"데코레이터 아래에 작성해야 합니다."
 
-#: discord.ext.interaction.decorator_command._Autocompletable.autocomplete:22
+#: discord.ext.interaction.decorator_command._Autocompletable.autocomplete:21
 #: of
 msgid ""
-"The name of the option in Discord, or the name of its parameter if no "
-"option has that name in Discord."
-msgstr "디스코드에 보이는 옵션의 이름입니다. 그런 이름의 옵션이 없으면 매개변수 이름으로 찾습니다."
+"The name of the option on Discord. If no option has this name, the name "
+"of the parameter."
+msgstr "디스코드에 표시되는 옵션의 이름입니다. 해당하는 옵션이 없으면 매개변수 이름으로 찾습니다."
 
-#: discord.ext.interaction.decorator_command._Autocompletable.autocomplete:26
+#: discord.ext.interaction.decorator_command._Autocompletable.autocomplete:25
 #: of
 msgid ""
 "The option already has a handler, or the function is not a coroutine     "
-"function. When the command is added to a client, or here if that has     "
-"happened already: it has no such option, or the option does not have     "
-"``autocomplete=True``."
+"function. Also raised if the option does not exist or does not have     "
+"``autocomplete=True``. This is checked when the command is added to a"
+"     client, or immediately if it has already been added."
 msgstr ""
-"옵션에 핸들러가 이미 있거나 함수가 코루틴 함수가 아닙니다. 해당하는 옵션이 없거나 옵션에 "
-"``autocomplete=True``\\ 가 없는 경우에도 발생하며, 이때는 명령어를 클라이언트에 추가할 때 발생합니다. 이미 "
-"추가한 명령어라면 여기에서 바로 발생합니다."
+"옵션에 핸들러가 이미 있거나 함수가 코루틴 함수가 아닌 경우. 옵션이 없거나 옵션에 ``autocomplete=True``\\ 를 "
+"지정하지 않은 경우에도 발생하며, 명령어를 클라이언트에 추가할 때 또는 이미 추가된 경우 즉시 확인합니다."
 
 #: discord.ext.interaction.decorator_command._LocalizedCommand.localization:1
 #: discord.ext.interaction.decorator_command._LocalizedMenuCommand.localization:1
 #: of
-msgid "A decorator that translates the command to a language."
-msgstr "명령어를 다른 언어로 번역하는 데코레이터입니다."
+msgid "A decorator that defines the localization of the command for a language."
+msgstr "명령어의 언어별 번역을 정의하는 데코레이터입니다."
 
 #: discord.ext.interaction.decorator_command._LocalizedCommand.localization:3
 #: of
 msgid ""
-"Users with that language see the translated name and description, and the"
-" decorated function runs for them. If its body is empty, which means "
-"``pass``, ``...``, ``return``, ``return None`` or only a docstring, the "
-"function of the command runs instead."
+"The translated name and description are displayed to users with this "
+"language, and the decorated function is called. If its body is empty "
+"(``pass``, ``...``, ``return``, ``return None`` or only a docstring), the"
+" original function is called instead."
 msgstr ""
-"그 언어를 쓰는 사용자에게는 번역한 이름과 설명이 보이고, 데코레이터를 붙인 함수가 실행됩니다. 함수의 본문이 비어 있으면 명령어의"
-" 원래 함수가 대신 실행됩니다. ``pass``, ``...``, ``return``, ``return None``\\ 만 있거나 "
-"docstring만 있는 경우를 비어 있다고 봅니다."
+"해당 언어의 사용자에게 번역된 이름과 설명이 표시되고 데코레이터를 적용한 함수가 호출됩니다. 함수의 본문이 비어 "
+"있으면(``pass``, ``...``, ``return``, ``return None`` 또는 docstring만 있는 경우) "
+"원본 함수가 호출됩니다."
 
 #: discord.ext.interaction.decorator_command._LocalizedCommand.localization:8
 #: of
 msgid ""
-"The function receives the options by the names of the parameters in the "
-"function of the command. Parameters it does not need can be left out. "
-"Types and limits of the options, their translations and autocomplete are "
-"those of the command."
+"The function receives the options with the parameter names of the "
+"original function. Unused parameters can be omitted. The types, "
+"constraints, translations and autocomplete of the options are taken from "
+"the original command."
 msgstr ""
-"함수는 원래 함수와 이름이 같은 매개변수로 옵션을 받습니다. 필요 없는 매개변수는 생략할 수 있습니다. 옵션의 유형과 제한, 번역,"
-" 자동완성은 원래 명령어의 것을 따릅니다."
+"함수는 원본 함수와 같은 이름의 매개변수로 옵션을 받습니다. 사용하지 않는 매개변수는 생략할 수 있습니다. 옵션의 타입, 제한, "
+"번역, 자동완성은 원본 명령어의 설정이 적용됩니다."
 
-#: discord.ext.interaction.decorator_command._LocalizedCommand.localization:13
+#: discord.ext.interaction.decorator_command._LocalizedCommand.localization:12
 #: of
 msgid ""
-"Without a translation for ``en-US``, Discord shows that for ``en-GB`` and"
-" the other way round, and that for ``es-ES`` instead of ``es-419``. The "
-"function is chosen in the same way. If the command is in American English"
-" and has a translation for ``en-GB``, add one for ``en-US`` too."
+"If there is no translation for ``en-US``, Discord displays the one for "
+"``en-GB`` and vice versa. If there is none for ``es-419``, the one for "
+"``es-ES`` is displayed. The function is selected by the same rule. For a "
+"command in American English with a translation for ``en-GB``, specify a "
+"translation for ``en-US`` as well."
 msgstr ""
-"``en-US`` 번역이 없으면 디스코드는 ``en-GB`` 번역을 보여 주고, 반대의 경우도 마찬가지입니다. ``es-419`` "
-"번역이 없으면 ``es-ES`` 번역을 보여 줍니다. 실행할 함수도 같은 방법으로 고릅니다. 명령어의 원문이 미국 영어이고 "
-"``en-GB`` 번역이 있다면 ``en-US`` 번역도 추가하세요."
+"``en-US`` 번역이 없으면 ``en-GB`` 번역이 표시되며, 반대의 경우도 동일합니다. ``es-419`` 번역이 없으면 "
+"``es-ES`` 번역이 표시됩니다. 함수도 같은 규칙으로 선택됩니다. 미국 영어로 작성한 명령어에 ``en-GB`` 번역을 "
+"추가하는 경우 ``en-US`` 번역도 지정해야 합니다."
 
 #: discord.ext.interaction.decorator_command._LocalizedCommand.localization:18
 #: of
 msgid ""
-"The function is returned unchanged, so it can be used for several "
+"The function is returned unchanged, so it can be used for multiple "
 "languages."
-msgstr "함수를 바꾸지 않고 그대로 돌려주므로 함수 하나를 여러 언어에 쓸 수 있습니다."
+msgstr "함수를 변경하지 않고 그대로 반환하므로 하나의 함수를 여러 언어에 사용할 수 있습니다."
 
-#: discord.ext.interaction.decorator_command.SubCommandGroup.localization:6
+#: discord.ext.interaction.decorator_command.SubCommandGroup.localization:7
 #: discord.ext.interaction.decorator_command._LocalizedCommand.localization:20
 #: discord.ext.interaction.decorator_command._LocalizedMenuCommand.localization:6
 #: of
-msgid "The language, for example ``discord.Locale.korean`` or ``\"ko\"``."
-msgstr "번역할 언어입니다. ``discord.Locale.korean``\\ 이나 ``\"ko\"``\\ 처럼 적습니다."
+msgid "The language, such as ``discord.Locale.korean`` or ``\"ko\"``."
+msgstr "``discord.Locale.korean`` 또는 ``\"ko\"``\\ 와 같은 언어입니다."
 
-#: discord.ext.interaction.decorator_command.SubCommandGroup.localization:8
+#: discord.ext.interaction.decorator_command.SubCommandGroup.localization:9
 #: discord.ext.interaction.decorator_command._LocalizedCommand.localization:22
 #: discord.ext.interaction.decorator_command._LocalizedMenuCommand.localization:8
 #: of
-msgid "The translated name. The name of the function if not given."
-msgstr "번역한 이름입니다. 지정하지 않으면 함수 이름을 씁니다."
+msgid "The translated name. Defaults to the name of the function."
+msgstr "번역된 이름입니다. 기본값은 함수 이름입니다."
 
 #: discord.ext.interaction.decorator_command._LocalizedCommand.localization:24
 #: of
-msgid "The translated description. That of the command if not given."
-msgstr "번역한 설명입니다. 지정하지 않으면 원래 명령어의 설명을 씁니다."
+msgid "The translated description. Defaults to the description of the command."
+msgstr "번역된 설명입니다. 기본값은 원본 명령어의 설명입니다."
 
 #: discord.ext.interaction.decorator_command._LocalizedCommand.localization:26
 #: of
 msgid ""
-"Whether the function of the command runs instead of the decorated one. If"
-" not given, it runs if the body of the decorated function is empty. This "
-"can not be found out for compiled functions (Cython, Nuitka): they need "
-"this argument."
+"Whether to call the original function instead of the decorated function. "
+"By default, the original function is called if the body of the decorated "
+"function is empty. This cannot be determined for compiled functions "
+"(Cython, Nuitka), for which the argument is required."
 msgstr ""
-"데코레이터를 붙인 함수 대신 원래 함수를 실행할지 정합니다. 지정하지 않으면 함수의 본문이 비어 있을 때 원래 함수를 실행합니다. "
-"컴파일한 함수(Cython, Nuitka)는 본문이 비어 있는지 알 수 없으므로 꼭 지정해야 합니다."
+"데코레이터를 적용한 함수 대신 원본 함수를 호출할지 여부입니다. 기본적으로 함수의 본문이 비어 있으면 원본 함수를 호출합니다. "
+"컴파일된 함수(Cython, Nuitka)는 본문을 확인할 수 없으므로 반드시 지정해야 합니다."
 
 #: discord.ext.interaction.decorator_command._LocalizedCommand.localization:32
 #: of
 msgid ""
-"The command already has a translation for that language, Discord does not"
-"     have the language, or does not allow the name or description."
-msgstr "그 언어의 번역이 이미 있거나, 디스코드에 없는 언어이거나, 디스코드가 허용하지 않는 이름 또는 설명입니다."
+"The command already has a translation for the language, the language is "
+"not     supported by Discord, or the name or description is invalid."
+msgstr "해당 언어의 번역이 이미 있거나, 디스코드에서 지원하지 않는 언어이거나, 이름 또는 설명이 올바르지 않은 경우"
 
 #: discord.ext.interaction.decorator_command._LocalizedCommand.localization:33
 #: of
 msgid ""
-"The function is not a coroutine function. When the command is added to a"
-"     client, or here if that has happened already: the function has a "
-"parameter     that the function of the command does not have."
+"The function is not a coroutine function. Also raised if the function has"
+" a     parameter that the original function does not have. This is "
+"checked when the     command is added to a client, or immediately if it "
+"has already been added."
 msgstr ""
-"함수가 코루틴 함수가 아닙니다. 원래 함수에 없는 매개변수가 있는 경우에도 발생하며, 이때는 명령어를 클라이언트에 추가할 때 "
-"발생합니다. 이미 추가한 명령어라면 여기에서 바로 발생합니다."
+"함수가 코루틴 함수가 아닌 경우. 원본 함수에 없는 매개변수가 있는 경우에도 발생하며, 명령어를 클라이언트에 추가할 때 또는 이미 "
+"추가된 경우 즉시 확인합니다."
 
 #: discord.ext.interaction.decorator_command.SubCommand:1 of
 msgid ""
-"A subcommand, made by :meth:`Command.subcommand` or "
+"A subcommand created by :meth:`Command.subcommand` or "
 ":meth:`SubCommandGroup.subcommand`."
 msgstr ""
-":meth:`Command.subcommand`\\ 나 :meth:`SubCommandGroup.subcommand`\\ 가 만드는"
-" 하위 명령어입니다."
+":meth:`Command.subcommand` 또는 :meth:`SubCommandGroup.subcommand`\\ 로 생성된 "
+"하위 명령어입니다."
 
-#: discord.ext.interaction.command_option.ApplicationSubcommand:5
+#: discord.ext.interaction.command_option.ApplicationSubcommand:6
 #: discord.ext.interaction.decorator_command.SubCommand:6 of
 msgid "The name of the subcommand."
 msgstr "하위 명령어의 이름입니다."
 
 #: discord.ext.interaction.application_command.ApplicationCommand:20
-#: discord.ext.interaction.command_option.ApplicationSubcommand:7
-#: discord.ext.interaction.command_option.ApplicationSubcommand:13
+#: discord.ext.interaction.command_option.ApplicationSubcommand:8
+#: discord.ext.interaction.command_option.ApplicationSubcommand:14
 #: discord.ext.interaction.command_option.ApplicationSubcommandGroup:8
 #: discord.ext.interaction.command_option.ApplicationSubcommandGroup:14
 #: discord.ext.interaction.command_option.CommandOption:17
@@ -619,24 +626,24 @@ msgstr "하위 명령어의 이름입니다."
 msgid "str"
 msgstr "str"
 
-#: discord.ext.interaction.command_option.ApplicationSubcommand:11
+#: discord.ext.interaction.command_option.ApplicationSubcommand:12
 #: discord.ext.interaction.decorator_command.SubCommand:12 of
 msgid "The description of the subcommand."
 msgstr "하위 명령어의 설명입니다."
 
 #: discord.ext.interaction.decorator_command.SubCommand:18 of
 msgid ""
-"The options. Those that come from the parameters of the function are only"
-" in it once the command is added to a client."
-msgstr "옵션입니다. 함수의 매개변수로 만들어지는 옵션은 명령어를 클라이언트에 추가한 뒤에 채워집니다."
+"The options. Options defined by the parameters of the function are "
+"included after the command is added to a client."
+msgstr "옵션입니다. 함수의 매개변수로 정의된 옵션은 명령어를 클라이언트에 추가한 뒤에 포함됩니다."
 
-#: discord.ext.interaction.command_option.ApplicationSubcommand:19
+#: discord.ext.interaction.command_option.ApplicationSubcommand:20
 #: discord.ext.interaction.decorator_command.SubCommand:21 of
 msgid "list[CommandOption]"
 msgstr "list[CommandOption]"
 
 #: discord.ext.interaction.decorator_command.SubCommand:25 of
-msgid "The command or group that the subcommand belongs to."
+msgid "The command or group to which the subcommand belongs."
 msgstr "하위 명령어가 속한 명령어 또는 그룹입니다."
 
 #: discord.ext.interaction.decorator_command.SubCommand:27 of
@@ -644,25 +651,27 @@ msgid "Union[Command, SubCommandGroup]"
 msgstr "Union[Command, SubCommandGroup]"
 
 #: discord.ext.interaction.decorator_command.SubCommand:31 of
-msgid "The command that the subcommand belongs to, also if it is in a group."
-msgstr "하위 명령어가 속한 최상위 명령어입니다. 그룹 안에 있어도 최상위 명령어를 가리킵니다."
+msgid ""
+"The top-level command to which the subcommand belongs, including "
+"subcommands in a group."
+msgstr "하위 명령어가 속한 최상위 명령어입니다. 그룹에 속한 경우에도 최상위 명령어입니다."
 
-#: discord.ext.interaction.decorator_command.SubCommand:33
+#: discord.ext.interaction.decorator_command.SubCommand:34
 #: discord.ext.interaction.decorator_command.SubCommandGroup:27 of
 msgid "Command"
 msgstr "Command"
 
-#: discord.ext.interaction.decorator_command.SubCommand:37 of
-msgid "The cog that the subcommand belongs to."
+#: discord.ext.interaction.decorator_command.SubCommand:38 of
+msgid "The cog to which the subcommand belongs."
 msgstr "하위 명령어가 속한 Cog입니다."
 
 #: discord.ext.interaction.decorator_command.SubCommandGroup:1 of
-msgid "A group of subcommands, made by :meth:`Command.subcommand_group`."
-msgstr ":meth:`Command.subcommand_group`\\ 이 만드는 하위 명령어 그룹입니다."
+msgid "A group of subcommands created by :meth:`Command.subcommand_group`."
+msgstr ":meth:`Command.subcommand_group`\\ 으로 생성된 하위 명령어 그룹입니다."
 
 #: discord.ext.interaction.decorator_command.SubCommandGroup:3 of
-msgid "A group cannot be used itself, so its function never runs."
-msgstr "그룹은 그 자체로 사용할 수 없으므로 함수가 실행되지 않습니다."
+msgid "A group cannot be used itself, so its function is not executed."
+msgstr "그룹은 단독으로 사용할 수 없으므로 함수가 실행되지 않습니다."
 
 #: discord.ext.interaction.command_option.ApplicationSubcommandGroup:6
 #: discord.ext.interaction.decorator_command.SubCommandGroup:7 of
@@ -684,11 +693,11 @@ msgid "list[SubCommand]"
 msgstr "list[SubCommand]"
 
 #: discord.ext.interaction.decorator_command.SubCommandGroup:25 of
-msgid "The command that the group belongs to."
+msgid "The command to which the group belongs."
 msgstr "그룹이 속한 명령어입니다."
 
 #: discord.ext.interaction.decorator_command.SubCommandGroup:31 of
-msgid "The cog that the group belongs to."
+msgid "The cog to which the group belongs."
 msgstr "그룹이 속한 Cog입니다."
 
 #: discord.ext.interaction.decorator_command.SubCommandGroup.subcommand:1 of
@@ -696,70 +705,72 @@ msgid "A decorator that adds a subcommand to the group."
 msgstr "그룹에 하위 명령어를 추가하는 데코레이터입니다."
 
 #: discord.ext.interaction.decorator_command.SubCommandGroup.localization:1 of
-msgid "A decorator that translates the name and description of the group."
-msgstr "그룹의 이름과 설명을 번역하는 데코레이터입니다."
-
-#: discord.ext.interaction.decorator_command.SubCommandGroup.localization:3 of
 msgid ""
-"A group is not executed, so the decorated function never runs. It is "
-"returned unchanged."
-msgstr "그룹은 실행되지 않으므로 데코레이터를 붙인 함수도 실행되지 않습니다. 함수는 바꾸지 않고 그대로 돌려줍니다."
+"A decorator that defines the localization of the name and description of "
+"the group."
+msgstr "그룹의 이름과 설명의 번역을 정의하는 데코레이터입니다."
 
-#: discord.ext.interaction.decorator_command.SubCommandGroup.localization:10 of
-msgid "The translated description. That of the group if not given."
-msgstr "번역한 설명입니다. 지정하지 않으면 원래 그룹의 설명을 씁니다."
-
-#: discord.ext.interaction.decorator_command.SubCommandGroup.localization:13 of
+#: discord.ext.interaction.decorator_command.SubCommandGroup.localization:4 of
 msgid ""
-"The group already has a translation for that language, Discord does not"
-"     have the language, or does not allow the name or description."
-msgstr "그 언어의 번역이 이미 있거나, 디스코드에 없는 언어이거나, 디스코드가 허용하지 않는 이름 또는 설명입니다."
+"A group is not executed, so the decorated function is not called. The "
+"function is returned unchanged."
+msgstr "그룹은 실행되지 않으므로 데코레이터를 적용한 함수도 호출되지 않습니다. 함수는 변경하지 않고 그대로 반환됩니다."
+
+#: discord.ext.interaction.decorator_command.SubCommandGroup.localization:11 of
+msgid "The translated description. Defaults to the description of the group."
+msgstr "번역된 설명입니다. 기본값은 원본 그룹의 설명입니다."
+
+#: discord.ext.interaction.decorator_command.SubCommandGroup.localization:14 of
+msgid ""
+"The group already has a translation for the language, the language is not"
+"     supported by Discord, or the name or description is invalid."
+msgstr "해당 언어의 번역이 이미 있거나, 디스코드에서 지원하지 않는 언어이거나, 이름 또는 설명이 올바르지 않은 경우"
 
 #: discord.ext.interaction.decorator_command.MemberCommand:1 of
-msgid "A command of the context menu of users, made by :func:`user`."
-msgstr ":func:`user`\\ 가 만드는 사용자 명령어입니다."
+msgid "A user command created by :func:`user`."
+msgstr ":func:`user`\\ 로 생성된 사용자 명령어입니다."
 
 #: discord.ext.interaction.decorator_command.MemberCommand:3 of
-msgid "Besides the attributes below it has those of :class:`UserCommand`."
-msgstr "아래 속성 외에 :class:`UserCommand`\\ 의 속성도 있습니다."
+msgid "Also has the attributes of :class:`UserCommand`."
+msgstr ":class:`UserCommand`\\ 의 속성도 포함합니다."
 
 #: discord.ext.interaction.decorator_command._LocalizedMenuCommand.localization:3
 #: of
 msgid ""
-"It works like :meth:`Command.localization`, but there is no description, "
-"and the name may contain spaces and capital letters."
+"Same as :meth:`Command.localization`, but without a description. The name"
+" can contain spaces and uppercase letters."
 msgstr ""
-":meth:`Command.localization`\\ 과 같은 방식으로 동작합니다. 다만 설명이 없고, 이름에 공백과 대문자를 쓸"
-" 수 있습니다."
+"설명이 없는 점을 제외하고 :meth:`Command.localization`\\ 과 동일합니다. 이름에 공백과 대문자를 사용할 수"
+" 있습니다."
 
 #: discord.ext.interaction.decorator_command._LocalizedMenuCommand.localization:10
 #: of
-msgid "Whether the function of the command runs instead of the decorated one."
-msgstr "데코레이터를 붙인 함수 대신 원래 함수를 실행할지 정합니다."
+msgid "Whether to call the original function instead of the decorated function."
+msgstr "데코레이터를 적용한 함수 대신 원본 함수를 호출할지 여부입니다."
 
 #: discord.ext.interaction.decorator_command._LocalizedMenuCommand.localization:13
 #: of
 msgid ""
-"The command already has a translation for that language, Discord does not"
-"     have the language, or does not allow the name."
-msgstr "그 언어의 번역이 이미 있거나, 디스코드에 없는 언어이거나, 디스코드가 허용하지 않는 이름입니다."
+"The command already has a translation for the language, the language is "
+"not     supported by Discord, or the name is invalid."
+msgstr "해당 언어의 번역이 이미 있거나, 디스코드에서 지원하지 않는 언어이거나, 이름이 올바르지 않은 경우"
 
 #: discord.ext.interaction.decorator_command._LocalizedMenuCommand.localization:14
 #: of
 msgid ""
-"The function is not a coroutine function, or does not take the same     "
-"arguments as the function of the command."
-msgstr "함수가 코루틴 함수가 아니거나, 원래 함수와 받는 인수가 다릅니다."
+"The function is not a coroutine function, or its parameters differ from "
+"the     original function."
+msgstr "함수가 코루틴 함수가 아니거나 매개변수가 원본 함수와 다른 경우"
 
 #: discord.ext.interaction.decorator_command.ContextMenuCommand:1 of
-msgid "A command of the context menu of messages, made by :func:`message`."
-msgstr ":func:`message`\\ 가 만드는 메시지 명령어입니다."
+msgid "A message command created by :func:`message`."
+msgstr ":func:`message`\\ 로 생성된 메시지 명령어입니다."
 
 #: discord.ext.interaction.decorator_command.ContextMenuCommand:3 of
-msgid "Besides the attributes below it has those of :class:`ContextMenu`."
-msgstr "아래 속성 외에 :class:`ContextMenu`\\ 의 속성도 있습니다."
+msgid "Also has the attributes of :class:`ContextMenu`."
+msgstr ":class:`ContextMenu`\\ 의 속성도 포함합니다."
 
-#: ../../source/api_commands.rst:48
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_commands.rst:47
 msgid "Options"
 msgstr "옵션"
 
@@ -769,40 +780,40 @@ msgstr "슬래시 명령어의 옵션입니다."
 
 #: discord.ext.interaction.command_option.CommandOption:3 of
 msgid ""
-"An option belongs to a parameter of the command's function. It is given "
+"An option is assigned to a parameter of the function. It is specified "
 "with :func:`option`, in the ``options`` argument of the command, or in "
 "the type hint as ``typing.Annotated[int, CommandOption(...)]``. The "
-"arguments are those of :func:`option`. One that is left out is taken from"
-" the parameter: ``name`` from its name, ``option_type`` from its type "
-"hint."
+"arguments are the same as in :func:`option`. Omitted arguments are taken "
+"from the parameter: ``name`` from its name, ``option_type`` from its type"
+" hint."
 msgstr ""
-"옵션은 명령어 함수의 매개변수와 연결됩니다. :func:`option`\\ 으로 지정하거나, 명령어의 ``options`` 인수로 "
-"지정하거나, 타입 힌트에 ``typing.Annotated[int, CommandOption(...)]``\\ 처럼 적습니다. "
-"인수는 :func:`option`\\ 과 같습니다. 생략한 인수는 매개변수에서 가져옵니다. ``name``\\ 은 매개변수의 이름,"
-" ``option_type``\\ 은 타입 힌트를 따릅니다."
+"옵션은 함수의 매개변수에 연결됩니다. :func:`option`, 명령어의 ``options`` 인수, 또는 "
+"``typing.Annotated[int, CommandOption(...)]`` 형식의 타입 힌트로 지정합니다. 인수는 "
+":func:`option`\\ 과 같습니다. 생략한 인수는 매개변수에서 가져오며, ``name``\\ 은 매개변수 이름, "
+"``option_type``\\ 은 타입 힌트가 사용됩니다."
 
 #: discord.ext.interaction.command_option.CommandOption:9 of
 msgid ""
-"A parameter may have both an option of the first two kinds and one in its"
-" type hint. Their arguments are combined, and an argument given in both "
-"places must be the same, otherwise :exc:`TypeError` is raised."
+"An option specified with one of the first two methods can be combined "
+"with an option in the type hint. If an argument is specified in both, the"
+" values must be identical. Otherwise a :exc:`TypeError` is raised."
 msgstr ""
-"앞의 두 방법 중 하나와 타입 힌트를 함께 쓸 수도 있습니다. 이때는 양쪽의 인수를 합칩니다. 양쪽에 모두 적은 인수는 값이 같아야"
-" 하며, 다르면 :exc:`TypeError`\\ 가 발생합니다."
+"앞의 두 방식 중 하나와 타입 힌트를 함께 사용할 수 있으며, 이 경우 인수가 병합됩니다. 같은 인수를 양쪽에 지정한 경우 값이 "
+"같아야 하며, 다르면 :exc:`TypeError`\\ 가 발생합니다."
 
 #: discord.ext.interaction.command_option.CommandOption:21 of
 msgid ""
-"A list of choices for the command to choose from for this option; max 25."
-" They cannot be used together with ``autocomplete``."
-msgstr "사용자가 고를 수 있는 선택지입니다. 최대 25개입니다. ``autocomplete``\\ 와 함께 쓸 수 없습니다."
+"The choices of the option. Max. 25. Cannot be used together with "
+"``autocomplete``."
+msgstr "옵션의 선택지입니다. 최대 25개입니다. ``autocomplete``\\ 와 함께 사용할 수 없습니다."
 
 #: discord.ext.interaction.command_option.CommandOption:24 of
 msgid "list[CommandOptionChoice]"
 msgstr "list[CommandOptionChoice]"
 
 #: discord.ext.interaction.command_option.CommandOption:28 of
-msgid "For option type ``integer`` and ``number``, the minimum allowed value."
-msgstr "정수와 실수 옵션에 입력할 수 있는 가장 작은 값입니다."
+msgid "The minimum value of an ``integer`` or ``number`` option."
+msgstr "정수, 실수 옵션의 최솟값입니다."
 
 #: discord.ext.interaction.command_option.CommandOption:30
 #: discord.ext.interaction.command_option.CommandOption:36 of
@@ -810,31 +821,31 @@ msgid "Optional[Union[float, int]]"
 msgstr "Optional[Union[float, int]]"
 
 #: discord.ext.interaction.command_option.CommandOption:34 of
-msgid "For option type ``integer`` and ``number``, the maximum allowed value."
-msgstr "정수와 실수 옵션에 입력할 수 있는 가장 큰 값입니다."
+msgid "The maximum value of an ``integer`` or ``number`` option."
+msgstr "정수, 실수 옵션의 최댓값입니다."
 
 #: discord.ext.interaction.command_option.CommandOption:40 of
-msgid "For option type ``string``, the minimum allowed length; min 0, max 6000"
-msgstr "문자열 옵션의 최소 길이입니다. 0~6000입니다."
+msgid "The minimum length of a ``string`` option, from 0 to 6000."
+msgstr "문자열 옵션의 최소 길이입니다(0~6000)."
 
-#: discord.ext.interaction.application_command.ApplicationCommand:50
+#: discord.ext.interaction.application_command.ApplicationCommand:51
 #: discord.ext.interaction.command_option.CommandOption:42
 #: discord.ext.interaction.command_option.CommandOption:48 of
 msgid "Optional[int]"
 msgstr "Optional[int]"
 
 #: discord.ext.interaction.command_option.CommandOption:46 of
-msgid "For option type ``string``, the maximum allowed length; min 1, max 6000"
-msgstr "문자열 옵션의 최대 길이입니다. 1~6000입니다."
+msgid "The maximum length of a ``string`` option, from 1 to 6000."
+msgstr "문자열 옵션의 최대 길이입니다(1~6000)."
 
 #: discord.ext.interaction.command_option.CommandOption:52 of
 msgid ""
-"Whether the option is required. (defaults to ``false``) An option whose "
-"parameter has neither a default value nor an ``Optional`` type hint is "
+"Whether the option is required. Defaults to ``False``. If the parameter "
+"has neither a default value nor an ``Optional`` type hint, the option is "
 "always required."
 msgstr ""
-"반드시 입력해야 하는 옵션인지를 나타냅니다. 기본값은 ``false``\\ 입니다. 매개변수에 기본값과 ``Optional`` 타입"
-" 힌트가 모두 없으면 언제나 필수입니다."
+"필수 옵션인지 여부입니다. 기본값은 ``False``\\ 입니다. 매개변수에 기본값과 ``Optional`` 타입 힌트가 모두 "
+"없으면 항상 필수입니다."
 
 #: discord.ext.interaction.command_option.CommandOption:56
 #: discord.ext.interaction.command_option.CommandOption:62 of
@@ -842,17 +853,17 @@ msgid "bool"
 msgstr "bool"
 
 #: discord.ext.interaction.command_option.CommandOption:60 of
-msgid "Whether the option has autocomplete. (defaults to ``false``)"
-msgstr "자동완성을 쓰는 옵션인지를 나타냅니다. 기본값은 ``false``\\ 입니다."
+msgid "Whether the option uses autocomplete. Defaults to ``False``."
+msgstr "자동완성을 사용하는지 여부입니다. 기본값은 ``False``\\ 입니다."
 
 #: discord.ext.interaction.command_option.CommandOption:66 of
 msgid ""
-"For option type ``attachment``, the files that can be chosen; max 10. "
-"Each is ``image``, ``video``, ``audio`` or an extension such as ``.pdf``."
-" Upper case letters are converted to lower case."
+"The file types allowed for an ``attachment`` option. Max. 10. Each is "
+"``image``, ``video``, ``audio`` or an extension such as ``.pdf``. "
+"Uppercase letters are converted to lowercase."
 msgstr ""
-"첨부 파일 옵션에서 선택할 수 있는 파일입니다. 최대 10개이며, ``image``, ``video``, ``audio`` 또는 "
-"``.pdf`` 같은 확장자를 적습니다. 대문자는 소문자로 바뀝니다."
+"첨부 파일 옵션에서 허용할 파일 형식입니다. 최대 10개이며, ``image``, ``video``, ``audio`` 또는 "
+"``.pdf``\\ 와 같은 확장자를 지정합니다. 대문자는 소문자로 변환됩니다."
 
 #: discord.ext.interaction.command_option.CommandOption:70 of
 msgid "Optional[list[str]]"
@@ -860,37 +871,35 @@ msgstr "Optional[list[str]]"
 
 #: discord.ext.interaction.command_option.CommandOption:74 of
 msgid ""
-"The name of the option in other languages. The keys can be given as "
-":class:`discord.Locale` or as strings such as ``\"ko\"``."
-msgstr ""
-"다른 언어로 보여 줄 옵션의 이름입니다. 키는 :class:`discord.Locale`\\ 이나 ``\"ko\"`` 같은 문자열로"
-" 적습니다."
+"The translations of the name of the option. The keys are "
+":class:`discord.Locale` objects or strings such as ``\"ko\"``."
+msgstr "옵션 이름의 번역입니다. 키는 :class:`discord.Locale` 또는 ``\"ko\"``\\ 와 같은 문자열로 지정합니다."
 
-#: discord.ext.interaction.application_command.ApplicationCommand:83
-#: discord.ext.interaction.application_command.ApplicationCommand:89
-#: discord.ext.interaction.command_option.ApplicationSubcommand:25
-#: discord.ext.interaction.command_option.ApplicationSubcommand:31
+#: discord.ext.interaction.application_command.ApplicationCommand:85
+#: discord.ext.interaction.application_command.ApplicationCommand:92
+#: discord.ext.interaction.command_option.ApplicationSubcommand:26
+#: discord.ext.interaction.command_option.ApplicationSubcommand:32
 #: discord.ext.interaction.command_option.ApplicationSubcommandGroup:26
 #: discord.ext.interaction.command_option.ApplicationSubcommandGroup:32
 #: discord.ext.interaction.command_option.CommandOption:77
 #: discord.ext.interaction.command_option.CommandOption:83
-#: discord.ext.interaction.command_option.CommandOptionChoice:20 of
+#: discord.ext.interaction.command_option.CommandOptionChoice:21 of
 msgid "Optional[dict[str, str]]"
 msgstr "Optional[dict[str, str]]"
 
 #: discord.ext.interaction.command_option.CommandOption:81 of
-msgid "The description of the option in other languages."
-msgstr "다른 언어로 보여 줄 옵션의 설명입니다."
+msgid "The translations of the description of the option."
+msgstr "옵션 설명의 번역입니다."
 
 #: discord.ext.interaction.command_option.CommandOption:87 of
 msgid ""
-"The parameter the value is passed to. Set when the command is added to a "
-"client."
-msgstr "값을 전달할 매개변수의 이름입니다. 명령어를 클라이언트에 추가할 때 정해집니다."
+"The parameter to which the value is passed. Set when the command is added"
+" to a client."
+msgstr "값이 전달되는 매개변수의 이름입니다. 명령어를 클라이언트에 추가할 때 설정됩니다."
 
 #: discord.ext.interaction.application_command.ApplicationCommand:26
-#: discord.ext.interaction.application_command.ApplicationCommand:58
-#: discord.ext.interaction.command_option.CommandOption:89 of
+#: discord.ext.interaction.application_command.ApplicationCommand:59
+#: discord.ext.interaction.command_option.CommandOption:90 of
 msgid "Optional[str]"
 msgstr "Optional[str]"
 
@@ -899,99 +908,95 @@ msgid "The name of the option."
 msgstr "옵션의 이름입니다."
 
 #: discord.ext.interaction.CommandOption.name:3 of
-msgid "That of the parameter, if the option has no name of its own."
-msgstr "옵션의 이름을 따로 정하지 않았다면 매개변수의 이름입니다."
+msgid "If no name was specified, this is the name of the parameter."
+msgstr "이름을 지정하지 않은 경우 매개변수 이름입니다."
 
 #: discord.ext.interaction.CommandOption.type:1 of
-msgid "The type of the option, e.g. :class:`str` or :class:`discord.User`."
-msgstr "옵션의 유형입니다. 예를 들어 :class:`str`\\ 이나 :class:`discord.User`\\ 입니다."
+msgid "The type of the option, such as :class:`str` or :class:`discord.User`."
+msgstr ":class:`str`, :class:`discord.User` 등 옵션의 타입입니다."
 
 #: discord.ext.interaction.CommandOption.channel_type:1 of
-msgid "The kinds of channel that can be chosen."
-msgstr "선택할 수 있는 채널 종류입니다."
+msgid "The types of channels that can be selected."
+msgstr "선택할 수 있는 채널의 종류입니다."
 
 #: discord.ext.interaction.CommandOption.channel_type:3 of
 msgid ""
-"``None`` if every kind is allowed, or if this is not an option for "
-"channels."
-msgstr "모든 종류를 허용하거나 채널 옵션이 아니면 ``None``\\ 입니다."
+"``None`` if all types are allowed or if the option is not a channel "
+"option."
+msgstr "모든 종류를 허용하거나 채널 옵션이 아닌 경우 ``None``\\ 입니다."
 
 #: discord.ext.interaction.command_option.CommandOptionChoice:1 of
-msgid "One of the choices of an option."
-msgstr "옵션의 선택지 하나입니다."
+msgid "A choice of an option."
+msgstr "옵션의 선택지입니다."
 
 #: discord.ext.interaction.command_option.CommandOptionChoice:5 of
-msgid "The name of the choice. This is visible to the user; max 100 characters."
-msgstr "사용자에게 보이는 선택지의 이름입니다. 최대 100자입니다."
+msgid "The name displayed to the user. Max. 100 characters."
+msgstr "사용자에게 표시되는 이름입니다. 최대 100자입니다."
 
 #: discord.ext.interaction.command_option.CommandOptionChoice:11 of
 msgid ""
-"The value of the choice. This is not visible to the user; max 100 "
+"The value passed to the function. Not displayed to the user. Max. 100 "
 "characters."
-msgstr "선택지의 값입니다. 사용자에게는 보이지 않습니다. 최대 100자입니다."
+msgstr "함수에 전달되는 값입니다. 사용자에게 표시되지 않으며 최대 100자입니다."
 
-#: discord.ext.interaction.command_option.CommandOptionChoice:13 of
+#: discord.ext.interaction.command_option.CommandOptionChoice:14 of
 msgid "Union[str, int, float]"
 msgstr "Union[str, int, float]"
 
-#: discord.ext.interaction.command_option.CommandOptionChoice:17 of
+#: discord.ext.interaction.command_option.CommandOptionChoice:18 of
 msgid ""
-"The name of the choice in other languages. The keys can be given as "
-":class:`discord.Locale` or as strings such as ``\"ko\"``."
-msgstr ""
-"다른 언어로 보여 줄 선택지의 이름입니다. 키는 :class:`discord.Locale`\\ 이나 ``\"ko\"`` 같은 "
-"문자열로 적습니다."
+"The translations of the name of the choice. The keys are "
+":class:`discord.Locale` objects or strings such as ``\"ko\"``."
+msgstr "선택지 이름의 번역입니다. 키는 :class:`discord.Locale` 또는 ``\"ko\"``\\ 와 같은 문자열로 지정합니다."
 
 #: discord.ext.interaction.command_option.Mentionable:1 of
-msgid "The type hint of an option for which the user can choose a user or a role."
-msgstr "사용자나 역할을 고를 수 있는 옵션의 타입 힌트입니다."
+msgid "The type hint of an option in which users and roles can be selected."
+msgstr "사용자와 역할을 선택할 수 있는 옵션의 타입 힌트입니다."
 
 #: discord.ext.interaction.command_option.Mentionable:3 of
 msgid ""
 "The function receives a :class:`discord.Member`, a :class:`discord.User` "
-"or a :class:`discord.Role`. This class itself has no use beyond the type "
-"hint."
+"or a :class:`discord.Role`. The class is used only as a type hint."
 msgstr ""
-"함수는 :class:`discord.Member`, :class:`discord.User`, :class:`discord.Role`"
-" 중 하나를 받습니다. 이 클래스는 타입 힌트로만 씁니다."
+"함수에는 :class:`discord.Member`, :class:`discord.User`, "
+":class:`discord.Role` 중 하나가 전달됩니다. 이 클래스는 타입 힌트로만 사용합니다."
 
-#: ../../source/api_commands.rst:60
-msgid "Commands as Discord stores them"
-msgstr "디스코드에 저장된 명령어"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_commands.rst:59
+msgid "Registered commands"
+msgstr "등록된 명령어"
 
-#: ../../source/api_commands.rst:62
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_commands.rst:61
 msgid ""
-"These classes hold what is registered at Discord. "
-":meth:`Client.fetch_commands` returns them."
-msgstr "디스코드에 등록된 내용을 담는 클래스입니다. :meth:`Client.fetch_commands`\\ 가 반환합니다."
+"These classes represent the commands registered on Discord, which are "
+"returned by :meth:`Client.fetch_commands`."
+msgstr "디스코드에 등록된 명령어를 나타내는 클래스입니다. :meth:`Client.fetch_commands`\\ 에서 반환합니다."
 
 #: discord.ext.interaction.application_command.ApplicationCommand:1 of
-msgid "An application command as Discord stores it."
-msgstr "디스코드에 저장된 애플리케이션 명령어입니다."
+msgid "An application command registered on Discord."
+msgstr "디스코드에 등록된 애플리케이션 명령어입니다."
 
 #: discord.ext.interaction.application_command.ApplicationCommand:3 of
 msgid ""
-"The commands that :meth:`Client.fetch_commands` returns are objects of "
-"the classes below this one. The commands that the decorators make derive "
-"from them."
+":meth:`Client.fetch_commands` returns objects of the following "
+"subclasses. The commands created by the decorators also inherit from "
+"them."
 msgstr ""
-":meth:`Client.fetch_commands`\\ 는 아래에 있는 하위 클래스의 객체를 반환합니다. 데코레이터가 만드는 "
-"명령어도 이 클래스들을 상속합니다."
+":meth:`Client.fetch_commands`\\ 는 다음 하위 클래스의 객체를 반환합니다. 데코레이터로 생성한 명령어도 이"
+" 클래스를 상속합니다."
 
 #: discord.ext.interaction.application_command.ApplicationCommand:6 of
 msgid ""
-"For ``default_member_permissions``, ``nsfw``, ``contexts`` and "
-"``integration_types``, ``None`` means not set: nothing is sent and "
-"Discord's default applies. :mod:`~discord.ext.interaction.permission` "
-"describes their effect."
+"If ``default_member_permissions``, ``nsfw``, ``contexts`` or "
+"``integration_types`` is ``None``, the value is not sent and the default "
+"of Discord applies. For the effect of these fields, see "
+":mod:`~discord.ext.interaction.permission`."
 msgstr ""
 "``default_member_permissions``, ``nsfw``, ``contexts``, "
-"``integration_types``\\ 가 ``None``\\ 이면 지정하지 않은 것입니다. 디스코드에 보내지 않으며 디스코드의"
-" 기본값이 적용됩니다. 각 항목의 효과는 :mod:`~discord.ext.interaction.permission`\\ 에서 "
-"설명합니다."
+"``integration_types``\\ 가 ``None``\\ 이면 값을 전송하지 않으며 디스코드의 기본값이 적용됩니다. 각 "
+"항목의 자세한 내용은 :mod:`~discord.ext.interaction.permission`\\ 을 참고합니다."
 
 #: discord.ext.interaction.application_command.ApplicationCommand:12 of
-msgid "The ID of the command. ``0`` if it is not known."
+msgid "The ID of the command. ``0`` if unknown."
 msgstr "명령어의 ID입니다. 알 수 없으면 ``0``\\ 입니다."
 
 #: discord.ext.interaction.application_command.ApplicationCommand:14
@@ -1000,76 +1005,80 @@ msgstr "명령어의 ID입니다. 알 수 없으면 ``0``\\ 입니다."
 msgid "int"
 msgstr "int"
 
-#: discord.ext.interaction.application_command.ActivityCommand:7
+#: discord.ext.interaction.application_command.ActivityCommand:8
 #: discord.ext.interaction.application_command.ApplicationCommand:18 of
 msgid "The name of the command."
 msgstr "명령어의 이름입니다."
 
-#: discord.ext.interaction.application_command.ActivityCommand:9
+#: discord.ext.interaction.application_command.ActivityCommand:10
 #: discord.ext.interaction.application_command.ApplicationCommand:24 of
 msgid "The description of the command."
 msgstr "명령어의 설명입니다."
 
 #: discord.ext.interaction.application_command.ApplicationCommand:30 of
-msgid "The version of the command. Discord increases it when the command changes."
-msgstr "명령어의 버전입니다. 명령어가 바뀌면 디스코드가 값을 올립니다."
+msgid ""
+"The version of the command. Updated by Discord when the command is "
+"changed."
+msgstr "명령어의 버전입니다. 명령어가 변경되면 디스코드에서 갱신합니다."
 
 #: discord.ext.interaction.application_command.ApplicationCommand:36 of
 msgid "The type of the command."
-msgstr "명령어의 유형입니다."
+msgstr "명령어의 종류입니다."
 
 #: discord.ext.interaction.application_command.ApplicationCommand:38 of
 msgid "ApplicationCommandType"
 msgstr "ApplicationCommandType"
 
 #: discord.ext.interaction.application_command.ApplicationCommand:42 of
-msgid "The ID of the application. ``0`` if it is not known."
+msgid "The ID of the application. ``0`` if unknown."
 msgstr "애플리케이션의 ID입니다. 알 수 없으면 ``0``\\ 입니다."
 
 #: discord.ext.interaction.application_command.ApplicationCommand:48 of
-msgid "The guild the command is registered in. ``None`` for a global command."
-msgstr "명령어가 등록된 서버의 ID입니다. 전역 명령어라면 ``None``\\ 입니다."
-
-#: discord.ext.interaction.application_command.ApplicationCommand:54 of
 msgid ""
-"The permissions a member needs to see the command, as a bit set. "
-"``\"0\"`` leaves it to administrators only. It can be given as "
-":class:`discord.Permissions`, ``int`` or ``str``."
+"The ID of the guild in which the command is registered. ``None`` for a "
+"global command."
+msgstr "명령어가 등록된 서버의 ID입니다. 전역 명령어는 ``None``\\ 입니다."
+
+#: discord.ext.interaction.application_command.ApplicationCommand:55 of
+msgid ""
+"The permissions required to view the command, as a bit set. With "
+"``\"0\"``, the command is available only to administrators. Can be "
+"specified as :class:`discord.Permissions`, ``int`` or ``str``."
 msgstr ""
-"명령어를 보려면 서버 멤버에게 필요한 권한이며, 비트 값으로 나타냅니다. ``\"0\"``\\ 이면 관리자만 볼 수 있습니다. "
+"명령어를 보는 데 필요한 멤버의 권한을 나타내는 비트 값입니다. ``\"0\"``\\ 이면 관리자만 사용할 수 있습니다. "
 ":class:`discord.Permissions`, ``int``, ``str``\\ 로 지정할 수 있습니다."
 
-#: discord.ext.interaction.application_command.ApplicationCommand:70 of
+#: discord.ext.interaction.application_command.ApplicationCommand:71 of
 msgid "Optional[list[ApplicationContextType]]"
 msgstr "Optional[list[ApplicationContextType]]"
 
-#: discord.ext.interaction.application_command.ApplicationCommand:76 of
+#: discord.ext.interaction.application_command.ApplicationCommand:78 of
 msgid "Optional[list[ApplicationIntegrationType]]"
 msgstr "Optional[list[ApplicationIntegrationType]]"
 
-#: discord.ext.interaction.application_command.ApplicationCommand:80 of
+#: discord.ext.interaction.application_command.ApplicationCommand:82 of
 msgid ""
-"The name in other languages. The keys can be given as "
-":class:`discord.Locale` or as strings such as ``\"ko\"``."
-msgstr ""
-"다른 언어로 보여 줄 이름입니다. 키는 :class:`discord.Locale`\\ 이나 ``\"ko\"`` 같은 문자열로 "
-"적습니다."
+"The translations of the name. The keys are :class:`discord.Locale` "
+"objects or strings such as ``\"ko\"``."
+msgstr "이름의 번역입니다. 키는 :class:`discord.Locale` 또는 ``\"ko\"``\\ 와 같은 문자열로 지정합니다."
 
-#: discord.ext.interaction.application_command.ApplicationCommand:87 of
-msgid "The description in other languages. User and message commands have none."
-msgstr "다른 언어로 보여 줄 설명입니다. 사용자 명령어와 메시지 명령어에는 없습니다."
+#: discord.ext.interaction.application_command.ApplicationCommand:89 of
+msgid ""
+"The translations of the description. Not available for user and message "
+"commands."
+msgstr "설명의 번역입니다. 사용자 명령어와 메시지 명령어에는 없습니다."
 
 #: discord.ext.interaction.ApplicationCommand.is_guild:1 of
 msgid "Whether the command is registered in a guild."
-msgstr "서버에 등록된 명령어인지를 나타냅니다."
+msgstr "서버에 등록된 명령어인지 여부입니다."
 
 #: discord.ext.interaction.application_command.SlashCommand:1 of
-msgid "A slash command as Discord stores it."
-msgstr "디스코드에 저장된 슬래시 명령어입니다."
+msgid "A slash command registered on Discord."
+msgstr "디스코드에 등록된 슬래시 명령어입니다."
 
 #: discord.ext.interaction.application_command.SlashCommand:5 of
 msgid "The options of the command, or its subcommands and groups."
-msgstr "명령어의 옵션입니다. 하위 명령어가 있다면 하위 명령어와 그룹입니다."
+msgstr "명령어의 옵션 또는 하위 명령어와 그룹입니다."
 
 #: discord.ext.interaction.application_command.SlashCommand:7 of
 msgid ""
@@ -1080,12 +1089,16 @@ msgstr ""
 "ApplicationSubcommandGroup]]"
 
 #: discord.ext.interaction.application_command.UserCommand:1 of
-msgid "A user command as Discord stores it. It has no description."
-msgstr "디스코드에 저장된 사용자 명령어입니다. 설명이 없습니다."
+msgid ""
+"A user command registered on Discord. User commands do not have a "
+"description."
+msgstr "디스코드에 등록된 사용자 명령어입니다. 설명이 없습니다."
 
 #: discord.ext.interaction.application_command.ContextMenu:1 of
-msgid "A message command as Discord stores it. It has no description."
-msgstr "디스코드에 저장된 메시지 명령어입니다. 설명이 없습니다."
+msgid ""
+"A message command registered on Discord. Message commands do not have a "
+"description."
+msgstr "디스코드에 등록된 메시지 명령어입니다. 설명이 없습니다."
 
 #: discord.ext.interaction.application_command.ActivityCommand:1 of
 msgid "The entry point command of an Activity (``PRIMARY_ENTRY_POINT``)."
@@ -1093,55 +1106,55 @@ msgstr "Activity의 진입점 명령어(``PRIMARY_ENTRY_POINT``)입니다."
 
 #: discord.ext.interaction.application_command.ActivityCommand:3 of
 msgid ""
-"Register it with :meth:`Client.add_activity_command`. An application has "
-"only one, and it is always global. When Activities are enabled, Discord "
-"creates one itself; synchronization edits that one, even if the name "
-"differs, and never deletes it."
+"Registered with :meth:`Client.add_activity_command`. Each application has"
+" only one entry point command, which is always global. When Activities "
+"are enabled, Discord creates one automatically. The synchronization edits"
+" this command even if its name differs, and does not delete it."
 msgstr ""
-":meth:`Client.add_activity_command`\\ 로 등록합니다. 애플리케이션마다 하나만 있으며 항상 전역 "
-"명령어입니다. Activity를 켜면 디스코드가 진입점 명령어를 직접 만듭니다. 동기화할 때는 이름이 다르더라도 그 명령어를 "
-"수정하며, 삭제하지는 않습니다."
+":meth:`Client.add_activity_command`\\ 로 등록합니다. 애플리케이션마다 하나만 등록할 수 있으며 항상 "
+"전역 명령어입니다. Activity를 활성화하면 디스코드에서 자동으로 생성합니다. 동기화할 때 이름이 다르더라도 해당 명령어를 "
+"수정하며, 삭제하지 않습니다."
 
-#: discord.ext.interaction.application_command.ActivityCommand:11 of
+#: discord.ext.interaction.application_command.ActivityCommand:12 of
 msgid ""
-"Who handles the command. With ``APP_HANDLER`` it is the callback that is "
-"given to :meth:`Client.add_activity_command`; with "
-"``DISCORD_LAUNCH_ACTIVITY`` Discord launches the Activity and the bot "
-"receives nothing."
+"Specifies how the command is handled. With ``APP_HANDLER``, the callback "
+"passed to :meth:`Client.add_activity_command` is called. With "
+"``DISCORD_LAUNCH_ACTIVITY``, Discord launches the Activity and no event "
+"is sent to the bot."
 msgstr ""
-"누가 명령어를 처리할지 정합니다. ``APP_HANDLER``\\ 는 "
-":meth:`Client.add_activity_command`\\ 에 전달한 콜백이 처리합니다. "
-"``DISCORD_LAUNCH_ACTIVITY``\\ 는 디스코드가 Activity를 실행하며 봇은 아무것도 받지 않습니다."
+"명령어를 처리하는 방식입니다. ``APP_HANDLER``\\ 는 "
+":meth:`Client.add_activity_command`\\ 에 전달한 콜백을 호출합니다. "
+"``DISCORD_LAUNCH_ACTIVITY``\\ 는 디스코드에서 Activity를 실행하며 봇에 이벤트가 전달되지 않습니다."
 
-#: discord.ext.interaction.application_command.ActivityCommand:15 of
+#: discord.ext.interaction.application_command.ActivityCommand:17 of
 msgid ""
-"See :class:`ApplicationCommand`, also for ``nsfw``, ``contexts`` and "
-"``integration_types``."
+"See :class:`ApplicationCommand`. This also applies to ``nsfw``, "
+"``contexts`` and ``integration_types``."
 msgstr ""
-":class:`ApplicationCommand`\\ 를 참고하세요. ``nsfw``, ``contexts``, "
-"``integration_types``\\ 도 마찬가지입니다."
+":class:`ApplicationCommand`\\ 를 참고합니다. ``nsfw``, ``contexts``, "
+"``integration_types``\\ 도 동일합니다."
 
-#: discord.ext.interaction.application_command.ActivityCommand:18
-#: discord.ext.interaction.command_option.ApplicationSubcommand:23
+#: discord.ext.interaction.application_command.ActivityCommand:20
+#: discord.ext.interaction.command_option.ApplicationSubcommand:24
 #: discord.ext.interaction.command_option.ApplicationSubcommandGroup:24 of
-msgid "The name in other languages."
-msgstr "다른 언어로 보여 줄 이름입니다."
+msgid "The translations of the name."
+msgstr "이름의 번역입니다."
 
 #: discord.ext.interaction.command_option.ApplicationSubcommand:1 of
 msgid ""
-"A subcommand as Discord stores it, in the options of a "
+"A subcommand registered on Discord, contained in the options of a "
 ":class:`SlashCommand`."
-msgstr "디스코드에 저장된 하위 명령어입니다. :class:`SlashCommand`\\ 의 옵션에 들어 있습니다."
+msgstr "디스코드에 등록된 하위 명령어입니다. :class:`SlashCommand`\\ 의 옵션에 포함됩니다."
 
-#: discord.ext.interaction.command_option.ApplicationSubcommand:17 of
+#: discord.ext.interaction.command_option.ApplicationSubcommand:18 of
 msgid "The options of the subcommand."
 msgstr "하위 명령어의 옵션입니다."
 
 #: discord.ext.interaction.command_option.ApplicationSubcommandGroup:1 of
 msgid ""
-"A group of subcommands as Discord stores it, in the options of a "
-":class:`SlashCommand`."
-msgstr "디스코드에 저장된 하위 명령어 그룹입니다. :class:`SlashCommand`\\ 의 옵션에 들어 있습니다."
+"A group of subcommands registered on Discord, contained in the options of"
+" a :class:`SlashCommand`."
+msgstr "디스코드에 등록된 하위 명령어 그룹입니다. :class:`SlashCommand`\\ 의 옵션에 포함됩니다."
 
 #: discord.ext.interaction.command_option.ApplicationSubcommandGroup:20 of
 msgid "list[ApplicationSubcommand]"
