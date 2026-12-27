@@ -55,6 +55,14 @@ The second line below means that the bot is connected.
 In your server, the bot is online now.
 Type ``/hello`` in a channel, choose the command of your bot from the list and press Enter. The bot answers "Hello!".
 
+.. photo:: first-command-list
+
+   ``/hello`` in the list of commands
+
+.. photo:: first-command-answer
+
+   The answer of the bot
+
 If the command is not in the list, reload Discord with :kbd:`Ctrl+R`, or :kbd:`Cmd+R` on a Mac.
 
 The bot answers as long as the program runs. Press :kbd:`Ctrl+C` in the terminal to stop it.

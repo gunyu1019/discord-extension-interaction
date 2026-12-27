@@ -83,6 +83,10 @@ Discord knows your bot as an *application*. You create it on Discord's website f
 
 The application has a bot from the start, so there is nothing else to create.
 
+.. photo:: setup-new-application
+
+   The window for the new application
+
 .. warning::
 
    Use a new application for this tutorial, even if you already have a bot.
@@ -100,6 +104,14 @@ An install link adds the bot to a server. You only have to choose what the bot m
 5. Choose **Send Messages** in the **Permissions** menu that appears now.
 6. Save the changes and copy the install link.
 7. Open the link in your browser, choose to add the bot to a server, and select your server.
+
+.. photo:: setup-installation
+
+   The **Installation** page with the finished settings
+
+.. photo:: setup-add-to-server
+
+   The window that opens with the install link
 
 .. list-table::
    :header-rows: 1
@@ -126,6 +138,11 @@ That is a named value which the terminal keeps and passes on to the programs you
 
 1. Open the **Bot** page in the Developer Portal.
 2. Click **Reset Token** under **Token** and copy the new token. It is shown only this once. If you lose it, reset it again.
+
+   .. photo:: setup-reset-token
+
+      **Reset Token** on the **Bot** page
+
 3. Set the variable ``DISCORD_TOKEN`` in the terminal of your virtual environment. Replace the text between the quotation marks with your token.
 
 .. code-block:: powershell

@@ -35,6 +35,10 @@ Stop the bot with :kbd:`Ctrl+C`, start it again and use ``/fortune`` in your ser
 The bot answers with one of the three fortunes, for example "Your fortune: Good luck".
 Only you see this message. The other members of the server do not.
 
+.. photo:: responses-hidden
+
+   A fortune that only you can see
+
 How it works
 ------------
 
@@ -54,6 +58,10 @@ Commands that need longer
 
 Discord waits 3 seconds for the first response to a command.
 After that, the user sees "The application did not respond", and Discord refuses an answer that comes later.
+
+.. photo:: responses-no-response
+
+   What the user sees after 3 seconds
 
 Some commands can not be that fast, for example because they request something from a website.
 They tell Discord in time that the answer will follow. This is called *deferring* the response.
@@ -78,6 +86,10 @@ They tell Discord in time that the answer will follow. This is called *deferring
 
 Restart the bot and use ``/lunch``. At first, Discord shows that the bot is thinking.
 Five seconds later the answer appears in the same place, for example "How about curry?".
+
+.. photo:: responses-thinking
+
+   The bot is thinking
 
 Deferring the response
 ``````````````````````

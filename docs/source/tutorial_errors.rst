@@ -76,6 +76,10 @@ Add these two functions below ``divide``.
 Restart the bot and divide by 0 again.
 Now it answers "Something went wrong. Please try again later.", and only you can see that.
 
+.. photo:: errors-answer
+
+   The bot tells the user that something went wrong
+
 The error is in the terminal as before, and that is still where you look for the reason.
 The user gets no details. They would not help, and an error message can contain something that is not meant for others.
 

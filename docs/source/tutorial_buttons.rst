@@ -52,6 +52,10 @@ Run it
 Restart the bot and use ``/light``.
 The bot sends "The light is off." with a green button **On** and a red button **Off** below the text.
 
+.. photo:: buttons-light
+
+   The light with its two buttons
+
 Press **On**. The text of the same message changes to "The light is on.", and the buttons stay.
 Press **Off** to change it back.
 
@@ -86,6 +90,10 @@ A :class:`Button` has a style, a text and a ``custom_id``. The style sets the co
      - Actions that can not be undone, such as deleting
    * - ``discord.ButtonStyle.link``
      - Opening a website
+
+.. photo:: buttons-styles
+
+   The five styles in the order of the table
 
 A link button has a ``url`` instead of a ``custom_id``. The bot is not told when someone presses it.
 

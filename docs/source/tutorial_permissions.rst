@@ -50,6 +50,10 @@ Now give the bot the permission that is missing.
 2. Choose the role with the name of your bot.
 3. Turn on **Manage Messages** in the permissions of the role and save the changes.
 
+   .. photo:: permissions-role
+
+      **Manage Messages** in the permissions of the role
+
 Use ``/clean`` again. You do not need to restart the bot for that.
 The three latest messages disappear, and the bot answers "Deleted 3 messages."
 Only you can see the answers.

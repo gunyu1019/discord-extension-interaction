@@ -60,6 +60,10 @@ Run it
 Restart the bot and use ``/feedback``.
 A window with the title "Feedback" opens. It has a small input for the title and a larger one for the details.
 
+.. photo:: modals-feedback
+
+   The modal of ``/feedback``
+
 Fill in both and submit the modal.
 The bot answers "Thank you for your feedback: ..." with your title, and only you can see it.
 The whole text is in the terminal.

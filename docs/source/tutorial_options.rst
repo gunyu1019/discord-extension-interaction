@@ -34,6 +34,10 @@ Discord shows that it has an option called ``sides``. Try three things.
 2. Leave ``sides`` out. Now the number is from 1 to 6.
 3. Enter ``1``, or a word. Discord refuses the value and does not send the command.
 
+.. photo:: options-roll
+
+   The option ``sides``, and a value that Discord refuses
+
 How it works
 ------------
 
@@ -145,6 +149,10 @@ Add it below ``roll`` in the same way.
 
 Restart the bot and use ``/coffee``. Both options are required, because they have no default value.
 Choose a member and a size, and the bot answers, for example, "@Alex, here is a large coffee for you."
+
+.. photo:: options-choices
+
+   The choices for ``size``
 
 With ``choices``, the user can not enter a value of their own, only pick one from a list. An option can have up to 25 choices.
 Each :class:`CommandOptionChoice` has a name for the user and a value for your code.

@@ -41,6 +41,10 @@ The bot asks "Who did a good job?", and below the text is a menu with the words 
 Open the menu and choose a member, for example yourself.
 The bot sends "Well done" with the name of the member. This is a new message, and everyone in the channel sees it.
 
+.. photo:: select-menus-praise
+
+   The open menu of ``/praise``
+
 How it works
 ------------
 
@@ -131,6 +135,10 @@ Put it below ``praise_member``, and add it to the client. It needs no ``detect_c
 
 Restart the bot, use ``/order`` and choose **Green tea**.
 The text of the message changes to "One green tea, please!", and the menu disappears.
+
+.. photo:: select-menus-order
+
+   The menu of ``/order`` with its three drinks
 
 Use the command again, but do not choose anything.
 After 30 seconds, the message changes to "You did not order anything."
