@@ -3,11 +3,10 @@ Extensions
 
 .. currentmodule:: discord.ext.interaction
 
-An extension is a file with commands that the client loads.
-This guide shows how to load a whole folder, how to give your files what they need, and how to replace a file while the bot is running.
+An extension is a Python file with commands, listeners and handlers that is loaded by the client. Extensions can be loaded by folder, receive arguments, and be reloaded while the bot is running.
 
-A file with setup
------------------
+Creating an extension
+---------------------
 
 .. code-block:: python
    :caption: cogs/greetings.py
@@ -24,18 +23,18 @@ A file with setup
    def setup(client: interaction.Client):
        client.add_interaction_cog(Greetings())
 
-``client.load_extension("cogs.greetings")`` in ``bot.py`` runs this file and calls its function ``setup``.
-You write the name as in an import, with a dot and without ``.py``. The chapter :doc:`tutorial_cogs` explains every step.
+``client.load_extension("cogs.greetings")`` executes the file and calls its function ``setup``.
+The name is specified in the same format as in an import statement, without ``.py``. For a step-by-step example, see :doc:`tutorial_cogs`.
 
-* ``setup`` can add everything, not only cogs: single commands, component and modal functions, listeners, startup tasks and even other extensions.
-* ``setup`` is a function without ``async``. With ``async def``, nothing is added, and Python only prints ``RuntimeWarning: coroutine 'setup' was never awaited``.
-* If ``setup`` raises an exception, everything that it has added until then is removed again.
-* :meth:`Client.load_extension` accepts relative names too: ``client.load_extension(".greetings", package="cogs")``.
+* ``setup`` can register cogs, commands, component and modal handlers, listeners and startup tasks, and load other extensions.
+* ``setup`` must be a regular function. If it is defined with ``async def``, nothing is registered, and only the warning ``RuntimeWarning: coroutine 'setup' was never awaited`` is printed.
+* If ``setup`` raises an exception, everything registered up to that point is removed.
+* :meth:`Client.load_extension` also supports relative names: ``client.load_extension(".greetings", package="cogs")``.
 
 Loading a folder
 ----------------
 
-:meth:`Client.load_extensions` loads all files of a folder, sorted by name.
+:meth:`Client.load_extensions` loads all files of a folder in alphabetical order.
 
 .. code-block:: python
 
@@ -46,23 +45,22 @@ Loading a folder
    :widths: 34 66
 
    * - File
-     - What happens
+     - Behavior
    * - ``cogs/greetings.py``
-     - It is loaded as ``cogs.greetings``.
+     - Loaded as ``cogs.greetings``
    * - ``cogs/__init__.py``
-     - It is skipped. The folder does not need this file.
+     - Skipped. The file is not required.
    * - ``cogs/admin/roles.py``
-     - It is not loaded, because it is in another folder. Add ``client.load_extensions("cogs.admin")`` for it.
+     - Not loaded, as subfolders are not included. Call ``client.load_extensions("cogs.admin")`` separately.
    * - ``cogs/helpers.py`` without ``setup``
-     - Loading stops with a :exc:`NoEntryPointError`. Keep files that you only import somewhere else, for example next to ``bot.py``.
+     - Raises a :exc:`NoEntryPointError` and stops. Place files that are only imported in a different folder.
 
-Python looks for ``cogs`` next to the program that you start. If the folder is in another place, add where it is: ``client.load_extensions("cogs", "/srv/my-bot")`` loads the files in ``/srv/my-bot/cogs``.
+The folder is searched relative to the executed program. To use a different location, specify it as the second argument: ``client.load_extensions("cogs", "/srv/my-bot")`` loads the files of ``/srv/my-bot/cogs``.
 
 Passing arguments
 -----------------
 
-Files often need something that they share, such as a database.
-Give it to ``load_extension()`` as a keyword argument, and ``setup`` receives it under the same name.
+Objects shared by multiple extensions, such as a database connection, can be passed to ``load_extension()`` as keyword arguments, which are passed on to ``setup``.
 
 .. code-block:: python
    :caption: cogs/birthdays.py
@@ -100,15 +98,15 @@ Give it to ``load_extension()`` as a keyword argument, and ``setup`` receives it
        database = sqlite3.connect("bot.db")
        client.load_extension("cogs.birthdays", database=database)
 
-``load_birthdays`` is a startup task, which the next section explains. It can use ``await``, which most packages for databases need to connect.
+``load_birthdays`` is a startup task, described in the following section. Asynchronous connections, which most database packages require, can be created there.
 
-* ``load_extensions()`` passes its arguments to every file. A ``setup`` that does not need them has to accept them nevertheless: ``def setup(client, **kwargs)``.
-* The names ``name``, ``package`` and ``directory`` are not available, because the two methods use them.
+* ``load_extensions()`` passes the arguments to all files. Extensions that do not use them must also accept them: ``def setup(client, **kwargs)``.
+* ``name``, ``package`` and ``directory`` are used by the methods and cannot be used as argument names.
 
 Startup tasks
 -------------
 
-Functions with :meth:`@client.multiple_setup_hook() <Client.multiple_setup_hook>` run once when the bot starts.
+Functions registered with :meth:`@client.multiple_setup_hook() <Client.multiple_setup_hook>` are executed once when the bot starts.
 
 .. code-block:: python
 
@@ -120,15 +118,15 @@ Functions with :meth:`@client.multiple_setup_hook() <Client.multiple_setup_hook>
        channel = client.get_partial_messageable(LOG_CHANNEL)
        await channel.send("The bot is starting.")
 
-The message appears once per start. A listener for ``on_ready`` can run again later, for example after the connection was lost.
+The message is sent once per start. In contrast, a listener for ``on_ready`` can be called multiple times, for example after a reconnect.
 
-* There can be any number of these functions. They have no arguments, and run one after the other in the order in which they were added.
-* They run after the login and before the bot connects. Requests to Discord and ``client.user`` work, but ``client.guilds`` is still empty.
-* Never write ``await client.wait_until_ready()`` in them. The bot only connects when they have finished, so it would wait forever.
-* If one of them raises an exception, the bot does not start.
-* In a cog or in ``setup``, use :meth:`Client.add_setup_hook`: ``client.add_setup_hook(self.prepare)``.
+* Multiple functions can be registered. They take no arguments and are executed one after another in the order of registration.
+* The functions are executed after the login and before the connection to the gateway. Requests to Discord and ``client.user`` are available, ``client.guilds`` is empty.
+* Do not call ``await client.wait_until_ready()``. The connection starts only after the tasks are completed, so the bot would wait indefinitely.
+* If a function raises an exception, the bot does not start.
+* In a cog or in ``setup``, use :meth:`Client.add_setup_hook`, such as ``client.add_setup_hook(self.prepare)``.
 
-If you have a subclass of the client, its ``setup_hook`` has to call the one of the package. Otherwise none of these functions run.
+If ``setup_hook`` is overridden in a subclass of the client, call the method of the superclass. Otherwise the startup tasks are not executed.
 
 .. code-block:: python
 
@@ -140,13 +138,13 @@ If you have a subclass of the client, its ``setup_hook`` has to call the one of 
 
    client = GuardBot(global_sync_command=True, intents=discord.Intents.default())
 
-A function ``setup_hook`` with ``@client.event`` replaces the method too, so use ``@client.multiple_setup_hook()`` instead.
+Defining ``setup_hook`` with ``@client.event`` also replaces the method. Use ``@client.multiple_setup_hook()`` instead.
 
-Reloading a file while the bot runs
------------------------------------
+Reloading an extension
+----------------------
 
-:meth:`Client.reload_extension` replaces the loaded version of a file with the current one.
-A command for this saves you a restart after every change. It belongs in ``bot.py`` and only appears in your own server.
+:meth:`Client.reload_extension` replaces a loaded extension with the current version of the file, without restarting the bot.
+The following command, defined in ``bot.py``, is registered only in a specific server.
 
 .. code-block:: python
 
@@ -169,73 +167,73 @@ A command for this saves you a restart after every change. It belongs in ``bot.p
 
    client.add_interaction_command(reload)
 
-Change something in ``cogs/greetings.py``, save it and use ``/reload`` with ``greetings``. The next ``/goodnight`` already runs the new code.
-With a mistake in the file, the bot answers "Not reloaded. Extension 'cogs.greetings' raised an error: ..." and keeps the old version.
+After ``cogs/greetings.py`` is changed, run ``/reload`` with ``greetings`` for ``file``. The new code is used from the next ``/goodnight``.
+If the file contains an error, the bot responds with "Not reloaded. Extension 'cogs.greetings' raised an error: ..." and the previous version remains active.
 
-A reload has three steps.
+An extension is reloaded in the following steps.
 
-1. The new file is run. If that fails, nothing has changed.
-2. The old version is unloaded, and its ``teardown`` is called. The next two sections explain both.
-3. The new ``setup`` is called with the same arguments as the first time. If it fails, the ``setup`` of the old version is called again.
+1. The new file is executed. If an error occurs, nothing is changed.
+2. The previous version is unloaded and its ``teardown`` is called.
+3. The new ``setup`` is called with the original arguments. If an error occurs, the previous version is restored by calling its ``setup``.
 
 .. list-table::
    :header-rows: 1
    :widths: 34 66
 
-   * - What
-     - After a reload
-   * - Commands at Discord
-     - Only differences are sent. If only the code in a function has changed, that is nothing. A new name makes a new command, without the permissions that administrators have set for the old one.
+   * - Item
+     - After reloading
+   * - Commands registered on Discord
+     - Only differences are sent. If only the body of a function was changed, no request is sent. A renamed command is registered as a new command, without the permissions configured by administrators.
    * - Servers of a :class:`GuildScope`
-     - They stay, even if they were added while the bot was running.
-   * - Buttons and menus that were already sent
-     - They run the new code.
-   * - Data in the cog, such as ``self.count``
-     - It is lost, because ``setup`` creates a new object. Keep it in something that you pass as an argument.
-   * - Other files that the extension imports
-     - They are not read again. A change in them needs a restart. Only if the extension is a folder with ``setup`` in its ``__init__.py``, the files in this folder are read again too.
-   * - Startup tasks of the file
-     - They do not run again.
+     - Kept, including servers added while the bot was running
+   * - Components of sent messages
+     - Handled by the new code
+   * - Data of a cog, such as ``self.count``
+     - Lost, as ``setup`` creates a new instance. Store persistent data in an object passed as an argument.
+   * - Modules imported by the extension
+     - Not reloaded. Changes require a restart. If the extension is a package with ``setup`` in ``__init__.py``, the modules of the package are reloaded.
+   * - Startup tasks of the extension
+     - Not executed again
 
 .. note::
 
-   Loading, unloading and reloading are functions without ``await``. While the bot is running, they return before the commands at Discord have changed.
-   If that fails later, the event ``on_command_sync_error`` tells you. See :doc:`guide_synchronization`.
+   The methods for loading, unloading and reloading are synchronous. While the bot is running, they return before the commands on Discord are updated.
+   If the update fails, the event ``on_command_sync_error`` occurs. See :doc:`guide_synchronization`.
 
-Unloading a file
-----------------
+Unloading an extension
+----------------------
 
 .. code-block:: python
 
    client.unload_extension("cogs.greetings")
 
-:meth:`Client.unload_extension` undoes what ``setup`` has done.
+:meth:`Client.unload_extension` removes everything that was registered in ``setup``.
 
 .. list-table::
    :header-rows: 1
    :widths: 60 40
 
-   * - What
+   * - Item
      - After unloading
-   * - Cogs, commands, component and modal functions, listeners and startup tasks that ``setup`` has added
+   * - Cogs, commands, handlers, listeners and startup tasks registered in ``setup``
      - Removed
-   * - Extensions that ``setup`` has loaded
-     - Unloaded too
-   * - Functions that are running, also those in ``wait_for_component()``
-     - Run to their end
-   * - What was added after ``setup``, for example by a command
-     - Stays
-   * - Background tasks, open connections and functions with ``@client.event``
-     - Stay
+   * - Extensions loaded in ``setup``
+     - Unloaded
+   * - Running functions, including those waiting with ``wait_for_component()``
+     - Run until completion
+   * - Items registered after ``setup``, such as by a command
+     - Kept
+   * - Background tasks, open connections and functions registered with ``@client.event``
+     - Kept
 
-Commands that are synchronized are also deleted at Discord, and with them the permissions that administrators have set.
-To keep them there, for example because you load the file again in a moment, use ``client.unload_extension("cogs.greetings", sync_command=False)``.
-Users still see the command then, but the bot does not answer it. If the file is not loaded at the next start, ``global_sync_command=True`` deletes the command after all.
+Synchronized commands are also deleted from Discord, including the permissions configured by administrators.
+To keep them, for example if the extension will be loaded again, call ``client.unload_extension("cogs.greetings", sync_command=False)``.
+The commands are then still displayed, but the bot does not respond to them. If the extension is not loaded at the next start, ``global_sync_command=True`` deletes them.
 
-Cleaning up with teardown
--------------------------
+Releasing resources
+-------------------
 
-An extension can have a function ``teardown``. It is called when the file is unloaded or reloaded, and stops what the client can not remove.
+An extension can define the function ``teardown``, which is called when it is unloaded or reloaded. Use it to release resources that the client does not remove, such as background tasks.
 
 .. code-block:: python
    :caption: cogs/status.py
@@ -264,15 +262,15 @@ An extension can have a function ``teardown``. It is called when the file is unl
    def teardown(client: interaction.Client):
        task.cancel()
 
-The status of the bot changes every hour. Without ``teardown``, the old task would go on after a reload, next to the new one.
+The example changes the status of the bot every hour. Without ``teardown``, the previous task continues after a reload, and two tasks run at the same time.
 
-* Load this file in a startup task. ``asyncio.create_task()`` in ``setup`` only works while the bot is starting or running.
-* ``teardown`` is a function without ``async``, like ``setup``, and always receives only the client.
-* The cogs of the file are already removed when it is called.
-* It is not called when the bot stops.
+* Load the extension in a startup task. ``asyncio.create_task()`` requires a running event loop.
+* ``teardown`` must be a regular function and receives only the client.
+* The cogs of the extension are already removed when ``teardown`` is called.
+* ``teardown`` is not called when the bot is stopped.
 
-When loading fails
-------------------
+Exceptions
+----------
 
 .. list-table::
    :header-rows: 1
@@ -281,30 +279,30 @@ When loading fails
    * - Exception
      - Cause
    * - :exc:`ExtensionNotFound`
-     - There is no such file, or no such folder in ``load_extensions()``.
+     - The file does not exist, or for ``load_extensions()`` the folder does not exist.
    * - :exc:`ModuleNotFoundError`
-     - The folder in the name does not exist, or the name ends with ``.py``.
+     - The folder in the name does not exist, or the name includes ``.py``.
    * - :exc:`ExtensionAlreadyLoaded`
-     - ``load_extension()`` was called for a file that is loaded. Use ``reload_extension()``.
+     - ``load_extension()`` was called for a loaded extension. Use ``reload_extension()``.
    * - :exc:`ExtensionNotLoaded`
-     - ``reload_extension()`` or ``unload_extension()`` was called for a file that is not loaded.
+     - ``reload_extension()`` or ``unload_extension()`` was called for an extension that is not loaded.
    * - :exc:`NoEntryPointError`
-     - The file has no function ``setup``.
+     - The file does not define ``setup``.
    * - :exc:`ExtensionFailed`
-     - The file or its ``setup`` raised an exception. It is in ``error.original``.
+     - The file or its ``setup`` raised an exception, which is available as ``error.original``.
 
-All of them except ``ModuleNotFoundError`` are an :exc:`ExtensionError` with the name of the extension in ``error.name``.
+All exceptions except ``ModuleNotFoundError`` are subclasses of :exc:`ExtensionError` and provide the name of the extension as ``error.name``.
 
-``load_extensions()`` stops at the first file that fails. The files before it stay loaded, and those after it are not tried.
+``load_extensions()`` stops at the first error. Extensions that were loaded before remain loaded.
 
 .. warning::
 
-   Do not catch these exceptions when the bot starts. It would run without the commands of the file, and ``global_sync_command=True`` deletes them at Discord.
+   Do not suppress these exceptions when the bot starts. The bot would run without the commands of the extension, and ``global_sync_command=True`` would delete them from Discord.
 
 See also
 --------
 
-* :doc:`api_client`: all arguments of the methods
-* :doc:`guide_commands`: what a cog is and what belongs in it
-* :doc:`guide_synchronization`: when commands are registered and deleted at Discord
-* :doc:`guide_guild_commands`: commands for certain servers
+* :doc:`api_client` - Arguments of the methods
+* :doc:`guide_commands` - Defining cogs
+* :doc:`guide_synchronization` - Registering and deleting commands on Discord
+* :doc:`guide_guild_commands` - Commands for specific servers
