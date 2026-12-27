@@ -27,16 +27,16 @@ __all__ = ["listener"]
 
 
 def listener(name: str = None):
-    """A decorator that makes a method of a cog a listener.
+    """A decorator that defines a method of a cog as a listener.
 
-    It takes effect when the cog is added with :meth:`Client.add_interaction_cog`. Outside
-    of a cog, use :meth:`Client.listener`. A method that has the decorator several times
-    listens to several events.
+    The listener is registered when the cog is added with
+    :meth:`Client.add_interaction_cog`. Outside of a cog, use :meth:`Client.listener`.
+    To listen to multiple events, use the decorator multiple times.
 
     Parameters
     ----------
     name: Optional[str]
-        The name of the event, e.g. ``on_ready``. The name of the method if not given.
+        The name of the event, such as ``on_ready``. Defaults to the name of the method.
 
     Raises
     ------

@@ -3,8 +3,7 @@ Events
 
 .. currentmodule:: discord.ext.interaction
 
-The client dispatches these events in addition to :ref:`those of discord.py <discord-api-events>`.
-Add a listener for an event with :meth:`Client.listener`. The name of the function is the name of the event.
+The client dispatches the following events in addition to the :ref:`events of discord.py <discord-api-events>`. Register a listener with :meth:`Client.listener`. The name of the function is the name of the event.
 
 .. code-block:: python
 
@@ -12,9 +11,9 @@ Add a listener for an event with :meth:`Client.listener`. The name of the functi
    async def on_command_complete(ctx: interaction.ApplicationContext):
        print(f"{ctx.author} used {ctx.content}")
 
-A listener has to be a coroutine function. An event can have several listeners.
+A listener must be a coroutine function. Multiple listeners can be registered for an event.
 
-Listeners in a cog
+Listeners of a cog
 ------------------
 
 .. autofunction:: listener
@@ -25,25 +24,25 @@ Commands
 .. py:function:: on_interaction_command(ctx)
    :async:
 
-   A command was used, also one that the client does not have. ``ctx.is_context`` is ``False`` then.
+   Dispatched when a command is used, including commands that are not registered on the client. In this case, ``ctx.is_context`` is ``False``.
 
-   The client runs commands in its own handler of this event, so only add a listener to it. See :meth:`Client.on_interaction_command`.
+   Commands are executed by the default handler of this event, so it must only be received with a listener. See :meth:`Client.on_interaction_command`.
 
    :param ApplicationContext ctx: The context of the command.
 
 .. py:function:: on_command_complete(ctx)
    :async:
 
-   The function of a command finished without an error.
+   Dispatched when a command is completed without an exception.
 
    :param ApplicationContext ctx: The context of the command.
 
 .. py:function:: on_interaction_command_error(ctx, error)
    :async:
 
-   The function of a command raised an exception, or :meth:`Client.can_run` rejected the command. The error is a :exc:`CheckFailure` in the second case.
+   Dispatched when a command raises an exception or is rejected by :meth:`Client.can_run`. In the latter case, the exception is a :exc:`CheckFailure`.
 
-   The error is passed to :func:`discord.on_error` as well, which logs it.
+   The exception is also passed to :func:`discord.on_error`, which logs it.
 
    :param ApplicationContext ctx: The context of the command.
    :param Exception error: The exception.
@@ -51,10 +50,10 @@ Commands
 .. py:function:: on_command_sync_error(command, error)
    :async:
 
-   A command could not be registered, edited or deleted at Discord. The other commands are still synchronized.
+   Dispatched when a command cannot be registered, edited or deleted on Discord. The remaining commands are still synchronized.
 
-   :param ApplicationCommand command: The command.
-   :param Exception error: Why it failed, e.g. a :exc:`CommandLimitError` or :exc:`discord.HTTPException`.
+   :param ApplicationCommand command: The affected command.
+   :param Exception error: The cause, such as a :exc:`CommandLimitError` or :exc:`discord.HTTPException`.
 
 Autocomplete
 ------------
@@ -62,14 +61,14 @@ Autocomplete
 .. py:function:: on_autocomplete(ctx)
    :async:
 
-   The user types in an option that has no handler of its own, see :meth:`Command.autocomplete`. Respond with :meth:`AutocompleteContext.autocomplete`; the return value of a listener is ignored.
+   Dispatched when the user enters an option without an autocomplete handler. See :meth:`Command.autocomplete`. Respond with :meth:`AutocompleteContext.autocomplete`. The return value of a listener is ignored.
 
    :param AutocompleteContext ctx: The context of the request.
 
 .. py:function:: on_autocomplete_error(ctx, error)
    :async:
 
-   The autocomplete handler of an option raised an exception, or Discord refused its choices. If nothing listens to this event, the error is logged.
+   Dispatched when an autocomplete handler raises an exception or Discord rejects the choices. If no listener is registered, the exception is logged.
 
    :param AutocompleteContext ctx: The context of the request.
    :param Exception error: The exception.
@@ -80,32 +79,32 @@ Components
 .. py:function:: on_components(ctx)
    :async:
 
-   A button or select menu was used. It is dispatched for every component, after the functions that handle it have finished.
+   Dispatched when a component is used, after its handlers have been completed. This includes all components.
 
    :param ComponentsContext ctx: The context of the component.
 
 .. py:function:: on_components_cancelled(ctx)
    :async:
 
-   Nothing handled a component: no :func:`detect_component` function, no :meth:`Client.wait_for_component` and no ``discord.ui.View``. This happens to the buttons of old messages after a restart.
+   Dispatched when a component without a handler is used, that is, without a :func:`detect_component` handler, a waiting :meth:`Client.wait_for_component` or a ``discord.ui.View``. This applies, for example, to buttons of previous messages after a restart.
 
-   The interaction has no response yet, so you can tell the user here. Components in :attr:`Client.ignore_component_custom_id` do not cause this event.
+   The interaction has not been responded to, so a message can be sent to the user. The event is not dispatched for components in :attr:`Client.ignore_component_custom_id`.
 
    :param ComponentsContext ctx: The context of the component.
 
 .. py:function:: on_component_complete(ctx)
    :async:
 
-   A :func:`detect_component` function finished without an error.
+   Dispatched when a :func:`detect_component` handler is completed without an exception.
 
    :param ComponentsContext ctx: The context of the component.
 
 .. py:function:: on_component_error(ctx, error)
    :async:
 
-   A :func:`detect_component` function raised an exception, or :meth:`Client.can_run` raised one that is not a :exc:`CheckFailure`.
+   Dispatched when a :func:`detect_component` handler raises an exception, or when :meth:`Client.can_run` raises an exception other than :exc:`CheckFailure`.
 
-   The error is passed to :func:`discord.on_error` as well, with ``detect_component`` as the name of the event.
+   The exception is also passed to :func:`discord.on_error` with the event name ``detect_component``.
 
    :param ComponentsContext ctx: The context of the component.
    :param Exception error: The exception.
@@ -113,10 +112,10 @@ Components
 .. py:function:: on_component_permission_error(ctx, error)
    :async:
 
-   :meth:`Client.can_run` rejected a component. No other error event follows.
+   Dispatched when a component is rejected by :meth:`Client.can_run`. No other error event is dispatched.
 
    :param ComponentsContext ctx: The context of the component.
-   :param CheckFailure error: The reason.
+   :param CheckFailure error: The cause.
 
 Modals
 ------
@@ -124,25 +123,25 @@ Modals
 .. py:function:: on_modal(ctx)
    :async:
 
-   A modal was submitted that nothing else handled: no :func:`detect_modal` function, no :meth:`Client.wait_for_modal` and no ``discord.ui.Modal``.
+   Dispatched when a modal without a handler is submitted, that is, without a :func:`detect_modal` handler, a waiting :meth:`Client.wait_for_modal` or a ``discord.ui.Modal``.
 
-   :param ModalSubmitContext ctx: The context of the submission.
+   :param ModalSubmitContext ctx: The context of the submitted modal.
 
 .. py:function:: on_modal_complete(ctx)
    :async:
 
-   A :func:`detect_modal` function finished without an error.
+   Dispatched when a :func:`detect_modal` handler is completed without an exception.
 
-   :param ModalSubmitContext ctx: The context of the submission.
+   :param ModalSubmitContext ctx: The context of the submitted modal.
 
 .. py:function:: on_modal_error(ctx, error)
    :async:
 
-   A :func:`detect_modal` function raised an exception.
+   Dispatched when a :func:`detect_modal` handler raises an exception.
 
-   The error is passed to :func:`discord.on_error` as well, with ``detect_modal`` as the name of the event.
+   The exception is also passed to :func:`discord.on_error` with the event name ``detect_modal``.
 
-   :param ModalSubmitContext ctx: The context of the submission.
+   :param ModalSubmitContext ctx: The context of the submitted modal.
    :param Exception error: The exception.
 
 Messages
@@ -151,8 +150,8 @@ Messages
 .. py:function:: on_interaction_message(message)
    :async:
 
-   A message was sent. It is the same as :func:`discord.on_message`, but the message has the components of this package.
+   Dispatched when a message is sent. Same as :func:`discord.on_message`, but the message contains the components of this package.
 
-   It needs the same intents as :func:`discord.on_message`.
+   Requires the same intents as :func:`discord.on_message`.
 
    :param Message message: The message.
