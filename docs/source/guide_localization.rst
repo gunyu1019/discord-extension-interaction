@@ -3,20 +3,20 @@ Localization
 
 .. currentmodule:: discord.ext.interaction
 
-This guide shows how users see your commands in the language that they have set in Discord, and how your bot answers in it.
+Displays commands in the language that the user has set in Discord, and responds in the same language.
 The examples translate English commands into Korean and Japanese.
 
-What can be translated
-----------------------
-
-* **Discord** shows translated names and descriptions of commands, subcommands, groups and options, and translated names of choices.
-* **Your bot** answers in the right language, with a function for each language or with ``ctx.locale``. Buttons, menus and modals are part of the answer.
-
-Discord does not translate anything on its own. It only picks from the translations that you have written.
-The original can be in any language. Everyone whose language has no translation sees it.
-
-Translating a command
+Scope of localization
 ---------------------
+
+* **Commands** - The names and descriptions of commands, subcommands, groups and options, and the names of choices. Discord displays the translation for the language of the user.
+* **Responses** - Messages, components and modals. The bot responds with a function for each language, or selects the text by ``ctx.locale``.
+
+All translations must be specified in the code. Discord does not translate texts automatically.
+The original command can be written in any language, and is displayed to users whose language has no translation.
+
+Localizing a command
+--------------------
 
 .. code-block:: python
 
@@ -45,10 +45,10 @@ Translating a command
    :header-rows: 1
    :widths: 22 18 26 34
 
-   * - Language of the user
-     - Shown name
-     - Function that runs
-     - Answer
+   * - Language
+     - Displayed name
+     - Called function
+     - Response
    * - Korean
      - ``/일정``
      - ``schedule_korean``
@@ -57,32 +57,32 @@ Translating a command
      - ``/予定``
      - ``schedule``
      - "The next game night is on Friday."
-   * - Any other
+   * - Other languages
      - ``/schedule``
      - ``schedule``
      - "The next game night is on Friday."
 
 .. photo:: localization-list
 
-   The same command in a Korean and in an English client
+   The same command in Korean and in English
 
 * The first argument of :meth:`@schedule.localization() <Command.localization>` is a :class:`discord.Locale` or its value, such as ``"ko"`` and ``"ja"``.
-* Without ``name``, the translated name is that of the function. Python allows letters of all languages there, so ``async def 일정(ctx)`` needs no ``name``. Without ``name`` in the example above, Korean users would see ``/schedule_korean``.
-* Without ``description``, users see the original description.
-* Only ``schedule`` is added to the client. Its translations come along.
-* Options, permissions and ``scope`` are those of the original command.
-* Discord always sends the original name to the bot, so ``ctx.name`` is ``"schedule"`` in every language.
+* If ``name`` is omitted, the name of the function is used as the translated name. Python supports letters of all languages in function names, so ``name`` is not required for ``async def 일정(ctx)``.
+* If ``description`` is omitted, the original description is displayed.
+* Only the original command (``schedule``) is registered. The translations are registered with it.
+* The options, permissions and ``scope`` of the original command are applied.
+* ``ctx.name`` is always the original name (``"schedule"``), regardless of the language.
 
-Translating only the name and description
------------------------------------------
+Localizing only the name and description
+----------------------------------------
 
-If the body of a translated function is empty, the original function runs, as for Japanese above.
+If the body of a localized function is empty, the original function is called, as in the Japanese translation above.
 
-* Empty means ``pass``, ``...``, ``return``, ``return None`` or only a docstring.
-* With any other line in it, the translated function runs and has to answer itself.
-* A function inside a decorator of your own is never empty. Add ``call_original=True`` to ``localization()``, and the original runs whatever the body is. Code that is compiled with Cython or Nuitka needs this as well.
+* A body is considered empty if it contains only ``pass``, ``...``, ``return``, ``return None`` or a docstring.
+* If the body contains any other code, the localized function is called and must respond.
+* A function that is wrapped by another decorator is not considered empty. Specify ``call_original=True`` in ``localization()`` to call the original function regardless of the body. This is also required for code compiled with Cython or Nuitka.
 
-Dictionaries do the same without a function. They are practical if the translations come from a file.
+Translations can also be specified with dictionaries instead of functions, for example if they are loaded from a file.
 
 .. code-block:: python
 
@@ -97,13 +97,13 @@ Dictionaries do the same without a function. They are practical if the translati
 
    client.add_interaction_command(speed)
 
-Not every text needs a translation. Japanese users see the original description here.
-You can use both ways for one command, but not for the same language.
+Texts without a translation are displayed in the original language, such as the Japanese description in the example.
+Both methods can be used for the same command, but not for the same language.
 
-Translating only the answer
----------------------------
+Localizing the response
+-----------------------
 
-``ctx.locale`` is the language of the user. With it, one function can answer in many languages.
+``ctx.locale`` is the language of the user. Use it to respond in multiple languages with one function.
 
 .. code-block:: python
 
@@ -121,15 +121,15 @@ Translating only the answer
 
    client.add_interaction_command(rule)
 
-* ``ctx.guild_locale`` is the language of the server. It fits messages that everyone in the channel reads.
-* Only a Community server can choose its language. In all others, ``ctx.guild_locale`` is American English, and in direct messages it is ``None``.
-* Both are :class:`discord.Locale` objects. ``ctx.locale == "ko"`` is always ``False``. Compare with ``discord.Locale.korean``, or use ``ctx.locale.value``.
-* The functions for :doc:`buttons and menus <guide_components>`, :doc:`modals <guide_modals>` and :doc:`autocomplete <guide_autocomplete>` have the same attributes. There, ``ctx.locale`` is the language of whoever pressed, submitted or types.
+* ``ctx.guild_locale`` is the language of the server. It is suitable for messages that are visible to everyone in the channel.
+* The language of a server can only be set in Community servers. In other servers ``ctx.guild_locale`` is American English, and in DMs it is ``None``.
+* Both are :class:`discord.Locale` objects, so ``ctx.locale == "ko"`` is always ``False``. Compare with ``discord.Locale.korean`` or use ``ctx.locale.value``.
+* The attributes are also available for :doc:`components <guide_components>`, :doc:`modals <guide_modals>` and :doc:`autocomplete <guide_autocomplete>`. ``ctx.locale`` is then the language of the user who triggered the interaction.
 
-Parameters of a translated function
------------------------------------
+Parameters of a localized function
+----------------------------------
 
-A translated function gets the options under the names that they have in the original function.
+A localized function receives the options with the parameter names of the original function.
 
 .. code-block:: python
 
@@ -145,14 +145,14 @@ A translated function gets the options under the names that they have in the ori
 
    client.add_interaction_command(cheer)
 
-* Parameters that the translated function does not need can be left out.
-* If it has a default value of its own, that one is used, as "여러분" here. Otherwise it is the one of the original function.
-* Types, limits and choices always come from the original. ``@interaction.option`` on a translated function has no effect.
+* Parameters that are not used can be omitted.
+* A default value in the localized function takes precedence, such as "여러분" in the example. Otherwise the default value of the original function is used.
+* Types, constraints and choices are always taken from the original function. ``@interaction.option`` has no effect on a localized function.
 
-Options and choices
--------------------
+Localizing options and choices
+------------------------------
 
-:func:`@interaction.option <option>` and :class:`CommandOptionChoice` have arguments for the translations. Without them, the options keep their original names.
+Specify the translations in :func:`@interaction.option <option>` and :class:`CommandOptionChoice`.
 
 .. code-block:: python
 
@@ -177,12 +177,12 @@ Options and choices
 
    client.add_interaction_command(drink)
 
-Korean users choose between "작은 컵" and "큰 컵". The value is the same in every language, so ``size`` is ``"small"`` or ``"large"`` for everyone.
+"작은 컵" and "큰 컵" are displayed to Korean users. The values are not translated, so ``size`` is ``"small"`` or ``"large"`` in every language.
 
-Subcommands and groups
-----------------------
+Localizing subcommands and groups
+---------------------------------
 
-Every level has its own translations.
+Translations are specified separately for the command, the group and the subcommand.
 
 .. code-block:: python
 
@@ -212,14 +212,14 @@ Every level has its own translations.
 
    client.add_interaction_command(song)
 
-Korean users see ``/노래 투표 시작``. Japanese users see ``/曲 投票 start``, because ``start`` has no Japanese name.
+``/노래 투표 시작`` is displayed to Korean users. ``start`` has no Japanese translation, so ``/曲 投票 start`` is displayed to Japanese users.
 
-``song`` and ``vote`` never run, so dictionaries are enough for them. They have ``localization()`` too, but the function below it is not called.
+``song`` and ``vote`` are not called, so specifying the translations with dictionaries is recommended. If ``localization()`` is used for them, the localized function is not called either.
 
-User and message commands
--------------------------
+Localizing user and message commands
+------------------------------------
 
-They have no description, so only the name is translated. It may have spaces and capital letters.
+These commands have no description, so only the name is translated. The name can contain spaces and uppercase letters.
 
 .. code-block:: python
 
@@ -238,49 +238,50 @@ They have no description, so only the name is translated. It may have spaces and
 English and Spanish
 -------------------
 
-These languages have two variants. If one has no translation, Discord may show the other one instead of the original.
+If only one variant of English or Spanish is translated, Discord may display it for the other variant instead of the original.
 
-* ``en-US`` (American English) and ``en-GB`` (British English) stand in for each other.
-* ``es-ES`` (Spanish from Spain) stands in for ``es-419`` (Latin American Spanish), but not the other way round.
+* ``en-US`` (American English) and ``en-GB`` (British English) substitute each other.
+* ``es-ES`` (Spain) substitutes ``es-419`` (Latin America), but not the reverse.
 
-The client picks the function in the same way, so the name and the answer fit together.
+The client selects the function by the same rule, so the displayed name and the language of the response match.
 
-If an American command has only a British translation, Americans see the British name as well.
-Add the original name to avoid that: ``name_localizations={"en-GB": "colour", "en-US": "color"}``.
+If an American English command has only a British translation, the British name is also displayed to American users.
+To prevent this, specify the original name as well: ``name_localizations={"en-GB": "colour", "en-US": "color"}``.
 
-Mistakes that raise an error
-----------------------------
+Errors
+------
 
 .. list-table::
    :header-rows: 1
    :widths: 54 46
 
-   * - Mistake
+   * - Cause
      - Error
-   * - Two translations for one language, also if one is in ``name_localizations``
+   * - The same language is translated twice, including ``name_localizations``
      - ``ValueError``
-   * - A language that Discord does not have, such as ``"kr"`` or ``"en"``
+   * - The language is not supported by Discord, such as ``"kr"`` or ``"en"``
      - ``ValueError``
-   * - A slash command or option name with spaces or capital letters, or a text that is too long. The limits are those of :doc:`the original <guide_commands>`.
+   * - The name of a slash command or option contains spaces or uppercase letters, or a text exceeds the :doc:`limit <guide_commands>`
      - ``ValueError``
-   * - A parameter that the original function does not have
+   * - The localized function has a parameter that the original function does not have
      - ``TypeError`` in ``add_interaction_command()``
-   * - ``@interaction.permission`` on a translated function
+   * - ``@interaction.permission`` is used on a localized function
      - ``TypeError``
-   * - A translated option name that another option of the command has already
-     - :exc:`CommandLimitError` when the commands are synchronized. The command is skipped.
+   * - The translated name of an option is already used by another option of the command
+     - :exc:`CommandLimitError` during the synchronization. The command is not registered.
 
 Checking the result
 -------------------
 
-1. Restart the bot, so that the translations are :doc:`synchronized <guide_synchronization>`.
-2. Choose another language in the user settings of Discord and type ``/``.
-3. If the old names are still there, reload Discord with :kbd:`Ctrl+R`.
-4. Use the command in a language with a translation, and in one without.
+1. Restart the bot to :doc:`synchronize <guide_synchronization>` the translations.
+2. Change the language in the user settings of Discord and type ``/``.
+3. If the previous names are still displayed, reload Discord with :kbd:`Ctrl+R`.
+
+Check both a language with a translation and a language without one.
 
 See also
 --------
 
-* :meth:`Command.localization`: all arguments of the decorator
-* :doc:`guide_options`: everything else about options and choices
-* :doc:`guide_commands`: subcommands, groups, user and message commands
+* :meth:`Command.localization` - Arguments of the decorator
+* :doc:`guide_options` - Options and choices
+* :doc:`guide_commands` - Subcommands, groups, user commands and message commands
