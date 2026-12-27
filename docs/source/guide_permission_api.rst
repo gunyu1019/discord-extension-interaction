@@ -3,31 +3,47 @@ Command permissions API
 
 .. currentmodule:: discord.ext.interaction
 
-With this API, your code changes what administrators otherwise set by hand in the server settings under **Integrations**: who can use a command in their server, and in which channels.
-It is meant for a web dashboard where the administrators of a server log in with Discord.
+Changes the command permissions of a server, which administrators otherwise configure under **Integrations** in the server settings.
+The API is intended for web dashboards in which administrators log in with their Discord account.
 
 .. note::
 
-   This API has not been tried on the real Discord yet.
+   This API has not been tested on the live Discord service.
 
-Do you need it?
----------------
+Comparison with has_permission()
+--------------------------------
 
-For most bots, ``has_permission()`` is enough, because administrators can change the rest in Discord.
+For most bots, ``has_permission()`` is sufficient, as administrators can change the remaining settings in Discord.
 
-``has_permission()`` names the permissions that a member needs. It is part of the code and applies to all servers, see the guide :doc:`guide_permissions`.
-This API allows or forbids a command for certain roles, members and channels of one server. It can do that at any time, but only in the name of someone who manages the server.
+.. list-table::
+   :header-rows: 1
+   :widths: 20 40 40
 
-What you need
+   * -
+     - ``has_permission()``
+     - Command permissions API
+   * - Setting
+     - Permissions required to use the command
+     - Roles, members and channels for which the command is allowed or denied
+   * - Scope
+     - All servers
+     - A specific server
+   * - Changed by
+     - The code of the bot
+     - Requests on behalf of a user who manages the server
+
+For details on ``has_permission()``, see :doc:`guide_permissions`.
+
+Prerequisites
 -------------
 
-* **An access token of a user** with the scope ``applications.commands.permissions.update``. The token of the bot does not work.
-* **The rights of this user.** They need the permissions Manage Server and Manage Roles in the server. They also have to be able to use the command, and to manage the roles, members and channels in question.
-* **The IDs** of the application, the server and the command, see :ref:`below <permission-api-ids>`.
+* **Access token of a user** - Requires the scope ``applications.commands.permissions.update``. The token of the bot cannot be used.
+* **Permissions of the user** - Requires Manage Server and Manage Roles in the server. The user must also be able to use the command and to manage the affected roles, members and channels.
+* **IDs** - Of the application, the server and the command. See :ref:`permission-api-ids`.
 
-A dashboard gets the token when an administrator logs in, through Discord's `authorization code grant <https://docs.discord.com/developers/topics/oauth2#authorization-code-grant>`__.
-To try the API on your own server, the `client credentials grant <https://docs.discord.com/developers/topics/oauth2#client-credentials-grant>`__ gives you a token of your own account, unless the application belongs to a team.
-Keep these tokens as secret as the token of the bot. They expire after some time.
+A dashboard receives the token with the `authorization code grant <https://docs.discord.com/developers/topics/oauth2#authorization-code-grant>`__ when an administrator logs in.
+For testing, a token of the owner of the application can be issued with the `client credentials grant <https://docs.discord.com/developers/topics/oauth2#client-credentials-grant>`__. This is not available for applications that belong to a team.
+Access tokens are confidential, like the token of the bot, and expire after some time.
 
 Allowing a command for a role
 -----------------------------
@@ -52,32 +68,32 @@ Allowing a command for a role
            await api.edit_command_permissions(*command, [*entries, new])
 
 :meth:`~CommandPermissionsAPI.edit_command_permissions` replaces all entries of the command.
-That is why the function reads the entries first, takes out an old one for the same role, and sends the others again together with the new one.
-Pass the token as Discord gives it to you, without ``Bearer`` in front.
+The example therefore fetches the existing entries first, replaces the entry of the role, and sends all entries together.
+Specify the token as issued by Discord, without the prefix ``Bearer``.
 
-Roles, members and channels
----------------------------
+Permission entries
+------------------
 
-An entry is a :class:`CommandPermission` with an ID, a type, and ``True`` to allow the command or ``False`` to forbid it.
+A :class:`CommandPermission` consists of an ID, a type, and a boolean that allows (``True``) or denies (``False``) the command.
 
 .. list-table::
    :header-rows: 1
    :widths: 30 70
 
-   * - For
+   * - Target
      - Entry
-   * - A role
+   * - Role
      - ``CommandPermission(role_id, CommandPermissionType.ROLE, True)``
-   * - A member
+   * - Member
      - ``CommandPermission(user_id, CommandPermissionType.USER, True)``
-   * - A channel
+   * - Channel
      - ``CommandPermission(channel_id, CommandPermissionType.CHANNEL, True)``
-   * - Everyone
+   * - All members
      - ``CommandPermission.everyone(guild_id, False)``
    * - All channels
      - ``CommandPermission.all_channels(guild_id, False)``
 
-This function gets the ``api`` of the first example, and allows a command only for one role and only in one channel:
+The following function takes the ``api`` of the first example and allows a command only for one role in one channel.
 
 .. code-block:: python
 
@@ -95,12 +111,12 @@ This function gets the ``api`` of the first example, and allows a command only f
            ],
        )
 
-* A command can have up to 100 entries, and only one for each role, member or channel.
+* A command can have up to 100 entries. Only one entry is allowed for each role, member and channel.
 * An empty list removes all entries of the command.
-* Administrators can still use every command.
+* Administrators of the server can use all commands regardless of the entries.
 
-Showing the current settings
-----------------------------
+Fetching the current settings
+-----------------------------
 
 .. code-block:: python
 
@@ -110,26 +126,26 @@ Showing the current settings
            for entry in command.permissions:
                print(command.id, entry.type.name, entry.id, entry.permission)
 
-:meth:`~CommandPermissionsAPI.fetch_guild_command_permissions` returns one object for each command that has entries.
-If the ``id`` of an object is that of the application, its entries apply to all commands without entries of their own.
+:meth:`~CommandPermissionsAPI.fetch_guild_command_permissions` returns an object for each command that has entries.
+An object whose ``id`` is the ID of the application contains the default for all commands without separate entries.
 
 .. _permission-api-ids:
 
-Where to find the IDs
----------------------
+Getting the IDs
+---------------
 
 .. list-table::
    :header-rows: 1
    :widths: 25 75
 
    * - ID
-     - Where
+     - Source
    * - Application
-     - ``client.application_id`` once the bot is logged in, or the page **General Information** of the Developer Portal
+     - ``client.application_id`` after the login, or the **General Information** page of the Developer Portal
    * - Command
-     - ``(await client.fetch_commands())[0]["slowmode"].id`` for the slash command ``/slowmode``. Use ``fetch_guild_commands(guild_id)`` for the commands of a single server.
+     - ``(await client.fetch_commands())[0]["slowmode"].id`` for the slash command ``/slowmode``. For guild commands, use ``fetch_guild_commands(guild_id)``
    * - Server, role, member, channel
-     - The attribute ``id`` of the objects of discord.py, such as ``ctx.guild.id``. You can also pass the objects themselves.
+     - The attribute ``id`` of the objects of discord.py, such as ``ctx.guild.id``. The objects can also be passed directly
 
 Errors
 ------
@@ -139,22 +155,22 @@ Errors
    :widths: 35 65
 
    * - Exception
-     - Reason
+     - Cause
    * - ``ValueError``
-     - The token begins with ``Bot`` or ``Bearer``, or there are too many entries or two for the same target.
+     - The token begins with ``Bot`` or ``Bearer``, the number of entries is exceeded, or the same target is specified twice
    * - :exc:`discord.Forbidden`
-     - The user may not change these settings.
+     - The user does not have the permission to change the settings
    * - :exc:`discord.NotFound`
-     - The command does not exist, or nothing has been set for it.
+     - The command does not exist or has no entries
    * - :exc:`discord.HTTPException`
-     - Everything else that Discord refuses, such as an expired token with the ``status`` 401. The two exceptions above belong to it too.
+     - Other errors, such as an expired token (``status`` 401). Base class of the two exceptions above
 
-If there are too many requests, the methods wait as long as Discord asks for and try again, with five requests at most.
-This can take a while. Use :func:`asyncio.wait_for` if your website has to answer in time.
+If the rate limit is exceeded, the methods wait for the time specified by Discord and retry, with up to 5 requests in total.
+As this can take a while, use :func:`asyncio.wait_for` to limit the time in web applications.
 
 See also
 --------
 
-* :doc:`api_permissions`: all methods and attributes in the API reference
-* :doc:`guide_permissions`: the guide on the settings in the code of the bot
-* :doc:`guide_synchronization`: fetching and managing registered commands
+* :doc:`api_permissions` - Reference of the classes and methods
+* :doc:`guide_permissions` - Permission settings in the code
+* :doc:`guide_synchronization` - Fetching and managing registered commands
