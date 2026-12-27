@@ -317,15 +317,15 @@ class ComponentEventMixin:
         self.ignore_component_custom_id = []
 
     def add_detect_component(self, detect_component: DetectComponent, _parent=None):
-        """Register a :func:`detect_component` function.
+        """Register a :func:`detect_component` handler.
 
-        It handles the buttons and select menus with its ``custom_id`` that no
-        :meth:`wait_for_component` takes.
+        The handler receives components with its ``custom_id`` that are not received by
+        :meth:`wait_for_component`.
 
         Parameters
         ----------
         detect_component: DetectComponent
-            The function to call when the component is used.
+            The handler to register.
         """
         # ``_parent`` is the cog that the function belongs to.
         if _parent is not None:
@@ -333,55 +333,58 @@ class ComponentEventMixin:
         self._component_router.add_handler(detect_component)
 
     def get_detect_component(self) -> dict[CustomId, list[DetectComponent]]:
-        """Get all registered :func:`detect_component` functions.
+        """Get all registered :func:`detect_component` handlers.
 
         Returns
         -------
         dict[Union[str, re.Pattern], list[DetectComponent]]
-            The functions by ``custom_id``. Changing the dictionary has no effect.
+            The handlers by ``custom_id``. Changes to the dictionary have no effect on
+            the registration.
         """
         return self._component_router.handlers
 
     def remove_detect_component(
         self, custom_id: CustomId, detect_component: DetectComponent = None
     ):
-        """Remove a :func:`detect_component` function.
+        """Remove a :func:`detect_component` handler.
 
         Parameters
         ----------
         custom_id : Union[str, re.Pattern]
-            The ``custom_id`` the function was registered with.
+            The ``custom_id`` with which the handler was registered.
         detect_component : Optional[DetectComponent]
-            The function to remove. All functions of the ``custom_id`` if not given.
+            The handler to remove. If omitted, all handlers of the ``custom_id`` are
+            removed.
 
         Raises
         ------
         KeyError
-            Nothing is registered for the ``custom_id``.
+            No handler is registered for the ``custom_id``.
         """
         self._component_router.remove_handler(custom_id, detect_component)
 
     def wait_for_component(
         self, custom_id: CustomId | Collection[CustomId], check=None, timeout=None
     ) -> _Coroutine[ComponentsContext]:
-        """Wait until a component with the given ``custom_id`` is used.
+        """Wait until a component with the specified ``custom_id`` is used.
 
-        ``await`` the result. Waiting starts with the call, not with the ``await``. The
-        component is not passed on to a :func:`detect_component` function or another
-        waiter once this waiter got it.
+        The return value must be awaited. The waiting starts with the call of the
+        method, not with ``await``. The received component is not passed on to
+        :func:`detect_component` handlers or other waiting functions.
 
         Parameters
         ----------
         custom_id : Union[str, re.Pattern, Collection[Union[str, re.Pattern]]]
-            The ``custom_id`` to wait for, or a list, tuple or set of them, of which the
-            first component that is used is returned. It is case sensitive.
-            A pattern has to match the whole ``custom_id``; the result has the match
-            object as ``custom_id_match``.
+            The ``custom_id`` to wait for. If a list, tuple or set is specified, the
+            first used component is returned. The value is case-sensitive. A pattern
+            must match the entire ``custom_id``, and the match object is available as
+            ``custom_id_match`` of the returned context.
         check : Optional[Callable[[ComponentsContext], bool]]
-            A predicate to check what to wait for. It must not be a coroutine function.
-            If it returns ``False``, the component goes to the next one who waits for it.
+            A function that checks whether to accept the component. It must not be a
+            coroutine function. If it returns ``False``, the component is passed on to
+            the next handler.
         timeout : Optional[float]
-            The number of seconds to wait. There is no limit if not given.
+            The maximum time to wait in seconds. If omitted, there is no limit.
 
         Returns
         -------
@@ -391,7 +394,7 @@ class ComponentEventMixin:
         Raises
         ------
         asyncio.TimeoutError
-            The component was not used in time.
+            The component was not used within the ``timeout``.
         TypeError
             ``custom_id`` is neither a string nor a pattern, or ``check`` is a coroutine
             function.
@@ -403,17 +406,19 @@ class ComponentEventMixin:
     def wait_for_global_component(
         self, check=None, timeout=None
     ) -> _Coroutine[ComponentsContext]:
-        """Wait until any component is used, whatever its ``custom_id`` is.
+        """Wait until any component is used, regardless of its ``custom_id``.
 
-        ``await`` the result. The waiters of :meth:`wait_for_component` are asked first.
+        The return value must be awaited. Components are passed to
+        :meth:`wait_for_component` first.
 
         Parameters
         ----------
         check : Optional[Callable[[ComponentsContext], bool]]
-            A predicate to check what to wait for. It must not be a coroutine function.
-            If it returns ``False``, the component goes to the next one who waits for it.
+            A function that checks whether to accept the component. It must not be a
+            coroutine function. If it returns ``False``, the component is passed on to
+            the next handler.
         timeout : Optional[float]
-            The number of seconds to wait. There is no limit if not given.
+            The maximum time to wait in seconds. If omitted, there is no limit.
 
         Returns
         -------
@@ -423,22 +428,22 @@ class ComponentEventMixin:
         Raises
         ------
         asyncio.TimeoutError
-            No component was used in time.
+            No component was used within the ``timeout``.
         TypeError
             ``check`` is a coroutine function.
         """
         return self._component_router.wait(None, check, timeout)
 
     def add_detect_modal(self, detect_modal: DetectModal, _parent=None):
-        """Register a :func:`detect_modal` function.
+        """Register a :func:`detect_modal` handler.
 
-        It handles the submitted modals with its ``custom_id`` that no
-        :meth:`wait_for_modal` takes.
+        The handler receives modals with its ``custom_id`` that are not received by
+        :meth:`wait_for_modal`.
 
         Parameters
         ----------
         detect_modal: DetectModal
-            The function to call when the modal is submitted.
+            The handler to register.
         """
         # ``_parent`` is the cog that the function belongs to.
         if _parent is not None:
@@ -446,66 +451,70 @@ class ComponentEventMixin:
         self._modal_router.add_handler(detect_modal)
 
     def get_detect_modal(self) -> dict[CustomId, list[DetectModal]]:
-        """Get all registered :func:`detect_modal` functions.
+        """Get all registered :func:`detect_modal` handlers.
 
         Returns
         -------
         dict[Union[str, re.Pattern], list[DetectModal]]
-            The functions by ``custom_id``. Changing the dictionary has no effect.
+            The handlers by ``custom_id``. Changes to the dictionary have no effect on
+            the registration.
         """
         return self._modal_router.handlers
 
     def remove_detect_modal(
         self, custom_id: CustomId, detect_modal: DetectModal = None
     ):
-        """Remove a :func:`detect_modal` function.
+        """Remove a :func:`detect_modal` handler.
 
         Parameters
         ----------
         custom_id : Union[str, re.Pattern]
-            The ``custom_id`` the function was registered with.
+            The ``custom_id`` with which the handler was registered.
         detect_modal : Optional[DetectModal]
-            The function to remove. All functions of the ``custom_id`` if not given.
+            The handler to remove. If omitted, all handlers of the ``custom_id`` are
+            removed.
 
         Raises
         ------
         KeyError
-            Nothing is registered for the ``custom_id``.
+            No handler is registered for the ``custom_id``.
         """
         self._modal_router.remove_handler(custom_id, detect_modal)
 
     def wait_for_modal(
         self, custom_id: CustomId | Collection[CustomId], check=None, timeout=None
     ) -> _Coroutine[ModalSubmitContext]:
-        """Wait until a modal with the given ``custom_id`` is submitted.
+        """Wait until a modal with the specified ``custom_id`` is submitted.
 
-        ``await`` the result. Waiting starts with the call, not with the ``await``. A
-        submission this waiter takes is not passed on to a :func:`detect_modal` function
-        or ``on_modal``. A submission goes, in this order, to a waiter, to the functions
-        with exactly its ``custom_id``, to the first registered function whose pattern
-        matches, and to ``on_modal``.
+        The return value must be awaited. The waiting starts with the call of the
+        method, not with ``await``. The received modal is not passed on to
+        :func:`detect_modal` handlers or ``on_modal``. A modal is passed, in this order,
+        to a waiting function, to the handlers with an identical ``custom_id``, to the
+        first registered handler with a matching pattern, and to ``on_modal``.
 
         Parameters
         ----------
         custom_id : Union[str, re.Pattern, Collection[Union[str, re.Pattern]]]
-            The ``custom_id`` to wait for, or a list, tuple or set of them. It is case
-            sensitive. A pattern has to match the whole ``custom_id``; the result has
-            the match object as ``custom_id_match``.
+            The ``custom_id`` to wait for, or a list, tuple or set of them. The value is
+            case-sensitive. A pattern must match the entire ``custom_id``, and the match
+            object is available as ``custom_id_match`` of the returned context.
         check : Optional[Callable[[ModalSubmitContext], bool]]
-            A predicate to check what to wait for. It must not be a coroutine
-            function. If it returns ``False``, the submission is passed on.
+            A function that checks whether to accept the modal. It must not be a
+            coroutine function. If it returns ``False``, the modal is passed on to the
+            next handler.
         timeout : Optional[float]
-            The number of seconds to wait. There is no limit if not given.
+            The maximum time to wait in seconds. If omitted, there is no limit.
 
         Returns
         -------
         ModalSubmitContext
-            The context of the submission.
+            The context of the submitted modal.
 
         Raises
         ------
         asyncio.TimeoutError
-            The modal was not submitted in time, for example because the user closed it.
+            The modal was not submitted within the ``timeout``, including if the user
+            closed it.
         TypeError
             ``custom_id`` is neither a string nor a pattern, or ``check`` is a coroutine
             function.
@@ -515,10 +524,10 @@ class ComponentEventMixin:
         return self._modal_router.wait(custom_id, check, timeout)
 
     async def process_components(self, component: ComponentsContext) -> bool:
-        """Run the :func:`detect_component` functions registered for the component.
+        """Execute the :func:`detect_component` handlers of a component.
 
-        The client does this on its own for every component it receives, unless a waiter
-        got the component. :meth:`can_run` is asked first.
+        Called by the client for each received component that was not received by a
+        waiting function. :meth:`can_run` is checked first.
 
         Parameters
         ----------
@@ -528,7 +537,7 @@ class ComponentEventMixin:
         Returns
         -------
         bool
-            Whether the component was handled, which includes a rejection and an error.
+            Whether the component was handled, including rejections and errors.
         """
         if not await self._can_run_component(component):
             return True

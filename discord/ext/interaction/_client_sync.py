@@ -272,27 +272,29 @@ class SyncMixin:
         *,
         scope: discord.abc.Snowflake | int | None = None,
     ):
-        """Register a command at Discord.
+        """Register a command on Discord.
 
-        This does not add it to the client, which only runs the commands of
-        :meth:`add_interaction_command` and :meth:`add_interaction_guild_command`.
+        The command is not registered on the client. The client executes only commands
+        registered with :meth:`add_interaction_command` and
+        :meth:`add_interaction_guild_command`.
 
         Parameters
         ----------
         command: ApplicationCommand
             The command to register.
         scope: discord.Guild | int | None
-            The guild to register the command in. A global command if not given.
+            The guild in which to register the command. If omitted, the command is
+            registered globally.
 
         Returns
         -------
         dict
-            The command as Discord sent it back.
+            The data of the command returned by Discord.
 
         Raises
         ------
         CommandRegistrationError
-            The scope already has a command of this type and name.
+            A command with this type and name is already registered in the scope.
         CommandLimitError
             The command exceeds a limit of Discord.
         """
@@ -338,22 +340,23 @@ class SyncMixin:
         *,
         scope: discord.abc.Snowflake | int | None = None,
     ):
-        """Make a registered command at Discord match the given one.
+        """Edit a command registered on Discord.
 
         Parameters
         ----------
         command : ApplicationCommand
-            The command with the new values.
+            The command with the new content.
         command_id : Optional[int]
-            The ID of the registered command. If not given, the command is looked up by
-            its name.
+            The ID of the registered command. If omitted, the command is searched by its
+            name.
         scope: discord.Guild | int | None
-            The guild the command is registered in. A global command if not given.
+            The guild in which the command is registered. If omitted, the command is
+            global.
 
         Returns
         -------
         dict
-            The command as Discord sent it back.
+            The data of the command returned by Discord.
 
         Raises
         ------
@@ -373,19 +376,21 @@ class SyncMixin:
         *,
         scope: discord.abc.Snowflake | int | None = None,
     ):
-        """Delete a registered command at Discord.
+        """Delete a command registered on Discord.
 
-        This does not remove it from the client; :meth:`delete_interaction` does.
+        The command is not removed from the client. To remove it from the client, use
+        :meth:`delete_interaction`.
 
         Parameters
         ----------
         command : ApplicationCommand
             The command to delete.
         command_id : Optional[int]
-            The ID of the registered command. If not given, the command is looked up by
-            its name.
+            The ID of the registered command. If omitted, the command is searched by its
+            name.
         scope: discord.Guild | int | None
-            The guild the command is registered in. A global command if not given.
+            The guild in which the command is registered. If omitted, the command is
+            global.
 
         Raises
         ------
@@ -397,13 +402,14 @@ class SyncMixin:
         await self._delete_remote(command, command_id, guild_id)
 
     async def fetch_commands(self) -> list[dict[str, command_types]]:
-        """Fetch all global commands that are registered at Discord.
+        """Fetch all global commands registered on Discord.
 
         Returns
         -------
         list[dict[str, ApplicationCommand]]
-            One dictionary of names and commands for each command type: slash, user and
-            message commands, and the entry point of an Activity.
+            A list with a dictionary of names and commands for each command type: slash
+            commands, user commands, message commands, and the entry point command of an
+            Activity.
         """
         return await self._fetch_scope(None)
 
@@ -415,12 +421,12 @@ class SyncMixin:
         Parameters
         ----------
         guild_id: discord.Guild | int
-            The guild.
+            The target guild.
 
         Returns
         -------
         list[dict[str, ApplicationCommand]]
-            The same as :meth:`fetch_commands`.
+            Same as in :meth:`fetch_commands`.
         """
         guild_id = _scope_id(guild_id)
         if guild_id is None:
@@ -435,24 +441,27 @@ class SyncMixin:
         *,
         scope: discord.abc.Snowflake | int | None = None,
     ) -> command_types:
-        """Fetch one registered command by its ID.
+        """Fetch a registered command by its ID.
 
         Parameters
         ----------
         command_id : int
             The ID of the command.
         use_cached : bool
-            Whether to look among the commands that were fetched before. They are fetched
-            if there are none. A command that is not among them is requested on its own.
+            Whether to search the previously fetched commands first. If no commands have
+            been fetched, they are fetched. A command that is not found is requested
+            separately.
         command_type : Optional[ApplicationCommandType]
-            The type to look for among the fetched commands. All types if not given.
+            The type of command to search for in the fetched commands. If omitted, all
+            types are searched.
         scope: discord.Guild | int | None
-            The guild the command is registered in. A global command if not given.
+            The guild in which the command is registered. If omitted, the command is
+            global.
 
         Returns
         -------
         ApplicationCommand
-            The command as it is registered at Discord.
+            The command registered on Discord.
         """
         guild_id = _scope_id(scope)
         if use_cached:
@@ -473,23 +482,24 @@ class SyncMixin:
         *,
         scope: discord.abc.Snowflake | int | None = None,
     ) -> list[dict[str, command_types]]:
-        """Replace all commands of a scope at once. An empty list deletes all of them.
+        """Replace all commands of a scope. An empty list deletes all commands.
 
-        Discord refuses to remove the entry point command of an Activity this way. It is
-        kept unless ``commands`` contains another one; use :meth:`delete_command` to
-        delete it.
+        Discord does not allow deleting the entry point command of an Activity with this
+        method. It is kept unless ``commands`` contains another entry point command. To
+        delete it, use :meth:`delete_command`.
 
         Parameters
         ----------
         commands: Iterable[ApplicationCommand]
             The new commands.
         scope: discord.Guild | int | None
-            The guild whose commands are replaced. The global commands if not given.
+            The guild whose commands are replaced. If omitted, the global commands are
+            replaced.
 
         Returns
         -------
         list[dict[str, ApplicationCommand]]
-            The registered commands, as in :meth:`fetch_commands`.
+            The registered commands, in the format of :meth:`fetch_commands`.
         """
         guild_id = _scope_id(scope)
         commands = list(commands)
@@ -516,19 +526,20 @@ class SyncMixin:
     def set_sync_command(
         self, policy: SyncCommand, scope: discord.abc.Snowflake | int | None = None
     ) -> None:
-        """Set what may be changed when the commands are synchronized.
+        """Set the policy that specifies the allowed operations of the synchronization.
 
-        All commands of the scope are synchronized under this policy once the client is
-        ready. It takes precedence over ``global_sync_command`` and ``sync_command``. It
-        also limits what is changed when a command is added or removed later, and it is
-        the default of :meth:`apply_sync_commands`.
+        When the client is ready, all commands of the scope are synchronized according
+        to the policy, which takes precedence over ``global_sync_command`` and
+        ``sync_command``. The policy also applies when commands are added or removed
+        later, and is the default of :meth:`apply_sync_commands`.
 
         Parameters
         ----------
         policy: SyncCommand
-            The changes that are allowed.
+            The allowed operations.
         scope: discord.Guild | int | None
-            The guild the policy is for. The global commands if not given.
+            The guild to which the policy applies. If omitted, it applies to the global
+            commands.
         """
         if not isinstance(policy, SyncCommand):
             raise TypeError(f"policy must be a SyncCommand, not {policy!r}")
@@ -537,32 +548,32 @@ class SyncMixin:
     def get_sync_command(
         self, scope: discord.abc.Snowflake | int | None = None
     ) -> SyncCommand | None:
-        """The policy set by :meth:`set_sync_command`, ``None`` if there is none."""
+        """The policy set with :meth:`set_sync_command`, or ``None``."""
         return self._sync_policies.get(_scope_id(scope))
 
     def remove_sync_command(
         self, scope: discord.abc.Snowflake | int | None = None
     ) -> None:
-        """Remove the policy set by :meth:`set_sync_command`, if there is one."""
+        """Remove the policy set with :meth:`set_sync_command`."""
         self._sync_policies.pop(_scope_id(scope), None)
 
     # Synchronization
     async def plan_sync_commands(
         self, scope: discord.abc.Snowflake | int | None = None
     ) -> SyncPlan:
-        """Compare the commands of a scope with Discord without changing anything.
+        """Compare the commands of a scope with Discord without changing them.
 
-        The plan does not consider policies: it contains everything that is different.
+        Policies are not applied. The result contains all differences.
 
         Parameters
         ----------
         scope: discord.Guild | int | None
-            The guild to compare. The global commands if not given.
+            The guild to compare. If omitted, the global commands are compared.
 
         Returns
         -------
         SyncPlan
-            What synchronization would do.
+            The operations that the synchronization would perform.
         """
         guild_id = _scope_id(scope)
         async with self._get_sync_lock():
@@ -576,29 +587,30 @@ class SyncMixin:
         scope: discord.abc.Snowflake | int | None = None,
         policy: SyncCommand | None = None,
     ) -> SyncResult:
-        """Make the commands of a scope at Discord match the code now.
+        """Synchronize the commands of a scope with Discord immediately.
 
-        The client has to be logged in, but it does not have to be ready. All commands
-        that were added to the client are included, whatever their ``sync_command`` is.
-        The entry point command of an Activity is never deleted.
+        The client must be logged in, but does not need to be ready. All commands
+        registered on the client are synchronized, regardless of ``sync_command``. The
+        entry point command of an Activity is not deleted.
 
-        A failure does not raise an exception and does not stop the other commands. It is
-        in :attr:`SyncResult.failures`, is logged and dispatches
-        ``on_command_sync_error(command, error)``. If the registered commands cannot be
-        fetched, nothing is changed and :attr:`SyncResult.error` is set as well.
+        Failures do not raise an exception, and the remaining commands are processed.
+        Failed commands are included in :attr:`SyncResult.failures`, logged, and
+        dispatched as ``on_command_sync_error(command, error)``. If the registered
+        commands cannot be fetched, nothing is changed and :attr:`SyncResult.error` is
+        set.
 
         Parameters
         ----------
         scope: discord.Guild | int | None
-            The guild to synchronize. The global commands if not given.
+            The guild to synchronize. If omitted, the global commands are synchronized.
         policy: SyncCommand | None
-            The changes that are allowed. If not given, the policy that was set by
-            :meth:`set_sync_command`; without one, all changes are allowed.
+            The allowed operations. Defaults to the policy set with
+            :meth:`set_sync_command`. Without a policy, all operations are allowed.
 
         Returns
         -------
         SyncResult
-            What happened to each command.
+            The result for each command.
         """
         guild_id = _scope_id(scope)
         if policy is None:

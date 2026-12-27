@@ -170,30 +170,31 @@ class GuildCommandMixin:
         command: decorator_command_types,
         guild: discord.abc.Snowflake | int,
     ) -> None:
-        """Add a command to one guild.
+        """Register a command in a specific guild.
 
-        It is registered at Discord right away, or once the client is ready. A failure
-        dispatches ``on_command_sync_error(command, error)``. A client that only
-        receives interactions over HTTP is never ready: call
-        ``apply_sync_commands(scope=guild)`` there.
+        The command is registered on Discord immediately or when the client is ready. If
+        this fails, ``on_command_sync_error(command, error)`` is dispatched. A client
+        that receives interactions only over HTTP does not become ready, so
+        ``apply_sync_commands(scope=guild)`` must be called.
 
-        The command is removed again when the bot leaves the guild. Use a
-        :class:`GuildScope` for guilds that change while the bot is running.
+        The command is removed when the bot leaves the guild. If guilds are added or
+        removed while the bot is running, use a :class:`GuildScope`.
 
         Parameters
         ----------
         command: Union[Command, MemberCommand, ContextMenuCommand]
-            The command. It can be added to several guilds, and also be global.
+            The command to register. It can be registered in multiple guilds and as a
+            global command.
         guild: discord.Guild | int
-            The guild.
+            The target guild.
 
         Raises
         ------
         CommandRegistrationError
-            The guild already has a command of this client with the same type and name.
+            A command with the same type and name is already registered in the guild.
         TypeError
-            The command has a :class:`GuildScope`, can only be a global command, or has
-            permissions that a guild command can not have.
+            The command has a :class:`GuildScope`, supports only global registration, or
+            has permissions that are not supported for guild commands.
         """
         guild_id = _guild_id(guild)
         if command.type == ApplicationCommandType.PRIMARY_ENTRY_POINT:
@@ -223,23 +224,23 @@ class GuildCommandMixin:
         command: decorator_command_types,
         guild: discord.abc.Snowflake | int,
     ) -> None:
-        """Remove a command from a guild it was added to with
+        """Remove a command from a guild in which it was registered with
         :meth:`add_interaction_guild_command`.
 
-        It can not be used any more at once. It is deleted at Discord right away, or
-        once the client is ready.
+        The command is disabled immediately. It is deleted from Discord immediately or
+        when the client is ready.
 
         Parameters
         ----------
         command: Union[Command, MemberCommand, ContextMenuCommand]
-            The command, identified by its type and name.
+            The command to remove, identified by its type and name.
         guild: discord.Guild | int
-            The guild.
+            The target guild.
 
         Raises
         ------
         CommandNotFound
-            It was not added to the guild, or the bot has left the guild.
+            The command is not registered in the guild, or the bot has left the guild.
         """
         guild_id = _guild_id(guild)
         key = (command.type, command.name)

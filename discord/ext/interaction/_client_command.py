@@ -89,35 +89,35 @@ class CommandMixin:
     def add_interaction_command(
         self, command: decorator_command_types, sync_command: bool = None, _parent=None
     ):
-        """Add a command to the client, so that the client runs it.
+        """Register a command on the client.
 
-        If it is synchronized, it is also registered at Discord, or edited there if it is
-        different: right away, or once the client is ready. A failure dispatches
-        ``on_command_sync_error(command, error)``.
+        If the command is synchronized, it is also registered or edited on Discord,
+        either immediately or when the client is ready. If this fails,
+        ``on_command_sync_error(command, error)`` is dispatched.
 
-        A command whose ``scope`` is a :class:`GuildScope` is added to that scope and
-        registered in its guilds, now and whenever a guild is added.
+        A command whose ``scope`` is a :class:`GuildScope` is added to the scope and
+        registered in its guilds, including guilds that are added later.
 
         Parameters
         ----------
         command : Union[Command, MemberCommand, ContextMenuCommand]
-            The command to add.
+            The command to register.
         sync_command : Optional[bool]
             Whether to synchronize the command.
 
-            If it is None, the ``sync_command`` the command was declared with is used.
-            If that is None too, it is :attr:`global_sync_command`, except that a command
-            with a :class:`GuildScope` is synchronized.
+            If ``None``, the ``sync_command`` specified in the declaration of the
+            command is used, followed by :attr:`global_sync_command`. A command with a
+            :class:`GuildScope` is synchronized by default.
 
         Raises
         ------
         CommandRegistrationError
-            The name is already taken, for a command with a :class:`GuildScope` in the
-            scope or in one of its guilds. The same name globally and in a guild is
-            allowed.
+            The name is already in use. For a command with a :class:`GuildScope`, this
+            applies to the scope and its guilds. A global command and a guild command
+            can have the same name.
         TypeError
-            A command with a :class:`GuildScope` has permissions that a guild command
-            can not have, or the command is an :class:`ActivityCommand`.
+            The command has a :class:`GuildScope` and permissions that are not supported
+            for guild commands, or it is an :class:`ActivityCommand`.
         """
         # ``_parent`` is the cog that the command belongs to.
         if command.type == ApplicationCommandType.PRIMARY_ENTRY_POINT:
@@ -341,10 +341,10 @@ class CommandMixin:
         callback: CoroutineFunction = None,
         sync_command: bool = None,
     ):
-        """Add the entry point command of an Activity.
+        """Register the entry point command of an Activity.
 
-        A client can have only one. It is removed with :meth:`delete_interaction`,
-        which never deletes it at Discord.
+        Only one entry point command can be registered. It is removed with
+        :meth:`delete_interaction`, which does not delete it from Discord.
 
         Parameters
         ----------
@@ -352,18 +352,18 @@ class CommandMixin:
             The command to register.
         callback
             The coroutine function that receives the :class:`ApplicationContext`.
-            Required with ``ActivityHandler.APP_HANDLER``, not allowed with
-            ``ActivityHandler.DISCORD_LAUNCH_ACTIVITY``. The decorators of
-            :mod:`~discord.ext.interaction.permission` can be used on it.
+            Required for ``ActivityHandler.APP_HANDLER`` and not allowed for
+            ``ActivityHandler.DISCORD_LAUNCH_ACTIVITY``. Supports the decorators of
+            :mod:`~discord.ext.interaction.permission`.
         sync_command: Optional[bool]
-            The same as for :meth:`add_interaction_command`.
+            Same as in :meth:`add_interaction_command`.
 
         Raises
         ------
         TypeError
-            The callback does not fit the handler of the command.
+            The callback does not match the ``handler`` of the command.
         CommandRegistrationError
-            The client already has an entry point command.
+            An entry point command is already registered on the client.
         """
         if not isinstance(command, ActivityCommand):
             raise TypeError(f"command must be an ActivityCommand, not {command!r}")
@@ -400,12 +400,12 @@ class CommandMixin:
     add_interaction = deprecated_method("add_interaction_command", "add_interaction")
 
     def get_interaction(self):
-        """Get all commands that were added to the client.
+        """Get all commands registered on the client.
 
         Returns
         -------
         list[Union[Command, MemberCommand, ContextMenuCommand, ActivityCommand]]
-            The commands of guilds are included, each of them once.
+            The commands, including guild commands. Each command is included once.
         """
         result = []
         for x in self._interactions:
@@ -415,29 +415,29 @@ class CommandMixin:
         return result
 
     def delete_interaction(self, command: command_types, sync_command: bool = None):
-        """Remove a command from the client, so that the client does not run it any more.
+        """Remove a command from the client. The client no longer executes it.
 
-        If it is synchronized, it is also deleted at Discord: right away, or once the
-        client is ready.
+        If the command is synchronized, it is also deleted from Discord, either
+        immediately or when the client is ready.
 
-        A command that was added for guilds is removed from all of them. A command that
-        is both global and in guilds is only removed as a global command.
+        A guild command is removed from all of its guilds. If the command is registered
+        both globally and in guilds, only the global command is removed.
 
         Parameters
         ----------
         command : Union[Command, MemberCommand, ContextMenuCommand]
             The command to remove.
         sync_command : Optional[bool]
-            Whether to delete the command at Discord too.
+            Whether to delete the command from Discord as well.
 
-            If it is None, the ``sync_command`` the command was declared with is used.
-            If that is None too, it is :attr:`global_sync_command`, except that a command
-            of guilds is deleted.
+            If ``None``, the ``sync_command`` specified in the declaration of the
+            command is used, followed by :attr:`global_sync_command`. Guild commands are
+            deleted by default.
 
         Raises
         ------
         CommandNotFound
-            The client does not have the command.
+            The command is not registered on the client.
         """
         registered = self._interactions[command.type.value - 1]
         if registered.get(command.name) is not command:

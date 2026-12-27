@@ -3,17 +3,14 @@ Client
 
 .. currentmodule:: discord.ext.interaction
 
-A client is the bot itself.
-It connects to Discord, receives commands, components and modals, and passes them to your functions.
-The methods below are those that this package adds to :class:`discord.Client`, grouped by what they are for.
+:class:`Client` represents the bot. It connects to Discord and passes the received commands, components and modals to the registered functions. This page describes the methods that this package adds to :class:`discord.Client`.
 
 .. autoclass:: Client
 
 Commands
 --------
 
-Adds the commands that you defined with :func:`command`, :func:`user` or :func:`message` to the client.
-:doc:`guide_commands` shows how they are used.
+Registers the commands defined with :func:`command`, :func:`user` or :func:`message` on the client. For usage, see :doc:`guide_commands`.
 
 .. automethod:: Client.add_interaction_command(command, sync_command=None)
 .. automethod:: Client.delete_interaction
@@ -25,8 +22,7 @@ Adds the commands that you defined with :func:`command`, :func:`user` or :func:`
 Running commands
 ----------------
 
-The client runs commands on its own.
-Override these methods in a subclass to set a condition for every command, or to change how commands are run.
+The client executes the commands automatically. Override these methods in a subclass to apply a condition to all commands or to change the execution.
 
 .. automethod:: Client.can_run
 .. automethod:: Client.is_owner
@@ -36,8 +32,7 @@ Override these methods in a subclass to set a condition for every command, or to
 Components
 ----------
 
-There are two ways to receive a button or select menu: a function that is registered once and always answers,
-or waiting for it in the middle of another function.
+Components are received either with a registered handler or by waiting for them inside a function.
 
 .. automethod:: Client.add_detect_component(detect_component)
 .. automethod:: Client.remove_detect_component
@@ -49,7 +44,7 @@ or waiting for it in the middle of another function.
 Modals
 ------
 
-Modals are received in the same two ways as components.
+Modals are received in the same ways as components.
 
 .. automethod:: Client.add_detect_modal(detect_modal)
 .. automethod:: Client.remove_detect_modal
@@ -59,7 +54,7 @@ Modals are received in the same two ways as components.
 Cogs
 ----
 
-A cog is a class that keeps related commands, components and listeners together.
+A cog is a class that groups related commands, handlers and listeners.
 
 .. automethod:: Client.add_interaction_cog
 .. automethod:: Client.remove_interaction_cog
@@ -68,8 +63,7 @@ A cog is a class that keeps related commands, components and listeners together.
 Extensions
 ----------
 
-An extension is a file that adds its commands and cogs to the client.
-It can be loaded again while the bot is running.
+An extension is a file that registers its commands and cogs on the client. It can be reloaded while the bot is running.
 
 .. automethod:: Client.load_extension
 .. automethod:: Client.load_extensions
@@ -90,8 +84,7 @@ Events and startup
 Synchronization
 ---------------
 
-Synchronization makes the commands at Discord match those of the client.
-:doc:`guide_synchronization` explains when it happens and how to limit it.
+The synchronization applies the commands of the client to the commands registered on Discord. For details, see :doc:`guide_synchronization`.
 
 .. automethod:: Client.set_sync_command
 .. automethod:: Client.get_sync_command
@@ -99,11 +92,10 @@ Synchronization makes the commands at Discord match those of the client.
 .. automethod:: Client.plan_sync_commands
 .. automethod:: Client.apply_sync_commands
 
-Commands at Discord
--------------------
+Commands registered on Discord
+------------------------------
 
-These methods read and change the commands registered at Discord directly.
-You do not need them if the commands are synchronized.
+The following methods directly read and change the commands registered on Discord. They are not required if the commands are synchronized.
 
 .. automethod:: Client.fetch_commands
 .. automethod:: Client.fetch_guild_commands
@@ -124,7 +116,7 @@ Version
 .. py:data:: version_info
    :type: VersionInfo
 
-   The version of the package that is installed. ``interaction.__version__`` is the same as text.
+   The version of the installed package. The same value is available as a string as ``interaction.__version__``.
 
 .. autoclass:: VersionInfo()
    :members: to_string

@@ -314,12 +314,13 @@ class DispatchMixin:
         return command, values
 
     async def process_interaction(self, ctx: ApplicationContext):
-        """Run the command that was used.
+        """Execute the received command.
 
-        :meth:`on_interaction_command` does this for every command the client receives.
-        :meth:`can_run` is asked first. ``on_command_complete`` or
-        ``on_interaction_command_error`` follows. An error of the command is raised here
-        as well. Nothing happens if the client does not have the command.
+        Called by :meth:`on_interaction_command` for each received command.
+        :meth:`can_run` is checked first. After the execution, ``on_command_complete``
+        or ``on_interaction_command_error`` is dispatched, and an exception of the
+        command is also raised by this method. Commands that are not registered on the
+        client are ignored.
 
         Parameters
         ----------
@@ -329,7 +330,7 @@ class DispatchMixin:
         Raises
         ------
         CheckFailure
-            :meth:`can_run` rejected the command.
+            The command was rejected by :meth:`can_run`.
         """
         _state: ConnectionState = self._connection
         found = self._find_invoked_command(ctx)
@@ -356,24 +357,26 @@ class DispatchMixin:
             _state.dispatch("command_complete", ctx)
 
     async def on_interaction_command(self, ctx: ApplicationContext):
-        """Dispatched for every application command that is received.
+        """Dispatched when an application command is received.
 
-        That includes a command this client does not have, for which
-        ``ctx.is_context`` is ``False``. Nothing is dispatched while the client has no
-        command of the received type at all.
+        This includes commands that are not registered on the client, for which
+        ``ctx.is_context`` is ``False``. The event is not dispatched if the client has
+        no command of the received type.
 
-        To observe the event, add a listener with ``@client.listener()``. This method
-        is what runs the command: if you override it or replace it with
-        ``@client.event``, call :meth:`process_interaction` there.
+        To receive the event, register a listener with ``@client.listener()``. This
+        method executes the command. If it is overridden or replaced with
+        ``@client.event``, :meth:`process_interaction` must be called.
         """
         await self.process_interaction(ctx)
 
     async def can_run(self, ctx: ApplicationContext | ComponentsContext) -> bool:
-        """The condition for every command and component. Override it to add one.
+        """The condition that applies to all commands and components. Override this
+        method to restrict them.
 
-        ``False``, or a raised :exc:`CheckFailure`, stops the handler:
-        ``on_interaction_command_error`` or ``on_component_permission_error`` is
-        dispatched instead. The default allows everything. Modals are not checked.
+        If the method returns ``False`` or raises :exc:`CheckFailure`, the handler is
+        not executed, and ``on_interaction_command_error`` or
+        ``on_component_permission_error`` is dispatched. By default, everything is
+        allowed. The method is not applied to modals.
 
         Parameters
         ----------
@@ -383,6 +386,6 @@ class DispatchMixin:
         Returns
         -------
         bool
-            Whether the command or component may be handled.
+            Whether the command or component is allowed.
         """
         return True

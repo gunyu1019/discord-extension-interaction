@@ -109,45 +109,48 @@ class CogMixin:
 
     @property
     def cog(self) -> Mapping[str, Any]:
-        """The registered cogs by name, read-only.
+        """The registered cogs by name (read-only).
 
-        The values are the instances given to :meth:`add_interaction_cog`. Each has a
-        ``scope``: the :class:`GuildScope` it declares, otherwise a :class:`GlobalScope`.
+        The values are the instances passed to :meth:`add_interaction_cog`. The
+        attribute ``scope`` of an instance is the declared :class:`GuildScope`, or a
+        :class:`GlobalScope`.
         """
         return types.MappingProxyType(self._cogs)
 
     def add_interaction_cog(self, interaction_cog: T, name: str | None = None):
-        """Add a cog to the client.
+        """Register a cog on the client.
 
-        A cog is an instance of a class that has commands, listeners, and
-        :func:`detect_component` and :func:`detect_modal` functions as its methods.
+        A cog is an instance of a class with commands, listeners, and
+        :func:`detect_component` and :func:`detect_modal` handlers as methods.
 
-        The commands and components of the class are copied for the instance, and
-        the attributes of the instance are set to the copies which are registered.
+        The commands and handlers of the class are copied for the instance. The copies
+        are registered and set as attributes of the instance.
 
-        They are registered in the order they are written, those of base classes first.
-        If the patterns of several handlers match a ``custom_id``, the first one wins.
+        They are registered in the order of definition, starting with those of base
+        classes. If the patterns of multiple handlers match a ``custom_id``, the first
+        registered handler is used.
 
-        If the cog has a :class:`GuildScope` in its attribute ``scope``, its commands
-        belong to that scope, except those declared with a ``scope`` of their own.
-        Without the attribute they are global, and ``scope`` of the instance is set to a
-        :class:`GlobalScope`. Assigning another scope later has no effect.
+        If the attribute ``scope`` of the cog is a :class:`GuildScope`, it applies to
+        all commands without their own ``scope``. Without the attribute, the commands
+        are global, and ``scope`` of the instance is set to a :class:`GlobalScope`.
+        Changing the attribute after the registration has no effect.
 
         Parameters
         ----------
         interaction_cog : object
-            The cog to add.
+            The cog to register.
         name : str | None
-            The key in :attr:`cog`. The name of the class if not given.
+            The key in :attr:`cog`. Defaults to the name of the class.
 
         Raises
         ------
         TypeError
-            A class was passed instead of an instance, or ``scope`` is not a scope.
+            A class was passed instead of an instance, or ``scope`` is invalid.
         discord.ClientException
-            There is already a cog with this name.
+            A cog with this name is already registered.
         CommandRegistrationError
-            A command name is already taken. Nothing of the cog stays registered.
+            The name of a command is already in use. In this case nothing of the cog is
+            registered.
         """
         if isinstance(interaction_cog, type):
             raise TypeError(
@@ -226,23 +229,24 @@ class CogMixin:
     def remove_interaction_cog(
         self, name: str, *, sync_command: bool | None = None
     ) -> None:
-        """Remove a cog with its commands, components, modals and listeners.
+        """Remove a cog including its commands, handlers and listeners.
 
-        Functions that are running and :meth:`wait_for_component` are not stopped.
+        Running functions, including those waiting with :meth:`wait_for_component`, are
+        not stopped.
 
         Parameters
         ----------
         name : str
-            The name of the cog in :attr:`cog`: the name of its class, unless another one
-            was given to :meth:`add_interaction_cog`.
+            The key of the cog in :attr:`cog`. This is the name of the class, unless a
+            different name was passed to :meth:`add_interaction_cog`.
         sync_command : bool | None
-            Whether to delete its commands at Discord, right away or once the client is
-            ready. The same as for :meth:`unload_extension`.
+            Whether to delete the commands from Discord, either immediately or when the
+            client is ready. Same as in :meth:`unload_extension`.
 
         Raises
         ------
         discord.ClientException
-            There is no cog with this name.
+            No cog with this name is registered.
         """
         if name not in self._cogs:
             raise discord.ClientException(f"There is no cog named {name!r}.")

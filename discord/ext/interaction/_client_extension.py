@@ -307,38 +307,39 @@ class ExtensionMixin:
     def load_extension(
         self, name: str, *, package: str | None = None, **kwargs
     ) -> None:
-        """Loads an extension.
+        """Load an extension.
 
-        An extension is a Python module that contains commands, cogs or listeners. It
-        needs a function ``setup``, which is called with the client and adds them to it.
-        ``setup`` is not a coroutine function.
+        An extension is a Python module with commands, cogs or listeners. It must define
+        the function ``setup``, which receives the client and registers them. ``setup``
+        must not be a coroutine function.
 
-        If ``setup`` fails, everything it registered is removed again.
+        If ``setup`` raises an exception, everything it registered is removed.
 
-        An optional function ``teardown``, with the client as its only argument, is
-        called when the extension is unloaded. It is not a coroutine function either.
+        The optional function ``teardown`` is called with the client when the extension
+        is unloaded. It must not be a coroutine function either.
 
         Parameters
         ----------
         name : str
-            The name of the module, with dots as in an import:
-            ``foo.test`` for the file ``foo/test.py``.
+            The name of the module in the format of an import statement: ``foo.test``
+            for the file ``foo/test.py``.
         package : Optional[str]
-            The package that a relative name belongs to.
-            It is required for a name like ``.foo.test``.
+            The package from which a relative name is resolved. Required for names such
+            as ``.foo.test``.
         **kwargs
-            More arguments for ``setup``.
+            Additional arguments for ``setup``.
 
         Raises
         ------
         ExtensionNotFound
             The module does not exist.
         ExtensionAlreadyLoaded
-            The extension is loaded or being loaded.
+            The extension is already loaded or currently being loaded.
         NoEntryPointError
-            The module has no ``setup`` function.
+            The module does not define ``setup``.
         ExtensionFailed
-            Importing the module or ``setup`` raised. The error is its ``__cause__``.
+            The module or its ``setup`` raised an exception, which is available as
+            ``__cause__``.
         """
         self._load(self._resolve_name(name, package), kwargs, None)
 
@@ -358,34 +359,36 @@ class ExtensionMixin:
         package: str | None = None,
         sync_command: bool | None = None,
     ) -> None:
-        """Unloads an extension.
+        """Unload an extension.
 
-        Everything that its ``setup`` registered is removed in reverse order, including
-        the extensions it loaded. Then its ``teardown(client)`` is called, if there is
-        one, and the module and its submodules are forgotten, so that loading it again
-        reads the files again.
+        Everything registered by its ``setup`` is removed in reverse order, including
+        the extensions it loaded. Then ``teardown(client)`` is called if it is defined,
+        and the module and its submodules are removed from ``sys.modules``, so that they
+        are read again the next time.
 
-        What was registered after ``setup`` is not removed; ``teardown`` can do that. An
-        exception in ``teardown`` is logged and the extension is unloaded nevertheless.
+        Items registered after ``setup`` are not removed and must be removed in
+        ``teardown``. If ``teardown`` raises an exception, it is logged and the
+        extension is unloaded.
 
-        Functions that are running and :meth:`wait_for_component` are not stopped.
+        Running functions, including those waiting with :meth:`wait_for_component`, are
+        not stopped.
 
         Parameters
         ----------
         name : str
-            The name of the extension, as for :meth:`load_extension`.
+            The name of the extension. Same as in :meth:`load_extension`.
         package : Optional[str]
-            The package name to resolve relative imports with.
+            The package from which a relative name is resolved.
         sync_command : Optional[bool]
-            Whether to delete the commands of the extension at Discord, right away or
-            once the client is ready. If it is None, the commands that were synchronized
-            when they were added are deleted: global commands depending on their
-            ``sync_command`` and ``global_sync_command``, commands of guilds in all of
-            their guilds.
+            Whether to delete the commands of the extension from Discord, either
+            immediately or when the client is ready. If ``None``, commands that were
+            synchronized when they were added are deleted: global commands according to
+            ``sync_command`` and ``global_sync_command``, guild commands in all of their
+            guilds.
 
-            ``False`` does not protect a global command from a later synchronization that
-            deletes everything that is not in the code, like the one of
-            ``global_sync_command`` when the client becomes ready.
+            ``False`` does not prevent a global command from being deleted by a later
+            synchronization that deletes all commands not defined in the code, such as
+            ``global_sync_command`` when the client is ready.
 
         Raises
         ------
@@ -399,46 +402,48 @@ class ExtensionMixin:
         )
 
     def reload_extension(self, name: str, *, package: str | None = None) -> None:
-        """Loads the changed code of an extension without restarting the bot.
+        """Reload an extension with the current code, without restarting the bot.
 
-        The new file is executed first. If that works, the extension is unloaded as in
-        :meth:`unload_extension` and the new ``setup`` is called with the arguments the
-        extension was loaded with. If it fails, the previous ``setup`` is called again.
-        In both cases of a failure nothing is sent to Discord.
+        The new file is executed first. If this succeeds, the extension is unloaded as
+        in :meth:`unload_extension`, and the new ``setup`` is called with the original
+        arguments. If the new ``setup`` fails, the previous ``setup`` is called again.
+        In case of an error, no request is sent to Discord.
 
-        Only the differences are sent to Discord: changed commands are edited, missing
-        ones deleted and new ones created, for the commands that are synchronized. The
-        permissions that were set in a guild are kept, unless a command is renamed.
+        Only the differences of synchronized commands are sent to Discord: changed
+        commands are edited, removed commands are deleted, and new commands are
+        registered. The permissions configured in a guild are kept unless the command is
+        renamed.
 
-        The guilds of a :class:`GuildScope` are kept. The scope of a cog is recognized
-        by the name of the cog, any other scope by the type and name of its commands.
+        The guilds of a :class:`GuildScope` are kept. The scope of a cog is identified
+        by the name of the cog, other scopes by the type and name of their commands.
 
-        The extension and its submodules are read again, other modules it imports are not.
-        An autocomplete handler or a translation that the extension adds to a command of
-        such a module stays on that command. Adding it again fails, and so does the
-        reload; define it next to the command instead.
+        The extension and its submodules are read again, other imported modules are not.
+        If the extension adds an autocomplete handler or a translation to a command of
+        such a module, it remains on the command, and adding it again raises an error.
+        Define it together with the command instead.
 
-        Functions added with :meth:`add_setup_hook` are only called when the bot starts.
+        Functions registered with :meth:`add_setup_hook` are called only when the bot
+        starts.
 
         Parameters
         ----------
         name : str
-            The name of the extension, as for :meth:`load_extension`.
+            The name of the extension. Same as in :meth:`load_extension`.
         package : Optional[str]
-            The package name to resolve relative imports with.
+            The package from which a relative name is resolved.
 
         Raises
         ------
         ExtensionNotLoaded
             The extension is not loaded.
         ExtensionNotFound
-            The file does not exist any more. Nothing was changed.
+            The file no longer exists. Nothing is changed.
         NoEntryPointError
-            The new code has no ``setup`` function. Nothing was changed.
+            The new code does not define ``setup``. Nothing is changed.
         ExtensionFailed
-            The new code or its ``setup`` raised. The error is its ``__cause__``. The
-            previous version is active again. If its ``setup`` fails too, that is logged
-            and the extension is not loaded any more.
+            The new code or its ``setup`` raised an exception, which is available as
+            ``__cause__``. The previous version is restored. If its ``setup`` also
+            fails, the error is logged and the extension is unloaded.
         """
         key, extension = self._get_loaded(name, package)
         self.__loading.add(key)
@@ -548,27 +553,27 @@ class ExtensionMixin:
     def load_extensions(
         self, package: str, directory: str | None = None, **kwargs
     ) -> None:
-        """Loads every ``.py`` file of a folder as an extension, except ``__init__.py``.
+        """Load all ``.py`` files of a folder as extensions, except ``__init__.py``.
 
-        The files are loaded in the order of their names. Loading stops at the first
-        file that fails and its error is raised: that file leaves nothing behind,
-        the extensions loaded before it stay loaded, the rest are not tried.
+        The files are loaded in alphabetical order. The method stops at the first error
+        and raises it. Nothing of this file remains registered, extensions that were
+        loaded before remain loaded, and the remaining files are not loaded.
 
         Parameters
         ----------
         package : str
-            The dot separated name of the package that contains the extensions.
+            The name of the package that contains the extensions, separated by dots.
         directory : Optional[str]
-            The folder that contains ``package``, usually an absolute path.
-            It does not have to be on ``sys.path``.
-            If not given, ``package`` is searched for like an import.
+            The folder that contains ``package``, usually as an absolute path. It does
+            not need to be in ``sys.path``. If omitted, ``package`` is resolved in the
+            same way as in an import statement.
         **kwargs
-            More arguments for each ``setup``.
+            Additional arguments for each ``setup``.
 
         Raises
         ------
         ExtensionNotFound
-            There is no such package.
+            The package does not exist.
         """
         if self.__restorable is not None:
             # A reload is undone: not what the folder contains now, but what it did.
