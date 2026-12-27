@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 03:54+0900\n"
+"POT-Creation-Date: 2026-12-27 13:05+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -24,7 +24,360 @@ msgstr ""
 msgid "Permissions"
 msgstr "권한"
 
-#: ../../source/api_permissions.rst:4
-msgid "This page is not written yet."
-msgstr "아직 준비 중인 페이지입니다."
+#: ../../source/api_permissions.rst:6
+msgid ""
+"There are two ways to decide who can use a command. The decorators "
+"declare it in the code, for all guilds. :class:`CommandPermissionsAPI` "
+"changes the settings of a single guild."
+msgstr ""
+"누가 명령어를 사용할 수 있는지 정하는 방법은 두 가지입니다. 데코레이터는 코드에서 모든 서버에 적용할 조건을 정합니다. "
+":class:`CommandPermissionsAPI`\\ 는 서버 하나의 설정을 바꿉니다."
+
+#: ../../source/api_permissions.rst:11
+msgid "Decorators"
+msgstr "데코레이터"
+
+#: ../../source/api_permissions.rst:16
+msgid ""
+"The decorators are in the module ``interaction.permission``. Discord "
+"hides the command from everyone else; the package does not check the "
+"permissions when the command runs."
+msgstr ""
+"데코레이터는 ``interaction.permission`` 모듈에 있습니다. 조건에 맞지 않는 사람에게는 디스코드가 명령어를 "
+"숨깁니다. 명령어를 실행할 때 패키지가 권한을 다시 확인하지는 않습니다."
+
+#: ../../source/api_permissions.rst:19
+msgid ""
+"@interaction.command(description=\"Delete messages\")\n"
+"@interaction.permission.guild_only()\n"
+"@interaction.permission.has_permission(manage_messages=True)\n"
+"async def purge(ctx: interaction.ApplicationContext):\n"
+"    ..."
+msgstr ""
+"@interaction.command(description=\"메시지를 삭제합니다\")\n"
+"@interaction.permission.guild_only()\n"
+"@interaction.permission.has_permission(manage_messages=True)\n"
+"async def purge(ctx: interaction.ApplicationContext):\n"
+"    ..."
+
+#: ../../source/api_permissions.rst:27
+msgid ""
+"They can be written above or below "
+":func:`~discord.ext.interaction.command`, "
+":func:`~discord.ext.interaction.user` and "
+":func:`~discord.ext.interaction.message`, also in a cog. They only work "
+"on top-level commands, and each setting can only be given once."
+msgstr ""
+":func:`~discord.ext.interaction.command`, "
+":func:`~discord.ext.interaction.user`, "
+":func:`~discord.ext.interaction.message`\\ 의 위와 아래 어디에나 적을 수 있고 Cog에서도 쓸 "
+"수 있습니다. 최상위 명령어에만 적용되며, 같은 항목은 한 번만 지정할 수 있습니다."
+
+#: discord.ext.interaction.permission.has_permission:1 of
+msgid "Show the command to members who have all of these permissions."
+msgstr "지정한 권한을 모두 가진 멤버에게만 명령어를 보여 줍니다."
+
+#: discord.ext.interaction.permission.has_permission:3 of
+msgid ""
+"This is ``default_member_permissions``. It is only a default: an "
+"administrator of a guild can allow or deny the command for roles, users "
+"and channels in the \"Integrations\" settings. It has no meaning outside "
+"a guild, so it is usually used with :func:`guild_only`."
+msgstr ""
+"``default_member_permissions``\\ 를 지정합니다. 이것은 기본값일 뿐이며, 서버 관리자는 서버 설정의 "
+"\"연동\"에서 역할, 사용자, 채널마다 명령어를 허용하거나 막을 수 있습니다. 서버 밖에서는 의미가 없으므로 보통 "
+":func:`guild_only`\\ 와 함께 씁니다."
+
+#: ../../source/api_permissions.rst
+msgid "Parameters"
+msgstr "매개변수"
+
+#: discord.ext.interaction.permission.has_permission:8 of
+msgid ""
+"The names of :class:`discord.Permissions`, such as "
+"``manage_messages=True``. A permission given as ``False`` is not "
+"required."
+msgstr ""
+":class:`discord.Permissions`\\ 의 권한 이름입니다. ``manage_messages=True``\\ 처럼 "
+"적습니다. ``False``\\ 로 적은 권한은 요구하지 않습니다."
+
+#: ../../source/api_permissions.rst
+msgid "Raises"
+msgstr "예외"
+
+#: discord.ext.interaction.permission.has_permission:12 of
+msgid "There is no permission of that name."
+msgstr "그런 이름의 권한이 없습니다."
+
+#: discord.ext.interaction.permission.has_permission:13 of
+msgid ""
+"No permission is ``True``. Discord would understand that as \"only     "
+"administrators\"; write ``has_permission(administrator=True)`` for that."
+msgstr ""
+"``True``\\ 인 권한이 없습니다. 디스코드는 이것을 \"관리자만\"으로 해석합니다. 그런 뜻이라면 "
+"``has_permission(administrator=True)``\\ 라고 적으세요."
+
+#: discord.ext.interaction.permission.guild_only:1 of
+msgid "The command can only be used in guilds."
+msgstr "명령어를 서버에서만 사용할 수 있게 합니다."
+
+#: discord.ext.interaction.permission.guild_only:3 of
+msgid ""
+"The same as ``context(guild=True, dm=False, private=False)``. A guild "
+"command may have it too."
+msgstr ""
+"``context(guild=True, dm=False, private=False)``\\ 와 같습니다. 서버 명령어에도 쓸 수 "
+"있습니다."
+
+#: discord.ext.interaction.permission.context:1 of
+msgid "Limit where the command can be used (``contexts``). Global commands only."
+msgstr "명령어를 사용할 수 있는 곳을 제한합니다(``contexts``). 전역 명령어에만 쓸 수 있습니다."
+
+#: discord.ext.interaction.permission.context:3 of
+msgid "The channels of guilds."
+msgstr "서버의 채널입니다."
+
+#: discord.ext.interaction.permission.context:5 of
+msgid "The direct messages with the bot."
+msgstr "봇과의 DM입니다."
+
+#: discord.ext.interaction.permission.context:7 of
+msgid ""
+"Direct messages with others and group direct messages. It only has an "
+"effect for an application that is installed to users."
+msgstr "다른 사람과의 DM과 그룹 DM입니다. 사용자에게 설치하는 애플리케이션에서만 효과가 있습니다."
+
+#: discord.ext.interaction.permission.context:11 of
+msgid "All of them are ``False``."
+msgstr "모두 ``False``\\ 입니다."
+
+#: discord.ext.interaction.permission.install:1 of
+msgid "Choose the installations that have the command (``integration_types``)."
+msgstr "명령어를 제공할 설치 유형을 정합니다(``integration_types``)."
+
+#: discord.ext.interaction.permission.install:3 of
+msgid ""
+"Global commands only. The installation type has to be enabled in the "
+"Developer Portal too."
+msgstr "전역 명령어에만 쓸 수 있습니다. Developer Portal에서도 그 설치 유형을 켜야 합니다."
+
+#: discord.ext.interaction.permission.install:6 of
+msgid "The application was added to a guild."
+msgstr "서버에 추가한 애플리케이션입니다."
+
+#: discord.ext.interaction.permission.install:8 of
+msgid "A user added the application to their account."
+msgstr "사용자가 자신의 계정에 추가한 애플리케이션입니다."
+
+#: discord.ext.interaction.permission.install:11 of
+msgid "Both are ``False``."
+msgstr "둘 다 ``False``\\ 입니다."
+
+#: discord.ext.interaction.permission.nsfw:1 of
+msgid "Make the command age-restricted (``nsfw``)."
+msgstr "연령 제한 명령어로 만듭니다(``nsfw``)."
+
+#: ../../source/api_permissions.rst:37
+msgid "Permissions of a guild"
+msgstr "서버별 권한"
+
+#: discord.ext.interaction.permission_api.CommandPermissionsAPI:1 of
+msgid "Reads and edits the per-guild permissions of application commands."
+msgstr "애플리케이션 명령어의 서버별 권한을 읽고 바꿉니다."
+
+#: discord.ext.interaction.permission_api.CommandPermissionsAPI:3 of
+msgid ""
+"These are the settings of \"Server Settings > Integrations\". A bot token"
+" cannot be used: ``oauth_token`` is the OAuth2 access token of a user who"
+" granted ``applications.commands.permissions.update``. Editing "
+"additionally requires that this user may manage the guild and its roles."
+msgstr ""
+"\"서버 설정 > 연동\"에 있는 설정입니다. 봇 토큰은 쓸 수 없습니다. ``oauth_token``\\ 에는 "
+"``applications.commands.permissions.update``\\ 를 허용한 사용자의 OAuth2 액세스 토큰을 "
+"전달합니다. 설정을 바꾸려면 그 사용자가 서버와 역할을 관리할 수 있어야 합니다."
+
+#: discord.ext.interaction.permission_api.CommandPermissionsAPI:8 of
+msgid ""
+"A rate limited request waits for the ``retry_after`` Discord gives and is"
+" sent again, at most 5 times in total. The wait itself is not limited."
+msgstr ""
+"요청이 너무 많아 거부되면 디스코드가 알려 준 ``retry_after``\\ 만큼 기다렸다가 다시 보냅니다. 처음 요청을 포함해 "
+"최대 5번 보내며, 기다리는 시간에는 제한이 없습니다."
+
+#: discord.ext.interaction.permission_api.CommandPermissionsAPI:11 of
+msgid "The session requests are sent with. It is never closed here."
+msgstr "요청을 보낼 세션입니다. 여기에서 닫지 않습니다."
+
+#: discord.ext.interaction.permission_api.CommandPermissionsAPI:13 of
+msgid "The access token, without the ``Bearer`` prefix."
+msgstr "액세스 토큰입니다. 앞에 ``Bearer``\\ 를 붙이지 않습니다."
+
+#: discord.ext.interaction.permission_api.CommandPermissionsAPI:16 of
+msgid "The token is empty, has a prefix or contains whitespace."
+msgstr "토큰이 비어 있거나, 앞에 다른 글자가 붙어 있거나, 공백이 들어 있습니다."
+
+#: discord.ext.interaction.permission_api.CommandPermissionsAPI.fetch_guild_command_permissions:1
+#: of
+msgid "Fetches the overwrites of every command of the application in a guild."
+msgstr "서버에서 애플리케이션의 모든 명령어에 설정된 권한을 가져옵니다."
+
+#: discord.ext.interaction.permission_api.CommandPermissionsAPI.edit_command_permissions:3
+#: discord.ext.interaction.permission_api.CommandPermissionsAPI.fetch_command_permissions:3
+#: discord.ext.interaction.permission_api.CommandPermissionsAPI.fetch_guild_command_permissions:3
+#: of
+msgid "The application."
+msgstr "대상 애플리케이션입니다."
+
+#: discord.ext.interaction.permission_api.CommandPermission.all_channels:3
+#: discord.ext.interaction.permission_api.CommandPermission.everyone:3
+#: discord.ext.interaction.permission_api.CommandPermissionsAPI.edit_command_permissions:5
+#: discord.ext.interaction.permission_api.CommandPermissionsAPI.fetch_command_permissions:5
+#: discord.ext.interaction.permission_api.CommandPermissionsAPI.fetch_guild_command_permissions:5
+#: of
+msgid "The guild."
+msgstr "대상 서버입니다."
+
+#: ../../source/api_permissions.rst
+msgid "Returns"
+msgstr "반환"
+
+#: discord.ext.interaction.permission_api.CommandPermissionsAPI.fetch_guild_command_permissions:8
+#: of
+msgid "One object for each command that has overwrites."
+msgstr "권한이 설정된 명령어마다 객체가 하나씩 있습니다."
+
+#: ../../source/api_permissions.rst
+msgid "Return type"
+msgstr "반환 형식"
+
+#: discord.ext.interaction.permission_api.CommandPermissionsAPI.fetch_guild_command_permissions:11
+#: of
+msgid ""
+"The request failed (:class:`discord.Forbidden`,     "
+":class:`discord.NotFound` and others)."
+msgstr "요청이 실패했습니다(:class:`discord.Forbidden`, :class:`discord.NotFound` 등)."
+
+#: discord.ext.interaction.permission_api.CommandPermissionsAPI.fetch_command_permissions:1
+#: of
+msgid "Fetches the overwrites of one command in a guild."
+msgstr "서버에서 명령어 하나에 설정된 권한을 가져옵니다."
+
+#: discord.ext.interaction.permission_api.CommandPermissionsAPI.edit_command_permissions:7
+#: discord.ext.interaction.permission_api.CommandPermissionsAPI.fetch_command_permissions:7
+#: of
+msgid "The command."
+msgstr "대상 명령어입니다."
+
+#: discord.ext.interaction.permission_api.CommandPermissionsAPI.fetch_command_permissions:10
+#: of
+msgid "The overwrites of the command."
+msgstr "명령어에 설정된 권한입니다."
+
+#: discord.ext.interaction.permission_api.CommandPermissionsAPI.fetch_command_permissions:13
+#: of
+msgid "Discord has no such command, or no overwrites for it."
+msgstr "명령어가 없거나, 명령어에 설정된 권한이 없습니다."
+
+#: discord.ext.interaction.permission_api.CommandPermissionsAPI.edit_command_permissions:18
+#: discord.ext.interaction.permission_api.CommandPermissionsAPI.fetch_command_permissions:14
+#: of
+msgid "The request failed."
+msgstr "요청이 실패했습니다."
+
+#: discord.ext.interaction.permission_api.CommandPermissionsAPI.edit_command_permissions:1
+#: of
+msgid "Replaces all overwrites of one command in a guild."
+msgstr "서버에서 명령어 하나에 설정된 권한을 모두 교체합니다."
+
+#: discord.ext.interaction.permission_api.CommandPermissionsAPI.edit_command_permissions:9
+#: of
+msgid "The new overwrites; max 100."
+msgstr "새로 설정할 권한입니다. 최대 100개입니다."
+
+#: discord.ext.interaction.permission_api.CommandPermissionsAPI.edit_command_permissions:12
+#: of
+msgid "The overwrites as they are now."
+msgstr "교체한 뒤의 권한입니다."
+
+#: discord.ext.interaction.permission_api.CommandPermissionsAPI.edit_command_permissions:15
+#: of
+msgid "An entry is not a :class:`CommandPermission`."
+msgstr ":class:`CommandPermission`\\ 이 아닌 항목이 있습니다."
+
+#: discord.ext.interaction.permission_api.CommandPermissionsAPI.edit_command_permissions:16
+#: of
+msgid "There are more than 100 entries, or two for the same target."
+msgstr "항목이 100개를 넘거나, 같은 대상이 두 번 들어 있습니다."
+
+#: discord.ext.interaction.permission_api.CommandPermissionsAPI.edit_command_permissions:17
+#: of
+msgid "The user of the token may not edit these permissions."
+msgstr "토큰의 사용자에게 이 권한을 바꿀 자격이 없습니다."
+
+#: discord.ext.interaction.permission_api.CommandPermission:1 of
+msgid "One permission overwrite of an application command in a guild."
+msgstr "서버에서 명령어에 설정하는 권한 하나입니다."
+
+#: discord.ext.interaction.permission_api.CommandPermission:3 of
+msgid "The role, user or channel the overwrite applies to."
+msgstr "권한을 적용할 역할, 사용자, 채널입니다."
+
+#: discord.ext.interaction.permission_api.CommandPermission:5 of
+msgid "What ``id`` refers to."
+msgstr "``id``\\ 가 무엇의 ID인지 정합니다."
+
+#: discord.ext.interaction.permission_api.CommandPermission:7 of
+msgid "``True`` to allow the command, ``False`` to disallow it."
+msgstr "``True``\\ 이면 명령어를 허용하고 ``False``\\ 이면 막습니다."
+
+#: discord.ext.interaction.permission_api.CommandPermission.everyone:1 of
+msgid "The overwrite for all members of a guild."
+msgstr "서버의 모든 멤버에게 적용하는 권한입니다."
+
+#: discord.ext.interaction.permission_api.CommandPermission.all_channels:5
+#: discord.ext.interaction.permission_api.CommandPermission.everyone:5 of
+msgid "Whether the command is allowed."
+msgstr "명령어를 허용할지 정합니다."
+
+#: discord.ext.interaction.permission_api.CommandPermission.all_channels:1 of
+msgid "The overwrite for all channels of a guild."
+msgstr "서버의 모든 채널에 적용하는 권한입니다."
+
+#: discord.ext.interaction.permission_api.GuildCommandPermissions:1 of
+msgid ""
+"The permission overwrites of one command in one guild, as Discord returns"
+" them."
+msgstr "서버 하나에서 명령어 하나에 설정된 권한입니다. 디스코드가 돌려준 내용입니다."
+
+#: discord.ext.interaction.permission_api.GuildCommandPermissions:5 of
+msgid ""
+"The command ID, or the application ID for the overwrites that apply to "
+"every command without overwrites of its own."
+msgstr "명령어의 ID입니다. 따로 설정하지 않은 모든 명령어에 적용되는 권한이라면 애플리케이션의 ID입니다."
+
+#: discord.ext.interaction.permission_api.GuildCommandPermissions of
+msgid "type"
+msgstr "유형"
+
+#: discord.ext.interaction.permission_api.GuildCommandPermissions:8
+#: discord.ext.interaction.permission_api.GuildCommandPermissions:14
+#: discord.ext.interaction.permission_api.GuildCommandPermissions:20 of
+msgid "int"
+msgstr "int"
+
+#: discord.ext.interaction.permission_api.GuildCommandPermissions:12 of
+msgid "The ID of the application."
+msgstr "애플리케이션의 ID입니다."
+
+#: discord.ext.interaction.permission_api.GuildCommandPermissions:18 of
+msgid "The ID of the guild."
+msgstr "서버의 ID입니다."
+
+#: discord.ext.interaction.permission_api.GuildCommandPermissions:24 of
+msgid "The overwrites."
+msgstr "설정된 권한입니다."
+
+#: discord.ext.interaction.permission_api.GuildCommandPermissions:26 of
+msgid "list[CommandPermission]"
+msgstr "list[CommandPermission]"
 
