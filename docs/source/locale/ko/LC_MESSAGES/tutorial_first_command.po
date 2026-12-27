@@ -243,7 +243,7 @@ msgstr "명령어 **삭제**"
 msgid ""
 "To preview the changes or to prevent deletions, see "
 ":doc:`guide_synchronization`."
-msgstr "변경 사항을 미리 확인하거나 삭제를 방지하는 방법은 :doc:`guide_synchronization`\\ 을 참고합니다."
+msgstr "변경 사항을 미리 확인하거나 삭제를 방지하는 방법은 :doc:`guide_synchronization`\\ 를 참고합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:110
 msgid "Defining the command"
@@ -470,7 +470,7 @@ msgstr "``KeyError: 'DISCORD_TOKEN'``"
 msgid ""
 "The environment variable is not set in the current terminal. Set it as "
 "described in :doc:`tutorial_setup`."
-msgstr "현재 터미널에 환경 변수가 설정되지 않은 상태입니다. :doc:`tutorial_setup`\\ 을 참고하여 설정합니다."
+msgstr "현재 터미널에 환경 변수가 설정되지 않은 상태입니다. :doc:`tutorial_setup`\\ 를 참고하여 설정합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:209
 msgid "``LoginFailure: Improper token has been passed.``"

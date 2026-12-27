@@ -353,8 +353,8 @@ msgid ""
 "messages sent earlier, only the ID of the message and the channel are "
 "required. Store ``panel.id`` and ``panel.channel.id`` after sending."
 msgstr ""
-":class:`Message`\\ 는 :meth:`message.edit() <Message.edit>`\\ 으로 수정합니다. "
-"이전에 전송한 메시지는 메시지 ID와 채널 ID로 수정할 수 있으므로, 전송한 뒤 ``panel.id``\\ 와 "
+":class:`Message`\\ 는 :meth:`message.edit() <Message.edit>`\\ 로 수정합니다. 이전에"
+" 전송한 메시지는 메시지 ID와 채널 ID로 수정할 수 있으므로, 전송한 뒤 ``panel.id``\\ 와 "
 "``panel.channel.id``\\ 를 저장합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:129
@@ -414,7 +414,7 @@ msgstr ""
 msgid ""
 "``edit()`` returns the edited :class:`Message`. The original object is "
 "not updated."
-msgstr "``edit()``\\ 은 수정된 :class:`Message`\\ 를 반환하며, 기존 객체는 변경되지 않습니다."
+msgstr "``edit()``\\ 는 수정된 :class:`Message`\\ 를 반환하며, 기존 객체는 변경되지 않습니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:151
 msgid "A bot can only edit its own messages."

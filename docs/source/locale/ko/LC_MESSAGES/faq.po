@@ -66,7 +66,7 @@ msgid ""
 "In both cases, set the environment variable as described in "
 ":doc:`tutorial_setup` and run ``python bot.py`` in the same window."
 msgstr ""
-"두 경우 모두 :doc:`tutorial_setup`\\ 을 참고하여 환경 변수를 설정하고, 같은 창에서 ``python "
+"두 경우 모두 :doc:`tutorial_setup`\\ 를 참고하여 환경 변수를 설정하고, 같은 창에서 ``python "
 "bot.py``\\ 를 실행합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:20
@@ -83,7 +83,7 @@ msgid ""
 msgstr ""
 "즉시 Developer Portal의 **Bot** 페이지에서 **Reset Token**\\ 을 클릭합니다. 재발급하면 이전 "
 "토큰은 사용할 수 없습니다. 토큰이 이미 복사되었을 수 있으므로 메시지나 파일을 삭제하는 것만으로는 충분하지 않습니다. 새 토큰은 "
-"코드에 작성하지 않고 :doc:`tutorial_setup`\\ 을 참고하여 환경 변수에 저장합니다."
+"코드에 작성하지 않고 :doc:`tutorial_setup`\\ 를 참고하여 환경 변수에 저장합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:27
 msgid "``ModuleNotFoundError: No module named 'discord'``"
@@ -97,7 +97,7 @@ msgid ""
 "'discord.ext'`` is raised, install the package with ``python -m pip "
 "install -U discord-extension-interaction``."
 msgstr ""
-"현재 터미널 창에서 가상환경이 활성화되지 않은 상태입니다. :doc:`tutorial_setup`\\ 을 참고하여 활성화합니다. "
+"현재 터미널 창에서 가상환경이 활성화되지 않은 상태입니다. :doc:`tutorial_setup`\\ 를 참고하여 활성화합니다. "
 "같은 오류가 계속 발생하거나 ``ImportError: cannot import name 'interaction' from "
 "'discord.ext'``\\ 가 발생하면 ``python -m pip install -U discord-extension-"
 "interaction``\\ 으로 패키지를 설치합니다."
@@ -266,7 +266,7 @@ msgid ""
 "**Integrations** in the server settings. See :doc:`guide_permissions`."
 msgstr ""
 "코드의 ``has_permission()``\\ 과 서버 설정의 **연동**\\ 에서 명령어 권한을 확인합니다. "
-":doc:`guide_permissions`\\ 를 참고합니다."
+":doc:`guide_permissions`\\ 을 참고합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:81
 msgid "The command is used in a DM"
@@ -373,7 +373,7 @@ msgid ""
 " program is restarted."
 msgstr ""
 "두 프로그램이 같은 토큰을 사용하는 경우입니다. ``global_sync_command=True``\\ 로 설정하면 각 프로그램이 "
-"자신의 코드에 없는 전역 명령어를 삭제합니다. :doc:`tutorial_setup`\\ 을 참고하여 프로그램마다 애플리케이션을 "
+"자신의 코드에 없는 전역 명령어를 삭제합니다. :doc:`tutorial_setup`\\ 를 참고하여 프로그램마다 애플리케이션을 "
 "별도로 생성합니다. 삭제된 명령어는 해당 프로그램을 다시 실행하면 등록됩니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:119
@@ -382,7 +382,7 @@ msgid ""
 "them to prevent deletions. See :doc:`guide_synchronization`."
 msgstr ""
 "같은 토큰을 사용해야 하는 경우 두 프로그램에 다음 코드를 추가하여 삭제를 방지합니다. "
-":doc:`guide_synchronization`\\ 을 참고합니다."
+":doc:`guide_synchronization`\\ 를 참고합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:121
 msgid "client.set_sync_command(interaction.SyncCommand(delete=False))"
@@ -644,7 +644,7 @@ msgid ""
 "long texts, sending a file is recommended. See :doc:`guide_responses`."
 msgstr ""
 "``ctx.send()`` 대신 ``await send_parts(ctx, text)``\\ 를 호출합니다. 텍스트가 매우 긴 경우"
-" 파일로 전송하는 것을 권장합니다. :doc:`guide_responses`\\ 를 참고합니다."
+" 파일로 전송하는 것을 권장합니다. :doc:`guide_responses`\\ 을 참고합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:226
 msgid "``Missing Permissions``, ``Missing Access``"

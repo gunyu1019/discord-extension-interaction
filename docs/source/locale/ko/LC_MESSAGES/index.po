@@ -236,7 +236,7 @@ msgstr ""
 msgid ""
 "**Troubleshooting** - Lists common errors and their solutions in "
 ":doc:`faq`."
-msgstr "**문제 해결** - 자주 발생하는 오류와 해결 방법은 :doc:`faq`\\ 를 참고합니다."
+msgstr "**문제 해결** - 자주 발생하는 오류와 해결 방법은 :doc:`faq`\\ 을 참고합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:79
 msgid ""

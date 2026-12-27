@@ -91,7 +91,7 @@ msgstr "서버를 관리하는 사용자를 대신한 요청"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:35
 msgid "For details on ``has_permission()``, see :doc:`guide_permissions`."
-msgstr "``has_permission()``\\ 에 대한 자세한 내용은 :doc:`guide_permissions`\\ 를 참고합니다."
+msgstr "``has_permission()``\\ 에 대한 자세한 내용은 :doc:`guide_permissions`\\ 을 참고합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:38
 msgid "Prerequisites"

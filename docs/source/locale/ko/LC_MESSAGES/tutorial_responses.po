@@ -339,7 +339,7 @@ msgid ""
 " message. To edit or delete sent messages, see :doc:`guide_responses`."
 msgstr ""
 "첫 응답을 전송한 뒤 ``ctx.send()``\\ 를 다시 호출하면 메시지가 추가로 전송됩니다. 전송한 메시지를 수정하거나 "
-"삭제하는 방법은 :doc:`guide_responses`\\ 를 참고합니다."
+"삭제하는 방법은 :doc:`guide_responses`\\ 을 참고합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:145
 msgid "Complete code"

@@ -211,7 +211,7 @@ msgstr ""
 "마지막 줄은 봇을 시작할 때마다 테스트 서버의 명령어 중 코드에 없는 명령어를 삭제하며, 명령어를 공개한 뒤에도 유지해야 합니다. "
 "``global_sync_command=True``\\ 는 서버 명령어를 삭제하지 않으므로, 이 줄이 없으면 테스트 서버에 이전 "
 "``/quiz``\\ 와 전역 명령어가 함께 표시됩니다. ``SyncCommand``\\ 에 대한 자세한 내용은 "
-":doc:`guide_synchronization`\\ 을 참고합니다."
+":doc:`guide_synchronization`\\ 를 참고합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:82
 msgid "Enabling commands per server"
@@ -418,7 +418,7 @@ msgid ""
 msgstr ""
 "실패한 명령어는 자동으로 재시도하지 않습니다. 같은 메서드를 다시 호출하면 ``add_guild()``\\ 는 누락된 명령어를 "
 "등록하고, ``remove_guild()``\\ 는 남은 명령어를 삭제합니다. 실패 내역은 로그에 기록되고 이벤트로도 전달됩니다. "
-":doc:`guide_synchronization`\\ 을 참고합니다."
+":doc:`guide_synchronization`\\ 를 참고합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:166
 msgid "In the following cases an exception is raised and the server is not added."
@@ -727,7 +727,7 @@ msgid ""
 "same way as for global commands. See :doc:`guide_permissions`."
 msgstr ""
 "``guild_only()``, ``has_permission()``, ``nsfw()``\\ 는 전역 명령어와 동일하게 "
-"사용합니다. :doc:`guide_permissions`\\ 를 참고합니다."
+"사용합니다. :doc:`guide_permissions`\\ 을 참고합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:273
 msgid ""

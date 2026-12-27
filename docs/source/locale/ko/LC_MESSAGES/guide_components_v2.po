@@ -54,7 +54,7 @@ msgstr "긴 내용을 접을 수 있는 항목으로 표시하는 경우"
 msgid ""
 "For a title, a few fields and one image, an embed is sufficient. See "
 ":doc:`guide_responses`."
-msgstr "제목, 몇 개의 필드, 하나의 이미지만 표시한다면 임베드로도 충분합니다. :doc:`guide_responses`\\ 를 참고합니다."
+msgstr "제목, 몇 개의 필드, 하나의 이미지만 표시한다면 임베드로도 충분합니다. :doc:`guide_responses`\\ 을 참고합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components_v2.rst:17
 msgid "Creating a layout"
@@ -951,7 +951,7 @@ msgid ""
 msgstr ""
 "5,000자를 입력하면 \"이야기가 너무 깁니다.\"로 응답합니다. 예외가 발생하기 전에 전송된 메시지가 없으므로 "
 "``ctx.send()``\\ 로 응답할 수 있습니다. 로그에는 ``components[0].components[0]: All "
-"TextDisplays have 5000 characters together; the limit is 4000.``\\ 가 "
+"TextDisplays have 5000 characters together; the limit is 4000.``\\ 이 "
 "기록됩니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components_v2.rst:357

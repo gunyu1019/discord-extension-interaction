@@ -453,7 +453,7 @@ msgid ""
 "Discord."
 msgstr ""
 "``on_interaction_command``\\ 로는 명령어의 실행을 막을 수 없습니다. 명령어를 제한하는 방법은 "
-":doc:`guide_permissions`\\ 를 참고합니다. 이 이벤트는 코드에서 삭제했지만 디스코드에 남아 있는 명령어에 "
+":doc:`guide_permissions`\\ 을 참고합니다. 이 이벤트는 코드에서 삭제했지만 디스코드에 남아 있는 명령어에 "
 "응답할 때 사용합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_events.rst:173

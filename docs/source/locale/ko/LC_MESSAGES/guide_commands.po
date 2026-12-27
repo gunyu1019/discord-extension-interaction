@@ -140,7 +140,7 @@ msgid ""
 ":doc:`guide_options`."
 msgstr ""
 "``name``\\ 을 생략하면 함수 이름이 명령어 이름으로 사용됩니다. ``ctx`` 다음의 매개변수는 옵션으로 정의되며, 자세한"
-" 내용은 :doc:`guide_options`\\ 를 참고합니다."
+" 내용은 :doc:`guide_options`\\ 을 참고합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_commands.rst:53
 msgid ""
@@ -559,7 +559,7 @@ msgstr ""
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_commands.rst:223
 msgid "To place each cog in a separate file, see :doc:`guide_extensions`."
-msgstr "Cog를 별도의 파일로 분리하는 방법은 :doc:`guide_extensions`\\ 를 참고합니다."
+msgstr "Cog를 별도의 파일로 분리하는 방법은 :doc:`guide_extensions`\\ 을 참고합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_commands.rst:226
 msgid "Removing commands"

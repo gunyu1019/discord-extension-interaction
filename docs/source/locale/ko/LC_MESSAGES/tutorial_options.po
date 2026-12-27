@@ -197,7 +197,7 @@ msgstr ":class:`discord.Attachment`"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:68
 msgid "For all supported types, see :doc:`guide_options`."
-msgstr "지원하는 모든 타입은 :doc:`guide_options`\\ 를 참고합니다."
+msgstr "지원하는 모든 타입은 :doc:`guide_options`\\ 을 참고합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:71
 msgid "Default value"

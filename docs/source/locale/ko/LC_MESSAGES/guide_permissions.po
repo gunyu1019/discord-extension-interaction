@@ -445,7 +445,7 @@ msgid ""
 ":doc:`guide_responses`."
 msgstr ""
 "첫 응답 이후 추가 메시지는 최대 5개까지 전송할 수 있으며, 남은 개수는 ``ctx.followup_remaining``\\ 으로"
-" 확인합니다. :doc:`guide_responses`\\ 를 참고합니다."
+" 확인합니다. :doc:`guide_responses`\\ 을 참고합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:153
 msgid ""

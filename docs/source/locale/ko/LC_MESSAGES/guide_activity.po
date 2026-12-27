@@ -126,7 +126,7 @@ msgid ""
 ":doc:`guide_localization` and :doc:`guide_permissions`."
 msgstr ""
 "옵션은 지원하지 않습니다. 번역과 사용 장소는 ``name_localizations``, ``contexts`` 등의 인수로 "
-"지정합니다. :doc:`guide_localization`\\ 과 :doc:`guide_permissions`\\ 를 참고합니다."
+"지정합니다. :doc:`guide_localization`\\ 와 :doc:`guide_permissions`\\ 을 참고합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:48
 msgid "Selecting the launch method"

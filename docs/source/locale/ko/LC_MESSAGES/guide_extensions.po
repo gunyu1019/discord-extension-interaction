@@ -577,7 +577,7 @@ msgid ""
 msgstr ""
 "확장을 불러오거나 해제하는 메서드는 동기 함수이므로, 봇이 실행 중이면 디스코드의 명령어가 변경되기 전에 반환됩니다. 변경에 "
 "실패하면 ``on_command_sync_error`` 이벤트가 발생합니다. :doc:`guide_synchronization`\\"
-" 을 참고합니다."
+" 를 참고합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:204
 msgid "Unloading an extension"
