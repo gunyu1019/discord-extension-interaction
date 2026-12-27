@@ -1,15 +1,14 @@
-Your first command
+Creating a command
 ==================
 
 .. currentmodule:: discord.ext.interaction
 
-In this chapter you write a bot with the slash command ``/hello``.
-Whoever uses the command gets the answer "Hello!".
+Creates a bot with the slash command ``/hello``, which responds with "Hello!".
 
-The code
---------
+Writing the code
+----------------
 
-Create the file ``bot.py`` in the folder of the previous chapter.
+Create the file ``bot.py`` in the project folder with the following content.
 
 .. code-block:: python
    :caption: bot.py
@@ -33,83 +32,82 @@ Create the file ``bot.py`` in the folder of the previous chapter.
 
 .. warning::
 
-   ``global_sync_command=True`` **deletes** the global commands of your application that are not in this code.
-   Do not run it with the token of a bot that is already in use.
+   ``global_sync_command=True`` **deletes** all global commands of the application that are not defined in the code.
+   Do not run the code with the token of a bot in production.
 
-Run it
-------
+Running the bot
+---------------
 
-Run the file in the terminal where the virtual environment is active and ``DISCORD_TOKEN`` is set.
+Run the file in the terminal in which the virtual environment is active and ``DISCORD_TOKEN`` is set.
 
 .. code-block:: bash
 
    python bot.py
 
-The second line below means that the bot is connected.
+When the second line of the following log is printed, the bot is connected to Discord.
 
 .. code-block:: text
 
    2026-12-26 12:00:00 INFO     discord.client logging in using static token
    2026-12-26 12:00:01 INFO     discord.gateway Shard ID None has connected to Gateway (Session ID: ...).
 
-In your server, the bot is online now.
-Type ``/hello`` in a channel, choose the command of your bot from the list and press Enter. The bot answers "Hello!".
+Type ``/hello`` in a channel of the server and select the command from the list. The bot responds with "Hello!".
 
 .. photo:: first-command-list
 
-   ``/hello`` in the list of commands
+   ``/hello`` in the command list
 
 .. photo:: first-command-answer
 
-   The answer of the bot
+   The response of the bot
 
-If the command is not in the list, reload Discord with :kbd:`Ctrl+R`, or :kbd:`Cmd+R` on a Mac.
+If the command is not displayed in the list, reload Discord with :kbd:`Ctrl+R` (:kbd:`Cmd+R` on macOS).
 
-The bot answers as long as the program runs. Press :kbd:`Ctrl+C` in the terminal to stop it.
+The bot is online only while the program is running. To stop it, press :kbd:`Ctrl+C` in the terminal.
 
-How it works
-------------
+Code description
+----------------
 
-The client
-``````````
+Creating the client
+```````````````````
 
 .. code-block:: python
 
    intents = discord.Intents.default()
    client = interaction.Client(global_sync_command=True, intents=intents)
 
-:class:`Client` is your bot. It connects to Discord and calls your functions.
+:class:`Client` represents the bot. It connects to Discord and calls the function that is registered for each command.
 
-*Intents* are the groups of events that Discord sends to the bot, such as new messages or changes to a server.
-Commands are always sent, whatever the intents are, so the default ones are enough for the whole tutorial.
+*Intents* specify which groups of events the bot receives, such as messages or changes to a server.
+Commands are received regardless of the intents, so the tutorial uses the default intents.
 
-Synchronization
-```````````````
+Synchronizing commands
+``````````````````````
 
-Discord keeps a list of your bot's commands, and that list is what users see after typing ``/``.
-With ``global_sync_command=True``, the client compares it with your code when the bot starts and changes what is different.
+Discord stores the commands of each bot and displays them when a user types ``/``.
+With ``global_sync_command=True``, the client compares the stored commands with the code when the bot starts, and applies the differences.
 
 .. list-table::
    :header-rows: 1
    :widths: 30 30 40
 
-   * - In your code
-     - At Discord
-     - What happens
-   * - Yes
-     - No
-     - The command is registered.
-   * - Yes, but changed
-     - Yes
-     - The command is edited.
-   * - No
-     - Yes
-     - The command is **deleted**.
+   * - Code
+     - Discord
+     - Action
+   * - Defined
+     - Not registered
+     - The command is registered
+   * - Defined, with changes
+     - Registered
+     - The command is edited
+   * - Not defined
+     - Registered
+     - The command is **deleted**
 
-:doc:`guide_synchronization` explains how to look at the changes first, or to forbid deleting.
+To preview the changes or to prevent deletions, see :doc:`guide_synchronization`.
 
-The command
-```````````
+Defining the command
+````````````````````
 
 .. code-block:: python
 
@@ -117,48 +115,45 @@ The command
    async def hello(ctx: interaction.ApplicationContext):
        await ctx.send("Hello!")
 
-The decorator :func:`@interaction.command <command>` turns a function into a slash command.
+The decorator :func:`@interaction.command <command>` creates a slash command from a function.
 
 .. list-table::
    :header-rows: 1
    :widths: 20 35 45
 
-   * - Part
-     - Where it comes from
-     - Rules
+   * - Property
+     - Specified by
+     - Constraints
    * - Name
      - The name of the function, or ``name="..."`` in the decorator
-     - 1 to 32 characters: lowercase letters of any language, digits, ``-`` and ``_``
+     - 1 to 32 characters. Lowercase letters of any language, digits, ``-`` and ``_``
    * - Description
      - ``description="..."`` in the decorator
      - 1 to 100 characters
 
-``async def`` defines a function that can pause.
-A bot spends most of its time waiting, for example until Discord has received an answer.
-At ``await``, the function pauses until that is done, and the bot takes care of other commands in the meantime.
-For now, two rules are enough: a command starts with ``async def``, and ``ctx.send()`` needs an ``await``.
+* ``async def``: Defines an asynchronous function (coroutine). The function of a command must be defined with ``async def``.
+* ``await``: Waits for an asynchronous operation such as ``ctx.send()``. The bot can process other commands during that time.
+* ``ctx``: The *context*, which is passed as the first argument to every command. It provides information such as the user and the channel, and the methods for responding.
+* ``ctx.send()``: Responds to the command with a message.
 
-``ctx`` is short for *context*. The client passes it to every command as the first argument.
-It knows who used the command and where, and it has the methods for answering. ``ctx.send()`` sends a message as the answer.
-
-Adding and running
-``````````````````
+Registering the command and running the bot
+```````````````````````````````````````````
 
 .. code-block:: python
 
    client.add_interaction_command(hello)
    client.run(os.environ["DISCORD_TOKEN"])
 
-The decorator only creates the command. :meth:`Client.add_interaction_command` adds it to your bot.
+The decorator only defines the command. To use it, register it with :meth:`Client.add_interaction_command`.
 
-``client.run()`` logs in with the token and keeps the bot running until you stop it.
-Lines below it are not reached before that, so it always comes last.
+``client.run()`` logs in with the token and runs until the bot is stopped.
+The code below it is not executed while the bot is running, so it must be the last line of the file.
 
-Add another command
--------------------
+Adding a command
+----------------
 
-A bot can have many commands. This one shows the name of whoever uses it.
-``ctx.author`` is the user, and ``display_name`` the name that is shown in the server.
+A bot can have multiple commands. The following command displays the name of the user.
+``ctx.author`` is the user of the command, and ``display_name`` is the name displayed in the server.
 
 .. code-block:: python
 
@@ -169,8 +164,7 @@ A bot can have many commands. This one shows the name of whoever uses it.
 
    client.add_interaction_command(whoami)
 
-A running bot does not notice that the file has changed. Stop it with :kbd:`Ctrl+C` and start it again.
-After that, both ``/hello`` and ``/whoami`` are in the list.
+Changes to the file are applied after a restart. Stop the bot with :kbd:`Ctrl+C` and run it again.
 
 Complete code
 -------------
@@ -201,34 +195,33 @@ Complete code
    client.add_interaction_command(whoami)
    client.run(os.environ["DISCORD_TOKEN"])
 
-Common mistakes
+Troubleshooting
 ---------------
 
 .. list-table::
    :header-rows: 1
    :widths: 40 60
 
-   * - What you see
-     - What to do
+   * - Symptom
+     - Solution
    * - ``KeyError: 'DISCORD_TOKEN'``
-     - The environment variable is not set in this terminal. Set it as in :doc:`tutorial_setup`.
+     - The environment variable is not set in the current terminal. Set it as described in :doc:`tutorial_setup`.
    * - ``LoginFailure: Improper token has been passed.``
-     - The token is wrong or was reset. Copy a new one and set the variable again.
-   * - The command is not in the list
-     - Check that the code calls ``client.add_interaction_command()`` for it. Then restart the bot and reload Discord.
-   * - "The application did not respond" in Discord
-     - The bot is not running, or your function failed. In that case the error is in the terminal.
+     - The token is invalid or has been reset. Issue a new token and set the environment variable again.
+   * - The command is not displayed in the list
+     - Check that the command is registered with ``client.add_interaction_command()``, then restart the bot and reload Discord.
+   * - Discord displays "The application did not respond"
+     - The bot is not running, or an error occurred in the function. Errors of the function are printed in the terminal.
    * - ``RuntimeWarning: coroutine ... was never awaited``
-     - The ``await`` before ``ctx.send()`` is missing.
+     - ``await`` is missing before ``ctx.send()``.
    * - ``SyntaxError: 'await' outside async function``
-     - The ``async`` before ``def`` is missing.
+     - ``async`` is missing before ``def``.
    * - ``CommandLimitError: ... name must be in lowercase``
-     - The name of the function has a capital letter. Use lowercase letters only.
+     - The name of the function contains an uppercase letter. Use lowercase letters only.
    * - ``No module named 'discord.ext'; 'discord' is not a package``
-     - Your own file is called ``discord.py``, so Python imports that one. Give it another name, like ``bot.py``.
+     - A file of the project is named ``discord.py`` and is imported instead of the package. Rename the file, for example to ``bot.py``.
 
-Next chapter
-------------
+Next steps
+----------
 
-The answer of ``/hello`` is there at once. What if a command needs longer, or only the user should see the answer?
-:doc:`tutorial_responses` is about that.
+:doc:`tutorial_responses` describes responses that are displayed only to the user, and commands that take longer to respond.
