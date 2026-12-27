@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 19:05+0900\n"
+"POT-Creation-Date: 2026-12-27 20:35+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -21,29 +21,31 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:2
-msgid "Your first command"
-msgstr "첫 명령어 만들기"
+msgid "Creating a command"
+msgstr "명령어 생성하기"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:6
 msgid ""
-"In this chapter you write a bot with the slash command ``/hello``. "
-"Whoever uses the command gets the answer \"Hello!\"."
-msgstr "이번 장에서는 슬래시 명령어 ``/hello``\\ 가 있는 봇을 만듭니다. 명령어를 사용하면 봇이 \"안녕하세요!\"라고 답합니다."
+"Creates a bot with the slash command ``/hello``, which responds with "
+"\"Hello!\"."
+msgstr "\"안녕하세요!\"로 응답하는 슬래시 명령어 ``/hello``\\ 를 생성하고 봇을 실행합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:10
-msgid "The code"
-msgstr "코드"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:9
+msgid "Writing the code"
+msgstr "코드 작성하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:12
-msgid "Create the file ``bot.py`` in the folder of the previous chapter."
-msgstr "앞 장에서 만든 폴더에 ``bot.py`` 파일을 만듭니다."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:11
+msgid ""
+"Create the file ``bot.py`` in the project folder with the following "
+"content."
+msgstr "프로젝트 폴더에 ``bot.py`` 파일을 생성하고 다음 코드를 작성합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:14
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:178
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:13
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:172
 msgid "bot.py"
 msgstr "bot.py"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:14
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:13
 msgid ""
 "import os\n"
 "\n"
@@ -79,34 +81,36 @@ msgstr ""
 "client.add_interaction_command(hello)\n"
 "client.run(os.environ[\"DISCORD_TOKEN\"])"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:36
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:35
 msgid ""
-"``global_sync_command=True`` **deletes** the global commands of your "
-"application that are not in this code. Do not run it with the token of a "
-"bot that is already in use."
+"``global_sync_command=True`` **deletes** all global commands of the "
+"application that are not defined in the code. Do not run the code with "
+"the token of a bot in production."
 msgstr ""
-"``global_sync_command=True``\\ 는 이 코드에 없는 전역 명령어를 애플리케이션에서 **삭제합니다.** 이미 "
-"운영 중인 봇의 토큰으로 실행하지 마세요."
+"``global_sync_command=True``\\ 로 설정하면 애플리케이션의 전역 명령어 중 코드에 없는 명령어가 "
+"**삭제됩니다.** 운영 중인 봇의 토큰으로 실행하지 않도록 주의합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:40
-msgid "Run it"
-msgstr "실행하기"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:39
+msgid "Running the bot"
+msgstr "봇 실행하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:42
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:41
 msgid ""
-"Run the file in the terminal where the virtual environment is active and "
-"``DISCORD_TOKEN`` is set."
-msgstr "가상환경을 활성화하고 ``DISCORD_TOKEN``\\ 을 설정한 터미널에서 실행합니다."
+"Run the file in the terminal in which the virtual environment is active "
+"and ``DISCORD_TOKEN`` is set."
+msgstr "가상환경이 활성화되고 ``DISCORD_TOKEN``\\ 이 설정된 터미널에서 파일을 실행합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:44
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:43
 msgid "python bot.py"
 msgstr "python bot.py"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:48
-msgid "The second line below means that the bot is connected."
-msgstr "아래의 둘째 줄이 나오면 봇이 디스코드에 연결된 것입니다."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:47
+msgid ""
+"When the second line of the following log is printed, the bot is "
+"connected to Discord."
+msgstr "다음과 같은 로그가 출력되면 봇이 디스코드에 연결된 상태입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:50
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:49
 msgid ""
 "2026-12-26 12:00:00 INFO     discord.client logging in using static token"
 "\n"
@@ -118,130 +122,134 @@ msgstr ""
 "2026-12-26 12:00:01 INFO     discord.gateway Shard ID None has connected "
 "to Gateway (Session ID: ...)."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:55
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:54
 msgid ""
-"In your server, the bot is online now. Type ``/hello`` in a channel, "
-"choose the command of your bot from the list and press Enter. The bot "
-"answers \"Hello!\"."
-msgstr ""
-"서버를 보면 봇이 온라인으로 바뀌어 있습니다. 채널에 ``/hello``\\ 를 입력하고 목록에서 봇의 명령어를 고른 뒤 "
-"Enter를 누르세요. 봇이 \"안녕하세요!\"라고 답합니다."
+"Type ``/hello`` in a channel of the server and select the command from "
+"the list. The bot responds with \"Hello!\"."
+msgstr "서버의 채널에 ``/hello``\\ 를 입력하고 목록에서 명령어를 선택하면 봇이 \"안녕하세요!\"로 응답합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:60
-msgid "``/hello`` in the list of commands"
-msgstr "명령어 목록에 나온 ``/hello``"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:58
+msgid "``/hello`` in the command list"
+msgstr "명령어 목록에 표시된 ``/hello``"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:62
+msgid "The response of the bot"
+msgstr "봇의 응답 메시지"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:64
-msgid "The answer of the bot"
-msgstr "봇의 답"
+msgid ""
+"If the command is not displayed in the list, reload Discord with "
+":kbd:`Ctrl+R` (:kbd:`Cmd+R` on macOS)."
+msgstr "목록에 명령어가 표시되지 않으면 :kbd:`Ctrl+R`\\ (macOS는 :kbd:`Cmd+R`)로 디스코드를 새로고침합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:66
 msgid ""
-"If the command is not in the list, reload Discord with :kbd:`Ctrl+R`, or "
-":kbd:`Cmd+R` on a Mac."
-msgstr "목록에 명령어가 없다면 :kbd:`Ctrl+R`\\ (Mac은 :kbd:`Cmd+R`)로 디스코드를 새로 고치세요."
+"The bot is online only while the program is running. To stop it, press "
+":kbd:`Ctrl+C` in the terminal."
+msgstr "봇은 프로그램이 실행 중일 때만 동작합니다. 봇을 종료하려면 터미널에서 :kbd:`Ctrl+C`\\ 를 입력합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:68
-msgid ""
-"The bot answers as long as the program runs. Press :kbd:`Ctrl+C` in the "
-"terminal to stop it."
-msgstr "봇은 프로그램이 실행되는 동안에만 답합니다. 멈추려면 터미널에서 :kbd:`Ctrl+C`\\ 를 누르세요."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:69
+msgid "Code description"
+msgstr "코드 설명"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:71
-msgid "How it works"
-msgstr "코드 살펴보기"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:72
+msgid "Creating the client"
+msgstr "클라이언트 생성"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:74
-msgid "The client"
-msgstr "클라이언트"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:76
 msgid ""
 "intents = discord.Intents.default()\n"
 "client = interaction.Client(global_sync_command=True, intents=intents)"
 msgstr ""
 "intents = discord.Intents.default()\n"
 "client = interaction.Client(global_sync_command=True, intents=intents)"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:79
+msgid ""
+":class:`Client` represents the bot. It connects to Discord and calls the "
+"function that is registered for each command."
+msgstr ":class:`Client`\\ 는 봇을 나타내는 클래스입니다. 디스코드에 연결하고, 명령어가 사용되면 등록된 함수를 호출합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:81
 msgid ""
-":class:`Client` is your bot. It connects to Discord and calls your "
-"functions."
-msgstr ":class:`Client`\\ 가 봇입니다. 디스코드에 연결하고, 우리가 만든 함수를 불러 줍니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:83
-msgid ""
-"*Intents* are the groups of events that Discord sends to the bot, such as"
-" new messages or changes to a server. Commands are always sent, whatever "
-"the intents are, so the default ones are enough for the whole tutorial."
+"*Intents* specify which groups of events the bot receives, such as "
+"messages or changes to a server. Commands are received regardless of the "
+"intents, so the tutorial uses the default intents."
 msgstr ""
-"*인텐트*\\ 는 디스코드가 봇에게 보내 줄 이벤트의 묶음입니다. 새 메시지나 서버의 변경 같은 것이 이벤트입니다. 명령어는 "
-"인텐트와 관계없이 항상 전달되므로, 튜토리얼 전체에서 기본 인텐트면 충분합니다."
+"*인텐트(Intents)*\\ 는 메시지, 서버 변경 등 봇이 수신할 이벤트의 종류를 지정하는 설정입니다. 명령어는 인텐트와 "
+"관계없이 수신되므로 튜토리얼에서는 기본 인텐트를 사용합니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:85
+msgid "Synchronizing commands"
+msgstr "명령어 동기화"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:87
-msgid "Synchronization"
-msgstr "동기화"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:89
 msgid ""
-"Discord keeps a list of your bot's commands, and that list is what users "
-"see after typing ``/``. With ``global_sync_command=True``, the client "
-"compares it with your code when the bot starts and changes what is "
-"different."
+"Discord stores the commands of each bot and displays them when a user "
+"types ``/``. With ``global_sync_command=True``, the client compares the "
+"stored commands with the code when the bot starts, and applies the "
+"differences."
 msgstr ""
-"디스코드는 봇의 명령어 목록을 따로 가지고 있으며, 사용자가 ``/``\\ 를 입력하면 그 목록을 보여 줍니다. "
-"``global_sync_command=True``\\ 를 쓰면 봇이 켜질 때 이 목록을 코드와 비교해서 다른 부분을 고칩니다."
+"디스코드는 봇의 명령어를 저장하고, 사용자가 ``/``\\ 를 입력하면 저장된 명령어를 표시합니다. "
+"``global_sync_command=True``\\ 로 설정하면 봇을 시작할 때 저장된 명령어와 코드를 비교하여 차이를 "
+"반영합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:96
-msgid "In your code"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:94
+msgid "Code"
 msgstr "코드"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:97
-msgid "At Discord"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:95
+msgid "Discord"
 msgstr "디스코드"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:98
-msgid "What happens"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:96
+msgid "Action"
 msgstr "동작"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:99
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:103
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:106
-msgid "Yes"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:97
+msgid "Defined"
 msgstr "있음"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:100
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:105
-msgid "No"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:98
+msgid "Not registered"
 msgstr "없음"
 
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:99
+msgid "The command is registered"
+msgstr "명령어 등록"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:100
+msgid "Defined, with changes"
+msgstr "있음(내용 변경)"
+
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:101
-msgid "The command is registered."
-msgstr "명령어를 등록합니다."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:104
+msgid "Registered"
+msgstr "있음"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:102
-msgid "Yes, but changed"
-msgstr "있지만 내용이 바뀜"
+msgid "The command is edited"
+msgstr "명령어 수정"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:104
-msgid "The command is edited."
-msgstr "명령어를 수정합니다."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:103
+msgid "Not defined"
+msgstr "없음"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:105
+msgid "The command is **deleted**"
+msgstr "명령어 **삭제**"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:107
-msgid "The command is **deleted**."
-msgstr "명령어를 **삭제합니다.**"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:109
 msgid ""
-":doc:`guide_synchronization` explains how to look at the changes first, "
-"or to forbid deleting."
-msgstr "무엇이 바뀌는지 미리 보거나 삭제를 막는 방법은 :doc:`guide_synchronization`\\ 에서 설명합니다."
+"To preview the changes or to prevent deletions, see "
+":doc:`guide_synchronization`."
+msgstr "변경 사항을 미리 확인하거나 삭제를 방지하는 방법은 :doc:`guide_synchronization`\\ 을 참고합니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:110
+msgid "Defining the command"
+msgstr "명령어 정의"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:112
-msgid "The command"
-msgstr "명령어"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:114
 msgid ""
 "@interaction.command(description=\"Say hello to the bot\")\n"
 "async def hello(ctx: interaction.ApplicationContext):\n"
@@ -251,115 +259,122 @@ msgstr ""
 "async def hello(ctx: interaction.ApplicationContext):\n"
 "    await ctx.send(\"안녕하세요!\")"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:120
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:118
 msgid ""
-"The decorator :func:`@interaction.command <command>` turns a function "
-"into a slash command."
-msgstr ":func:`@interaction.command <command>` 데코레이터가 함수를 슬래시 명령어로 바꿉니다."
+"The decorator :func:`@interaction.command <command>` creates a slash "
+"command from a function."
+msgstr ":func:`@interaction.command <command>` 데코레이터는 함수를 슬래시 명령어로 정의합니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:124
+msgid "Property"
+msgstr "속성"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:125
+msgid "Specified by"
+msgstr "지정 방법"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:126
-msgid "Part"
-msgstr "항목"
+msgid "Constraints"
+msgstr "제약 조건"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:127
-msgid "Where it comes from"
-msgstr "정하는 곳"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:128
-msgid "Rules"
-msgstr "규칙"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:129
 msgid "Name"
 msgstr "이름"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:130
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:128
 msgid "The name of the function, or ``name=\"...\"`` in the decorator"
-msgstr "함수 이름, 또는 데코레이터의 ``name=\"...\"``"
+msgstr "함수 이름 또는 데코레이터의 ``name=\"...\"``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:131
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:129
 msgid ""
-"1 to 32 characters: lowercase letters of any language, digits, ``-`` and "
+"1 to 32 characters. Lowercase letters of any language, digits, ``-`` and "
 "``_``"
-msgstr "1~32자. 한글을 포함한 모든 언어의 글자와 숫자, ``-``, ``_``\\ 를 쓸 수 있고 영문은 소문자만 됩니다"
+msgstr "1~32자. 한글을 포함한 모든 언어의 문자, 숫자, ``-``, ``_`` 사용 가능. 영문은 소문자만 사용 가능"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:132
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:130
 msgid "Description"
 msgstr "설명"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:133
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:131
 msgid "``description=\"...\"`` in the decorator"
 msgstr "데코레이터의 ``description=\"...\"``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:134
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:132
 msgid "1 to 100 characters"
 msgstr "1~100자"
 
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:134
+msgid ""
+"``async def``: Defines an asynchronous function (coroutine). The function"
+" of a command must be defined with ``async def``."
+msgstr ""
+"``async def``: 비동기 함수(코루틴)를 정의합니다. 명령어의 함수는 반드시 ``async def``\\ 로 정의해야 "
+"합니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:135
+msgid ""
+"``await``: Waits for an asynchronous operation such as ``ctx.send()``. "
+"The bot can process other commands during that time."
+msgstr ""
+"``await``: ``ctx.send()``\\ 와 같은 비동기 작업이 완료될 때까지 대기합니다. 대기하는 동안 봇은 다른 "
+"명령어를 처리할 수 있습니다."
+
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:136
 msgid ""
-"``async def`` defines a function that can pause. A bot spends most of its"
-" time waiting, for example until Discord has received an answer. At "
-"``await``, the function pauses until that is done, and the bot takes care"
-" of other commands in the meantime. For now, two rules are enough: a "
-"command starts with ``async def``, and ``ctx.send()`` needs an ``await``."
+"``ctx``: The *context*, which is passed as the first argument to every "
+"command. It provides information such as the user and the channel, and "
+"the methods for responding."
 msgstr ""
-"``async def``\\ 는 중간에 잠시 멈출 수 있는 함수를 만듭니다. 봇은 대부분의 시간을 기다리며 보냅니다. 예를 들어 "
-"답을 보내면 디스코드가 받을 때까지 기다려야 합니다. 함수는 ``await``\\ 에서 그 일이 끝날 때까지 멈추고, 그동안 봇은 "
-"다른 명령어를 처리합니다. 지금은 두 가지만 기억하세요. 명령어는 ``async def``\\ 로 시작하고, "
-"``ctx.send()`` 앞에는 ``await``\\ 를 붙입니다."
+"``ctx``: 모든 명령어의 첫 번째 인수로 전달되는 *컨텍스트(context)* 객체입니다. 명령어를 사용한 사용자와 채널 등의"
+" 정보와 응답 메서드를 제공합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:141
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:137
+msgid "``ctx.send()``: Responds to the command with a message."
+msgstr "``ctx.send()``: 명령어에 메시지로 응답합니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:140
+msgid "Registering the command and running the bot"
+msgstr "명령어 등록 및 실행"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:142
 msgid ""
-"``ctx`` is short for *context*. The client passes it to every command as "
-"the first argument. It knows who used the command and where, and it has "
-"the methods for answering. ``ctx.send()`` sends a message as the answer."
+"client.add_interaction_command(hello)\n"
+"client.run(os.environ[\"DISCORD_TOKEN\"])"
 msgstr ""
-"``ctx``\\ 는 *context*\\ 의 줄임말이며, 모든 명령어가 첫 번째 인수로 받습니다. 누가 어디에서 명령어를 "
-"사용했는지 담고 있고, 답을 보내는 메서드도 가지고 있습니다. ``ctx.send()``\\ 는 메시지로 답합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:145
-msgid "Adding and running"
-msgstr "추가하고 실행하기"
+"client.add_interaction_command(hello)\n"
+"client.run(os.environ[\"DISCORD_TOKEN\"])"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:147
 msgid ""
-"client.add_interaction_command(hello)\n"
-"client.run(os.environ[\"DISCORD_TOKEN\"])"
+"The decorator only defines the command. To use it, register it with "
+":meth:`Client.add_interaction_command`."
 msgstr ""
-"client.add_interaction_command(hello)\n"
-"client.run(os.environ[\"DISCORD_TOKEN\"])"
+"데코레이터는 명령어를 정의하기만 합니다. 명령어를 사용하려면 "
+":meth:`Client.add_interaction_command`\\ 로 클라이언트에 등록해야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:152
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:149
 msgid ""
-"The decorator only creates the command. "
-":meth:`Client.add_interaction_command` adds it to your bot."
+"``client.run()`` logs in with the token and runs until the bot is "
+"stopped. The code below it is not executed while the bot is running, so "
+"it must be the last line of the file."
 msgstr ""
-"데코레이터는 명령어를 만들기만 합니다. 만든 명령어는 :meth:`Client.add_interaction_command`\\ 로 "
-"봇에 추가합니다."
+"``client.run()``\\ 은 토큰으로 로그인하고 봇이 종료될 때까지 실행됩니다. 이후의 코드는 봇이 실행되는 동안 실행되지"
+" 않으므로 파일의 마지막 줄에 작성해야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:154
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:153
+msgid "Adding a command"
+msgstr "명령어 추가하기"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:155
 msgid ""
-"``client.run()`` logs in with the token and keeps the bot running until "
-"you stop it. Lines below it are not reached before that, so it always "
-"comes last."
+"A bot can have multiple commands. The following command displays the name"
+" of the user. ``ctx.author`` is the user of the command, and "
+"``display_name`` is the name displayed in the server."
 msgstr ""
-"``client.run()``\\ 은 토큰으로 로그인하고, 봇을 멈출 때까지 계속 실행합니다. 그 아래에 적은 코드는 봇이 멈춘 "
-"뒤에야 실행되므로 항상 파일의 맨 끝에 둡니다."
+"봇에는 여러 개의 명령어를 등록할 수 있습니다. 다음은 명령어를 사용한 사용자의 이름을 표시하는 예제입니다. "
+"``ctx.author``\\ 는 명령어를 사용한 사용자, ``display_name``\\ 은 서버에 표시되는 이름입니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:158
-msgid "Add another command"
-msgstr "명령어 하나 더 추가하기"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:160
-msgid ""
-"A bot can have many commands. This one shows the name of whoever uses it."
-" ``ctx.author`` is the user, and ``display_name`` the name that is shown "
-"in the server."
-msgstr ""
-"봇에는 명령어를 여러 개 둘 수 있습니다. 이번에는 명령어를 사용한 사람의 이름을 보여 줍니다. ``ctx.author``\\ 는 "
-"명령어를 사용한 사람이고, ``display_name``\\ 은 서버에서 보이는 이름입니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:163
 #, python-brace-format
 msgid ""
 "@interaction.command(description=\"Show who used the command\")\n"
@@ -376,20 +391,17 @@ msgstr ""
 "\n"
 "client.add_interaction_command(whoami)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:172
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:167
 msgid ""
-"A running bot does not notice that the file has changed. Stop it with "
-":kbd:`Ctrl+C` and start it again. After that, both ``/hello`` and "
-"``/whoami`` are in the list."
-msgstr ""
-"실행 중인 봇은 파일이 바뀐 것을 알지 못합니다. :kbd:`Ctrl+C`\\ 로 멈추고 다시 실행하세요. 이제 목록에 "
-"``/hello``\\ 와 ``/whoami``\\ 가 모두 보입니다."
+"Changes to the file are applied after a restart. Stop the bot with "
+":kbd:`Ctrl+C` and run it again."
+msgstr "변경된 코드는 봇을 다시 실행해야 적용됩니다. :kbd:`Ctrl+C`\\ 로 봇을 종료한 뒤 다시 실행합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:176
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:170
 msgid "Complete code"
 msgstr "전체 코드"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:178
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:172
 #, python-brace-format
 msgid ""
 "import os\n"
@@ -438,106 +450,106 @@ msgstr ""
 "client.add_interaction_command(whoami)\n"
 "client.run(os.environ[\"DISCORD_TOKEN\"])"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:205
-msgid "Common mistakes"
-msgstr "자주 하는 실수"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:199
+msgid "Troubleshooting"
+msgstr "문제 해결"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:211
-msgid "What you see"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:205
+msgid "Symptom"
 msgstr "증상"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:212
-msgid "What to do"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:206
+msgid "Solution"
 msgstr "해결 방법"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:213
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:207
 msgid "``KeyError: 'DISCORD_TOKEN'``"
 msgstr "``KeyError: 'DISCORD_TOKEN'``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:214
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:208
 msgid ""
-"The environment variable is not set in this terminal. Set it as in "
-":doc:`tutorial_setup`."
-msgstr "이 터미널에 환경 변수가 없습니다. :doc:`tutorial_setup`\\ 의 방법대로 설정하세요."
+"The environment variable is not set in the current terminal. Set it as "
+"described in :doc:`tutorial_setup`."
+msgstr "현재 터미널에 환경 변수가 설정되지 않은 상태입니다. :doc:`tutorial_setup`\\ 을 참고하여 설정합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:215
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:209
 msgid "``LoginFailure: Improper token has been passed.``"
 msgstr "``LoginFailure: Improper token has been passed.``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:216
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:210
 msgid ""
-"The token is wrong or was reset. Copy a new one and set the variable "
-"again."
-msgstr "토큰이 틀렸거나 그사이에 재설정되었습니다. 새 토큰을 복사해서 환경 변수를 다시 설정하세요."
+"The token is invalid or has been reset. Issue a new token and set the "
+"environment variable again."
+msgstr "토큰이 올바르지 않거나 재발급된 경우입니다. 새 토큰을 발급받아 환경 변수를 다시 설정합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:217
-msgid "The command is not in the list"
-msgstr "목록에 명령어가 없습니다"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:211
+msgid "The command is not displayed in the list"
+msgstr "목록에 명령어가 표시되지 않음"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:218
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:212
 msgid ""
-"Check that the code calls ``client.add_interaction_command()`` for it. "
-"Then restart the bot and reload Discord."
+"Check that the command is registered with "
+"``client.add_interaction_command()``, then restart the bot and reload "
+"Discord."
 msgstr ""
-"코드에서 그 명령어를 ``client.add_interaction_command()``\\ 로 추가했는지 확인하세요. 그런 다음 "
-"봇을 다시 실행하고 디스코드를 새로 고칩니다."
+"``client.add_interaction_command()``\\ 로 명령어를 등록했는지 확인한 뒤, 봇을 다시 실행하고 "
+"디스코드를 새로고침합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:219
-msgid "\"The application did not respond\" in Discord"
-msgstr "디스코드에 \"애플리케이션이 응답하지 않습니다\"가 나옵니다"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:213
+msgid "Discord displays \"The application did not respond\""
+msgstr "디스코드에 \"애플리케이션이 응답하지 않습니다\" 표시"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:220
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:214
 msgid ""
-"The bot is not running, or your function failed. In that case the error "
-"is in the terminal."
-msgstr "봇이 꺼져 있거나 함수에서 오류가 났습니다. 함수에서 난 오류는 터미널에 나옵니다."
+"The bot is not running, or an error occurred in the function. Errors of "
+"the function are printed in the terminal."
+msgstr "봇이 실행 중이 아니거나 함수에서 오류가 발생한 경우입니다. 함수의 오류는 터미널에 출력됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:221
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:215
 msgid "``RuntimeWarning: coroutine ... was never awaited``"
 msgstr "``RuntimeWarning: coroutine ... was never awaited``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:222
-msgid "The ``await`` before ``ctx.send()`` is missing."
-msgstr "``ctx.send()`` 앞에 ``await``\\ 가 빠졌습니다."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:216
+msgid "``await`` is missing before ``ctx.send()``."
+msgstr "``ctx.send()`` 앞에 ``await``\\ 가 누락되었습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:223
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:217
 msgid "``SyntaxError: 'await' outside async function``"
 msgstr "``SyntaxError: 'await' outside async function``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:224
-msgid "The ``async`` before ``def`` is missing."
-msgstr "``def`` 앞에 ``async``\\ 가 빠졌습니다."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:218
+msgid "``async`` is missing before ``def``."
+msgstr "``def`` 앞에 ``async``\\ 가 누락되었습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:225
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:219
 msgid "``CommandLimitError: ... name must be in lowercase``"
 msgstr "``CommandLimitError: ... name must be in lowercase``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:226
-msgid "The name of the function has a capital letter. Use lowercase letters only."
-msgstr "함수 이름에 대문자가 있습니다. 소문자로만 적으세요."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:220
+msgid ""
+"The name of the function contains an uppercase letter. Use lowercase "
+"letters only."
+msgstr "함수 이름에 대문자가 포함되어 있습니다. 소문자만 사용합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:227
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:221
 msgid "``No module named 'discord.ext'; 'discord' is not a package``"
 msgstr "``No module named 'discord.ext'; 'discord' is not a package``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:228
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:222
 msgid ""
-"Your own file is called ``discord.py``, so Python imports that one. Give "
-"it another name, like ``bot.py``."
+"A file of the project is named ``discord.py`` and is imported instead of "
+"the package. Rename the file, for example to ``bot.py``."
 msgstr ""
-"직접 만든 파일의 이름이 ``discord.py``\\ 라서 파이썬이 그 파일을 불러왔습니다. ``bot.py``\\ 처럼 다른 "
-"이름으로 바꾸세요."
+"프로젝트에 ``discord.py``\\ 라는 파일이 있어 패키지 대신 해당 파일을 불러온 경우입니다. 파일 이름을 "
+"``bot.py`` 등으로 변경합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:231
-msgid "Next chapter"
-msgstr "다음 장"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:225
+msgid "Next steps"
+msgstr "다음 단계"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:233
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:227
 msgid ""
-"The answer of ``/hello`` is there at once. What if a command needs "
-"longer, or only the user should see the answer? :doc:`tutorial_responses`"
-" is about that."
-msgstr ""
-"``/hello``\\ 는 바로 답합니다. 시간이 오래 걸리는 명령어나 본인에게만 보이는 답은 어떻게 만들까요? "
-":doc:`tutorial_responses`\\ 에서 알아봅니다."
+":doc:`tutorial_responses` describes responses that are displayed only to "
+"the user, and commands that take longer to respond."
+msgstr "본인에게만 표시되는 응답과 처리 시간이 긴 명령어의 응답 방법은 :doc:`tutorial_responses`\\ 를 참고합니다."
 
