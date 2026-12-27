@@ -35,6 +35,7 @@ autodoc_member_order = "bysource"
 autodoc_inherit_docstrings = False  # discord.py's docstrings use |coro|, undefined here
 autodoc_typehints = "none"
 autodoc_preserve_defaults = True  # Intents.default(), not <Intents value=...>
+nitpicky = True  # A link that leads nowhere is a warning.
 intersphinx_mapping = {
     "py": ("https://docs.python.org/3", None),
     "aio": ("https://docs.aiohttp.org/en/stable/", None),
