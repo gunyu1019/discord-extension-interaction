@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 19:05+0900\n"
+"POT-Creation-Date: 2026-12-27 20:32+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -26,21 +26,20 @@ msgstr "버튼 사용하기"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:6
 msgid ""
-"In this chapter you send a message with buttons, and the bot reacts when "
-"someone presses one. The command ``/light`` shows a light with the "
-"buttons **On** and **Off**. Pressing them changes the text of the "
-"message."
+"Adds buttons to a message and handles their click events. The ``/light`` "
+"command of this chapter sends a message with the buttons **On** and "
+"**Off**. Clicking a button changes the content of the message."
 msgstr ""
-"이번 장에서는 버튼이 있는 메시지를 보내고, 누군가 버튼을 누르면 봇이 반응하게 합니다. ``/light`` 명령어는 전등의 상태와"
-" 함께 **켜기**, **끄기** 버튼을 보여 줍니다. 버튼을 누르면 메시지의 내용이 바뀝니다."
+"메시지에 버튼을 추가하고 버튼의 클릭 이벤트를 처리합니다. 예제의 ``/light`` 명령어는 **켜기**, **끄기** 버튼이 "
+"있는 메시지를 전송하며, 버튼을 클릭하면 메시지의 내용이 변경됩니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:10
-msgid "The code"
-msgstr "코드"
+msgid "Sending a message with buttons"
+msgstr "버튼이 있는 메시지 전송하기"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:12
-msgid "Put the new command below ``coffee``."
-msgstr "새 명령어는 ``coffee`` 아래에 넣습니다."
+msgid "Add the following command below ``coffee`` in ``bot.py``."
+msgstr "``bot.py``\\ 의 ``coffee`` 아래에 다음 명령어를 추가합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:14
 msgid ""
@@ -73,10 +72,121 @@ msgstr ""
 "    await ctx.send(\"전등이 꺼져 있습니다.\", components=[buttons])"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:28
-msgid "Each button gets its own function. Put both of them below the command."
-msgstr "버튼마다 함수를 하나씩 만듭니다. 두 함수 모두 명령어 아래에 넣으세요."
+msgid ""
+"Buttons are *components*, the interactive elements of a message. Select "
+"menus are components as well."
+msgstr "버튼은 메시지에서 사용자의 입력을 받는 요소인 *컴포넌트*\\ 의 한 종류입니다. 선택 메뉴도 컴포넌트에 해당합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:30
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:31
+msgid "Button"
+msgstr "Button"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:33
+msgid ""
+"interaction.Button(discord.ButtonStyle.success, \"On\", "
+"custom_id=\"light_on\")"
+msgstr ""
+"interaction.Button(discord.ButtonStyle.success, \"켜기\", "
+"custom_id=\"light_on\")"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:37
+msgid ""
+"A :class:`Button` consists of a style, a label and a ``custom_id``. The "
+"style determines the color of the button and should match its purpose."
+msgstr ""
+":class:`Button`\\ 은 스타일, 라벨, ``custom_id``\\ 로 구성됩니다. 버튼의 색상은 스타일에 따라 "
+"결정되며, 용도에 맞는 스타일을 지정합니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:44
+msgid "Style"
+msgstr "스타일"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:45
+msgid "Purpose"
+msgstr "용도"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:46
+msgid "``discord.ButtonStyle.primary`` (blue)"
+msgstr "``discord.ButtonStyle.primary`` (파란색)"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:47
+msgid "The main action of the message"
+msgstr "메시지의 주요 동작"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:48
+msgid "``discord.ButtonStyle.secondary`` (gray)"
+msgstr "``discord.ButtonStyle.secondary`` (회색)"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:49
+msgid "Secondary actions"
+msgstr "보조 동작"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:50
+msgid "``discord.ButtonStyle.success`` (green)"
+msgstr "``discord.ButtonStyle.success`` (초록색)"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:51
+msgid "Confirming or completing an action"
+msgstr "확인 또는 완료"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:52
+msgid "``discord.ButtonStyle.danger`` (red)"
+msgstr "``discord.ButtonStyle.danger`` (빨간색)"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:53
+msgid "Irreversible actions such as deleting"
+msgstr "삭제 등 되돌릴 수 없는 동작"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:54
+msgid "``discord.ButtonStyle.link``"
+msgstr "``discord.ButtonStyle.link``"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:55
+msgid "Opening a URL"
+msgstr "URL 열기"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:59
+msgid "The five button styles, in the order of the table"
+msgstr "버튼의 다섯 가지 스타일(표의 순서와 동일)"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:61
+msgid ""
+"A link button takes a ``url`` instead of a ``custom_id``. Clicking it "
+"does not send an event to the bot."
+msgstr "링크 버튼에는 ``custom_id`` 대신 ``url``\\ 을 지정합니다. 링크 버튼을 클릭해도 봇에 이벤트가 전달되지 않습니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:63
+msgid ""
+"interaction.Button(discord.ButtonStyle.link, \"Website\", "
+"url=\"https://discord.com\")"
+msgstr ""
+"interaction.Button(discord.ButtonStyle.link, \"웹사이트\", "
+"url=\"https://discord.com\")"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:68
+msgid "ActionRow"
+msgstr "ActionRow"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:70
+msgid ""
+"An :class:`ActionRow` arranges up to five buttons in one row. The "
+"argument ``components`` of ``ctx.send()`` takes a list, and each item of "
+"the list is displayed on its own line below the content. Without an "
+"``ActionRow``, the buttons are displayed below each other."
+msgstr ""
+":class:`ActionRow`\\ 는 버튼을 최대 5개까지 한 줄에 배치합니다. ``ctx.send()``\\ 의 "
+"``components`` 인수에는 리스트를 전달하며, 리스트의 각 항목은 메시지 내용 아래에 한 줄씩 표시됩니다. "
+"``ActionRow``\\ 를 사용하지 않으면 버튼이 세로로 배치됩니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:75
+msgid "Handling clicks"
+msgstr "클릭 이벤트 처리하기"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:77
+msgid "Define a handler for each button below the command."
+msgstr "명령어 아래에 버튼별 핸들러를 정의합니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:79
 msgid ""
 "@interaction.detect_component(custom_id=\"light_on\")\n"
 "async def light_on(ctx: interaction.ComponentsContext):\n"
@@ -96,341 +206,183 @@ msgstr ""
 "async def light_off(ctx: interaction.ComponentsContext):\n"
 "    await ctx.update(\"전등이 꺼져 있습니다.\")"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:41
-msgid "Add all three to the client, right above ``client.run()``."
-msgstr "세 함수를 모두 클라이언트에 추가합니다. 아래 코드는 ``client.run()`` 바로 위에 넣으세요."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:43
-msgid ""
-"client.add_interaction_command(light)\n"
-"client.add_detect_component(light_on)\n"
-"client.add_detect_component(light_off)"
-msgstr ""
-"client.add_interaction_command(light)\n"
-"client.add_detect_component(light_on)\n"
-"client.add_detect_component(light_off)"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:50
-msgid "Run it"
-msgstr "실행하기"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:52
-msgid ""
-"Restart the bot and use ``/light``. The bot sends \"The light is off.\" "
-"with a green button **On** and a red button **Off** below the text."
-msgstr ""
-"봇을 다시 실행하고 ``/light``\\ 를 사용해 보세요. 봇이 \"전등이 꺼져 있습니다.\"라는 메시지를 보냅니다. 그 "
-"아래에는 초록색 **켜기** 버튼과 빨간색 **끄기** 버튼이 있습니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:57
-msgid "The light with its two buttons"
-msgstr "버튼 두 개가 있는 전등 메시지"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:59
-msgid ""
-"Press **On**. The text of the same message changes to \"The light is "
-"on.\", and the buttons stay. Press **Off** to change it back."
-msgstr ""
-"**켜기**\\ 를 누르세요. 같은 메시지의 내용이 \"전등이 켜져 있습니다.\"로 바뀌고 버튼은 그대로 남습니다. **끄기**\\"
-" 를 누르면 원래대로 돌아옵니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:63
-msgid "How it works"
-msgstr "코드 살펴보기"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:66
-msgid "The buttons"
-msgstr "버튼"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:68
-msgid ""
-"interaction.Button(discord.ButtonStyle.success, \"On\", "
-"custom_id=\"light_on\")"
-msgstr ""
-"interaction.Button(discord.ButtonStyle.success, \"켜기\", "
-"custom_id=\"light_on\")"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:72
-msgid ""
-"Buttons are *components*. These are the parts of a message that users can"
-" press or choose from. The menus of the next chapter are components as "
-"well."
-msgstr ""
-"버튼은 *컴포넌트*\\ 입니다. 컴포넌트는 메시지에서 사용자가 누르거나 고를 수 있는 부분입니다. 다음 장에서 다룰 메뉴도 "
-"컴포넌트입니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:75
-msgid ""
-"A :class:`Button` has a style, a text and a ``custom_id``. The style sets"
-" the color and tells users what to expect."
-msgstr ""
-":class:`Button`\\ 에는 스타일과 글자, ``custom_id``\\ 를 정합니다. 버튼의 색은 스타일에 따라 "
-"달라지며, 사용자는 색을 보고 어떤 버튼인지 짐작할 수 있습니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:81
-msgid "Style"
-msgstr "스타일"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:82
-msgid "What it is for"
-msgstr "용도"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:83
-msgid "``discord.ButtonStyle.primary`` (blue)"
-msgstr "``discord.ButtonStyle.primary`` (파란색)"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:84
-msgid "The most important action of the message"
-msgstr "메시지에서 가장 중요한 동작"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:85
-msgid "``discord.ButtonStyle.secondary`` (gray)"
-msgstr "``discord.ButtonStyle.secondary`` (회색)"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:86
-msgid "Other actions"
-msgstr "그 밖의 동작"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:87
-msgid "``discord.ButtonStyle.success`` (green)"
-msgstr "``discord.ButtonStyle.success`` (초록색)"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:88
-msgid "Confirming or completing something"
-msgstr "확인하거나 완료하는 동작"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:89
-msgid "``discord.ButtonStyle.danger`` (red)"
-msgstr "``discord.ButtonStyle.danger`` (빨간색)"
-
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:90
-msgid "Actions that can not be undone, such as deleting"
-msgstr "삭제처럼 되돌릴 수 없는 동작"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:91
-msgid "``discord.ButtonStyle.link``"
-msgstr "``discord.ButtonStyle.link``"
+msgid "Register the command and both handlers above ``client.run()``."
+msgstr "``client.run()`` 위에서 명령어와 두 핸들러를 클라이언트에 등록합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:92
-msgid "Opening a website"
-msgstr "웹사이트 열기"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:96
-msgid "The five styles in the order of the table"
-msgstr "표의 순서대로 놓은 다섯 가지 스타일"
+msgid ""
+"client.add_interaction_command(light)\n"
+"client.add_detect_component(light_on)\n"
+"client.add_detect_component(light_off)"
+msgstr ""
+"client.add_interaction_command(light)\n"
+"client.add_detect_component(light_on)\n"
+"client.add_detect_component(light_off)"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:98
-msgid ""
-"A link button has a ``url`` instead of a ``custom_id``. The bot is not "
-"told when someone presses it."
-msgstr "링크 버튼에는 ``custom_id`` 대신 ``url``\\ 을 넣습니다. 누가 링크 버튼을 눌러도 봇에게는 전달되지 않습니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:100
-msgid ""
-"interaction.Button(discord.ButtonStyle.link, \"Website\", "
-"url=\"https://discord.com\")"
-msgstr ""
-"interaction.Button(discord.ButtonStyle.link, \"웹사이트\", "
-"url=\"https://discord.com\")"
+msgid "Handlers are defined and registered in the same way as commands."
+msgstr "핸들러를 정의하고 등록하는 방식은 명령어와 같습니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:105
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:143
-msgid "The ``custom_id``"
-msgstr "``custom_id``"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:107
-msgid ""
-"The ``custom_id`` is the name that you give to a button, so that the bot "
-"can tell your buttons apart. Users do not see it. They see the text "
-"\"On\", and the bot sees ``light_on``."
-msgstr ""
-"``custom_id``\\ 는 봇이 버튼을 구별할 수 있도록 버튼에 붙이는 이름입니다. 사용자에게는 보이지 않습니다. 사용자는 "
-"\"켜기\"라는 글자를 보고, 봇은 ``light_on``\\ 이라는 이름을 봅니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:110
-msgid "``/light`` sends the message. Each button in it has its ``custom_id``."
-msgstr "``/light``\\ 가 메시지를 보냅니다. 메시지의 버튼에는 저마다 ``custom_id``\\ 가 있습니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:111
-msgid "Someone presses **On**."
-msgstr "누군가 **켜기**\\ 를 누릅니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:112
-msgid ""
-"Discord tells the bot that the button with the ``custom_id`` ``light_on``"
-" was pressed."
-msgstr "디스코드가 봇에게 ``custom_id``\\ 가 ``light_on``\\ 인 버튼을 눌렀다고 알립니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:113
-msgid "The client calls the function that you made for ``light_on``."
-msgstr "클라이언트가 ``light_on``\\ 을 처리하도록 만든 함수를 부릅니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:115
-msgid ""
-"You can choose any text with 1 to 100 characters. Two buttons of the same"
-" message can not have the same ``custom_id``, but buttons of different "
-"messages can. That is why two functions are enough, however often someone"
-" uses ``/light``."
-msgstr ""
-"``custom_id``\\ 는 1~100자 안에서 자유롭게 정합니다. 한 메시지 안에서는 버튼마다 달라야 하지만, 다른 메시지의 "
-"버튼과는 같아도 됩니다. 그래서 ``/light``\\ 를 몇 번 사용하든 함수는 두 개면 충분합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:120
-msgid "Rows"
-msgstr "버튼 나란히 놓기"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:122
-msgid ""
-"The argument ``components`` of ``ctx.send()`` is a list, and each entry "
-"gets its own line below the text. An :class:`ActionRow` is one entry that"
-" holds up to five buttons, so they are side by side. Without it, **On** "
-"and **Off** would be below each other."
-msgstr ""
-"``ctx.send()``\\ 의 ``components`` 인수에는 리스트를 넣습니다. 리스트의 항목은 메시지 내용 아래에 한 "
-"줄씩 놓입니다. :class:`ActionRow`\\ 는 항목 하나에 버튼을 다섯 개까지 담으므로 버튼이 옆으로 나란히 놓입니다. "
-"``ActionRow``\\ 가 없으면 **켜기**\\ 와 **끄기**\\ 가 위아래로 놓입니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:127
-msgid "The functions for the buttons"
-msgstr "버튼을 처리하는 함수"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:129
-msgid ""
-"They work like commands: a decorator says what the function is for, and a"
-" line at the end of the file adds it to the bot."
-msgstr "명령어와 같은 방식입니다. 데코레이터로 무엇을 처리하는 함수인지 정하고, 파일 끝부분에서 봇에 추가합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:136
 msgid "Command"
 msgstr "명령어"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:137
-msgid "Button"
-msgstr "버튼"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:106
+msgid "Button handler"
+msgstr "버튼 핸들러"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:138
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:107
 msgid "Decorator"
 msgstr "데코레이터"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:139
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:108
 msgid ":func:`@interaction.command <command>`"
 msgstr ":func:`@interaction.command <command>`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:140
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:109
 msgid ":func:`@interaction.detect_component <detect_component>`"
 msgstr ":func:`@interaction.detect_component <detect_component>`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:141
-msgid "Found by"
-msgstr "함수를 찾는 기준"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:110
+msgid "Identified by"
+msgstr "식별 기준"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:142
-msgid "The name of the command"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:111
+msgid "Command name"
 msgstr "명령어 이름"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:144
-msgid "``ctx``"
-msgstr "``ctx``"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:112
+msgid "``custom_id``"
+msgstr "``custom_id``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:145
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:113
+msgid "Type of ``ctx``"
+msgstr "``ctx``\\ 의 타입"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:114
 msgid ":class:`ApplicationContext`"
 msgstr ":class:`ApplicationContext`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:146
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:115
 msgid ":class:`ComponentsContext`"
 msgstr ":class:`ComponentsContext`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:147
-msgid "Added with"
-msgstr "추가하는 메서드"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:116
+msgid "Registered with"
+msgstr "등록 메서드"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:148
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:117
 msgid ":meth:`Client.add_interaction_command`"
 msgstr ":meth:`Client.add_interaction_command`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:149
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:118
 msgid ":meth:`Client.add_detect_component`"
 msgstr ":meth:`Client.add_detect_component`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:152
-msgid "Changing the message"
-msgstr "메시지 바꾸기"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:121
+msgid "custom_id"
+msgstr "custom_id"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:154
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:123
 msgid ""
-":meth:`ctx.update() <ComponentsContext.update>` changes the message that "
-"has the button. ``ctx.send()`` works here as well, but it sends a new "
-"message and leaves the old one as it is."
+"The ``custom_id`` is the identifier of a button. It is not displayed to "
+"users. When a button is clicked, Discord sends its ``custom_id`` to the "
+"bot, and the client calls the handler with the same ``custom_id``."
 msgstr ""
-":meth:`ctx.update() <ComponentsContext.update>`\\ 는 버튼이 있는 메시지를 바꿉니다. "
-"여기서도 ``ctx.send()``\\ 를 쓸 수 있지만, 그러면 원래 메시지는 그대로 두고 새 메시지를 보냅니다."
+"``custom_id``\\ 는 버튼을 구분하는 식별자이며 사용자에게 표시되지 않습니다. 버튼을 클릭하면 디스코드에서 해당 버튼의 "
+"``custom_id``\\ 를 전달하고, 클라이언트는 ``custom_id``\\ 가 일치하는 핸들러를 호출합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:157
-msgid ""
-"Only what you pass changes. The example passes a new text and no "
-"``components``, so the buttons stay."
-msgstr "인수로 넣은 것만 바뀝니다. 예제에서는 새 내용만 넣고 ``components``\\ 는 넣지 않았으므로 버튼이 그대로 남습니다."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:126
+msgid "1 to 100 characters."
+msgstr "길이는 1~100자입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:159
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:127
 msgid ""
-"The 3 seconds from :doc:`tutorial_responses` count here too. If you need "
+"Must be unique within a message. Buttons of different messages can share "
+"a ``custom_id``."
+msgstr "한 메시지 안에서 중복될 수 없습니다. 서로 다른 메시지의 버튼에는 같은 값을 사용할 수 있습니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:130
+msgid "Editing the message"
+msgstr "메시지 수정하기"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:132
+msgid ""
+":meth:`ctx.update() <ComponentsContext.update>` edits the message that "
+"contains the button. Only the arguments that are passed are changed. The "
+"example passes only the content, so the buttons remain."
+msgstr ""
+":meth:`ctx.update() <ComponentsContext.update>`\\ 는 버튼이 있는 메시지를 수정합니다. "
+"전달한 인수만 변경되므로, 내용만 전달한 예제에서는 버튼이 그대로 유지됩니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:135
+msgid "To send a new message and keep the original one, use ``ctx.send()``."
+msgstr "기존 메시지를 유지하고 새 메시지를 전송하려면 ``ctx.send()``\\ 를 사용합니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:138
+msgid "Running the bot"
+msgstr "실행 결과"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:140
+msgid ""
+"Restart the bot and run ``/light``. A message with the content \"The "
+"light is off.\" and two buttons is sent. Clicking **On** changes the "
+"content to \"The light is on.\", and clicking **Off** changes it back."
+msgstr ""
+"봇을 다시 실행하고 ``/light``\\ 를 사용하면 \"전등이 꺼져 있습니다.\"라는 내용과 두 개의 버튼이 있는 메시지가 "
+"전송됩니다. **켜기**\\ 를 클릭하면 내용이 \"전등이 켜져 있습니다.\"로 변경되고, **끄기**\\ 를 클릭하면 원래 "
+"내용으로 돌아갑니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:145
+msgid "The message sent by ``/light``"
+msgstr "``/light`` 명령어로 전송된 메시지"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:148
+msgid "Notes"
+msgstr "참고 사항"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:150
+msgid ""
+"**Users**: Every user who can see the message can click its buttons. "
+"``ctx.author`` in the handler is the user who clicked the button. To "
+"restrict the buttons to the user of the command, send the message with "
+"``hidden=True``."
+msgstr ""
+"**버튼을 클릭할 수 있는 사용자**: 메시지를 볼 수 있는 모든 사용자가 버튼을 클릭할 수 있습니다. 핸들러의 "
+"``ctx.author``\\ 는 버튼을 클릭한 사용자입니다. 명령어를 사용한 사용자만 클릭할 수 있게 하려면 메시지를 전송할 때 "
+"``hidden=True``\\ 를 지정합니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:151
+msgid ""
+"**Response time**: The limit of 3 seconds described in "
+":doc:`tutorial_responses` also applies to buttons. If the handler takes "
 "longer, call :meth:`ctx.defer_update() <ComponentsContext.defer_update>` "
 "first."
 msgstr ""
-":doc:`tutorial_responses`\\ 에서 본 3초 제한은 여기에도 적용됩니다. 더 오래 걸린다면 "
-":meth:`ctx.defer_update() <ComponentsContext.defer_update>`\\ 를 먼저 부르세요."
+"**응답 시간**: :doc:`tutorial_responses`\\ 의 3초 제한이 버튼에도 적용됩니다. 처리에 3초 이상 걸리면"
+" :meth:`ctx.defer_update() <ComponentsContext.defer_update>`\\ 를 먼저 호출해야 "
+"합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:163
-msgid "Who can press the buttons"
-msgstr "버튼을 누를 수 있는 사람"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:165
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:152
 msgid ""
-"Everyone who sees the message can press its buttons, not only the person "
-"who used ``/light``. In the function of a button, ``ctx.author`` is "
-"whoever pressed it."
+"**Restarting the bot**: Buttons of messages sent before a restart keep "
+"working, as the client finds the handler by the ``custom_id`` alone. If "
+"the ``custom_id`` is changed in the code, the buttons of older messages "
+"no longer have a handler."
 msgstr ""
-"``/light``\\ 를 사용한 사람뿐 아니라 메시지를 보는 사람이라면 누구나 버튼을 누를 수 있습니다. 버튼을 처리하는 함수에서"
-" ``ctx.author``\\ 는 버튼을 누른 사람입니다."
+"**봇 재실행**: 클라이언트는 ``custom_id``\\ 만으로 핸들러를 찾으므로, 봇을 다시 실행해도 이전에 전송한 메시지의 "
+"버튼이 동작합니다. 코드에서 ``custom_id``\\ 를 변경하면 이전 메시지의 버튼은 동작하지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:168
-msgid ""
-"If the buttons are only for the user of the command, send the message "
-"with ``hidden=True``. Nobody else sees it then."
-msgstr ""
-"명령어를 사용한 사람만 버튼을 누르게 하려면 메시지를 ``hidden=True``\\ 로 보내세요. 그러면 다른 사람에게는 메시지가"
-" 보이지 않습니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:171
-msgid "Buttons after a restart"
-msgstr "봇을 다시 실행한 뒤의 버튼"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:173
-msgid ""
-"Restart the bot and press a button of a message that was sent before. It "
-"still works."
-msgstr "봇을 다시 실행하고, 그 전에 보낸 메시지의 버튼을 눌러 보세요. 전과 똑같이 작동합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:175
-msgid ""
-"The bot does not remember its messages. Discord sends the ``custom_id`` "
-"every time, and that is all the client needs to find the function. If you"
-" change a ``custom_id`` in your code, the buttons of older messages still"
-" have the old one, and nothing answers them any more."
-msgstr ""
-"봇은 보낸 메시지를 기억하지 않습니다. 버튼을 누를 때마다 디스코드가 ``custom_id``\\ 를 보내 주고, 클라이언트는 "
-"그것만으로 함수를 찾습니다. 코드에서 ``custom_id``\\ 를 바꾸면 예전 메시지의 버튼에는 이전 이름이 남아 있으므로, 그"
-" 버튼을 눌러도 봇이 더 이상 답하지 않습니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:179
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:155
 msgid "Complete code"
 msgstr "전체 코드"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:181
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:157
 msgid "bot.py"
 msgstr "bot.py"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:181
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:157
 #, python-brace-format
 msgid ""
 "import asyncio\n"
@@ -630,48 +582,47 @@ msgstr ""
 "client.add_detect_component(light_off)\n"
 "client.run(os.environ[\"DISCORD_TOKEN\"])"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:278
-msgid "Common mistakes"
-msgstr "자주 하는 실수"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:254
+msgid "Troubleshooting"
+msgstr "문제 해결"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:284
-msgid "What you see"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:260
+msgid "Symptom"
 msgstr "증상"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:285
-msgid "What to do"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:261
+msgid "Solution"
 msgstr "해결 방법"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:286
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:262
 msgid ""
-"Discord shows that the interaction failed, and there is no error in the "
-"terminal"
-msgstr "디스코드에는 상호작용에 실패했다고 나오는데 터미널에는 오류가 없습니다"
+"Discord displays that the interaction failed, and the terminal shows no "
+"error"
+msgstr "디스코드에 상호작용 실패가 표시되고 터미널에는 오류가 없음"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:287
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:263
 msgid ""
-"No function was found for the button. Check that the code calls "
-"``client.add_detect_component()`` for it, and that the ``custom_id`` is "
-"written the same way in the button and in the decorator, including "
-"capital letters."
+"No handler was found for the button. Check that the handler is registered"
+" with ``client.add_detect_component()`` and that the ``custom_id`` of the"
+" button and the decorator are identical. The ``custom_id`` is case-"
+"sensitive."
 msgstr ""
-"버튼을 처리할 함수를 찾지 못했습니다. 함수를 ``client.add_detect_component()``\\ 로 추가했는지, "
-"버튼과 데코레이터의 ``custom_id``\\ 가 대소문자까지 똑같은지 확인하세요."
+"버튼의 핸들러를 찾지 못한 경우입니다. ``client.add_detect_component()``\\ 로 핸들러를 등록했는지, "
+"버튼과 데코레이터의 ``custom_id``\\ 가 일치하는지 확인합니다. ``custom_id``\\ 는 대소문자를 구분합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:288
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:264
 msgid "``AttributeError: 'DetectComponent' object has no attribute 'scope'``"
 msgstr "``AttributeError: 'DetectComponent' object has no attribute 'scope'``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:289
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:265
 msgid ""
-"The function of a button was added with "
-"``client.add_interaction_command()``. Use "
-"``client.add_detect_component()``."
+"The handler was registered with ``client.add_interaction_command()``. Use"
+" ``client.add_detect_component()``."
 msgstr ""
-"버튼을 처리하는 함수를 ``client.add_interaction_command()``\\ 로 추가했습니다. "
-"``client.add_detect_component()``\\ 를 쓰세요."
+"핸들러를 ``client.add_interaction_command()``\\ 로 등록한 경우입니다. "
+"``client.add_detect_component()``\\ 를 사용합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:290
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:266
 msgid ""
 "``DuplicateComponentError: ... The custom_id 'light_on' is already used "
 "by ...``"
@@ -679,13 +630,13 @@ msgstr ""
 "``DuplicateComponentError: ... The custom_id 'light_on' is already used "
 "by ...``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:291
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:267
 msgid ""
-"Two buttons of the message have the same ``custom_id``. Change one of "
-"them."
-msgstr "한 메시지에 ``custom_id``\\ 가 같은 버튼이 두 개 있습니다. 하나를 다른 이름으로 바꾸세요."
+"The ``custom_id`` is used twice in the message. Specify a different value"
+" for each button."
+msgstr "한 메시지에서 ``custom_id``\\ 가 중복되었습니다. 버튼마다 다른 값을 지정합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:292
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:268
 msgid ""
 "``ComponentFieldError: ... Button needs a custom_id unless it has the "
 "link or premium style.``"
@@ -693,40 +644,41 @@ msgstr ""
 "``ComponentFieldError: ... Button needs a custom_id unless it has the "
 "link or premium style.``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:293
-msgid "Give the button a ``custom_id``."
-msgstr "버튼에 ``custom_id``\\ 를 넣으세요."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:269
+msgid "Specify a ``custom_id`` for the button."
+msgstr "버튼에 ``custom_id``\\ 를 지정합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:294
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:270
 msgid "``ComponentLimitError: ... ActionRow has 6 components; the limit is 5.``"
 msgstr "``ComponentLimitError: ... ActionRow has 6 components; the limit is 5.``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:295
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:271
 msgid ""
-"Put the other buttons into a second :class:`ActionRow`, and both rows "
-"into the list of ``components``."
-msgstr "나머지 버튼은 두 번째 :class:`ActionRow`\\ 에 담고, 두 줄을 모두 ``components`` 리스트에 넣으세요."
+"Move the remaining buttons to a second :class:`ActionRow` and add both to"
+" the ``components`` list."
+msgstr ""
+"5개를 초과한 버튼은 다른 :class:`ActionRow`\\ 로 옮기고, 두 ``ActionRow``\\ 를 모두 "
+"``components`` 리스트에 추가합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:296
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:272
 msgid "``TypeError: 'ActionRow' object is not iterable``"
 msgstr "``TypeError: 'ActionRow' object is not iterable``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:297
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:273
 msgid ""
-"The square brackets are missing. Write ``components=[buttons]``, even for"
-" a single row."
-msgstr "대괄호가 빠졌습니다. 한 줄만 넣을 때도 ``components=[buttons]``\\ 처럼 적으세요."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:300
-msgid "Next chapter"
-msgstr "다음 장"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:302
-msgid ""
-"Two buttons are enough for a light. But what if users should choose one "
-"of all the members of your server? In :doc:`tutorial_select_menus` they "
-"choose from a menu."
+"``components`` must be a list, even for a single row: "
+"``components=[buttons]``."
 msgstr ""
-"전등은 버튼 두 개면 충분합니다. 하지만 서버의 모든 멤버 가운데 한 명을 고르게 하려면 어떻게 해야 할까요? "
-":doc:`tutorial_select_menus`\\ 에서 메뉴로 고르는 방법을 알아봅니다."
+"``components``\\ 에는 항상 리스트를 전달해야 합니다. 한 줄만 전송할 때도 "
+"``components=[buttons]``\\ 로 작성합니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:276
+msgid "Next steps"
+msgstr "다음 단계"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:278
+msgid ""
+":doc:`tutorial_select_menus` describes menus in which users select from a"
+" list, such as the members of the server."
+msgstr "서버 멤버와 같은 목록에서 값을 선택하는 메뉴는 :doc:`tutorial_select_menus`\\ 를 참고합니다."
 
