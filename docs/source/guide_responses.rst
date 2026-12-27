@@ -145,6 +145,10 @@ Embeds
 
 The answer is a box with a blue bar at the side, the name of the server as its title, and two fields below it.
 
+.. photo:: responses-embed
+
+   The embed of ``/server_info``
+
 Files
 `````
 
@@ -191,6 +195,10 @@ Polls
 With ``multiple=True``, everyone can choose several answers.
 A poll has up to 300 characters for the question and up to 10 answers with 55 characters each, and it ends after 32 days at the latest.
 It can not be changed after it was sent.
+
+.. photo:: responses-poll
+
+   The poll of ``/event_day``
 
 Mentions
 ````````

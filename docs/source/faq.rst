@@ -146,6 +146,10 @@ Turn on **Message Content Intent** on the **Bot** page in the Developer Portal, 
    intents.message_content = True
    client = interaction.Client(global_sync_command=True, intents=intents)
 
+.. photo:: faq-message-content-intent
+
+   **Message Content Intent** on the **Bot** page
+
 Responses
 ---------
 
@@ -235,6 +239,10 @@ Buttons, menus and modals
 
 It has the same causes as "The application did not respond" above. Answer with ``ctx.update()`` or ``ctx.send()``, and first with ``ctx.defer_update()`` if you need longer than 3 seconds.
 There are more causes with buttons and menus.
+
+.. photo:: faq-interaction-failed
+
+   A button that nothing has answered
 
 * No function belongs to the button or menu. Call ``client.add_detect_component()``, and write the ``custom_id`` the same way in both places, including capital letters.
 * The answer goes to the command. After ``wait_for_component``, answer with the context that it returns, as in ``selected.update()``. See :doc:`tutorial_select_menus`.

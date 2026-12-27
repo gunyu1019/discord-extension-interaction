@@ -21,6 +21,10 @@ Open your application in the `Developer Portal <https://discord.com/developers/a
 Discord then creates an entry point command with the name "Launch", which opens the Activity without your bot.
 If that is all you need, your code does not have to mention it.
 
+.. photo:: activity-app-launcher
+
+   An entry point command in the App Launcher
+
 Defining the entry point command
 --------------------------------
 

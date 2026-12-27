@@ -128,6 +128,10 @@ Several inputs in one modal
 The modal has a field for the title, a menu of voice channels, two options with **Everyone** already chosen, three checkboxes and a place for the poster.
 After submitting, the bot answers with a text such as "Karaoke in #Lounge for everyone" and the days below it. The poster is attached if there is one.
 
+.. photo:: modals-inputs
+
+   The modal of ``/suggest_event``
+
 * The first argument of ``RadioGroupOption`` and ``CheckboxGroupOption`` is the value that you read, the second one is what users see. In a ``SelectOption`` it is the other way round.
 * :meth:`ctx.get_resolved_values() <ModalSubmitContext.get_resolved_values>` and :attr:`ctx.file_uploads <ModalSubmitContext.file_uploads>` give you lists, also for a single choice or file.
 * Discord deletes uploaded files after some time. Send or save a file that you want to keep, not only its ``url``.

@@ -90,6 +90,10 @@ The function receives it as ``ctx.target``.
 
 A right-click on a user now shows **Wave** in the menu **Apps**, and a right-click on a message shows **Save message**.
 
+.. photo:: commands-user-menu
+
+   **Wave** in the menu **Apps** of a user
+
 .. list-table::
    :header-rows: 1
    :widths: 24 38 38
@@ -140,6 +144,10 @@ A command can have several actions. Each action is a function of its own with it
 
 Users now see ``/note show`` and ``/note write`` in the list. ``/note`` alone is not there any more.
 Only the command itself is added to the client. Its subcommands come along.
+
+.. photo:: commands-subcommands
+
+   The subcommands of ``/note``
 
 If there are many of them, a group adds one more level.
 Subcommands and groups have to be above the line ``client.add_interaction_command(note)``. The client does not know the options of those that are defined later.

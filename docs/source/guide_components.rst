@@ -27,6 +27,10 @@ Buttons
 The two buttons are side by side below the text. **Rules** opens a page.
 The function for **Ask the team** is at the end of this guide.
 
+.. photo:: components-row
+
+   Two buttons in one row
+
 .. list-table::
    :header-rows: 1
    :widths: 36 20 44
@@ -91,6 +95,10 @@ A menu can open with entries that are already selected, and allow more than one.
    )
 
 ``roles`` opens with two roles, and users can select none, or up to five. ``rhythm`` opens with **Every week**.
+
+.. photo:: components-menus
+
+   Both menus with the entries that are already selected
 
 * ``default`` takes objects such as roles, or their IDs, alone or in a list. Only a :class:`Selection` uses ``default=True`` in its :class:`SelectOption`.
 * An ID does not tell a :class:`MentionableSelection` whether it is a user or a role. Pass a :class:`SelectDefaultValue`, for example ``SelectDefaultValue(role_id, "role")``.

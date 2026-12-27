@@ -40,6 +40,10 @@ What administrators can change
 1. Open the server settings, choose **Integrations**, and then **Manage** next to the bot.
 2. Allow or forbid the use for roles, members and channels, for the whole bot or for a single command.
 
+.. photo:: permissions-integrations
+
+   The settings of one command under **Integrations**
+
 A role that is allowed for a single command can use it even without the permission in ``has_permission()``.
 If it is only allowed for the whole bot, its members still need the permission.
 Discord deletes the settings of a command when the command is deleted or gets another name.
@@ -122,6 +126,10 @@ A bot is usually added to a server. But users can also add it to their own accou
 
 New applications can only be added to servers. Turn on **User Install** on the page **Installation** of the `Developer Portal <https://discord.com/developers/applications>`__.
 Then choose with :func:`@interaction.permission.install <permission.install>` which commands belong to which installation.
+
+.. photo:: permissions-user-install
+
+   **User Install** on the **Installation** page
 
 .. code-block:: python
 

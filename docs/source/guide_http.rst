@@ -118,6 +118,10 @@ On your own computer you need a tunnel, a program that gives port 8080 a public 
 3. Enter the address with the path in **Interactions Endpoint URL**, for example ``https://bot.example.com/interactions``.
 4. Save the changes.
 
+.. photo:: http-endpoint-url
+
+   **Interactions Endpoint URL** on the page **General Information**
+
 Discord sends requests to the address at once, and only accepts it if the answers are right. That is why the program has to run before.
 If Discord refuses the address, check the path, the public key and the clock of the server.
 

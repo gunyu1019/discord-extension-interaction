@@ -62,6 +62,10 @@ Translating a command
      - ``schedule``
      - "The next game night is on Friday."
 
+.. photo:: localization-list
+
+   The same command in a Korean and in an English client
+
 * The first argument of :meth:`@schedule.localization() <Command.localization>` is a :class:`discord.Locale` or its value, such as ``"ko"`` and ``"ja"``.
 * Without ``name``, the translated name is that of the function. Python allows letters of all languages there, so ``async def 일정(ctx)`` needs no ``name``. Without ``name`` in the example above, Korean users would see ``/schedule_korean``.
 * Without ``description``, users see the original description.

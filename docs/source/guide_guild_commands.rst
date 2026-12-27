@@ -45,6 +45,10 @@ Commands for fixed servers
 The number is the ID of the server. Turn on **Developer Mode** under **Advanced** in your Discord settings, then right-click the server and choose **Copy Server ID**.
 Every method on this page takes an ID or a :class:`discord.Guild`.
 
+.. photo:: guild-commands-server-id
+
+   **Copy Server ID** in the menu of a server
+
 * The command is registered when the bot is ready, or right away if it is running.
 * For several servers, call the method once for each of them.
 * :meth:`Client.remove_interaction_guild_command` with the same arguments takes the command away while the bot is running.

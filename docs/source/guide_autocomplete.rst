@@ -62,6 +62,10 @@ Set ``autocomplete=True`` for the option, and write a second function with ``@ta
 
 As long as nothing is typed, the user sees all three names. After an ``r``, only "rules" and "roles" are left.
 
+.. photo:: autocomplete-suggestions
+
+   The suggestions for what the user has typed
+
 * The function runs again when the input changes. ``ctx.options`` has the new text then.
 * At most 25 suggestions are allowed. ``[:25]`` cuts off the rest.
 * The user can ignore the suggestions and send something else. Always check the value in the command, as ``tag`` does.

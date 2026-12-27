@@ -53,6 +53,10 @@ A first layout
 At the top is the large heading "Movie night" with the time below it, followed by a line.
 Below the line is the question about popcorn, with the button **I do** on its right side.
 
+.. photo:: components-v2-layout
+
+   The box of ``/movie_night``
+
 The list in ``components`` is the message from top to bottom, and a :class:`Container` has a list of its own.
 The button works as in every other message, see :doc:`guide_components`.
 
@@ -127,6 +131,10 @@ Images
 
 At the top are the names of both players and the small picture of the referee. Below are the pictures of the players.
 
+.. photo:: components-v2-images
+
+   The small and the large pictures of ``/match``
+
 * ``description`` is the alternative text, for people who can not see the image. A ``MediaGalleryItem`` can have one too.
 * :class:`ThumbnailSize` has ``large``, ``medium`` and ``small``. The default is ``large_responsive``, which gets smaller if the message has little room. ``medium_responsive`` does the same.
 * A thumbnail can be an animated image, but not a video. Videos belong in a ``MediaGallery``.
@@ -186,6 +194,10 @@ Parts that open and close
 
 Both questions are visible. The first answer is already open because of ``expanded=True``, and the second one opens with a click.
 
+.. photo:: components-v2-collapsible
+
+   One open and one closed entry
+
 Every user opens and closes the entries for themselves, and the bot is not told about it.
 ``label`` and ``description`` are plain text without markdown.
 
@@ -226,6 +238,10 @@ An :class:`OverflowMenu` keeps rarely used actions out of the way.
 
 Next to the ticket is a button that opens a menu. It has **Close the ticket** below the heading "Moderators", and the link **Help** in a second group.
 Closing the ticket replaces the message with "This ticket is closed."
+
+.. photo:: components-v2-menu
+
+   The open menu of the ticket
 
 * An item works like a button and is received with its ``custom_id``. ``component_type`` is optional. With it, the function only receives items of a menu.
 * An item with a ``url`` is a link and can not have a ``custom_id``. The bot is not told when someone clicks it.
