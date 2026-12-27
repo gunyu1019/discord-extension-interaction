@@ -3,11 +3,10 @@ Events
 
 .. currentmodule:: discord.ext.interaction
 
-The client tells you about everything that happens in Discord and in your bot.
-This guide shows how to react to it, which events this package adds, and where errors go.
+Describes how to register event listeners, the events added by this package, and how errors are dispatched.
 
-Listening to an event
----------------------
+Registering a listener
+----------------------
 
 .. code-block:: python
 
@@ -15,29 +14,29 @@ Listening to an event
    async def on_command_complete(ctx: interaction.ApplicationContext):
        print(f"{ctx.author} used {ctx.content}")
 
-After every command there is a line in the terminal, such as ``mina used /weather Seoul``.
+Each time a command is used, a line such as ``mina used /weather Seoul`` is printed in the terminal.
 
 .. list-table::
    :header-rows: 1
    :widths: 40 60
 
-   * - Way
-     - Use it for
+   * - Method
+     - Purpose
    * - :meth:`@client.listener() <Client.listener>`
-     - A function in the file that has the ``client``
+     - Functions in the file that defines the ``client``
    * - :func:`@interaction.listener() <listener>`
-     - A method of a cog. It listens as long as the cog is added.
+     - Methods of a cog. Active while the cog is registered.
    * - :meth:`client.add_listener(function) <Client.add_listener>`
-     - A function from another file, or one that listens only for a while. :meth:`Client.remove_listener` ends it.
+     - Functions of other files, or temporary listeners. Removed with :meth:`Client.remove_listener`.
 
-* The name of the function is the name of the event. If you need another name, pass the event as ``name``, for example ``@client.listener(name="on_command_complete")``.
-* An event can have several listeners. They start in the order they were added, and do not wait for each other.
-* The function has to be ``async`` and accept all arguments of the event. A misspelled event is not reported. The function is never called then.
+* The name of the function is used as the name of the event. To use a different function name, specify ``name``, such as ``@client.listener(name="on_command_complete")``.
+* Multiple listeners can be registered for an event. They are started in the order of registration and run concurrently.
+* The function must be asynchronous and accept all arguments of the event. An incorrect event name does not raise an error, and the function is not called.
 
 Events of discord.py
 --------------------
 
-A listener receives the :ref:`events of discord.py <discord-api-events>` in the same way. Its documentation names the intent that an event needs.
+Listeners also support the :ref:`events of discord.py <discord-api-events>`. For the intents required by an event, see the documentation of discord.py.
 
 .. code-block:: python
 
@@ -52,20 +51,20 @@ A listener receives the :ref:`events of discord.py <discord-api-events>` in the 
        if channel is not None:
            await channel.send(f"Welcome, {member.mention}!")
 
-``members``, ``presences`` and ``message_content`` are not in the default intents.
-Turn them on in the Developer Portal too, on the **Bot** page under **Privileged Gateway Intents**. Otherwise the bot does not start.
-Commands, components and modals need no intent.
+``members``, ``presences`` and ``message_content`` are not included in the default intents.
+They must also be enabled under **Privileged Gateway Intents** on the **Bot** page of the Developer Portal. Otherwise the bot does not start.
+Commands, components and modals do not require intents.
 
 .. warning::
 
-   ``@client.event`` of discord.py works as well, but an event has only one such function, and it replaces what the client does on its own.
-   With a function named ``on_interaction_command``, no command runs any more. A method of that name in a subclass of :class:`Client` has the same effect.
-   Use a listener, which is called in addition.
+   ``@client.event`` of discord.py allows only one function per event and replaces the default behavior of the client.
+   If it is used for ``on_interaction_command``, commands are no longer executed. The same applies to a method with this name in a subclass of :class:`Client`.
+   Use a listener to keep the default behavior.
 
-Listeners in a cog
-------------------
+Using listeners in a cog
+------------------------
 
-This cog counts how often each command is used.
+The following cog counts how often each command is used.
 
 .. code-block:: python
 
@@ -88,88 +87,88 @@ This cog counts how often each command is used.
 
    client.add_interaction_cog(Statistics())
 
-A method can have the decorator several times, each with another ``name``, to listen to several events.
+To handle multiple events with one method, use the decorator multiple times with different values for ``name``.
 
 Events of this package
 ----------------------
 
-:doc:`api_events` describes their arguments.
+For the arguments of the events, see :doc:`api_events`.
 
 .. list-table::
    :header-rows: 1
    :widths: 14 52 34
 
-   * - Topic
+   * - Category
      - Event
-     - When it happens
+     - Trigger
    * - Command
      - ``on_interaction_command``
-     - Somebody used a command.
+     - A command was used
    * -
      - ``on_command_complete``
-     - The function of a command finished.
+     - A command was completed
    * -
      - ``on_interaction_command_error``
-     - The function failed or was not allowed to run.
+     - A command failed or was rejected
    * - Component
      - ``on_component_complete``
-     - A ``detect_component`` function finished.
+     - A ``detect_component`` handler was completed
    * -
      - ``on_component_error``
-     - A ``detect_component`` function failed.
+     - A ``detect_component`` handler failed
    * -
      - ``on_component_permission_error``
-     - :meth:`Client.can_run` rejected a component.
+     - A component was rejected by :meth:`Client.can_run`
    * -
      - ``on_components_cancelled``
-     - Nobody handled a component, see :doc:`guide_components`.
+     - A component without a handler was used. See :doc:`guide_components`
    * -
      - ``on_components``
-     - A component was used, whoever handled it.
+     - A component was used, regardless of the handler
    * - Modal
      - ``on_modal_complete``
-     - A ``detect_modal`` function finished.
+     - A ``detect_modal`` handler was completed
    * -
      - ``on_modal_error``
-     - A ``detect_modal`` function failed.
+     - A ``detect_modal`` handler failed
    * -
      - ``on_modal``
-     - Nobody handled a modal, see :doc:`guide_modals`.
+     - A modal without a handler was submitted. See :doc:`guide_modals`
    * - Autocomplete
      - ``on_autocomplete``
-     - The user types in an option without a function of its own, see :doc:`guide_autocomplete`.
+     - An option without an autocomplete function is being entered. See :doc:`guide_autocomplete`
    * -
      - ``on_autocomplete_error``
-     - The function of an option failed.
+     - An autocomplete function failed
    * - Synchronization
      - ``on_command_sync_error``
-     - Discord does not have a command as it is in your code, see :doc:`guide_synchronization`.
+     - A command could not be synchronized. See :doc:`guide_synchronization`
    * - Message
      - ``on_interaction_message``
-     - Somebody sent a message, see :doc:`guide_messages`.
+     - A message was sent. See :doc:`guide_messages`
 
-The order of events
--------------------
+Order of events
+---------------
 
 .. list-table::
    :header-rows: 1
    :widths: 20 40 40
 
    * -
-     - A command
-     - A component with a ``detect_component`` function
-   * - First
-     - The function and ``on_interaction_command`` run at the same time
-     - The function runs
-   * - It worked
+     - Command
+     - Component with a ``detect_component`` handler
+   * - Start
+     - The function and ``on_interaction_command`` run concurrently
+     - The handler runs
+   * - Success
      - ``on_command_complete``
      - ``on_component_complete``, then ``on_components``
-   * - It failed
+   * - Failure
      - ``on_interaction_command_error``
      - ``on_component_error``, then ``on_components``
 
-``on_interaction_command`` can not stop a command. :doc:`guide_permissions` shows how to do that.
-The event is useful for commands that Discord still shows, but that are not in your code any more. Nothing else answers these.
+``on_interaction_command`` cannot prevent the execution of a command. To restrict commands, see :doc:`guide_permissions`.
+Use the event to respond to commands that were removed from the code but are still registered on Discord.
 
 .. code-block:: python
 
@@ -178,30 +177,30 @@ The event is useful for commands that Discord still shows, but that are not in y
        if not ctx.is_context:
            await ctx.send("This command does not exist any more.", hidden=True)
 
-The event needs at least one command of the same kind in your code. A bot without any user command does not notice an old one.
+The event occurs only if the client has at least one command of the same type. For example, it does not occur for a previous user command if the bot has no user commands.
 
-What the context tells a listener
----------------------------------
+Context of a listener
+---------------------
 
-The context is the same object that the function of the command or component receives.
+A listener receives the same context object as the function of the command or component.
 
-* ``ctx.author``, ``ctx.guild``, ``ctx.channel``: who used it, and where
-* ``ctx.responded``: whether there is an answer already
-* ``ctx.deferred``: whether the user is waiting for a deferred answer
-* ``ctx.custom_id``: the component or the modal
+* ``ctx.author``, ``ctx.guild``, ``ctx.channel`` - The user, server and channel
+* ``ctx.responded`` - Whether a response was sent
+* ``ctx.deferred`` - Whether the response is deferred and not yet sent
+* ``ctx.custom_id`` - The ``custom_id`` of the component or modal
 
-Commands have some more:
+The following attributes are also available for commands.
 
-* ``ctx.content``: the command with its subcommand and the values, such as ``/note show rules``
-* ``ctx.name``: the name of the command, without the subcommand
-* ``ctx.function``: the command or subcommand in your code, or ``None``
-* ``ctx.is_context``: whether your code has the command
+* ``ctx.content`` - The command with its subcommand and options, such as ``/note show rules``
+* ``ctx.name`` - The name of the top-level command
+* ``ctx.function`` - The command or subcommand defined in the code, or ``None``
+* ``ctx.is_context`` - Whether the command is defined in the code
 
-How errors travel
+Error dispatching
 -----------------
 
-An exception in your function goes two ways: to the event for it, where you can tell the user, and to :func:`discord.on_error`, which logs it in the terminal.
-A listener does not change the logging, so you still see every error. Do not rely on which of the two comes first.
+An exception raised in a function is passed to the corresponding error event and to :func:`discord.on_error`, which logs it in the terminal.
+Registering a listener does not disable the logging. The order of the two is not guaranteed.
 
 .. code-block:: python
 
@@ -216,38 +215,38 @@ A listener does not change the logging, so you still see every error. Do not rel
    :header-rows: 1
    :widths: 30 54 16
 
-   * - What fails
+   * - Source
      - Event
      - ``on_error``
-   * - A command, also if :meth:`Client.can_run` rejects it
+   * - Command, including rejections by :meth:`Client.can_run`
      - ``on_interaction_command_error``
      - Yes
-   * - A ``detect_component`` function
+   * - ``detect_component`` handler
      - ``on_component_error``
      - Yes
-   * - A component that ``can_run`` rejects
+   * - Component rejected by ``can_run``
      - ``on_component_permission_error``
-     - No, and nothing is logged
-   * - A ``detect_modal`` function
+     - No (not logged)
+   * - ``detect_modal`` handler
      - ``on_modal_error``
      - Yes
-   * - The autocomplete of an option
+   * - Autocomplete function
      - ``on_autocomplete_error``
-     - No. It is logged if nothing listens to the event.
-   * - The synchronization of a command
+     - No (logged if no listener is registered)
+   * - Synchronization
      - ``on_command_sync_error``
-     - No, but it is always logged
-   * - A listener
+     - No (always logged)
+   * - Listener
      - None
      - Yes
 
-An error after ``wait_for_component()`` belongs to the function that was waiting. In a command, that is ``on_interaction_command_error``.
-If a listener fails, the other listeners and the command go on.
+An exception raised after ``wait_for_component()`` belongs to the waiting function. For a command, ``on_interaction_command_error`` occurs.
+An exception in a listener does not affect other listeners or the command.
 
-All errors in one channel
-`````````````````````````
+Sending errors to a channel
+```````````````````````````
 
-``on_error`` is not an event but a method of the client, so a listener for it is never called. This is where you need ``@client.event``.
+``on_error`` is a method of the client, not an event, so it cannot be received with a listener. Use ``@client.event`` in this case.
 
 .. code-block:: python
 
@@ -264,10 +263,10 @@ All errors in one channel
        if channel is not None:
            await channel.send(f"{sys.exc_info()[0].__name__} in {event}")
 
-Waiting for one event
----------------------
+Waiting for an event
+--------------------
 
-:meth:`client.wait_for() <discord.Client.wait_for>` of discord.py waits in the middle of a function. The name of the event has no ``on_`` here.
+:meth:`client.wait_for() <discord.Client.wait_for>` of discord.py waits for an event inside a function. The name of the event is specified without ``on_``.
 
 .. code-block:: python
 
@@ -294,13 +293,14 @@ Waiting for one event
 
    client.add_interaction_command(notify_me)
 
-``check`` receives the arguments of the event. If there are several, the result is a tuple.
-For components and modals, use :meth:`Client.wait_for_component` and :meth:`Client.wait_for_modal`. ``wait_for("components")`` only watches, and another function still has to answer.
+``check`` receives the arguments of the event. If the event has multiple arguments, a tuple is returned.
+
+For components and modals, use :meth:`Client.wait_for_component` and :meth:`Client.wait_for_modal`. ``wait_for("components")`` does not handle the component, so another handler must respond to it.
 
 See also
 --------
 
-* :doc:`api_events`: all events with their arguments
-* :doc:`tutorial_errors`: telling users about errors, step by step
-* :doc:`guide_permissions`: a condition for every command
-* :doc:`guide_extensions`: listeners in files that are loaded and unloaded
+* :doc:`api_events` - Arguments of all events
+* :doc:`tutorial_errors` - Basic example of error handling
+* :doc:`guide_permissions` - Conditions for all commands
+* :doc:`guide_extensions` - Listeners in extensions
