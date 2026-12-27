@@ -53,3 +53,8 @@ header button[title="Toggle color scheme"] svg {
     white-space: normal;
     overflow-wrap: anywhere;
 }
+
+/* So that short code in a narrow column stays in one piece. */
+#content td {
+    min-width: 4.5rem;
+}
