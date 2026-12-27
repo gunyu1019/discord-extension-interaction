@@ -223,16 +223,15 @@ class _MediaAttribute:
 
 
 class ActionRow(Components):
-    """Represents an Action Row.
+    """A row of buttons, or of one select menu.
 
-    An Action Row is a non-interactive container component for other types of components.
-    This can contain up to five other Components.
-    And, It cannot contain an Action Row.
+    Buttons that belong side by side have to be in the same row. A button or select menu
+    outside of a row gets a row of its own when a message is sent.
 
     Attributes
     ----------
     components : list[Components]
-        Contains up to five Components.
+        Up to five :class:`Button` and :class:`OverflowMenu`, or one select menu.
     """
 
     TYPE = 1
@@ -587,7 +586,7 @@ class Container(_ComponentV2):
     ----------
     components: list[Components]
         The components in the box.
-    accent_color: discord.Color | int | None
+    accent_color: discord.Colour | int | None
         The color of the accent bar. ``accent_colour`` is accepted as well.
     spoiler: bool
         Whether the box is blurred out.
@@ -616,6 +615,11 @@ class Container(_ComponentV2):
 
     @property
     def accent_color(self) -> discord.Color | None:
+        """The color of the accent bar, ``None`` for no color.
+
+        A :class:`discord.Colour` or :class:`int` can be assigned. ``accent_colour`` is
+        another name for it.
+        """
         return self._accent_color
 
     @accent_color.setter

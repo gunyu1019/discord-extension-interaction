@@ -63,6 +63,19 @@ class DetectHandler(BaseCore):
 
 
 class DetectComponent(DetectHandler):
+    """A function that handles the components with a ``custom_id``.
+
+    It is made by :func:`detect_component` and registered with
+    :meth:`Client.add_detect_component`, or together with its cog.
+
+    Attributes
+    ----------
+    custom_id: Union[str, re.Pattern]
+        The ``custom_id`` it handles.
+    type: Optional[Type[Components]]
+        The component class it handles. ``None`` for every class.
+    """
+
     def __init__(
         self, func, custom_id: CustomId, component_type: type[Components] = None
     ):
@@ -84,7 +97,10 @@ def detect_component(
     custom_id: CustomId = None,
     component_type: type[Components] = None,
 ):
-    """A decorator that transforms a function into a :class:`.DetectComponent`
+    """A decorator that makes a function handle the components with a ``custom_id``.
+
+    Register the result, a :class:`DetectComponent`, with
+    :meth:`Client.add_detect_component`.
 
     ``on_component_complete`` or ``on_component_error`` follow the function. An error
     also reaches :meth:`discord.Client.on_error`.
@@ -95,11 +111,11 @@ def detect_component(
         The class to construct with.
         You usually don't change ``cls``.
     custom_id: Optional[Union[str, re.Pattern]]
-        The custom id for detect component. Defaults to the name of the function.
-        A pattern has to match the whole custom id; the function reads the match from
+        The ``custom_id`` to handle. The name of the function if not given.
+        A pattern has to match the whole ``custom_id``; the function reads the match from
         ``ctx.custom_id_match``.
     component_type: Optional[Type[Components]]
-        The component class to detect, e.g. :class:`.Button`. Defaults to every class.
+        The component class to handle, e.g. :class:`Button`. Every class if not given.
     """
     if cls is None:
         cls = DetectComponent
@@ -123,14 +139,23 @@ def detect_component(
 
 
 class DetectModal(DetectHandler):
-    """A function that handles the submissions of a modal."""
+    """A function that handles the submissions of the modals with a ``custom_id``.
+
+    It is made by :func:`detect_modal` and registered with
+    :meth:`Client.add_detect_modal`, or together with its cog.
+
+    Attributes
+    ----------
+    custom_id: Union[str, re.Pattern]
+        The ``custom_id`` it handles.
+    """
 
 
 def detect_modal(custom_id: CustomId = None, *, cls: type[DetectModal] = None):
-    """A decorator that transforms a function into a :class:`.DetectModal`
+    """A decorator that makes a function handle the modals with a ``custom_id``.
 
-    Register the result with :meth:`Client.add_detect_modal`. A submission that the
-    function handles does not dispatch ``on_modal``, so a
+    Register the result, a :class:`DetectModal`, with :meth:`Client.add_detect_modal`. A
+    submission that the function handles does not dispatch ``on_modal``, so a
     ``client.wait_for("modal")`` does not receive it either: that waits for the
     submissions nobody else handles. ``on_modal_complete`` or ``on_modal_error``
     follow the function. An error also reaches :meth:`discord.Client.on_error`.
@@ -139,8 +164,8 @@ def detect_modal(custom_id: CustomId = None, *, cls: type[DetectModal] = None):
     Parameters
     ----------
     custom_id: Optional[Union[str, re.Pattern]]
-        The custom id of the modal. Defaults to the name of the function.
-        A pattern has to match the whole custom id; the function reads the match from
+        The ``custom_id`` of the modal. The name of the function if not given.
+        A pattern has to match the whole ``custom_id``; the function reads the match from
         ``ctx.custom_id_match``.
     cls
         The class to construct with. You usually don't change ``cls``.

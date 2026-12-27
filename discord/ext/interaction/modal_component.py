@@ -137,31 +137,28 @@ class Label(_Component):
 
 
 class TextInput(Components):
-    """Represents a TextInput.
-
-    Notes
-    -----
-    Text inputs are an interactive component that render on modals.
+    """An input for text in a modal.
 
     Attributes
     ----------
     custom_id: str
-        The custom_id of text input. This is not visible to the user; max 100 characters.
-    style : Union[:class:`discord.TextStyle`, int]
-        The style of the text input.
+        The ID of the input; max 100 characters.
+    style : Union[discord.TextStyle, int]
+        ``short`` (1) for a single line, ``paragraph`` (2) for several.
     label: Optional[str]
-        The label of text input. This is visible to the user; max 45 characters.
-        Leave it out inside a ``Label``, which has a label of its own.
+        The title of an input in an :class:`ActionRow`; max 45 characters. Leave it out
+        inside a :class:`Label`, which has a title of its own.
     placeholder : Optional[str]
-        The placeholder of the text input.
+        What the input shows while it is empty; max 100 characters.
     min_length : Optional[int]
-        Minimum input length for a text input; min 0, max 4000
+        The smallest length of the text; 0 to 4000.
     max_length: Optional[int]
-        Maximum input length for a text input; min 1, max 4000
+        The largest length of the text; 1 to 4000.
     required: Optional[bool]
-        Whether this input text is required to be filled (defaults to ``true``)
+        Whether the user has to enter something.
     value: Optional[str]
-        Pre-filled value for this component; max 4000 characters
+        The text that is already entered when the modal opens; max 4000 characters. In a
+        submitted modal, what the user entered.
     """
 
     TYPE = 4
@@ -569,16 +566,16 @@ class ColorPicker(_Input):
         The ID of the input; max 100 characters.
     required: bool
         Whether the user has to pick a color.
-    default: discord.Color | int | None
+    default: discord.Colour | int | None
         The color picked when the modal opens, ``0x000000`` to ``0xFFFFFF``.
     id: int | None
         The identifier of the component.
 
     Attributes
     ----------
-    default: discord.Color | None
+    default: discord.Colour | None
         The color picked when the modal opens.
-    value: discord.Color | None
+    value: discord.Colour | None
         The submitted color. ``None`` if the user picked none, and for a picker
         that was not submitted. Black is a color with the value 0, not ``None``.
     """

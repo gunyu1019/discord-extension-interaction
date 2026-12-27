@@ -43,21 +43,24 @@ _COMPONENT_TYPES: dict[int, type["Components"]] = {}
 class Components(metaclass=ABCMeta):
     """Base class of every component.
 
-    A subclass that sets an integer ``TYPE`` in its own body is registered as the
-    class that :func:`component_from_payload` builds for that type. A subclass that
-    only inherits ``TYPE`` does not replace the registered class.
-
-    Subclasses implement :meth:`to_dict`, returning the complete JSON including any
-    children, and :meth:`from_dict`, the reverse. Containers use
-    :func:`components_to_payload` and :func:`from_payload` for their children.
+    A subclass that sets an integer ``TYPE`` in its own body is used for received
+    components of that type, instead of the class of this package. It implements
+    ``to_dict``, which returns the complete JSON including any children, and the class
+    method ``from_dict``, the reverse.
 
     Attributes
     ----------
     id : Optional[int]
         The identifier of the component within its message. Discord numbers the
         components that have none.
+    type : discord.ComponentType
+        The type of the component.
     """
 
+    # component_from_payload() builds the registered class. Containers use
+    # components_to_payload() and from_payload() for their children.
+
+    #: The number Discord has for the type of the component.
     TYPE: int | None = None
 
     #: Whether a message puts this component into an :class:`ActionRow` of its
@@ -89,11 +92,9 @@ class Components(metaclass=ABCMeta):
         pass
 
     def to_all_dict(self) -> dict:
-        """The complete JSON of the component; what is sent to Discord.
-
-        Only :class:`ActionRow` overrides this, as its ``to_dict`` leaves the
-        children unserialized.
-        """
+        """The complete JSON of the component; what is sent to Discord."""
+        # Only ActionRow overrides this, as its to_dict() leaves the children
+        # unserialized.
         return self.to_dict()
 
     @classmethod
@@ -103,11 +104,9 @@ class Components(metaclass=ABCMeta):
 
     @classmethod
     def from_payload(cls, payload: dict) -> "Components":
-        """Build the component, including its children, from its JSON.
-
-        This is what :func:`component_from_payload` calls. Only :class:`ActionRow`
-        overrides it, as its ``from_dict`` leaves the children unparsed.
-        """
+        """Build the component, including its children, from its JSON."""
+        # component_from_payload() calls this. Only ActionRow overrides it, as its
+        # from_dict() leaves the children unparsed.
         return cls.from_dict(payload)
 
     def __eq__(self, other):
@@ -149,7 +148,7 @@ class UnknownComponent(Components):
 
     @property
     def custom_id(self) -> str | None:
-        """The ``custom_id`` of the component, if it has one."""
+        """The ``custom_id`` of the component. ``None`` if it has none."""
         return self.data.get("custom_id")
 
     def to_dict(self) -> dict:

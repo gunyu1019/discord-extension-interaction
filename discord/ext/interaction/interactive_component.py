@@ -103,21 +103,21 @@ def _is_id(value: Any) -> bool:
 
 
 class SelectOption:
-    """Represents a select menu’s option.
+    """An option of a :class:`Selection`.
 
     Attributes
     ----------
     label : str
-        The label of option. This is visible to the user; max 100 characters.
+        What the user sees; max 100 characters.
     value : str
-        The value of option. This is not visible to the user; max 100 characters.
+        What the bot receives; max 100 characters.
     description : Optional[str]
-        Additional description of the option; max 100 characters
+        A further text below the label; max 100 characters.
     emoji : Optional[Union[str, discord.PartialEmoji, discord.Emoji, dict]]
         The emoji of the option, if available. A string is a unicode emoji or
         ``<:name:id>``. A dict has the keys ``id``, ``name`` and ``animated``.
     default : Optional[bool]
-        Will show this option as selected by default
+        Whether the option is selected from the start.
     """
 
     def __init__(
@@ -229,27 +229,29 @@ class SelectDefaultValue:
 
 
 class Button(Components):
-    """Represents a Button.
+    """A button.
 
     Attributes
     ----------
-    style : Union[:class:`discord.ButtonStyle`, int]
+    style : Union[discord.ButtonStyle, int]
         The style of the button. It may be left out with ``sku_id``, which makes a
         premium button.
     label : Optional[str]
-        The label of the button.
+        The text on the button; max 80 characters.
     emoji : Optional[Union[str, discord.PartialEmoji, discord.Emoji, dict]]
         The emoji of the button, if available. A string is a unicode emoji or
         ``<:name:id>``. A dict has the keys ``id``, ``name`` and ``animated``.
     custom_id: Optional[str]
-        The custom_id of button. This is not visible to the user; max 100 characters.
+        The ID that the bot recognizes the button by; max 100 characters. The user does
+        not see it. Link and premium buttons have none.
     url: Optional[str]
-        The URl of button for link-style(5).
+        Where a button of the style ``link`` (5) leads. The bot is not told when it is
+        used.
     disabled: Optional[bool]
-        Whether the button is disabled. This default is ``false``
+        Whether the button can not be used.
     sku_id: Optional[int]
-        The SKU that a premium button(6) offers. An object with an ``id`` is
-        accepted. A premium button has no label, emoji, custom_id or url.
+        The SKU that a button of the style ``premium`` (6) offers. An object with an
+        ``id`` is accepted. Such a button has no label, emoji, ``custom_id`` or URL.
     """
 
     TYPE = 2
@@ -338,21 +340,21 @@ class Button(Components):
 
 
 class BaseSelection(Components):
-    """Base class of the select menus.
+    """What all select menus have in common.
 
     Attributes
     ----------
     custom_id: str
-        The custom_id of select menu. This is not visible to the user; max 100 characters.
+        The ID that the bot recognizes the menu by; max 100 characters. The user does not
+        see it.
     disabled: Optional[bool]
-        Whether the select menu is disabled. This default is ``false``. Only
-        messages may disable a select menu.
+        Whether the menu can not be used. Only for messages.
     placeholder : Optional[str]
-        The placeholder of the select menu.
+        What the menu shows while nothing is selected; max 150 characters.
     min_values : Optional[int]
-        Minimum number of items that can be chosen (defaults to 1); min 0, max 25
+        The least number of items to select; 0 to 25, Discord's default is 1.
     max_values: Optional[int]
-        Maximum number of items that can be chosen (defaults to 1); max 25
+        The greatest number of items to select; 1 to 25, Discord's default is 1.
     required: Optional[bool]
         Whether a choice must be made before a modal can be submitted (defaults to
         ``true``). Only for modals; leave it out in messages.
@@ -415,14 +417,14 @@ class BaseSelection(Components):
 
 
 class Selection(BaseSelection):
-    """Represents a Select Menu of options that you define.
+    """A select menu of options that you define.
 
-    The other attributes are those of :class:`BaseSelection`.
+    The other arguments are the attributes of :class:`BaseSelection`.
 
     Attributes
     ----------
-    options : list[:class:`.SelectOption`]
-        The options of the select menu.
+    options : list[SelectOption]
+        The options of the menu; max 25.
     """
 
     TYPE = 3
@@ -501,7 +503,7 @@ class _EntitySelection(BaseSelection):
 
     @property
     def default(self) -> list[SelectDefaultValue]:
-        """The preselected values. Objects and IDs may be assigned."""
+        """The preselected values. What the argument accepts can be assigned too."""
         return self._default
 
     @default.setter
@@ -588,11 +590,11 @@ _DEFAULT_CLASSES: dict[str, tuple[type, ...]] = {
 class UserSelection(_EntitySelection):
     """A select menu of users.
 
-    The other attributes are those of :class:`BaseSelection`.
+    The other arguments are the attributes of :class:`BaseSelection`.
 
-    Attributes
+    Parameters
     ----------
-    default : list[:class:`SelectDefaultValue`]
+    default
         The preselected users. Takes a :class:`discord.User`,
         :class:`discord.Member` or user ID, or a list of them. Their number has to
         be between ``min_values`` and ``max_values``.
@@ -605,11 +607,11 @@ class UserSelection(_EntitySelection):
 class RoleSelection(_EntitySelection):
     """A select menu of roles.
 
-    The other attributes are those of :class:`BaseSelection`.
+    The other arguments are the attributes of :class:`BaseSelection`.
 
-    Attributes
+    Parameters
     ----------
-    default : list[:class:`SelectDefaultValue`]
+    default
         The preselected roles. Takes a :class:`discord.Role` or role ID, or a list
         of them. Their number has to be between ``min_values`` and ``max_values``.
     """
@@ -621,11 +623,11 @@ class RoleSelection(_EntitySelection):
 class MentionableSelection(_EntitySelection):
     """A select menu of users and roles.
 
-    The other attributes are those of :class:`BaseSelection`.
+    The other arguments are the attributes of :class:`BaseSelection`.
 
-    Attributes
+    Parameters
     ----------
-    default : list[:class:`SelectDefaultValue`]
+    default
         The preselected users and roles. Takes a :class:`discord.User`,
         :class:`discord.Member`, :class:`discord.Role` or
         :class:`SelectDefaultValue`, or a list of them. A bare ID is not accepted,
@@ -640,15 +642,18 @@ class MentionableSelection(_EntitySelection):
 class ChannelSelection(_EntitySelection):
     """A select menu of channels.
 
-    The other attributes are those of :class:`BaseSelection`.
+    The other arguments are the attributes of :class:`BaseSelection`.
 
-    Attributes
+    Parameters
     ----------
-    default : list[:class:`SelectDefaultValue`]
+    default
         The preselected channels. Takes a channel of a server, a
         :class:`discord.Thread` or a channel ID, or a list of them. Their number has
         to be between ``min_values`` and ``max_values``.
-    channel_types : Optional[list[Union[:class:`discord.ChannelType`, int]]]
+
+    Attributes
+    ----------
+    channel_types : Optional[list[Union[discord.ChannelType, int]]]
         The kinds of channel that can be chosen. Every kind if left out.
     """
 
