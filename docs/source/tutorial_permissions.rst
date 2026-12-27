@@ -1,16 +1,15 @@
-Limiting who can use a command
-==============================
+Restricting commands
+====================
 
 .. currentmodule:: discord.ext.interaction
 
-In this chapter you write ``/clean``, which deletes the latest messages of a channel.
-Not everyone should be able to do that, so Discord only shows the command to members who are allowed to manage messages.
-At the end, the bot also notices when it lacks this permission itself, and says so.
+Restricts a command by the permissions of the user and checks the permissions of the bot.
+The ``/clean`` command of this chapter deletes the latest messages of a channel. It is displayed only to members with the permission Manage Messages.
 
-The code
---------
+Writing the command
+-------------------
 
-Put the function above the lines that begin with ``client.add_``, and the last line of this block below them.
+Add the command above the ``client.add_...`` lines, and register it below them.
 
 .. code-block:: python
 
@@ -31,64 +30,30 @@ Put the function above the lines that begin with ``client.add_``, and the last l
 
    client.add_interaction_command(clean)
 
-Run it
-------
-
-.. warning::
-
-   Deleted messages can not be brought back.
-   Create a new channel for this chapter and only use the command there.
-
-Restart the bot and write a few messages in the new channel. Then use ``/clean`` with 3 as the ``count``.
-
-The bot answers "I need the permission Manage Messages." and deletes nothing.
-This is correct: in :doc:`tutorial_setup` you only gave it the permission Send Messages.
-
-Now give the bot the permission that is missing.
-
-1. Open the settings of your server and choose **Roles**.
-2. Choose the role with the name of your bot.
-3. Turn on **Manage Messages** in the permissions of the role and save the changes.
-
-   .. photo:: permissions-role
-
-      **Manage Messages** in the permissions of the role
-
-Use ``/clean`` again. You do not need to restart the bot for that.
-The three latest messages disappear, and the bot answers "Deleted 3 messages."
-Only you can see the answers.
-
-How it works
-------------
-
-Two different questions
-```````````````````````
-
-When a member uses ``/clean``, it is the bot that deletes the messages.
-That is why there are two questions, and the code answers each of them in a different place.
+The user and the bot require separate permissions. The messages are deleted only if both conditions are met.
 
 .. list-table::
    :header-rows: 1
    :widths: 20 40 40
 
-   * - Question
-     - May the user use the command?
-     - May the bot delete messages?
-   * - In the code
-     - ``guild_only()`` and ``has_permission()`` above the function
-     - ``ctx.app_permissions`` in the function
-   * - Who checks it
-     - Discord, before the command reaches the bot
-     - Your function, when it runs
-   * - If not
-     - The command is not in the list.
-     - The bot answers that it needs a permission.
+   * -
+     - Permission of the user
+     - Permission of the bot
+   * - Purpose
+     - Whether the user can use the command
+     - Whether the bot can delete messages
+   * - Code
+     - ``guild_only()`` and ``has_permission()``
+     - ``ctx.app_permissions``
+   * - Checked by
+     - Discord, before the command is sent to the bot
+     - The function of the command
+   * - If not met
+     - The command is not displayed in the list
+     - The bot responds with the required permission
 
-The messages are only deleted if both answers are yes.
-In your first try, you were allowed to use the command, but the bot was not allowed to do the work.
-
-What the user may do
-````````````````````
+Permissions of the user
+-----------------------
 
 .. code-block:: python
 
@@ -98,26 +63,21 @@ What the user may do
    async def clean(ctx: interaction.ApplicationContext, count: int):
        ...
 
-:func:`@interaction.permission.has_permission <permission.has_permission>` names the permission that a member needs for the command.
-With several, such as ``has_permission(manage_messages=True, kick_members=True)``, a member needs all of them.
-You find all names in :class:`discord.Permissions`.
+* :func:`@interaction.permission.has_permission <permission.has_permission>` - Specifies the permissions required to use the command. If multiple permissions are specified, such as ``has_permission(manage_messages=True, kick_members=True)``, all of them are required. For the names of the permissions, see :class:`discord.Permissions`.
+* :func:`@interaction.permission.guild_only <permission.guild_only>` - Restricts the command to servers. Without it, the command is also displayed in direct messages with the bot.
 
-:func:`@interaction.permission.guild_only <permission.guild_only>` makes the command available in servers only.
-Without it, the command would also appear in direct messages with the bot, where there are no server permissions and nothing to clean up.
+Both settings are registered on Discord together with the command. The package does not check them again when the command is used.
 
-Both settings are registered at Discord together with the command. The package does not check them again when the command runs.
-
-``has_permission()`` is also only a default.
-Administrators can allow or forbid the command for single roles, members and channels in the server settings under **Integrations**, see :doc:`guide_permissions`.
+``has_permission()`` specifies only the default. Administrators can allow or deny the command for each role, member and channel under **Integrations** in the server settings.
+For details, see :doc:`guide_permissions`.
 
 .. note::
 
-   You do not notice this limit yourself, because the owner and the administrators of a server can use every command.
-   To see the effect, ask a friend to join your server, or use a second account.
-   As long as this member does not have the permission Manage Messages, ``/clean`` is not in the list.
+   The owner and the administrators of a server can use all commands, regardless of the restriction.
+   Test the restriction with an account that does not have the permission Manage Messages.
 
-What the bot may do
-```````````````````
+Permissions of the bot
+----------------------
 
 .. code-block:: python
 
@@ -125,14 +85,13 @@ What the bot may do
        await ctx.send("I need the permission Manage Messages.", hidden=True)
        return
 
-:attr:`ctx.app_permissions <InteractionContext.app_permissions>` contains the permissions of the bot in the channel where the command was used.
-Every permission is ``True`` or ``False``, and the names are the same as in ``has_permission()``.
-Discord sends the current permissions with every command. That is why the bot did not need a restart.
+:attr:`ctx.app_permissions <InteractionContext.app_permissions>` is a :class:`discord.Permissions` object with the permissions of the bot in the channel in which the command was used.
+Discord sends the current permissions with every command, so changes are applied without a restart.
 
-Without this check, deleting would fail with an error, and the user would not find out why.
+Without this check, an error occurs when the messages are deleted, and the user receives no response.
 
-Deleting the messages
-`````````````````````
+Deleting messages
+-----------------
 
 .. code-block:: python
 
@@ -140,14 +99,34 @@ Deleting the messages
    deleted = await ctx.channel.purge(limit=count)
    await ctx.send(f"Deleted {len(deleted)} messages.")
 
-Deleting can take longer than 3 seconds, so the command defers the response first.
-As in :doc:`tutorial_responses`, the message after ``ctx.defer(hidden=True)`` is hidden as well.
+``ctx.channel`` is the channel in which the command was used.
+``purge()`` is a method of discord.py that deletes up to ``limit`` of the latest messages and returns the deleted messages as a list.
 
-``ctx.channel`` is the channel where the command was used.
-Its method ``purge()`` comes from discord.py. It deletes the latest messages, up to the number in ``limit``, and returns the deleted messages as a list.
-To find the messages, the bot also needs the permission Read Message History.
+* The bot also requires the permission Read Message History to find the messages.
+* Deleting can take longer than 3 seconds, so the response is deferred. After ``ctx.defer(hidden=True)``, the following ``ctx.send()`` is also displayed only to the user.
+* Messages older than 14 days are deleted one by one, which takes longer. The example limits the number of messages with ``max_value=50``.
 
-Messages that are older than 14 days are deleted one by one, which is slow. That is a good reason for ``max_value=50`` in the option.
+Running the bot
+---------------
+
+.. warning::
+
+   Deleted messages cannot be restored. Test the command in a separate channel.
+
+Restart the bot, send some messages in the test channel and run ``/clean`` with ``count`` set to 3.
+The bot was added with the permission Send Messages only in :doc:`tutorial_setup`, so it responds with "I need the permission Manage Messages."
+
+Grant the permission to the bot in the server settings.
+
+1. Open the server settings and select **Roles**.
+2. Select the role with the name of the bot.
+3. Enable **Manage Messages** in the permissions of the role and save the changes.
+
+   .. photo:: permissions-role
+
+      **Manage Messages** in the permissions of the role
+
+Run ``/clean`` again. The three latest messages are deleted, and the bot responds with "Deleted 3 messages."
 
 Complete code
 -------------
@@ -336,32 +315,31 @@ Complete code
    client.add_interaction_command(clean)
    client.run(os.environ["DISCORD_TOKEN"])
 
-Common mistakes
+Troubleshooting
 ---------------
 
 .. list-table::
    :header-rows: 1
    :widths: 40 60
 
-   * - What you see
-     - What to do
+   * - Symptom
+     - Solution
    * - ``ValueError: has_permission() needs at least one permission set to True.``
-     - The parentheses are empty. Write a permission into them, like ``manage_messages=True``.
+     - Specify at least one permission, such as ``manage_messages=True``.
    * - ``TypeError: Unknown permission name: 'manage_message'``
-     - The name is misspelled. Look it up in :class:`discord.Permissions`.
+     - The name of the permission is incorrect. For the available names, see :class:`discord.Permissions`.
    * - ``TypeError: guild_only() takes 0 positional arguments but 1 was given``
      - The parentheses after ``guild_only`` are missing.
    * - ``TypeError: light_on: permissions can only be set on a top-level command, ...``
-     - The decorator is above the function of a button, a select menu or a modal. It only works on commands.
+     - The decorator was used on the handler of a component or a modal. It is only available for commands.
    * - ``Forbidden: 403 Forbidden (error code: 50013): Missing Permissions``
-     - The bot tried something that it has no permission for. Check ``ctx.app_permissions`` before, as in this chapter.
-   * - The bot still answers "I need the permission Manage Messages."
-     - Check that the role of the bot was saved. A channel can also deny the permission in its own settings.
-   * - The bot answers "Deleted 0 messages."
-     - The channel is empty, or the bot does not have the permission Read Message History there.
+     - The bot does not have the permission for the operation. Check ``ctx.app_permissions`` first, as in the example.
+   * - The bot keeps responding with "I need the permission Manage Messages."
+     - Check that the changes to the role were saved, and that the permission is not denied in the channel settings.
+   * - The bot responds with "Deleted 0 messages."
+     - The channel has no messages, or the bot does not have the permission Read Message History.
 
-Next chapter
-------------
+Next steps
+----------
 
-The bot says what is wrong when a permission is missing. But you can not foresee every problem like this one.
-In :doc:`tutorial_errors` the user gets an answer even if a command fails unexpectedly.
+:doc:`tutorial_errors` describes how to respond to the user when an unexpected error occurs.
