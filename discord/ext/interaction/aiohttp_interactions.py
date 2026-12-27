@@ -77,11 +77,11 @@ def _parse_public_key(public_key: str | bytes) -> VerifyKey:
 
 
 class AiohttpInteractionAdapter:
-    """Receives interactions through an aiohttp web server instead of the gateway.
+    """Receives interactions with an aiohttp web server instead of the gateway.
 
-    Set the public HTTPS address of the route as the "Interactions Endpoint URL" in
-    the Discord Developer Portal. Discord then sends every interaction there, and none
-    to the gateway.
+    Set the public HTTPS URL of the route as the "Interactions Endpoint URL" in the
+    Discord Developer Portal. All interactions are then sent to this URL instead of the
+    gateway.
 
     .. code-block:: python
 
@@ -99,68 +99,70 @@ class AiohttpInteractionAdapter:
         app.on_startup.append(on_startup)
         app.on_cleanup.append(on_cleanup)
 
-    Received interactions run the same commands, component and modal handlers,
-    ``wait_for`` calls, Views and events as those of the gateway. The request is
-    answered with ``202`` and no body as soon as they are scheduled, and the context
-    responds through Discord's callback endpoint. The process has to keep running
-    after the request, which some serverless platforms do not allow; use
-    ``inline_handler`` there.
+    Interactions are passed to the same commands, handlers, ``wait_for`` calls, Views
+    and events as with the gateway. The adapter responds to the request with ``202`` and
+    an empty body as soon as the processing is scheduled, and the context sends its
+    response to the callback endpoint of Discord. The process must therefore keep
+    running after the request. On serverless platforms that do not support this, use
+    ``inline_handler``.
 
-    The client has to be logged in with :meth:`discord.Client.login`, in the event loop
-    of the web server. It never becomes ready: there is no ``on_ready``,
-    :meth:`~discord.Client.wait_until_ready` waits forever, no guild is in the cache
-    and commands are not synchronized automatically.
+    The client must be logged in with :meth:`discord.Client.login` in the event loop of
+    the web server. It does not become ready: ``on_ready`` is not dispatched,
+    :meth:`~discord.Client.wait_until_ready` waits indefinitely, the cache contains no
+    guilds, and commands are not synchronized automatically.
 
-    Responses to requests, none of which has a body unless noted:
+    Status codes of the responses. The body is empty unless noted otherwise.
 
-    ========  =================================================================
-    ``200``   PONG for a PING, or the result of ``inline_handler`` (JSON body).
+    ========  ==========================================================================
+    ``200``   PONG in response to a PING, or the result of ``inline_handler`` (JSON
+              body).
     ``202``   The interaction was accepted.
-    ``400``   Signed by Discord, but not an interaction, or the request is broken.
-    ``401``   The signature is missing, malformed or wrong, the timestamp is too far
-              from the current time, or the interaction was received before.
-    ``408``   The body did not arrive within 3 seconds.
-    ``413``   The body is larger than ``max_body_size``.
+    ``400``   The signature is valid, but the request is not an interaction or is
+              malformed.
+    ``401``   The signature is missing or invalid, the timestamp differs too much from
+              the current time, or the interaction was already received.
+    ``408``   The body was not received within 3 seconds.
+    ``413``   The body exceeds ``max_body_size``.
     ``500``   The interaction could not be processed, or ``inline_handler`` failed or
-              ran out of time before anything was sent.
-    ``503``   The client is not logged in in this event loop, or is closed.
-    ========  =================================================================
+              timed out before sending a response.
+    ``503``   The client is closed or not logged in in this event loop.
+    ========  ==========================================================================
 
     Parameters
     ----------
     client: discord.Client
-        The client that has the commands.
+        The client on which the commands are registered.
     public_key: str | bytes
-        The "Public Key" of the application in the Discord Developer Portal, as
-        hexadecimal characters or as 32 bytes.
+        The "Public Key" of the application in the Discord Developer Portal, as a
+        hexadecimal string or 32 bytes.
     inline_handler: Optional[Callable[[InteractionContext], Awaitable[Optional[dict]]]]
-        A coroutine function that gets the context of every interaction and returns the
-        whole `interaction response
+        A coroutine function that receives the context of each interaction and returns
+        the complete `interaction response
         <https://docs.discord.com/developers/interactions/receiving-and-responding>`__,
-        e.g. ``{"type": 4, "data": {"content": "Hi"}}``,
-        which becomes the body of the HTTP response. No registered command, component
-        handler, View or event runs. The raw interaction is ``ctx.envelope``.
+        such as ``{"type": 4, "data": {"content": "Hi"}}``, which is sent as the body of
+        the HTTP response. Registered commands, handlers, Views and events are not
+        executed. The raw data of the interaction is available as ``ctx.envelope``.
 
-        It may also respond through the context and return ``None``. If it does both,
-        the returned value is dropped, since an interaction has one initial response.
-        After a value was returned, ``ctx.send()`` sends a followup message or completes
-        the deferral, for example in a task the handler has started.
+        The function can also respond through the context and return ``None``. If it
+        does both, the return value is ignored, as an interaction has only one first
+        response. After a value is returned, ``ctx.send()`` sends a follow-up or
+        completes the deferred response, for example in a task started by the function.
 
-        It has 2.5 seconds, as Discord waits for 3. After that it is cancelled and the
-        user sees that the application did not respond, unless it had responded through
-        the context. This and its exceptions are reported to ``client.on_error`` with
-        the event name ``"inline_handler"``.
+        The time limit is 2.5 seconds, as Discord waits for 3 seconds. After that, the
+        function is cancelled, and Discord displays that the application did not
+        respond, unless a response was sent through the context. Timeouts and exceptions
+        are passed to ``client.on_error`` with the event name ``"inline_handler"``.
     max_timestamp_age: float
-        How many seconds the signed timestamp may differ from the clock of this server,
-        in both directions. Anyone who gets hold of a signed request could send it
-        again, so old ones are refused. Discord names no limit. The default of five
-        minutes tolerates a clock that is slightly wrong; a repeated interaction within
-        that time is refused by its ID. IDs are remembered in this adapter only, so a
-        lower value is useful with several server processes.
+        The maximum difference in seconds between the signed timestamp and the clock of
+        the server, in both directions. Older requests are rejected to prevent replay
+        attacks. Discord does not specify a limit. The default of 5 minutes tolerates
+        small deviations of the clock, and interactions that are repeated within this
+        time are rejected by their ID. The IDs are stored only in this adapter, so a
+        lower value is recommended if multiple server processes are used.
     max_body_size: int
-        The largest accepted body in bytes, whatever the ``client_max_size`` of the
-        web application is. Discord sends uploaded files as links, so the default of
-        1 MiB is far more than an interaction needs.
+        The maximum size of the body in bytes, regardless of ``client_max_size`` of the
+        web application. Discord sends uploaded files as links, so the default of 1 MiB
+        is sufficient.
 
     Raises
     ------
@@ -196,32 +198,32 @@ class AiohttpInteractionAdapter:
         self._tasks: set[asyncio.Task] = set()
 
     def register(self, app: web.Application, path: str) -> None:
-        """Receive the interactions that are posted to a path of a web application.
+        """Add a route to a web application that receives interactions.
 
         Parameters
         ----------
         app: aiohttp.web.Application
-            The application to add the route to.
+            The application to which the route is added.
         path: str
-            The path of the "Interactions Endpoint URL", e.g. ``"/interactions"``.
+            The path of the "Interactions Endpoint URL", such as ``"/interactions"``.
         """
         app.router.add_post(path, self.handle)
 
     async def handle(self, request: web.Request) -> web.Response:
-        """The request handler, for applications that do their own routing.
+        """The request handler, for applications that define their own routes.
 
-        Nothing in front of it may change the body, since the signature covers its
-        exact bytes.
+        The body must not be modified before the handler is called, as the signature is
+        verified with the original bytes.
 
         Parameters
         ----------
         request: aiohttp.web.Request
-            The request, which does not have to be verified yet.
+            The request. It does not need to be verified in advance.
 
         Returns
         -------
         aiohttp.web.Response
-            The response to return.
+            The response to the request.
         """
         # Nothing of the request is trusted, or worth a log entry, until it is verified.
         signature = request.headers.get("X-Signature-Ed25519", "")

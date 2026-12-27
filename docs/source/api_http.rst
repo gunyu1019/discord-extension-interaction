@@ -3,13 +3,12 @@ HTTP interactions
 
 .. currentmodule:: discord.ext.interaction
 
-A bot usually receives interactions through its connection to the gateway.
-With this class, a web server of `aiohttp <https://docs.aiohttp.org/en/stable/>`__ receives them instead.
+By default, a bot receives interactions through its gateway connection. With this class, interactions are received by an `aiohttp <https://docs.aiohttp.org/en/stable/>`__ web server instead.
 
 Installation
 ------------
 
-The class needs the ``http`` extra, and it is not part of ``discord.ext.interaction`` itself but imported from its own module.
+The extra ``http`` is required. The class is not included in ``discord.ext.interaction`` and must be imported from its own module.
 
 .. code-block:: bash
 
