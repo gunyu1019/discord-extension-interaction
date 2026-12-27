@@ -3,11 +3,10 @@ Components
 
 .. currentmodule:: discord.ext.interaction
 
-Components are the buttons, menus and layouts of a message.
-They are passed as a list to ``components=``, for example of :meth:`InteractionContext.send`.
+Components are the buttons, select menus and layout elements of a message. They are passed as a list to the ``components`` argument of methods such as :meth:`InteractionContext.send`.
 
-Receiving components
---------------------
+Handling components
+-------------------
 
 
 .. autofunction:: detect_component
@@ -64,7 +63,7 @@ Overflow menus
 Layout and media
 ----------------
 
-These components belong to Components V2. A message that has one of them cannot have ``content`` or embeds.
+These components require Components V2. A message that contains one of them cannot have ``content`` or embeds.
 
 .. autoclass:: TextDisplay
 
@@ -92,8 +91,8 @@ These components belong to Components V2. A message that has one of them cannot 
 .. autoclass:: UnfurledMediaItem
 
 
-Working with received components
---------------------------------
+Processing received components
+------------------------------
 
 
 .. autofunction:: walk_components

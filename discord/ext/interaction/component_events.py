@@ -63,17 +63,17 @@ class DetectHandler(BaseCore):
 
 
 class DetectComponent(DetectHandler):
-    """A function that handles the components with a ``custom_id``.
+    """A handler for components with a specific ``custom_id``.
 
-    It is made by :func:`detect_component` and registered with
-    :meth:`Client.add_detect_component`, or together with its cog.
+    Created by :func:`detect_component` and registered with
+    :meth:`Client.add_detect_component` or as part of a cog.
 
     Attributes
     ----------
     custom_id: Union[str, re.Pattern]
-        The ``custom_id`` it handles.
+        The ``custom_id`` to handle.
     type: Optional[Type[Components]]
-        The component class it handles. ``None`` for every class.
+        The component class to handle. ``None`` for all classes.
     """
 
     def __init__(
@@ -97,25 +97,26 @@ def detect_component(
     custom_id: CustomId = None,
     component_type: type[Components] = None,
 ):
-    """A decorator that makes a function handle the components with a ``custom_id``.
+    """A decorator that defines a handler for components with the specified
+    ``custom_id``.
 
-    Register the result, a :class:`DetectComponent`, with
+    The returned :class:`DetectComponent` must be registered with
     :meth:`Client.add_detect_component`.
 
-    ``on_component_complete`` or ``on_component_error`` follow the function. An error
-    also reaches :meth:`discord.Client.on_error`.
+    After the handler, ``on_component_complete`` or ``on_component_error`` is
+    dispatched. Exceptions are also passed to :meth:`discord.Client.on_error`.
 
     Parameters
     ----------
     cls
-        The class to construct with.
-        You usually don't change ``cls``.
+        The class of the created object. Changing it is usually not required.
     custom_id: Optional[Union[str, re.Pattern]]
-        The ``custom_id`` to handle. The name of the function if not given.
-        A pattern has to match the whole ``custom_id``; the function reads the match from
+        The ``custom_id`` to handle. Defaults to the name of the function. A pattern
+        must match the entire ``custom_id``, and the match object is available as
         ``ctx.custom_id_match``.
     component_type: Optional[Type[Components]]
-        The component class to handle, e.g. :class:`Button`. Every class if not given.
+        The component class to handle, such as :class:`Button`. If omitted, all classes
+        are handled.
     """
     if cls is None:
         cls = DetectComponent
@@ -139,36 +140,35 @@ def detect_component(
 
 
 class DetectModal(DetectHandler):
-    """A function that handles the submissions of the modals with a ``custom_id``.
+    """A handler for modals with a specific ``custom_id``.
 
-    It is made by :func:`detect_modal` and registered with
-    :meth:`Client.add_detect_modal`, or together with its cog.
+    Created by :func:`detect_modal` and registered with :meth:`Client.add_detect_modal`
+    or as part of a cog.
 
     Attributes
     ----------
     custom_id: Union[str, re.Pattern]
-        The ``custom_id`` it handles.
+        The ``custom_id`` to handle.
     """
 
 
 def detect_modal(custom_id: CustomId = None, *, cls: type[DetectModal] = None):
-    """A decorator that makes a function handle the modals with a ``custom_id``.
+    """A decorator that defines a handler for modals with the specified ``custom_id``.
 
-    Register the result, a :class:`DetectModal`, with :meth:`Client.add_detect_modal`. A
-    submission that the function handles does not dispatch ``on_modal``, so a
-    ``client.wait_for("modal")`` does not receive it either: that waits for the
-    submissions nobody else handles. ``on_modal_complete`` or ``on_modal_error``
-    follow the function. An error also reaches :meth:`discord.Client.on_error`.
-    :meth:`Client.can_run` is not asked.
+    The returned :class:`DetectModal` must be registered with
+    :meth:`Client.add_detect_modal`. For handled modals, ``on_modal`` is not dispatched,
+    and ``client.wait_for("modal")`` does not receive them. After the handler,
+    ``on_modal_complete`` or ``on_modal_error`` is dispatched. Exceptions are also
+    passed to :meth:`discord.Client.on_error`. :meth:`Client.can_run` is not applied.
 
     Parameters
     ----------
     custom_id: Optional[Union[str, re.Pattern]]
-        The ``custom_id`` of the modal. The name of the function if not given.
-        A pattern has to match the whole ``custom_id``; the function reads the match from
+        The ``custom_id`` of the modal. Defaults to the name of the function. A pattern
+        must match the entire ``custom_id``, and the match object is available as
         ``ctx.custom_id_match``.
     cls
-        The class to construct with. You usually don't change ``cls``.
+        The class of the created object. Changing it is usually not required.
     """
     if cls is None:
         cls = DetectModal

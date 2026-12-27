@@ -72,20 +72,20 @@ __all__ = [
 def component_children(parent: Any) -> Iterator[tuple[str, Any]]:
     """Iterate over the direct children of a component.
 
-    This includes the ``accessory`` of a section and the parts that are not
-    components themselves: collapsible items, overflow menu groups and media
-    gallery items. Objects without children yield nothing.
+    This includes the ``accessory`` of a section, and collapsible items, overflow menu
+    groups and media gallery items, which are not components. Objects without children
+    return nothing.
 
     Parameters
     ----------
     parent: Any
-        A component, or a part of one.
+        A component or an element of a component.
 
     Yields
     ------
     tuple[str, Any]
-        Where the child is, relative to ``parent`` (``components[0]``,
-        ``accessory``), and the child.
+        The path relative to ``parent``, such as ``components[0]`` or ``accessory``, and
+        the corresponding object.
     """
     if isinstance(parent, ActionRow):
         attributes = ("components",)
@@ -104,23 +104,23 @@ def component_children(parent: Any) -> Iterator[tuple[str, Any]]:
 def walk_components(
     components: Iterable[Any], path: str = "components"
 ) -> Iterator[tuple[str, Any]]:
-    """Iterate over components and everything nested in them, depth first.
+    """Iterate over components and all nested components in depth-first order.
 
-    A parent is yielded before its children. See :func:`component_children` for
-    what counts as a child.
+    Parent components are returned before their children. For the definition of
+    children, see :func:`component_children`.
 
     Parameters
     ----------
     components: Iterable[Any]
-        The components, for example those of a message.
+        The components to iterate over, such as the components of a message.
     path: str
-        The name of the list, used as the start of every path.
+        The name of the list, used as the prefix of each path.
 
     Yields
     ------
     tuple[str, Any]
         The full path, such as ``components[0].items[1].components[0]``, and the
-        object found there.
+        corresponding object.
     """
     for index, component in enumerate(components):
         yield from _walk(f"{path}[{index}]", component)
@@ -133,36 +133,36 @@ def _walk(path: str, value: Any) -> Iterator[tuple[str, Any]]:
 
 
 class UnfurledMediaItem(_ComparesByPayload):
-    """Media used by a component, referred to by its URL.
+    """Media of a component, referenced by its URL.
 
-    Only ``url`` can be set and is sent. The other attributes are filled in by
-    Discord and are ``None`` for an item that was not received.
+    Only ``url`` can be specified and is sent. The other attributes are provided by
+    Discord, and are ``None`` for items that were not received.
 
     Parameters
     ----------
     url: str
-        A URL, or ``attachment://<filename>`` for a file sent with the message.
+        The URL, or ``attachment://<filename>`` for a file uploaded with the message.
 
     Attributes
     ----------
     proxy_url: str | None
         The proxied URL of the media.
     height: int | None
-        The height, for images and videos.
+        The height of the image or video.
     width: int | None
-        The width, for images and videos.
+        The width of the image or video.
     placeholder: str | None
-        The thumbhash placeholder, for images and videos.
+        The thumbhash placeholder of the image or video.
     placeholder_version: int | None
         The version of the placeholder.
     content_type: str | None
-        The media type of the content.
+        The MIME type of the media.
     flags: int | None
-        The media flags; ``1 << 0`` marks an animated image.
+        The flags of the media. ``1 << 0`` represents an animated image.
     content_scan_metadata: dict | None
-        The result of Discord's content scanning, as received.
+        The result of the content scan by Discord, as received.
     attachment_id: int | None
-        The ID of the attachment, if the media was uploaded as one.
+        The ID of the attachment, if the media was uploaded.
     """
 
     def __init__(self, url: str):
@@ -223,10 +223,10 @@ class _MediaAttribute:
 
 
 class ActionRow(Components):
-    """A row of buttons, or of one select menu.
+    """A row that contains buttons or one select menu.
 
-    Buttons that belong side by side have to be in the same row. A button or select menu
-    outside of a row gets a row of its own when a message is sent.
+    Buttons that are displayed side by side must be in the same row. Buttons and select
+    menus without a row are placed in separate rows when the message is sent.
 
     Attributes
     ----------
@@ -266,14 +266,14 @@ class ActionRow(Components):
 
 
 class TextDisplay(_ComponentV2):
-    """Markdown text.
+    """Text with Markdown support.
 
     Parameters
     ----------
     content: str
-        The text. All text displays of a message share 4000 characters.
+        The text. Up to 4000 characters in all text displays of a message.
     id: int | None
-        The identifier of the component.
+        The numeric identifier of the component.
     """
 
     TYPE = 10
@@ -298,13 +298,13 @@ class Thumbnail(_ComponentV2):
     media: str | UnfurledMediaItem
         The image.
     description: str | None
-        Alternative text; max 1024 characters.
+        The alternative text. Max. 1024 characters.
     spoiler: bool
-        Whether the image is blurred out.
+        Whether the image is hidden as a spoiler.
     size: ThumbnailSize | int
         The display size.
     id: int | None
-        The identifier of the component.
+        The numeric identifier of the component.
     """
 
     TYPE = 11
@@ -345,16 +345,16 @@ class Thumbnail(_ComponentV2):
 
 
 class Section(_ComponentV2):
-    """Text with a component next to it.
+    """Texts with a component displayed next to them.
 
     Parameters
     ----------
     components: list[TextDisplay]
-        One to three text displays.
+        1 to 3 text displays.
     accessory: Button | Thumbnail | OverflowMenu
-        The component on the right side.
+        The component displayed on the right side.
     id: int | None
-        The identifier of the component.
+        The numeric identifier of the component.
     """
 
     TYPE = 9
@@ -393,16 +393,16 @@ class Section(_ComponentV2):
 
 
 class MediaGalleryItem(_ComparesByPayload):
-    """One image or video of a :class:`MediaGallery`.
+    """An image or video of a :class:`MediaGallery`.
 
     Parameters
     ----------
     media: str | UnfurledMediaItem
         The image or video.
     description: str | None
-        Alternative text; max 1024 characters.
+        The alternative text. Max. 1024 characters.
     spoiler: bool
-        Whether the media is blurred out.
+        Whether the media is hidden as a spoiler.
     """
 
     media = _MediaAttribute()
@@ -442,9 +442,9 @@ class MediaGallery(_ComponentV2):
     Parameters
     ----------
     items: list[MediaGalleryItem]
-        One to ten items.
+        1 to 10 items.
     id: int | None
-        The identifier of the component.
+        The numeric identifier of the component.
     """
 
     TYPE = 12
@@ -469,18 +469,19 @@ class MediaGallery(_ComponentV2):
 
 
 class File(_ComponentV2):
-    """A card for a file sent with the message.
+    """A file attached to the message.
 
     Parameters
     ----------
     file: str | UnfurledMediaItem
-        ``attachment://<filename>``. Discord accepts no other URL when sending. The
-        file of a received component keeps its real URL here and is sent back as
-        ``attachment://<filename>``, for which the message still needs the file.
+        ``attachment://<filename>``. Other URLs are not supported when sending. A
+        received component contains the actual URL, which is converted to
+        ``attachment://<filename>`` when it is sent again. The message must still
+        contain the file in this case.
     spoiler: bool
-        Whether the file is blurred out.
+        Whether the file is hidden as a spoiler.
     id: int | None
-        The identifier of the component.
+        The numeric identifier of the component.
     """
 
     TYPE = 13
@@ -500,12 +501,12 @@ class File(_ComponentV2):
 
     @property
     def name(self) -> str | None:
-        """The name of the file; only known for a received component."""
+        """The name of the file. Only available for received components."""
         return self._name
 
     @property
     def size(self) -> int | None:
-        """The size of the file in bytes; only known for a received component."""
+        """The size of the file in bytes. Only available for received components."""
         return self._size
 
     @property
@@ -537,16 +538,16 @@ class File(_ComponentV2):
 
 
 class Separator(_ComponentV2):
-    """Vertical space between components, optionally with a line.
+    """Spacing between components, optionally with a line.
 
     Parameters
     ----------
     divider: bool
-        Whether a line is drawn.
+        Whether a line is displayed.
     spacing: discord.SeparatorSpacing | int
-        ``1`` for small and ``2`` for large space.
+        The spacing: ``1`` for small, ``2`` for large.
     id: int | None
-        The identifier of the component.
+        The numeric identifier of the component.
     """
 
     TYPE = 14
@@ -580,18 +581,18 @@ class Separator(_ComponentV2):
 
 
 class Container(_ComponentV2):
-    """A box around components, with an optional accent color.
+    """A box that groups components, with an optional accent color.
 
     Parameters
     ----------
     components: list[Components]
-        The components in the box.
+        The components of the container.
     accent_color: discord.Colour | int | None
-        The color of the accent bar. ``accent_colour`` is accepted as well.
+        The color of the accent bar. ``accent_colour`` is also supported.
     spoiler: bool
-        Whether the box is blurred out.
+        Whether the container is hidden as a spoiler.
     id: int | None
-        The identifier of the component.
+        The numeric identifier of the component.
     """
 
     TYPE = 17
@@ -615,10 +616,10 @@ class Container(_ComponentV2):
 
     @property
     def accent_color(self) -> discord.Color | None:
-        """The color of the accent bar, ``None`` for no color.
+        """The color of the accent bar, or ``None``.
 
         A :class:`discord.Colour` or :class:`int` can be assigned. ``accent_colour`` is
-        another name for it.
+        an alias.
         """
         return self._accent_color
 
@@ -653,18 +654,18 @@ class Container(_ComponentV2):
 
 
 class CollapsibleItem(_ComparesByPayload):
-    """One entry of a :class:`Collapsible`.
+    """An item of a :class:`Collapsible`.
 
     Parameters
     ----------
     components: list[Components]
-        What is shown when the item is expanded; at least one.
+        The components displayed when the item is expanded. At least one is required.
     label: str
-        Plain text; 1-100 characters.
+        The label of the item as plain text, 1 to 100 characters.
     description: str | None
-        Plain text below the label; 1-100 characters.
+        The description displayed below the label as plain text, 1 to 100 characters.
     expanded: bool
-        Whether the item is expanded when the message is first displayed.
+        Whether the item is expanded by default.
     """
 
     CHILD_ATTRIBUTES = ("components",)
@@ -703,16 +704,16 @@ class CollapsibleItem(_ComparesByPayload):
 
 
 class Collapsible(_ComponentV2):
-    """Items that a user can expand and collapse.
+    """Items that can be expanded and collapsed.
 
-    Expanding and collapsing sends no interaction.
+    No interaction is sent when an item is expanded or collapsed.
 
     Parameters
     ----------
     items: list[CollapsibleItem]
-        One to ten items.
+        1 to 10 items.
     id: int | None
-        The identifier of the component.
+        The numeric identifier of the component.
     """
 
     TYPE = 24

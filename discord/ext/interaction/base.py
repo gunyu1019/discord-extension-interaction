@@ -41,18 +41,18 @@ _COMPONENT_TYPES: dict[int, type["Components"]] = {}
 
 
 class Components(metaclass=ABCMeta):
-    """Base class of every component.
+    """The base class of all components.
 
-    A subclass that sets an integer ``TYPE`` in its own body is used for received
-    components of that type, instead of the class of this package. It implements
-    ``to_dict``, which returns the complete JSON including any children, and the class
-    method ``from_dict``, the reverse.
+    If a subclass defines an integer ``TYPE``, it is used instead of the class of this
+    package for received components of this type. The subclass must implement
+    ``to_dict``, which returns the complete JSON including nested components, and the
+    class method ``from_dict``, which creates an object from the JSON.
 
     Attributes
     ----------
     id : Optional[int]
-        The identifier of the component within its message. Discord numbers the
-        components that have none.
+        The numeric identifier of the component within the message. If omitted, it is
+        assigned by Discord.
     type : discord.ComponentType
         The type of the component.
     """
@@ -60,11 +60,11 @@ class Components(metaclass=ABCMeta):
     # component_from_payload() builds the registered class. Containers use
     # components_to_payload() and from_payload() for their children.
 
-    #: The number Discord has for the type of the component.
+    #: The number of the component type as defined by Discord.
     TYPE: int | None = None
 
-    #: Whether a message puts this component into an :class:`ActionRow` of its
-    #: own when it is passed without one.
+    #: Whether the component is placed in an :class:`ActionRow` automatically when it is
+    #: passed without one.
     AUTO_ROW: bool = False
 
     id: int | None = None
@@ -116,22 +116,22 @@ class Components(metaclass=ABCMeta):
 
 
 class UnknownComponent(Components):
-    """A component of a type that this package does not know.
+    """A component of a type that is not supported by this package.
 
-    It takes the place of such a component in what was received, at any depth, and
-    is sent back as it was received. Where it is put is not checked.
+    It represents such components in received messages, including nested components, and
+    is sent unchanged. Its placement is not validated.
 
     Parameters
     ----------
     data : dict
-        The complete JSON of the component. It is copied.
+        The complete JSON of the component. The object is copied.
 
     Attributes
     ----------
     data : dict
-        The JSON that is sent, including everything nested in the component.
+        The JSON to send, including nested components.
     type : discord.ComponentType
-        The type. ``type.value`` is the number that Discord sent.
+        The type. ``type.value`` is the number sent by Discord.
     """
 
     def __init__(self, data: dict[str, Any]):
@@ -148,7 +148,7 @@ class UnknownComponent(Components):
 
     @property
     def custom_id(self) -> str | None:
-        """The ``custom_id`` of the component. ``None`` if it has none."""
+        """The ``custom_id`` of the component, or ``None``."""
         return self.data.get("custom_id")
 
     def to_dict(self) -> dict:

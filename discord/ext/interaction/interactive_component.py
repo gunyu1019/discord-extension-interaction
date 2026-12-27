@@ -108,16 +108,16 @@ class SelectOption:
     Attributes
     ----------
     label : str
-        What the user sees; max 100 characters.
+        The label displayed to the user. Max. 100 characters.
     value : str
-        What the bot receives; max 100 characters.
+        The value sent to the bot. Max. 100 characters.
     description : Optional[str]
-        A further text below the label; max 100 characters.
+        The description displayed below the label. Max. 100 characters.
     emoji : Optional[Union[str, discord.PartialEmoji, discord.Emoji, dict]]
-        The emoji of the option, if available. A string is a unicode emoji or
-        ``<:name:id>``. A dict has the keys ``id``, ``name`` and ``animated``.
+        The emoji of the option. A string must be a unicode emoji or ``<:name:id>``. A
+        dictionary has the keys ``id``, ``name`` and ``animated``.
     default : Optional[bool]
-        Whether the option is selected from the start.
+        Whether the option is preselected.
     """
 
     def __init__(
@@ -183,17 +183,17 @@ class SelectDefaultValue:
     Parameters
     ----------
     id : Union[int, str, discord.abc.Snowflake]
-        The ID, or an object that has one.
+        The ID, or an object with an ``id``.
     type : str
-        ``"user"``, ``"role"`` or ``"channel"``, or the matching
+        ``"user"``, ``"role"`` or ``"channel"``, or the corresponding
         :class:`discord.SelectDefaultValueType`.
 
     Raises
     ------
     TypeError
-        ``id`` is not an ID.
+        ``id`` is not a valid ID.
     ValueError
-        ``type`` is none of the three.
+        ``type`` is not one of the supported values.
     """
 
     def __init__(self, id: Any, type: str | discord.SelectDefaultValueType):
@@ -234,24 +234,25 @@ class Button(Components):
     Attributes
     ----------
     style : Union[discord.ButtonStyle, int]
-        The style of the button. It may be left out with ``sku_id``, which makes a
-        premium button.
+        The style of the button. Can be omitted if ``sku_id`` is specified, which
+        creates a premium button.
     label : Optional[str]
-        The text on the button; max 80 characters.
+        The label of the button. Max. 80 characters.
     emoji : Optional[Union[str, discord.PartialEmoji, discord.Emoji, dict]]
-        The emoji of the button, if available. A string is a unicode emoji or
-        ``<:name:id>``. A dict has the keys ``id``, ``name`` and ``animated``.
+        The emoji of the button. A string must be a unicode emoji or ``<:name:id>``. A
+        dictionary has the keys ``id``, ``name`` and ``animated``.
     custom_id: Optional[str]
-        The ID that the bot recognizes the button by; max 100 characters. The user does
-        not see it. Link and premium buttons have none.
+        The ID that identifies the button. Max. 100 characters. Not displayed to the
+        user. Not available for link and premium buttons.
     url: Optional[str]
-        Where a button of the style ``link`` (5) leads. The bot is not told when it is
-        used.
+        The URL opened by a button with the style ``link`` (5). No event is sent to the
+        bot.
     disabled: Optional[bool]
-        Whether the button can not be used.
+        Whether the button is disabled.
     sku_id: Optional[int]
-        The SKU that a button of the style ``premium`` (6) offers. An object with an
-        ``id`` is accepted. Such a button has no label, emoji, ``custom_id`` or URL.
+        The SKU of a button with the style ``premium`` (6). Objects with an ``id`` are
+        also accepted. A premium button cannot have a label, emoji, ``custom_id`` or
+        URL.
     """
 
     TYPE = 2
@@ -340,24 +341,25 @@ class Button(Components):
 
 
 class BaseSelection(Components):
-    """What all select menus have in common.
+    """The common attributes of all select menus.
 
     Attributes
     ----------
     custom_id: str
-        The ID that the bot recognizes the menu by; max 100 characters. The user does not
-        see it.
+        The ID that identifies the menu. Max. 100 characters. Not displayed to the user.
     disabled: Optional[bool]
-        Whether the menu can not be used. Only for messages.
+        Whether the menu is disabled. Only available in messages.
     placeholder : Optional[str]
-        What the menu shows while nothing is selected; max 150 characters.
+        The text displayed while nothing is selected. Max. 150 characters.
     min_values : Optional[int]
-        The least number of items to select; 0 to 25, Discord's default is 1.
+        The minimum number of items to select, from 0 to 25. The default of Discord is
+        1.
     max_values: Optional[int]
-        The greatest number of items to select; 1 to 25, Discord's default is 1.
+        The maximum number of items to select, from 1 to 25. The default of Discord is
+        1.
     required: Optional[bool]
-        Whether a choice must be made before a modal can be submitted (defaults to
-        ``true``). Only for modals; leave it out in messages.
+        Whether a selection is required to submit the modal. Defaults to ``True``. Only
+        available in modals.
     """
 
     AUTO_ROW = True
@@ -417,14 +419,14 @@ class BaseSelection(Components):
 
 
 class Selection(BaseSelection):
-    """A select menu of options that you define.
+    """A select menu with options defined in the code.
 
-    The other arguments are the attributes of :class:`BaseSelection`.
+    For the other arguments, see the attributes of :class:`BaseSelection`.
 
     Attributes
     ----------
     options : list[SelectOption]
-        The options of the menu; max 25.
+        The options of the menu. Max. 25.
     """
 
     TYPE = 3
@@ -503,7 +505,7 @@ class _EntitySelection(BaseSelection):
 
     @property
     def default(self) -> list[SelectDefaultValue]:
-        """The preselected values. What the argument accepts can be assigned too."""
+        """The preselected values. All values supported by the argument can be assigned."""
         return self._default
 
     @default.setter
@@ -590,14 +592,14 @@ _DEFAULT_CLASSES: dict[str, tuple[type, ...]] = {
 class UserSelection(_EntitySelection):
     """A select menu of users.
 
-    The other arguments are the attributes of :class:`BaseSelection`.
+    For the other arguments, see the attributes of :class:`BaseSelection`.
 
     Parameters
     ----------
     default
-        The preselected users. Takes a :class:`discord.User`,
-        :class:`discord.Member` or user ID, or a list of them. Their number has to
-        be between ``min_values`` and ``max_values``.
+        The preselected users: a :class:`discord.User`, :class:`discord.Member` or user
+        ID, or a list of them. The number must be between ``min_values`` and
+        ``max_values``.
     """
 
     TYPE = 5
@@ -607,13 +609,13 @@ class UserSelection(_EntitySelection):
 class RoleSelection(_EntitySelection):
     """A select menu of roles.
 
-    The other arguments are the attributes of :class:`BaseSelection`.
+    For the other arguments, see the attributes of :class:`BaseSelection`.
 
     Parameters
     ----------
     default
-        The preselected roles. Takes a :class:`discord.Role` or role ID, or a list
-        of them. Their number has to be between ``min_values`` and ``max_values``.
+        The preselected roles: a :class:`discord.Role` or role ID, or a list of them.
+        The number must be between ``min_values`` and ``max_values``.
     """
 
     TYPE = 6
@@ -623,16 +625,15 @@ class RoleSelection(_EntitySelection):
 class MentionableSelection(_EntitySelection):
     """A select menu of users and roles.
 
-    The other arguments are the attributes of :class:`BaseSelection`.
+    For the other arguments, see the attributes of :class:`BaseSelection`.
 
     Parameters
     ----------
     default
-        The preselected users and roles. Takes a :class:`discord.User`,
-        :class:`discord.Member`, :class:`discord.Role` or
-        :class:`SelectDefaultValue`, or a list of them. A bare ID is not accepted,
-        as it does not say what it belongs to. Their number has to be between
-        ``min_values`` and ``max_values``.
+        The preselected users and roles: a :class:`discord.User`,
+        :class:`discord.Member`, :class:`discord.Role` or :class:`SelectDefaultValue`,
+        or a list of them. An ID alone is not supported, as its type cannot be
+        determined. The number must be between ``min_values`` and ``max_values``.
     """
 
     TYPE = 7
@@ -642,19 +643,19 @@ class MentionableSelection(_EntitySelection):
 class ChannelSelection(_EntitySelection):
     """A select menu of channels.
 
-    The other arguments are the attributes of :class:`BaseSelection`.
+    For the other arguments, see the attributes of :class:`BaseSelection`.
 
     Parameters
     ----------
     default
-        The preselected channels. Takes a channel of a server, a
-        :class:`discord.Thread` or a channel ID, or a list of them. Their number has
-        to be between ``min_values`` and ``max_values``.
+        The preselected channels: a channel of a server, a :class:`discord.Thread` or a
+        channel ID, or a list of them. The number must be between ``min_values`` and
+        ``max_values``.
 
     Attributes
     ----------
     channel_types : Optional[list[Union[discord.ChannelType, int]]]
-        The kinds of channel that can be chosen. Every kind if left out.
+        The types of channels that can be selected. If omitted, all types are allowed.
     """
 
     TYPE = 8
@@ -701,29 +702,30 @@ class ChannelSelection(_EntitySelection):
 
 
 class MenuActionItem(_ComponentV2):
-    """An action of an :class:`OverflowMenu`.
+    """An item of an :class:`OverflowMenu`.
 
-    Clicking it sends a component interaction with the ``custom_id``, unless it
-    is a link.
+    When the item is clicked, a component interaction with the ``custom_id`` is sent,
+    except for links.
 
     Parameters
     ----------
     label: str
-        The text of the item; 1-80 characters.
+        The label of the item, 1 to 80 characters.
     custom_id: str | None
-        The ID sent with the interaction; 1-100 characters. Not for links.
+        The ID sent with the interaction, 1 to 100 characters. Not available for links.
     style: MenuActionItemStyle | int | None
-        ``link`` if ``url`` is given, else ``default``.
+        The style of the item. Defaults to ``link`` if ``url`` is specified, otherwise
+        ``default``.
     description: str | None
-        Text below the label; 1-100 characters.
+        The description displayed below the label, 1 to 100 characters.
     url: str | None
-        Where a link item leads; max 512 characters.
+        The URL opened by a link item. Max. 512 characters.
     emoji: discord.PartialEmoji | discord.Emoji | str | dict | None
         A unicode emoji, ``<:name:id>``, or an emoji object.
     disabled: bool
-        Whether the item cannot be clicked.
+        Whether the item is disabled.
     id: int | None
-        The identifier of the component.
+        The numeric identifier of the component.
     """
 
     TYPE = 26
@@ -805,9 +807,9 @@ class OverflowMenuGroup(_ComparesByPayload):
     Parameters
     ----------
     components: list[MenuActionItem]
-        One to eight items; a menu holds at most eight across all its groups.
+        1 to 8 items. A menu can contain up to 8 items across all groups.
     label: str | None
-        The header of the group; 1-80 characters.
+        The heading of the group, 1 to 80 characters.
     """
 
     CHILD_ATTRIBUTES = ("components",)
@@ -836,15 +838,16 @@ class OverflowMenuGroup(_ComparesByPayload):
 class OverflowMenu(_ComponentV2):
     """A button that opens a menu of actions.
 
-    It belongs in an action row or is the accessory of a :class:`Section`.
-    At the top level of a message it is put in an action row automatically.
+    It is placed in an :class:`ActionRow` or used as the accessory of a
+    :class:`Section`. At the top level of a message, it is placed in an
+    :class:`ActionRow` automatically.
 
     Parameters
     ----------
     groups: list[OverflowMenuGroup]
-        One to eight groups.
+        1 to 8 groups.
     id: int | None
-        The identifier of the component.
+        The numeric identifier of the component.
     """
 
     TYPE = 25
