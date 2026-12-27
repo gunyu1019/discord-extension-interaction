@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 19:01+0900\n"
+"POT-Creation-Date: 2026-12-27 20:47+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -20,74 +20,72 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../repo/docs/source/guide_messages.rst:2
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:2
 msgid "Channel messages"
 msgstr "채널 메시지"
 
-#: ../repo/docs/source/guide_messages.rst:6
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:6
 msgid ""
-"This guide shows how to send buttons and menus in messages that do not "
-"answer a command, and how to read them in messages that others have sent."
-msgstr "명령어에 대한 응답이 아닌 메시지에 버튼과 메뉴를 넣는 방법과, 다른 사람이 보낸 메시지에서 버튼과 메뉴를 읽는 방법을 알아봅니다."
+"Sends messages with components to a channel, independent of an "
+"interaction, and reads the components of received messages."
+msgstr "상호작용과 관계없이 채널에 컴포넌트가 있는 메시지를 전송하고, 수신한 메시지의 컴포넌트를 가져옵니다."
 
-#: ../repo/docs/source/guide_messages.rst:9
-msgid "When you need it"
-msgstr "언제 필요한가"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:9
+msgid "Methods for sending"
+msgstr "전송 방식"
 
-#: ../repo/docs/source/guide_messages.rst:11
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:11
 msgid ""
-"A response belongs to a command, a button or a modal, and ends after 15 "
-"minutes. A panel that stays in a channel, a welcome message or a reminder"
-" is a normal message instead."
+"Responses to an interaction are only available for 15 minutes. For "
+"permanent panels, welcome messages and reminders, send a message to the "
+"channel."
+msgstr "상호작용에 대한 응답은 15분 동안만 전송할 수 있습니다. 안내판, 환영 메시지, 알림과 같은 메시지는 채널에 직접 전송합니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:13
+msgid ""
+"``send()`` of the channels of discord.py does not support the components "
+"of this package, and ``channel.send(components=[...])`` raises "
+"``TypeError: Messageable.send() got an unexpected keyword argument "
+"'components'``. Use one of the following methods."
 msgstr ""
-"응답은 명령어, 버튼, 모달에 딸려 있고 15분이 지나면 더 보낼 수 없습니다. 채널에 계속 두는 안내판, 환영 인사, 알림은 일반"
-" 메시지로 보냅니다."
-
-#: ../repo/docs/source/guide_messages.rst:14
-msgid ""
-"``send()`` of discord.py's channels does not know the components of this "
-"package. ``channel.send(components=[...])`` raises ``TypeError: "
-"Messageable.send() got an unexpected keyword argument 'components'``. Use"
-" one of these instead."
-msgstr ""
-"discord.py 채널의 ``send()``\\ 는 이 패키지의 컴포넌트를 알지 못합니다. "
-"``channel.send(components=[...])``\\ 를 부르면 ``TypeError: "
+"discord.py 채널의 ``send()``\\ 는 이 패키지의 컴포넌트를 지원하지 않으며, "
+"``channel.send(components=[...])``\\ 를 호출하면 ``TypeError: "
 "Messageable.send() got an unexpected keyword argument 'components'``\\ 가 "
-"발생합니다. 대신 다음 방법을 사용하세요."
+"발생합니다. 대신 다음 방식을 사용합니다."
 
-#: ../repo/docs/source/guide_messages.rst:22
-msgid "What you have"
-msgstr "가지고 있는 것"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:20
+msgid "Available object"
+msgstr "사용할 객체"
 
-#: ../repo/docs/source/guide_messages.rst:23
-msgid "How you send"
-msgstr "보내는 방법"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:21
+msgid "Method"
+msgstr "전송 방식"
 
-#: ../repo/docs/source/guide_messages.rst:24
-msgid "The context of a command, button or modal"
-msgstr "명령어, 버튼, 모달의 컨텍스트"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:22
+msgid "Context of a command, component or modal"
+msgstr "명령어, 컴포넌트, 모달의 컨텍스트"
 
-#: ../repo/docs/source/guide_messages.rst:25
-msgid "``ctx.send()`` for a response, see :doc:`guide_responses`"
-msgstr "``ctx.send()``\\ 로 응답. :doc:`guide_responses` 참고"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:23
+msgid "``ctx.send()``. See :doc:`guide_responses`"
+msgstr "``ctx.send()``. :doc:`guide_responses` 참고"
 
-#: ../repo/docs/source/guide_messages.rst:26
-msgid "A channel"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:24
+msgid "Channel"
 msgstr "채널"
 
-#: ../repo/docs/source/guide_messages.rst:27
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:25
 msgid ":class:`MessageTransferable`"
 msgstr ":class:`MessageTransferable`"
 
-#: ../repo/docs/source/guide_messages.rst:28
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:26
 msgid ""
-"A :class:`Message`, such as the one that ``ctx.send()`` returns, "
+":class:`Message`, such as the return value of ``ctx.send()``, "
 "``ctx.message`` or ``ctx.target``"
 msgstr ""
-":class:`Message`. ``ctx.send()``\\ 의 반환값, ``ctx.message``, ``ctx.target``"
-" 등"
+":class:`Message`\\ (``ctx.send()``\\ 의 반환값, ``ctx.message``, "
+"``ctx.target`` 등)"
 
-#: ../repo/docs/source/guide_messages.rst:29
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:27
 msgid ""
 ":meth:`message.send() <Message.send>` or :meth:`message.reply() "
 "<Message.reply>`"
@@ -95,25 +93,31 @@ msgstr ""
 ":meth:`message.send() <Message.send>` 또는 :meth:`message.reply() "
 "<Message.reply>`"
 
-#: ../repo/docs/source/guide_messages.rst:30
-msgid "A :class:`discord.Message`, for example from ``channel.fetch_message()``"
-msgstr ":class:`discord.Message`. ``channel.fetch_message()``\\ 의 반환값 등"
-
-#: ../repo/docs/source/guide_messages.rst:31
-msgid "The same, after ``message = interaction.Message.from_message(message)``"
-msgstr "``message = interaction.Message.from_message(message)``\\ 로 바꾼 뒤 위와 같은 방법"
-
-#: ../repo/docs/source/guide_messages.rst:34
-msgid "Sending to a channel"
-msgstr "채널에 보내기"
-
-#: ../repo/docs/source/guide_messages.rst:36
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:28
 msgid ""
-"This command puts a panel into the channel that the user chooses. A "
-"thread works in the same way."
-msgstr "사용자가 고른 채널에 안내판을 올리는 명령어입니다. 스레드에도 같은 방법으로 보냅니다."
+":class:`discord.Message`, such as the return value of "
+"``channel.fetch_message()``"
+msgstr ":class:`discord.Message`\\ (``channel.fetch_message()``\\ 의 반환값 등)"
 
-#: ../repo/docs/source/guide_messages.rst:38
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:29
+msgid ""
+"Convert it with ``message = interaction.Message.from_message(message)`` "
+"and use the methods above"
+msgstr ""
+"``message = interaction.Message.from_message(message)``\\ 로 변환한 뒤 위의 메서드 "
+"사용"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:32
+msgid "Sending to a channel"
+msgstr "채널에 전송하기"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:34
+msgid ""
+"The following command sends a panel to the selected channel. Threads are "
+"supported as well."
+msgstr "선택한 채널에 안내판을 전송하는 명령어 예제입니다. 스레드에도 같은 방법으로 전송할 수 있습니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:36
 #, python-brace-format
 msgid ""
 "@interaction.command(description=\"Put the help panel into a channel\")\n"
@@ -164,102 +168,96 @@ msgstr ""
 "client.add_interaction_command(help_panel)\n"
 "client.add_detect_component(call_team)"
 
-#: ../repo/docs/source/guide_messages.rst:60
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:58
 msgid ""
-"The chosen channel shows \"Do you need help?\" with a button. It works "
-"like the button of a response, also after a restart of the bot. See "
-":doc:`guide_components`."
+"A message with the content \"Do you need help?\" and a button is sent to "
+"the channel. The button is handled in the same way as the button of a "
+"response, including after a restart. See :doc:`guide_components`."
 msgstr ""
-"고른 채널에 버튼이 달린 메시지 \"도움이 필요하신가요?\"가 올라옵니다. 이 버튼은 응답에 넣은 버튼과 똑같이 동작하며, 봇을 "
-"다시 시작해도 계속 쓸 수 있습니다. :doc:`guide_components`\\ 를 참고하세요."
+"선택한 채널에 \"도움이 필요하신가요?\"라는 내용과 버튼이 있는 메시지가 전송됩니다. 버튼은 응답에 포함된 버튼과 동일하게 "
+"처리되며, 봇을 다시 실행해도 동작합니다. :doc:`guide_components`\\ 를 참고합니다."
 
-#: ../repo/docs/source/guide_messages.rst:64
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:62
 msgid ""
-"``client._connection`` is the connection to Discord. discord.py has no "
-"public name for it, so this is the one place where you need a name that "
-"begins with an underscore. In a cog, it is ``ctx.client._connection``. "
-"With a :class:`Message` you do not need it."
+"``client._connection`` is the connection state of discord.py. As "
+"discord.py provides no public attribute for it, using this private "
+"attribute is required. In a cog, use ``ctx.client._connection``. It is "
+"not required if a :class:`Message` is available."
 msgstr ""
-"``client._connection``\\ 은 디스코드와의 연결입니다. discord.py에는 이것을 꺼내는 공개된 이름이 "
-"없어서, 여기서만 밑줄로 시작하는 이름을 사용합니다. Cog 안에서는 ``ctx.client._connection``\\ 으로 "
-"씁니다. :class:`Message`\\ 를 가지고 있다면 필요하지 않습니다."
+"``client._connection``\\ 은 discord.py의 연결 상태 객체입니다. discord.py에서 공개 속성을 "
+"제공하지 않으므로 비공개 속성을 사용해야 합니다. Cog에서는 ``ctx.client._connection``\\ 을 사용합니다. "
+":class:`Message`\\ 가 있으면 필요하지 않습니다."
 
-#: ../repo/docs/source/guide_messages.rst:67
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:65
 msgid ""
-"``sender.send()`` has the arguments of ``ctx.send()`` except ``hidden``, "
-"because everyone in the channel sees the message. It has these in "
-"addition."
+"``sender.send()`` returns the sent :class:`Message`. It takes the same "
+"arguments as ``ctx.send()`` except ``hidden``, and the following "
+"additional arguments."
 msgstr ""
-"``sender.send()``\\ 는 ``ctx.send()``\\ 와 같은 인수를 받습니다. 채널에 있는 모두가 보는 "
-"메시지이므로 ``hidden``\\ 만 없습니다. 추가로 다음 인수를 받습니다."
+"``sender.send()``\\ 는 전송한 :class:`Message`\\ 를 반환합니다. ``hidden``\\ 을 제외하고"
+" ``ctx.send()``\\ 와 같은 인수를 사용하며, 다음 인수를 추가로 지원합니다."
 
-#: ../repo/docs/source/guide_messages.rst:73
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:71
 msgid "Argument"
 msgstr "인수"
 
-#: ../repo/docs/source/guide_messages.rst:74
-msgid "What it is for"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:72
+msgid "Description"
 msgstr "설명"
 
-#: ../repo/docs/source/guide_messages.rst:75
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:73
 msgid "``reference``"
 msgstr "``reference``"
 
-#: ../repo/docs/source/guide_messages.rst:76
-msgid "The message that this one replies to"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:74
+msgid "The message to reply to"
 msgstr "답장할 메시지"
 
-#: ../repo/docs/source/guide_messages.rst:77
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:75
 msgid "``mention_author``"
 msgstr "``mention_author``"
 
-#: ../repo/docs/source/guide_messages.rst:78
-msgid "Whether the author of that message is notified"
-msgstr "답장할 메시지의 작성자에게 알림을 보낼지 여부"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:76
+msgid "Whether to notify the author of the message that is replied to"
+msgstr "답장할 메시지의 작성자에게 알림을 전송할지 여부"
 
-#: ../repo/docs/source/guide_messages.rst:79
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:77
 msgid "``stickers``"
 msgstr "``stickers``"
 
-#: ../repo/docs/source/guide_messages.rst:80
-msgid "A list with up to 3 stickers"
-msgstr "스티커 목록. 최대 3개"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:78
+msgid "A list of up to 3 stickers"
+msgstr "스티커 리스트(최대 3개)"
 
-#: ../repo/docs/source/guide_messages.rst:81
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:79
 msgid "``nonce``"
 msgstr "``nonce``"
 
-#: ../repo/docs/source/guide_messages.rst:82
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:80
 msgid ""
-"A text with up to 25 characters. Discord does not create a second message"
-" with the same one within a few minutes."
-msgstr "25자 이하의 텍스트. 몇 분 안에 같은 ``nonce``\\ 로 다시 보내면 디스코드가 메시지를 새로 만들지 않습니다."
+"A string of up to 25 characters that prevents duplicates. If the same "
+"value is used again within a few minutes, Discord does not create a new "
+"message."
+msgstr "중복 전송을 방지하는 문자열(최대 25자). 몇 분 이내에 같은 값을 다시 사용하면 디스코드에서 새 메시지를 생성하지 않습니다."
 
-#: ../repo/docs/source/guide_messages.rst:84
-msgid "It returns the :class:`Message` that was sent."
-msgstr "보낸 :class:`Message`\\ 를 반환합니다."
-
-#: ../repo/docs/source/guide_messages.rst:88
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:84
 msgid ""
-"Mentions of roles and ``@everyone`` notify people here, unlike in a "
-"response, as far as the bot is allowed to do that. Pass "
-"``allowed_mentions=discord.AllowedMentions.none()`` if the text comes "
-"from a user."
+"Unlike in a response, mentions of roles and ``@everyone`` trigger "
+"notifications if the bot has the permission. For text entered by users, "
+"specify ``allowed_mentions=discord.AllowedMentions.none()``."
 msgstr ""
-"응답과 달리, 봇에게 권한이 있으면 역할과 ``@everyone`` 멘션도 실제로 알림을 보냅니다. 사용자가 입력한 글을 보낼 때는"
-" ``allowed_mentions=discord.AllowedMentions.none()``\\ 을 함께 넘기세요."
+"응답과 달리 봇에 권한이 있으면 역할과 ``@everyone`` 멘션도 알림을 전송합니다. 사용자가 입력한 텍스트를 전송할 때는 "
+"``allowed_mentions=discord.AllowedMentions.none()``\\ 을 지정합니다."
 
-#: ../repo/docs/source/guide_messages.rst:92
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:88
 msgid "Replying to a message"
 msgstr "메시지에 답장하기"
 
-#: ../repo/docs/source/guide_messages.rst:94
-msgid ""
-"``message.reply()`` sends to the same channel and shows which message it "
-"belongs to."
-msgstr "``message.reply()``\\ 는 같은 채널에 보내면서 어떤 메시지에 대한 답장인지 함께 보여 줍니다."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:90
+msgid "``message.reply()`` sends a reply to the message in the same channel."
+msgstr "``message.reply()``\\ 는 같은 채널에서 해당 메시지에 대한 답장을 전송합니다."
 
-#: ../repo/docs/source/guide_messages.rst:96
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:92
 #, python-brace-format
 msgid ""
 "import asyncio\n"
@@ -309,58 +307,57 @@ msgstr ""
 "client.add_interaction_command(break_time)\n"
 "client.add_detect_component(break_thanks)"
 
-#: ../repo/docs/source/guide_messages.rst:120
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:116
 msgid ""
-"After an hour, ``ctx.send()`` would be too late, but ``message.reply()`` "
-"still works."
-msgstr "한 시간 뒤에는 ``ctx.send()``\\ 를 쓸 수 없지만 ``message.reply()``\\ 는 사용할 수 있습니다."
+"The example sends a reply after one hour, when ``ctx.send()`` is no "
+"longer available."
+msgstr "``ctx.send()``\\ 를 사용할 수 없는 한 시간 뒤에 답장을 전송하는 예제입니다."
 
-#: ../repo/docs/source/guide_messages.rst:122
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:118
 msgid ""
-"``mention_author=True`` or ``mention_author=False`` decides whether the "
-"author of the message that you reply to is notified."
+"``mention_author`` specifies whether the author of the original message "
+"is notified."
+msgstr "``mention_author``\\ 로 원본 메시지의 작성자에게 알림을 전송할지 지정합니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:119
+msgid ""
+"``message.send()`` takes the same arguments and sends a message that is "
+"not a reply."
+msgstr "답장이 아닌 새 메시지는 ``message.send()``\\ 로 전송하며, 사용하는 인수는 같습니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:120
+msgid ""
+"To reply with ``MessageTransferable``, specify ``reference=message``. "
+"Passing only an ID raises a ``TypeError``."
 msgstr ""
-"답장을 받는 메시지의 작성자에게 알림을 보낼지는 ``mention_author=True`` 또는 "
-"``mention_author=False``\\ 로 정합니다."
+"``MessageTransferable``\\ 로 답장하려면 ``reference=message``\\ 를 지정합니다. ID만 "
+"전달하면 ``TypeError``\\ 가 발생합니다."
 
-#: ../repo/docs/source/guide_messages.rst:123
-msgid "``message.send()`` has the same arguments and sends without a reply."
-msgstr "답장이 아닌 새 메시지를 보내려면 ``message.send()``\\ 를 사용합니다. 받는 인수는 같습니다."
-
-#: ../repo/docs/source/guide_messages.rst:124
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:121
 msgid ""
-"With ``MessageTransferable``, pass the message as ``reference=message``. "
-"An ID alone raises a ``TypeError``."
+"If the original message may have been deleted, specify "
+"``reference=message.to_reference(fail_if_not_exists=False)``. The message"
+" is then sent as a regular message instead of raising an error."
 msgstr ""
-"``MessageTransferable``\\ 로 답장하려면 ``reference=message``\\ 처럼 메시지를 넘깁니다. "
-"ID만 넘기면 ``TypeError``\\ 가 발생합니다."
+"원본 메시지가 삭제될 가능성이 있으면 "
+"``reference=message.to_reference(fail_if_not_exists=False)``\\ 를 지정합니다. 이"
+" 경우 오류가 발생하지 않고 일반 메시지로 전송됩니다."
 
-#: ../repo/docs/source/guide_messages.rst:125
-msgid ""
-"If the message may be deleted by then, "
-"``reference=message.to_reference(fail_if_not_exists=False)`` sends a "
-"normal message instead of raising an error."
-msgstr ""
-"그 사이에 메시지가 삭제될 수 있다면 "
-"``reference=message.to_reference(fail_if_not_exists=False)``\\ 를 넘기세요. 오류"
-" 대신 일반 메시지로 전송됩니다."
-
-#: ../repo/docs/source/guide_messages.rst:128
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:124
 msgid "Editing a message"
 msgstr "메시지 수정하기"
 
-#: ../repo/docs/source/guide_messages.rst:130
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:126
 msgid ""
-"If you have the :class:`Message`, call :meth:`message.edit() "
-"<Message.edit>`. For an older message, its ID and the ID of its channel "
-"are enough. Save them when you send it, as ``panel.id`` and "
-"``panel.channel.id``."
+"Edit a :class:`Message` with :meth:`message.edit() <Message.edit>`. For "
+"messages sent earlier, only the ID of the message and the channel are "
+"required. Store ``panel.id`` and ``panel.channel.id`` after sending."
 msgstr ""
-":class:`Message`\\ 가 있으면 :meth:`message.edit() <Message.edit>`\\ 을 부릅니다. "
-"예전에 보낸 메시지는 메시지 ID와 채널 ID만 있으면 수정할 수 있습니다. 보낼 때 ``panel.id``\\ 와 "
-"``panel.channel.id``\\ 를 저장해 두세요."
+":class:`Message`\\ 는 :meth:`message.edit() <Message.edit>`\\ 으로 수정합니다. "
+"이전에 전송한 메시지는 메시지 ID와 채널 ID로 수정할 수 있으므로, 전송한 뒤 ``panel.id``\\ 와 "
+"``panel.channel.id``\\ 를 저장합니다."
 
-#: ../repo/docs/source/guide_messages.rst:133
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:129
 msgid ""
 "CHANNEL_ID = 123456789012345678\n"
 "PANEL_ID = 123456789012345678\n"
@@ -392,47 +389,48 @@ msgstr ""
 "\n"
 "client.add_interaction_command(close_panel)"
 
-#: ../repo/docs/source/guide_messages.rst:150
-msgid "The panel has a new text, and its button is gone."
-msgstr "안내판의 글이 바뀌고 버튼은 사라집니다."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:146
+msgid "The example changes the content of the panel and removes its button."
+msgstr "안내판의 내용을 변경하고 버튼을 제거하는 예제입니다."
 
-#: ../repo/docs/source/guide_messages.rst:152
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:148
 msgid ""
-"Only what you pass is changed. ``content=None``, ``embed=None``, "
-"``attachments=[]`` and ``components=[]`` remove something."
+"Only the specified arguments are changed. To remove an element, specify "
+"``content=None``, ``embed=None``, ``attachments=[]`` or "
+"``components=[]``."
 msgstr ""
-"넘긴 항목만 바뀝니다. 지우려면 ``content=None``, ``embed=None``, ``attachments=[]``, "
-"``components=[]``\\ 처럼 적습니다."
+"전달한 인수만 변경됩니다. 요소를 제거하려면 ``content=None``, ``embed=None``, "
+"``attachments=[]``, ``components=[]``\\ 를 전달합니다."
 
-#: ../repo/docs/source/guide_messages.rst:153
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:149
 msgid ""
-"``attachments`` is the list of all files that the message has afterwards,"
-" and ``attachment`` is the only one."
+"``attachments`` specifies all files of the edited message, ``attachment``"
+" a single file."
 msgstr ""
-"``attachments``\\ 에는 수정한 뒤에 남을 파일을 모두 넣습니다. ``attachment``\\ 를 쓰면 그 파일 "
-"하나만 남습니다."
+"``attachments``\\ 에는 수정한 메시지에 포함할 모든 파일을 지정합니다. 파일이 하나이면 ``attachment``\\"
+" 를 사용합니다."
 
-#: ../repo/docs/source/guide_messages.rst:154
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:150
 msgid ""
-"``edit()`` returns the changed :class:`Message`. The object that you had "
-"before stays as it was."
-msgstr "``edit()``\\ 은 수정된 :class:`Message`\\ 를 반환합니다. 원래 가지고 있던 객체는 바뀌지 않습니다."
+"``edit()`` returns the edited :class:`Message`. The original object is "
+"not updated."
+msgstr "``edit()``\\ 은 수정된 :class:`Message`\\ 를 반환하며, 기존 객체는 변경되지 않습니다."
 
-#: ../repo/docs/source/guide_messages.rst:155
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:151
 msgid "A bot can only edit its own messages."
-msgstr "봇은 자신이 보낸 메시지만 수정할 수 있습니다."
+msgstr "봇이 전송한 메시지만 수정할 수 있습니다."
 
-#: ../repo/docs/source/guide_messages.rst:158
-msgid "Direct messages"
-msgstr "DM 보내기"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:154
+msgid "Sending a direct message"
+msgstr "DM 전송하기"
 
-#: ../repo/docs/source/guide_messages.rst:160
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:156
 msgid ""
-"A direct message is sent to a channel as well. ``create_dm()`` gets the "
-"one between the bot and the user."
-msgstr "DM도 채널에 보냅니다. ``create_dm()``\\ 으로 봇과 사용자 사이의 채널을 가져옵니다."
+"Direct messages are also sent to a channel. ``create_dm()`` returns the "
+"DM channel of the user."
+msgstr "DM도 채널에 전송합니다. 사용자와의 DM 채널은 ``create_dm()``\\ 으로 가져옵니다."
 
-#: ../repo/docs/source/guide_messages.rst:162
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:158
 #, python-brace-format
 msgid ""
 "@interaction.command(description=\"Invite a member to the team\")\n"
@@ -495,41 +493,40 @@ msgstr ""
 "client.add_interaction_command(invite)\n"
 "client.add_detect_component(accept)"
 
-#: ../repo/docs/source/guide_messages.rst:191
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:187
 msgid ""
-"Users can refuse direct messages, so always expect "
-":exc:`discord.Forbidden`."
-msgstr "사용자가 DM을 막아 두었을 수 있으므로 항상 :exc:`discord.Forbidden`\\ 을 처리하세요."
+"If the user does not accept direct messages, :exc:`discord.Forbidden` is "
+"raised and must be handled."
+msgstr "사용자가 DM을 차단한 경우 :exc:`discord.Forbidden`\\ 이 발생하므로 예외를 처리해야 합니다."
 
-#: ../repo/docs/source/guide_messages.rst:192
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:188
 msgid ""
-"Pass the channel to ``MessageTransferable``, not the member. The ID of a "
-"member is not the ID of a channel, and Discord would not find it."
+"Pass the DM channel to ``MessageTransferable``, not the member. The ID of"
+" a member is not a channel ID."
 msgstr ""
-"``MessageTransferable``\\ 에는 멤버가 아니라 채널을 넘깁니다. 멤버 ID는 채널 ID가 아니어서 디스코드가 "
-"찾지 못합니다."
+"``MessageTransferable``\\ 에는 멤버 대신 DM 채널을 전달해야 합니다. 멤버 ID는 채널 ID로 사용할 수 "
+"없습니다."
 
-#: ../repo/docs/source/guide_messages.rst:193
-msgid ""
-"``ctx.guild`` is ``None`` when the button is pressed, because the message"
-" is not in a server."
-msgstr "서버에 있는 메시지가 아니므로, 버튼을 눌렀을 때 ``ctx.guild``\\ 는 ``None``\\ 입니다."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:189
+msgid "For components of a direct message, ``ctx.guild`` is ``None``."
+msgstr "DM의 컴포넌트를 사용한 경우 ``ctx.guild``\\ 는 ``None``\\ 입니다."
 
-#: ../repo/docs/source/guide_messages.rst:196
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:192
 msgid "Reading the components of a message"
-msgstr "메시지의 컴포넌트 읽기"
+msgstr "메시지의 컴포넌트 가져오기"
 
-#: ../repo/docs/source/guide_messages.rst:198
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:194
 msgid ""
-"The event ``on_interaction_message`` is the same as ``on_message`` of "
-"discord.py, but ``message.components`` has the classes of this package. "
-"This bot prints the link buttons in the messages of others."
+"The event ``on_interaction_message`` corresponds to ``on_message`` of "
+"discord.py. ``message.components`` contains the component classes of this"
+" package. The following example prints the link buttons of messages sent "
+"by others."
 msgstr ""
-"``on_interaction_message`` 이벤트는 discord.py의 ``on_message``\\ 와 같지만, "
-"``message.components``\\ 에 이 패키지의 컴포넌트가 들어 있습니다. 다음 봇은 다른 사람의 메시지에 있는 링크 "
-"버튼을 출력합니다."
+"``on_interaction_message``\\ 는 discord.py의 ``on_message``\\ 에 해당하는 이벤트이며,"
+" ``message.components``\\ 에 이 패키지의 컴포넌트 객체가 포함됩니다. 다른 사용자가 전송한 메시지의 링크 "
+"버튼을 출력하는 예제입니다."
 
-#: ../repo/docs/source/guide_messages.rst:201
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:197
 #, python-brace-format
 msgid ""
 "intents = discord.Intents.default()\n"
@@ -560,63 +557,78 @@ msgstr ""
 "            if isinstance(item, interaction.Button) and item.url:\n"
 "                print(f\"{message.author}: {item.label} {item.url}\")"
 
-#: ../repo/docs/source/guide_messages.rst:217
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:213
 msgid ""
-"If another bot sends a button **Tickets**, the terminal shows, for "
-"example, ``Event Bot#1234: Tickets https://example.com/tickets``."
+"If another bot sends a message with the button **Tickets**, the output "
+"is, for example, ``Event Bot#1234: Tickets https://example.com/tickets``."
 msgstr ""
-"예를 들어 다른 봇이 **Tickets** 버튼을 보내면 터미널에 ``Event Bot#1234: Tickets "
-"https://example.com/tickets``\\ 가 출력됩니다."
+"다른 봇이 **Tickets** 버튼이 있는 메시지를 전송하면 ``Event Bot#1234: Tickets "
+"https://example.com/tickets``\\ 와 같이 출력됩니다."
 
-#: ../repo/docs/source/guide_messages.rst:219
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:215
 msgid ""
-"This needs the *message content intent*. Turn it on in the Developer "
-"Portal, on the **Bot** page under **Privileged Gateway Intents**, and in "
-"the code as above. Without the first one, the bot does not start and "
-"raises :exc:`discord.PrivilegedIntentsRequired`. Without the second one, "
-"``content``, ``components``, ``embeds``, ``attachments`` and ``poll`` are"
-" empty, except in these messages:"
+"The *message content intent* is required. Enable it under **Privileged "
+"Gateway Intents** on the **Bot** page of the Developer Portal, and in the"
+" code."
 msgstr ""
-"이 기능에는 *메시지 내용 인텐트*\\ 가 필요합니다. Developer Portal의 **Bot** 페이지에 있는 "
-"**Privileged Gateway Intents**\\ 에서 켜고, 코드에서도 위와 같이 켭니다. Developer "
-"Portal에서 켜지 않으면 봇이 시작되지 않고 :exc:`discord.PrivilegedIntentsRequired`\\ 가 "
-"발생합니다. 코드에서 켜지 않으면 ``content``, ``components``, ``embeds``, "
-"``attachments``, ``poll``\\ 이 비어 있습니다. 다음 메시지는 예외입니다."
+"이 기능에는 *메시지 내용 인텐트(message content intent)*\\ 가 필요합니다. Developer Portal의 "
+"**Bot** 페이지에 있는 **Privileged Gateway Intents**\\ 와 코드에서 모두 활성화해야 합니다."
 
-#: ../repo/docs/source/guide_messages.rst:223
-msgid "Messages of the bot itself, and messages that mention it"
-msgstr "봇이 직접 보낸 메시지와 봇을 멘션한 메시지"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:217
+msgid ""
+"If it is not enabled in the Developer Portal, the bot does not start and "
+":exc:`discord.PrivilegedIntentsRequired` is raised."
+msgstr ""
+"Developer Portal에서 활성화하지 않으면 봇이 실행되지 않고 "
+":exc:`discord.PrivilegedIntentsRequired`\\ 가 발생합니다."
 
-#: ../repo/docs/source/guide_messages.rst:224
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:218
+msgid ""
+"If it is not enabled in the code, ``content``, ``components``, "
+"``embeds``, ``attachments`` and ``poll`` are empty."
+msgstr ""
+"코드에서 활성화하지 않으면 ``content``, ``components``, ``embeds``, ``attachments``, "
+"``poll``\\ 이 비어 있습니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:220
+msgid "The content of the following messages is available without the intent."
+msgstr "다음 메시지의 내용은 인텐트 없이도 가져올 수 있습니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:222
+msgid "Messages sent by the bot, and messages that mention the bot"
+msgstr "봇이 전송한 메시지와 봇을 멘션한 메시지"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:223
 msgid "Direct messages to the bot"
 msgstr "봇이 받은 DM"
 
-#: ../repo/docs/source/guide_messages.rst:225
-msgid "The message that a message command was used on, ``ctx.target``"
-msgstr "메시지 명령어로 고른 메시지(``ctx.target``)"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:224
+msgid "The target of a message command (``ctx.target``)"
+msgstr "메시지 명령어의 대상 메시지(``ctx.target``)"
 
-#: ../repo/docs/source/guide_messages.rst:227
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:226
 msgid ""
-"The event happens for new messages. For an older one, use "
+"The event occurs only for new messages. For older messages, use "
 "``interaction.Message.from_message(await "
-"channel.fetch_message(message_id))``. Components that discord.py does not"
-" know are missing there."
+"channel.fetch_message(message_id))``. In this case, components that are "
+"not supported by discord.py are not included."
 msgstr ""
-"이 이벤트는 새 메시지에만 발생합니다. 예전 메시지는 ``interaction.Message.from_message(await "
-"channel.fetch_message(message_id))``\\ 로 가져옵니다. 이때 discord.py가 모르는 컴포넌트는 "
-"빠집니다."
+"이벤트는 새 메시지에만 발생합니다. 이전 메시지는 ``interaction.Message.from_message(await "
+"channel.fetch_message(message_id))``\\ 로 가져오며, 이 경우 discord.py에서 지원하지 않는 "
+"컴포넌트는 포함되지 않습니다."
 
-#: ../repo/docs/source/guide_messages.rst:231
-msgid "Sending a received message again"
-msgstr "받은 메시지 다시 보내기"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:230
+msgid "Resending components"
+msgstr "컴포넌트 다시 전송하기"
 
-#: ../repo/docs/source/guide_messages.rst:233
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:232
 msgid ""
-"The components that you have read can be sent as they are. This command "
-"moves an old panel to the bottom of the channel."
-msgstr "읽은 컴포넌트는 그대로 다시 보낼 수 있습니다. 다음 명령어는 오래된 안내판을 채널 맨 아래로 옮깁니다."
+"The components of a received message can be sent again without "
+"conversion. The following command moves a panel to the end of the "
+"channel."
+msgstr "가져온 컴포넌트는 변환 없이 다시 전송할 수 있습니다. 안내판을 채널의 마지막 위치로 옮기는 명령어 예제입니다."
 
-#: ../repo/docs/source/guide_messages.rst:235
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:234
 msgid ""
 "@interaction.message(name=\"Move to the bottom\")\n"
 "@interaction.permission.has_permission(manage_messages=True)\n"
@@ -650,127 +662,125 @@ msgstr ""
 "\n"
 "client.add_interaction_command(move_down)"
 
-#: ../repo/docs/source/guide_messages.rst:252
-msgid "The buttons keep their ``custom_id``, so the same functions answer them."
-msgstr "버튼의 ``custom_id``\\ 가 그대로이므로 같은 함수가 응답합니다."
-
-#: ../repo/docs/source/guide_messages.rst:254
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:251
 msgid ""
-"The copy belongs to your bot, also if another bot has sent the original. "
-"Your bot then needs functions for its buttons."
-msgstr "원본을 다른 봇이 보냈더라도 다시 보낸 메시지는 내 봇의 메시지입니다. 버튼을 처리하는 함수도 내 봇에 있어야 합니다."
+"The ``custom_id`` of the buttons is unchanged, so the same handlers are "
+"called."
+msgstr "버튼의 ``custom_id``\\ 가 유지되므로 같은 핸들러가 호출됩니다."
 
-#: ../repo/docs/source/guide_messages.rst:255
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:253
 msgid ""
-"Files are not copied. Add ``files=[await x.to_file() for x in "
-"old.attachments]`` for them."
+"If the original message was sent by another bot, the handlers for the "
+"buttons must be defined in the bot that sends the copy."
+msgstr "다른 봇이 전송한 메시지를 다시 전송한 경우 버튼의 핸들러를 직접 정의해야 합니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:254
+msgid ""
+"Files are not included. To copy them, add ``files=[await x.to_file() for "
+"x in old.attachments]``."
 msgstr ""
-"파일은 복사되지 않습니다. 파일도 옮기려면 ``files=[await x.to_file() for x in "
-"old.attachments]``\\ 를 추가하세요."
+"파일은 포함되지 않습니다. 파일을 함께 전송하려면 ``files=[await x.to_file() for x in "
+"old.attachments]``\\ 를 추가합니다."
 
-#: ../repo/docs/source/guide_messages.rst:256
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:255
 msgid ""
-"A type of component that this package does not know becomes an "
-":class:`UnknownComponent`. It is sent again without a change, and its "
-"``data`` is the JSON from Discord."
+"Unsupported components are represented as :class:`UnknownComponent` and "
+"sent unchanged. The JSON is available as ``data``."
 msgstr ""
-"이 패키지가 모르는 종류의 컴포넌트는 :class:`UnknownComponent`\\ 가 됩니다. 다시 보낼 때는 원본 그대로 "
-"전송되며, ``data``\\ 에 디스코드가 보낸 JSON이 들어 있습니다."
+"지원하지 않는 컴포넌트는 :class:`UnknownComponent`\\ 로 표시되며 원본 그대로 전송됩니다. 원본 JSON은 "
+"``data``\\ 로 가져옵니다."
 
-#: ../repo/docs/source/guide_messages.rst:259
-msgid "Permissions of the bot"
-msgstr "봇에게 필요한 권한"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:258
+msgid "Required permissions"
+msgstr "필요한 권한"
 
-#: ../repo/docs/source/guide_messages.rst:261
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:260
 msgid ""
-"For these messages, the bot needs permissions in the channel. The names "
-"are those of :class:`discord.Permissions`."
-msgstr ""
-"채널 메시지를 보내려면 봇에게 그 채널의 권한이 있어야 합니다. 아래 이름은 :class:`discord.Permissions`\\"
-" 의 이름입니다."
+"The bot requires the following permissions in the channel. For the names,"
+" see :class:`discord.Permissions`."
+msgstr "채널에서 봇에 다음 권한이 필요합니다. 권한의 이름은 :class:`discord.Permissions`\\ 를 참고합니다."
 
-#: ../repo/docs/source/guide_messages.rst:267
-msgid "What the bot does"
-msgstr "봇이 할 일"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:266
+msgid "Operation"
+msgstr "동작"
 
-#: ../repo/docs/source/guide_messages.rst:268
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:267
 msgid "Permission"
 msgstr "권한"
 
-#: ../repo/docs/source/guide_messages.rst:269
-msgid "Sending"
-msgstr "보내기"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:268
+msgid "Sending messages"
+msgstr "메시지 전송"
 
-#: ../repo/docs/source/guide_messages.rst:270
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:269
 msgid "``view_channel``, ``send_messages``"
 msgstr "``view_channel``, ``send_messages``"
 
-#: ../repo/docs/source/guide_messages.rst:271
-msgid "Sending in a thread"
-msgstr "스레드에 보내기"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:270
+msgid "Sending messages in threads"
+msgstr "스레드에 메시지 전송"
 
-#: ../repo/docs/source/guide_messages.rst:272
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:271
 msgid "``view_channel``, ``send_messages_in_threads``"
 msgstr "``view_channel``, ``send_messages_in_threads``"
 
-#: ../repo/docs/source/guide_messages.rst:273
-msgid "Replying, and reading older messages"
-msgstr "답장하기, 예전 메시지 읽기"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:272
+msgid "Replying and fetching older messages"
+msgstr "답장, 이전 메시지 조회"
 
-#: ../repo/docs/source/guide_messages.rst:274
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:273
 msgid "``read_message_history``"
 msgstr "``read_message_history``"
 
-#: ../repo/docs/source/guide_messages.rst:275
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:274
 msgid "Files, embeds, polls"
 msgstr "파일, 임베드, 투표"
 
-#: ../repo/docs/source/guide_messages.rst:276
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:275
 msgid "``attach_files``, ``embed_links``, ``send_polls``"
 msgstr "``attach_files``, ``embed_links``, ``send_polls``"
 
-#: ../repo/docs/source/guide_messages.rst:277
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:276
 msgid "Notifying roles and ``@everyone``"
-msgstr "역할과 ``@everyone``\\ 에게 알림 보내기"
+msgstr "역할, ``@everyone`` 알림"
 
-#: ../repo/docs/source/guide_messages.rst:278
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:277
 msgid "``mention_everyone``"
 msgstr "``mention_everyone``"
 
-#: ../repo/docs/source/guide_messages.rst:279
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:278
 msgid "Deleting messages of others"
-msgstr "다른 사람의 메시지 삭제하기"
+msgstr "다른 사용자의 메시지 삭제"
 
-#: ../repo/docs/source/guide_messages.rst:280
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:279
 msgid "``manage_messages``"
 msgstr "``manage_messages``"
 
-#: ../repo/docs/source/guide_messages.rst:282
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:281
 msgid ""
-"Without them, Discord refuses the message with a "
-":exc:`discord.Forbidden`, such as ``403 Forbidden (error code: 50013): "
-"Missing Permissions``. To check it before, use "
+"If a permission is missing, :exc:`discord.Forbidden` is raised, such as "
+"``403 Forbidden (error code: 50013): Missing Permissions``. To check the "
+"permissions in advance, use "
 "``channel.permissions_for(channel.guild.me).send_messages``."
 msgstr ""
-"권한이 없으면 ``403 Forbidden (error code: 50013): Missing Permissions`` 같은 "
-":exc:`discord.Forbidden`\\ 이 발생합니다. 보내기 전에 확인하려면 "
-"``channel.permissions_for(channel.guild.me).send_messages``\\ 를 사용하세요."
+"권한이 없으면 ``403 Forbidden (error code: 50013): Missing Permissions``\\ 와 같은"
+" :exc:`discord.Forbidden`\\ 이 발생합니다. 전송하기 전에 "
+"``channel.permissions_for(channel.guild.me).send_messages``\\ 로 권한을 확인할 수"
+" 있습니다."
 
-#: ../repo/docs/source/guide_messages.rst:286
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:285
 msgid "See also"
-msgstr "함께 보기"
+msgstr "관련 문서"
 
-#: ../repo/docs/source/guide_messages.rst:288
-msgid ":doc:`api_messages`: all arguments of the classes"
-msgstr ":doc:`api_messages`: 각 클래스의 모든 인수"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:287
+msgid ":doc:`api_messages` - Reference of the message classes"
+msgstr ":doc:`api_messages` - 메시지 클래스 레퍼런스"
 
-#: ../repo/docs/source/guide_messages.rst:289
-msgid ":doc:`guide_components`: buttons and menus, and how to react to them"
-msgstr ":doc:`guide_components`: 버튼과 메뉴를 만들고 처리하는 방법"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:288
+msgid ":doc:`guide_components` - Creating and handling buttons and select menus"
+msgstr ":doc:`guide_components` - 버튼과 선택 메뉴의 생성 및 처리"
 
-#: ../repo/docs/source/guide_messages.rst:290
-msgid ""
-":doc:`guide_responses`: messages that answer a command, a button or a "
-"modal"
-msgstr ":doc:`guide_responses`: 명령어, 버튼, 모달에 응답하는 방법"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_messages.rst:289
+msgid ":doc:`guide_responses` - Responses to interactions"
+msgstr ":doc:`guide_responses` - 상호작용에 대한 응답"
 
