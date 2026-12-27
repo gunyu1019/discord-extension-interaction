@@ -58,3 +58,8 @@ header button[title="Toggle color scheme"] svg {
 #content td {
     min-width: 4.5rem;
 }
+
+/* The font would draw == as one long sign, and != as another one. */
+code, pre, .sig {
+    font-variant-ligatures: none;
+}
