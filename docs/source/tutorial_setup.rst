@@ -1,17 +1,13 @@
-Preparing your bot
-==================
+Setting up
+==========
 
-In this chapter you prepare everything a bot needs: Python, this package, an application at Discord and a server to try the bot in.
-You do not write any code yet.
-At the end, the bot is a member of your server and your computer knows its token.
+Prepares the development environment for the tutorial: installing Python and the package, creating an application on Discord, and adding the bot to a server.
+A Discord account and a server with the permission to add bots are required. A separate server for testing is recommended.
 
-You need a Discord account and a server where you can add bots.
-If you do not have one, create a server just for this tutorial, so that your experiments do not disturb anyone.
+1. Checking the Python version
+------------------------------
 
-1. Check your Python version
-----------------------------
-
-Python 3.10 or higher is required. Open a terminal and check which version you have.
+Python 3.10 or higher is required. Run the following command in a terminal to check the installed version.
 
 .. code-block:: powershell
    :caption: Windows (PowerShell)
@@ -23,15 +19,13 @@ Python 3.10 or higher is required. Open a terminal and check which version you h
 
    python3 --version
 
-If the version is older or the command is not found, install Python from `python.org <https://www.python.org/downloads/>`__.
+If the version is lower or the command is not found, install Python from `python.org <https://www.python.org/downloads/>`__.
 
-2. Create a virtual environment
--------------------------------
+2. Creating a virtual environment
+---------------------------------
 
-A virtual environment is a folder with packages of its own.
-What you install for this bot stays in there and does not get in the way of your other projects.
-
-Create a folder for the bot and a virtual environment in it, and activate the environment.
+A virtual environment is a separate environment in which packages are installed per project.
+Create a project folder and a virtual environment, and activate it.
 
 .. code-block:: powershell
    :caption: Windows (PowerShell)
@@ -49,101 +43,95 @@ Create a folder for the bot and a virtual environment in it, and activate the en
    python3 -m venv .venv
    source .venv/bin/activate
 
-The line in which you type now begins with ``(.venv)``.
-While it does, the command is ``python`` on every system.
+When the environment is active, the prompt of the terminal begins with ``(.venv)``.
+In this state, the ``python`` command can be used on every operating system.
 
 .. note::
 
-   Activating only affects the current terminal window.
-   When you open a new one, go to the folder and activate the environment again. The last line above is enough for that.
+   The activation applies only to the current terminal window.
+   In a new window, move to the project folder and run the last line of the commands above again.
 
-3. Install the package
-----------------------
+3. Installing the package
+-------------------------
 
 .. code-block:: bash
 
    python -m pip install -U discord-extension-interaction
 
-Check that it works.
+Check the installed version. It must be ``1.0.0`` or higher.
 
 .. code-block:: bash
 
    python -c "from discord.ext import interaction; print(interaction.__version__)"
 
-This prints the installed version. It has to be ``1.0.0`` or higher.
+4. Creating an application
+--------------------------
 
-4. Create an application
-------------------------
+On Discord, a bot belongs to an *application*. Applications are created in the Developer Portal.
 
-Discord knows your bot as an *application*. You create it on Discord's website for developers.
-
-1. Open the `Developer Portal <https://discord.com/developers/applications>`__ and log in.
+1. Log in to the `Developer Portal <https://discord.com/developers/applications>`__.
 2. Click **New Application**.
 3. Enter a name and click **Create**.
 
-The application has a bot from the start, so there is nothing else to create.
+The bot is created together with the application.
 
 .. photo:: setup-new-application
 
-   The window for the new application
+   Creating a new application
 
 .. warning::
 
-   Use a new application for this tutorial, even if you already have a bot.
-   The program of the next chapter deletes the commands of the application that are not in its code.
+   Use a new application for the tutorial, not the one of an existing bot.
+   The code of the next chapter deletes all commands of the application that are not defined in the code.
 
-5. Add the bot to your server
+5. Adding the bot to a server
 -----------------------------
 
-An install link adds the bot to a server. You only have to choose what the bot may do there.
+Configure the permissions of the bot and add it to the server with an install link.
 
 1. Open the **Installation** page in the menu on the left.
-2. Under **Installation Contexts**, make sure that **Guild Install** is selected. *Guild* is Discord's technical term for a server.
-3. Under **Install Link**, select **Discord Provided Link**.
-4. Under **Default Install Settings**, add the scopes ``applications.commands`` and ``bot`` to **Guild Install**.
-5. Choose **Send Messages** in the **Permissions** menu that appears now.
+2. Check that **Guild Install** is selected under **Installation Contexts**. *Guild* is the term for a server in the Discord API.
+3. Select **Discord Provided Link** under **Install Link**.
+4. Add the scopes ``applications.commands`` and ``bot`` to **Guild Install** under **Default Install Settings**.
+5. Select **Send Messages** in the **Permissions** menu.
 6. Save the changes and copy the install link.
-7. Open the link in your browser, choose to add the bot to a server, and select your server.
+7. Open the link in a browser, select the option to add the bot to a server, and select the server.
 
 .. photo:: setup-installation
 
-   The **Installation** page with the finished settings
+   The completed settings on the **Installation** page
 
 .. photo:: setup-add-to-server
 
-   The window that opens with the install link
+   The screen opened by the install link
 
 .. list-table::
    :header-rows: 1
    :widths: 40 60
 
    * - Scope
-     - What it allows
+     - Description
    * - ``applications.commands``
-     - The application can have commands in the server.
+     - Allows the application to register commands in the server
    * - ``bot``
-     - The bot joins the server as a member.
+     - Adds the bot to the server as a member
 
-The bot is in the member list of your server now.
-It is offline, because the program that controls it does not exist yet.
+The bot is added to the member list of the server. It is displayed as offline until the program is running.
 
-6. Store the token
-------------------
+6. Storing the token
+--------------------
 
-The token is the password of your bot. Whoever knows it controls the bot.
-That is why it does not belong in your code, which you may want to share one day.
-
-Instead, you store it in an *environment variable*.
-That is a named value which the terminal keeps and passes on to the programs you start in it.
+The token is the credential with which the bot logs in. The bot can be controlled by anyone who has it, so the token must not be written in the code.
+The tutorial stores it in an *environment variable*, which programs started from the terminal can read.
 
 1. Open the **Bot** page in the Developer Portal.
-2. Click **Reset Token** under **Token** and copy the new token. It is shown only this once. If you lose it, reset it again.
+2. Click **Reset Token** under **Token** and copy the issued token. The token is displayed only once. If it is lost, it must be reset again.
 
    .. photo:: setup-reset-token
 
       **Reset Token** on the **Bot** page
 
-3. Set the variable ``DISCORD_TOKEN`` in the terminal of your virtual environment. Replace the text between the quotation marks with your token.
+3. In the terminal with the active virtual environment, set the variable ``DISCORD_TOKEN`` to the copied token.
 
 .. code-block:: powershell
    :caption: Windows (PowerShell)
@@ -155,43 +143,42 @@ That is a named value which the terminal keeps and passes on to the programs you
 
    export DISCORD_TOKEN="paste your token here"
 
-Check that Python finds the variable. This does not show the token itself.
+Check that Python can read the variable. The command does not print the token.
 
 .. code-block:: bash
 
    python -c "import os; print('DISCORD_TOKEN' in os.environ)"
 
-If it prints ``True``, everything is ready.
+If ``True`` is printed, the setup is complete.
 
 .. note::
 
-   The variable only exists in this terminal window. Set it again when you open a new one.
+   The variable applies only to the current terminal window. It must be set again in a new window.
 
 .. warning::
 
-   Never show your token to anyone. Do not post it in a chat, a screenshot or on GitHub.
-   If someone has seen it, click **Reset Token** right away. The old token stops working then.
+   Do not share the token in chats, screenshots or public repositories.
+   If the token is exposed, click **Reset Token** immediately. The previous token is invalidated.
 
-Common mistakes
+Troubleshooting
 ---------------
 
 .. list-table::
    :header-rows: 1
    :widths: 40 60
 
-   * - What you see
-     - What to do
+   * - Symptom
+     - Solution
    * - PowerShell reports that running scripts is disabled on this system
-     - Run ``Set-ExecutionPolicy -Scope Process RemoteSigned`` and activate the environment again. This allows scripts in the current window only.
+     - Run ``Set-ExecutionPolicy -Scope Process RemoteSigned`` and activate the environment again. The setting applies only to the current window.
    * - ``ModuleNotFoundError: No module named 'discord'``
-     - The virtual environment is not active in this terminal. Activate it, and install the package if you did that before activating.
-   * - The check of the token prints ``False``
-     - The variable was set in another terminal window. Set it in the one you are using.
+     - The virtual environment is not active. Activate it, and install the package again if it was installed outside of the environment.
+   * - The token check prints ``False``
+     - The variable was set in a different terminal window. Set it in the current window.
    * - The bot is not in the member list
-     - The scope ``bot`` was missing in the install link. Add it on the **Installation** page, save, and open the link again.
+     - The install link does not include the ``bot`` scope. Add the scope on the **Installation** page, save the changes and open the link again.
 
-Next chapter
-------------
+Next steps
+----------
 
-Your bot is in the server, but it can not do anything yet.
-In :doc:`tutorial_first_command` you write the program that brings it to life.
+Create the first command of the bot in :doc:`tutorial_first_command`.
