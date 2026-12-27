@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 13:05+0900\n"
+"POT-Creation-Date: 2026-12-27 21:03+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -20,31 +20,32 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/api_sync.rst:2
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_sync.rst:2
 msgid "Synchronization"
 msgstr "동기화"
 
-#: ../../source/api_sync.rst:6
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_sync.rst:6
 msgid ""
-"Synchronization makes the commands at Discord match those of the code. "
+"The synchronization applies the commands defined in the code to the "
+"commands registered on Discord. The classes on this page are used by "
 ":meth:`Client.set_sync_command`, :meth:`Client.plan_sync_commands` and "
-":meth:`Client.apply_sync_commands` use these classes."
+":meth:`Client.apply_sync_commands`."
 msgstr ""
-"동기화는 디스코드에 등록된 명령어를 코드의 명령어와 똑같이 맞추는 일입니다. "
+"동기화는 코드에 정의된 명령어를 디스코드에 등록된 명령어에 반영하는 작업입니다. 이 문서의 클래스는 "
 ":meth:`Client.set_sync_command`, :meth:`Client.plan_sync_commands`, "
-":meth:`Client.apply_sync_commands`\\ 에서 이 클래스들을 씁니다."
+":meth:`Client.apply_sync_commands`\\ 에서 사용합니다."
 
-#: ../../source/api_sync.rst:10
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_sync.rst:9
 msgid "Policy"
 msgstr "정책"
 
 #: discord.ext.interaction.sync.SyncCommand:1 of
-msgid "A synchronization policy: which changes may be made at Discord."
-msgstr "동기화 정책입니다. 디스코드에서 무엇을 바꿔도 되는지 정합니다."
+msgid "The policy that specifies the allowed operations of the synchronization."
+msgstr "동기화에서 허용할 작업을 지정하는 정책입니다."
 
 #: discord.ext.interaction.sync.SyncCommand:5 of
-msgid "Register commands that Discord does not have."
-msgstr "디스코드에 없는 명령어를 등록합니다."
+msgid "Whether to register commands that are not registered on Discord."
+msgstr "디스코드에 등록되지 않은 명령어를 등록할지 여부입니다."
 
 #: discord.ext.interaction.sync.CommandKey
 #: discord.ext.interaction.sync.SyncCommand
@@ -53,7 +54,7 @@ msgstr "디스코드에 없는 명령어를 등록합니다."
 #: discord.ext.interaction.sync.SyncResult
 #: discord.ext.interaction.sync.SyncResultItem of
 msgid "type"
-msgstr "유형"
+msgstr "타입"
 
 #: discord.ext.interaction.sync.SyncCommand:7
 #: discord.ext.interaction.sync.SyncCommand:13
@@ -62,50 +63,50 @@ msgid "bool"
 msgstr "bool"
 
 #: discord.ext.interaction.sync.SyncCommand:11 of
-msgid "Edit commands that differ."
-msgstr "내용이 다른 명령어를 수정합니다."
+msgid "Whether to edit commands that differ from the code."
+msgstr "코드와 내용이 다른 명령어를 수정할지 여부입니다."
 
 #: discord.ext.interaction.sync.SyncCommand:17 of
-msgid "Delete commands that are not in the code."
-msgstr "코드에 없는 명령어를 삭제합니다."
+msgid "Whether to delete commands that are not defined in the code."
+msgstr "코드에 없는 명령어를 삭제할지 여부입니다."
 
 #: discord.ext.interaction.sync.SyncCommand.allows:1 of
-msgid "Whether the policy permits the operation."
-msgstr "정책이 작업을 허용하는지 확인합니다."
+msgid "Check whether the policy allows an operation."
+msgstr "정책에서 작업을 허용하는지 확인합니다."
 
-#: ../../source/api_sync.rst:17
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_sync.rst:16
 msgid "Plan"
-msgstr "계획"
+msgstr "비교 결과"
 
 #: discord.ext.interaction.sync.SyncPlan:1 of
-msgid "The differences between the code and Discord in one scope."
-msgstr "범위 하나에서 코드와 디스코드가 서로 다른 부분입니다."
+msgid "The differences between the code and Discord for a scope."
+msgstr "범위의 코드와 디스코드 간 차이입니다."
 
 #: discord.ext.interaction.sync.SyncPlan:5 of
-msgid "The guild that was compared, ``None`` for the global commands."
-msgstr "비교한 서버의 ID입니다. 전역 명령어라면 ``None``\\ 입니다."
+msgid "The ID of the compared guild. ``None`` for the global commands."
+msgstr "비교한 서버의 ID입니다. 전역 명령어는 ``None``\\ 입니다."
 
-#: discord.ext.interaction.sync.CommandKey:19
+#: discord.ext.interaction.sync.CommandKey:20
 #: discord.ext.interaction.sync.SyncPlan:7
 #: discord.ext.interaction.sync.SyncResult:7 of
 msgid "int | None"
 msgstr "int | None"
 
 #: discord.ext.interaction.sync.SyncPlan:11 of
-msgid "One item for each command, in the order in which they are applied."
-msgstr "명령어마다 항목이 하나씩 있으며, 적용할 순서대로 들어 있습니다."
+msgid "An item for each command, in the order of execution."
+msgstr "명령어별 항목입니다. 실행되는 순서로 포함됩니다."
 
 #: discord.ext.interaction.sync.SyncPlan:13 of
 msgid "Sequence[SyncPlanItem]"
 msgstr "Sequence[SyncPlanItem]"
 
 #: discord.ext.interaction.sync.SyncPlanItem:1 of
-msgid "What synchronization has to do with one command."
-msgstr "동기화할 때 명령어 하나에 필요한 작업입니다."
+msgid "The operation required to synchronize a command."
+msgstr "명령어를 동기화하는 데 필요한 작업입니다."
 
 #: discord.ext.interaction.sync.SyncPlanItem:5 of
-msgid "What is necessary to make Discord match the code."
-msgstr "디스코드를 코드와 맞추는 데 필요한 작업입니다."
+msgid "The required operation."
+msgstr "필요한 작업입니다."
 
 #: discord.ext.interaction.sync.SyncPlanItem:7 of
 msgid "SyncOperation"
@@ -113,15 +114,15 @@ msgstr "SyncOperation"
 
 #: discord.ext.interaction.sync.SyncPlanItem:11 of
 msgid "The name, type and guild of the command."
-msgstr "명령어의 이름, 유형, 서버입니다."
+msgstr "명령어의 이름, 종류, 서버입니다."
 
 #: discord.ext.interaction.sync.SyncPlanItem:13 of
 msgid "CommandKey"
 msgstr "CommandKey"
 
 #: discord.ext.interaction.sync.SyncPlanItem:17 of
-msgid "The command in the code, if there is one."
-msgstr "코드에 있는 명령어입니다. 없을 수도 있습니다."
+msgid "The command defined in the code, or ``None``."
+msgstr "코드에 정의된 명령어입니다. 없으면 ``None``\\ 입니다."
 
 #: discord.ext.interaction.sync.SyncPlanItem:19
 #: discord.ext.interaction.sync.SyncPlanItem:25 of
@@ -129,24 +130,24 @@ msgid "ApplicationCommand | None"
 msgstr "ApplicationCommand | None"
 
 #: discord.ext.interaction.sync.SyncPlanItem:23 of
-msgid "The command registered at Discord, if there is one."
-msgstr "디스코드에 등록된 명령어입니다. 없을 수도 있습니다."
+msgid "The command registered on Discord, or ``None``."
+msgstr "디스코드에 등록된 명령어입니다. 없으면 ``None``\\ 입니다."
 
 #: discord.ext.interaction.sync.SyncPlanItem:29 of
 msgid ""
-"Why the command in the code cannot be sent. Applying the item fails with "
-"it."
-msgstr "코드에 있는 명령어를 보낼 수 없는 이유입니다. 이 항목을 적용하면 이 오류로 실패합니다."
+"The reason why the command cannot be sent. Applying the item fails with "
+"this exception."
+msgstr "명령어를 전송할 수 없는 원인입니다. 이 항목을 적용하면 해당 예외로 실패합니다."
 
-#: discord.ext.interaction.sync.SyncPlanItem:31
-#: discord.ext.interaction.sync.SyncResult:21
+#: discord.ext.interaction.sync.SyncPlanItem:32
+#: discord.ext.interaction.sync.SyncResult:22
 #: discord.ext.interaction.sync.SyncResultItem:20 of
 msgid "Exception | None"
 msgstr "Exception | None"
 
 #: discord.ext.interaction.sync.CommandKey:1 of
-msgid "What identifies a command at Discord besides its ID."
-msgstr "디스코드에서 ID 외에 명령어를 구분하는 정보입니다."
+msgid "The attributes that identify a command on Discord, other than its ID."
+msgstr "디스코드에서 ID 외에 명령어를 구분하는 속성입니다."
 
 #: discord.ext.interaction.sync.CommandKey:5 of
 msgid "The name of the command."
@@ -158,31 +159,33 @@ msgstr "str"
 
 #: discord.ext.interaction.sync.CommandKey:11 of
 msgid "The type of the command."
-msgstr "명령어의 유형입니다."
+msgstr "명령어의 종류입니다."
 
 #: discord.ext.interaction.sync.CommandKey:13 of
 msgid "ApplicationCommandType"
 msgstr "ApplicationCommandType"
 
 #: discord.ext.interaction.sync.CommandKey:17 of
-msgid "The guild the command is registered in, ``None`` for a global command."
-msgstr "명령어가 등록된 서버의 ID입니다. 전역 명령어라면 ``None``\\ 입니다."
+msgid ""
+"The ID of the guild in which the command is registered. ``None`` for a "
+"global command."
+msgstr "명령어가 등록된 서버의 ID입니다. 전역 명령어는 ``None``\\ 입니다."
 
-#: ../../source/api_sync.rst:27
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_sync.rst:26
 msgid "Result"
-msgstr "결과"
+msgstr "동기화 결과"
 
 #: discord.ext.interaction.sync.SyncResult:1 of
-msgid "The outcome of a synchronization."
-msgstr "동기화한 결과입니다."
+msgid "The result of a synchronization."
+msgstr "동기화의 결과입니다."
 
 #: discord.ext.interaction.sync.SyncResult:5 of
-msgid "The guild that was synchronized, ``None`` for the global commands."
-msgstr "동기화한 서버의 ID입니다. 전역 명령어라면 ``None``\\ 입니다."
+msgid "The ID of the synchronized guild. ``None`` for the global commands."
+msgstr "동기화한 서버의 ID입니다. 전역 명령어는 ``None``\\ 입니다."
 
 #: discord.ext.interaction.sync.SyncResult:11 of
-msgid "One item for each command."
-msgstr "명령어마다 항목이 하나씩 있습니다."
+msgid "An item for each command."
+msgstr "명령어별 항목입니다."
 
 #: discord.ext.interaction.sync.SyncResult:13 of
 msgid "Sequence[SyncResultItem]"
@@ -190,25 +193,26 @@ msgstr "Sequence[SyncResultItem]"
 
 #: discord.ext.interaction.sync.SyncResult:17 of
 msgid ""
-"Set if the commands of Discord could not be fetched, so that nothing was "
-"changed. Every command in the code is then in :attr:`failures` with this "
-"error, planned as ``create`` because its state at Discord is unknown."
+"Set if the commands registered on Discord could not be fetched. In this "
+"case nothing is changed, and all commands defined in the code are "
+"included in :attr:`failures` with this exception. The operation is "
+"``create``, as the state on Discord is unknown."
 msgstr ""
-"디스코드의 명령어를 가져오지 못해 아무것도 바꾸지 않았을 때 설정됩니다. 이때 코드의 모든 명령어가 이 오류와 함께 "
-":attr:`failures`\\ 에 들어갑니다. 디스코드에 어떻게 등록되어 있는지 알 수 없으므로 작업은 ``create``\\ "
-"로 표시됩니다."
+"디스코드에 등록된 명령어를 조회하지 못한 경우 설정됩니다. 이 경우 아무것도 변경되지 않으며, 코드에 정의된 모든 명령어가 이 "
+"예외와 함께 :attr:`failures`\\ 에 포함됩니다. 디스코드의 상태를 알 수 없으므로 작업은 ``create``\\ 로 "
+"표시됩니다."
 
 #: discord.ext.interaction.SyncResult.failures:1 of
 msgid "The commands that failed."
 msgstr "실패한 명령어입니다."
 
 #: discord.ext.interaction.sync.SyncResultItem:1 of
-msgid "What happened to one command."
-msgstr "명령어 하나에 일어난 일입니다."
+msgid "The result of a command."
+msgstr "명령어의 처리 결과입니다."
 
 #: discord.ext.interaction.sync.SyncResultItem:5 of
-msgid "What was planned."
-msgstr "계획했던 작업입니다."
+msgid "The planned operation."
+msgstr "예정된 작업입니다."
 
 #: discord.ext.interaction.sync.SyncResultItem:7 of
 msgid "SyncPlanItem"
@@ -216,165 +220,167 @@ msgstr "SyncPlanItem"
 
 #: discord.ext.interaction.sync.SyncResultItem:11 of
 msgid ""
-"What happened. ``skipped`` means that the policy forbids the operation, "
-"or that the command was added or removed again in the meantime."
+"The status. ``skipped`` means that the operation is not allowed by the "
+"policy, or that the command was added or removed again in the meantime."
 msgstr ""
-"작업의 결과입니다. ``skipped``\\ 는 정책이 작업을 허용하지 않거나, 그사이에 명령어가 다시 추가되거나 제거되었다는 "
-"뜻입니다."
+"처리 상태입니다. ``skipped``\\ 는 정책에서 허용하지 않은 작업이거나, 처리하는 동안 명령어가 다시 추가되거나 제거된 "
+"경우입니다."
 
 #: discord.ext.interaction.sync.SyncResultItem:14 of
 msgid "SyncStatus"
 msgstr "SyncStatus"
 
 #: discord.ext.interaction.sync.SyncResultItem:18 of
-msgid "The reason if the status is ``failed``."
-msgstr "결과가 ``failed``\\ 일 때 그 이유입니다."
+msgid "The cause if the status is ``failed``."
+msgstr "상태가 ``failed``\\ 인 경우의 원인입니다."
 
-#: ../../source/api_sync.rst:36
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_sync.rst:35
 msgid "Scopes"
 msgstr "범위"
 
-#: ../../source/api_sync.rst:38
-msgid "A scope decides in which guilds the commands are registered."
-msgstr "범위는 명령어를 어느 서버에 등록할지 정합니다."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_sync.rst:37
+msgid "A scope specifies the guilds in which commands are registered."
+msgstr "범위(scope)는 명령어를 등록할 서버를 지정합니다."
 
 #: discord.ext.interaction.guild_scope.GuildScope:1 of
-msgid "Connects a set of guilds with a set of commands."
-msgstr "여러 서버와 여러 명령어를 묶습니다."
+msgid "Associates a set of guilds with a set of commands."
+msgstr "여러 서버와 여러 명령어를 하나의 단위로 묶습니다."
 
 #: discord.ext.interaction.guild_scope.GuildScope:3 of
 msgid ""
-"Every command declared with ``scope=`` this object, or in a cog whose "
-"``scope`` is this object, is registered in each of the guilds. The "
-"commands belong to the scope once they are added to a client."
+"All commands with this object as ``scope``, and all commands of cogs with"
+" this ``scope``, are registered in each of the guilds. A command belongs "
+"to the scope after it is added to a client."
 msgstr ""
-"``scope=``\\ 에 이 객체를 지정한 명령어와, ``scope``\\ 가 이 객체인 Cog의 명령어가 모든 대상 서버에 "
-"등록됩니다. 명령어는 클라이언트에 추가할 때 범위에 속하게 됩니다."
+"``scope``\\ 에 이 객체를 지정한 명령어와 Cog의 명령어가 모든 대상 서버에 등록됩니다. 명령어는 클라이언트에 추가한 "
+"시점부터 범위에 속합니다."
 
 #: discord.ext.interaction.guild_scope.GuildScope:7 of
 msgid ""
-"The guilds are not saved: add them again after a restart. The bot leaving"
-" a guild removes it from the scope, which needs the ``guilds`` intent and"
-" a gateway connection. It is not added again when the bot is invited "
-"back."
+"The guilds are not stored and must be added again after a restart. If the"
+" bot leaves a guild, the guild is removed from the scope, which requires "
+"the ``guilds`` intent and a gateway connection. It is not added again "
+"when the bot is invited back."
 msgstr ""
-"서버 목록은 저장되지 않으므로 봇을 다시 시작하면 다시 추가해야 합니다. 봇이 서버에서 나가면 그 서버는 범위에서 빠집니다. 이 "
-"기능에는 ``guilds`` 인텐트와 게이트웨이 연결이 필요합니다. 봇을 다시 초대해도 자동으로 추가되지는 않습니다."
+"서버 목록은 저장되지 않으므로 봇을 다시 실행하면 다시 추가해야 합니다. 봇이 서버에서 나가면 해당 서버가 범위에서 제거되며, 이 "
+"기능에는 ``guilds`` 인텐트와 게이트웨이 연결이 필요합니다. 봇을 다시 초대해도 자동으로 추가되지 않습니다."
 
 #: discord.ext.interaction.guild_scope.GuildScope:11 of
-msgid "A scope is used by one client at a time."
-msgstr "범위 하나는 한 번에 클라이언트 하나에서만 쓸 수 있습니다."
+msgid "A scope can be used by only one client at a time."
+msgstr "하나의 범위는 한 번에 하나의 클라이언트에서만 사용할 수 있습니다."
 
-#: ../../source/api_sync.rst
 msgid "Parameters"
 msgstr "매개변수"
 
 #: discord.ext.interaction.guild_scope.GuildScope:13 of
 msgid ""
-"The guilds the commands are registered in once the client is ready. A "
-"client that only receives interactions over HTTP is never ready; use "
-":meth:`add_guild` there."
+"The guilds in which the commands are registered when the client is ready."
+" A client that receives interactions only over HTTP does not become "
+"ready, so :meth:`add_guild` must be used."
 msgstr ""
-"클라이언트가 준비되면 명령어를 등록할 서버입니다. HTTP로만 인터랙션을 받는 클라이언트는 준비 상태가 되지 않으므로 "
-":meth:`add_guild`\\ 를 쓰세요."
+"클라이언트가 준비되었을 때 명령어를 등록할 서버입니다. HTTP로만 상호작용을 수신하는 클라이언트는 준비 상태가 되지 않으므로 "
+":meth:`add_guild`\\ 를 사용해야 합니다."
 
 #: discord.ext.interaction.GuildScope.guilds:1 of
 msgid "The IDs of the guilds."
 msgstr "대상 서버의 ID입니다."
 
 #: discord.ext.interaction.GuildScope.commands:1 of
-msgid "The commands of this scope that are added to the client."
-msgstr "이 범위에 속하며 클라이언트에 추가된 명령어입니다."
+msgid "The commands of the scope that are registered on the client."
+msgstr "클라이언트에 등록된 범위의 명령어입니다."
 
 #: discord.ext.interaction.guild_scope.GuildScope.add_guild:1 of
 msgid "Add a guild and register all commands of the scope in it."
-msgstr "서버를 추가하고 범위의 모든 명령어를 그 서버에 등록합니다."
+msgstr "서버를 추가하고 범위의 모든 명령어를 등록합니다."
 
 #: discord.ext.interaction.guild_scope.GuildScope.add_guild:3 of
 msgid ""
-"Commands that are already registered are edited if they differ. Call it "
-"again to register what is missing after a failure; nothing is retried on "
-"its own."
-msgstr "이미 등록된 명령어는 내용이 다르면 수정합니다. 실패해도 자동으로 다시 시도하지 않으므로, 빠진 명령어를 등록하려면 다시 호출하세요."
-
-#: discord.ext.interaction.guild_scope.GuildScope.add_guild:6 of
-msgid ""
-"The client has to be logged in, but not ready. If no command of the scope"
-" was added to a client yet, the guild is only remembered."
+"Commands that are already registered are edited if they differ. Failed "
+"commands are not retried automatically. To register missing commands, "
+"call the method again."
 msgstr ""
-"클라이언트가 로그인한 상태여야 하지만 준비될 때까지 기다릴 필요는 없습니다. 범위의 명령어를 아직 클라이언트에 추가하지 않았다면 "
-"서버만 기억해 둡니다."
+"이미 등록된 명령어는 내용이 다르면 수정합니다. 실패한 명령어는 자동으로 재시도하지 않으므로, 누락된 명령어를 등록하려면 메서드를 "
+"다시 호출합니다."
 
-#: discord.ext.interaction.guild_scope.GuildScope.add_guild:9 of
+#: discord.ext.interaction.guild_scope.GuildScope.add_guild:7 of
+msgid ""
+"The client must be logged in, but does not need to be ready. If no "
+"command of the scope has been added to a client, only the guild is "
+"stored."
+msgstr ""
+"클라이언트가 로그인된 상태여야 하며, 준비 상태가 아니어도 됩니다. 범위의 명령어를 클라이언트에 추가하지 않은 경우 서버만 "
+"저장됩니다."
+
+#: discord.ext.interaction.guild_scope.GuildScope.add_guild:10 of
 msgid "The guild to add."
 msgstr "추가할 서버입니다."
 
-#: ../../source/api_sync.rst
 msgid "Returns"
-msgstr "반환"
+msgstr "반환값"
 
-#: discord.ext.interaction.guild_scope.GuildScope.add_guild:12 of
+#: discord.ext.interaction.guild_scope.GuildScope.add_guild:13 of
 msgid ""
-"What happened to each command. A failure is not raised: it is in "
-":attr:`SyncResult.failures` and dispatches ``on_command_sync_error``."
+"The result for each command. Failures do not raise an exception. They are"
+" included in :attr:`SyncResult.failures` and dispatched as "
+"``on_command_sync_error``."
 msgstr ""
-"명령어마다 일어난 일입니다. 실패해도 예외를 발생시키지 않습니다. 실패한 명령어는 "
-":attr:`SyncResult.failures`\\ 에 담기고 ``on_command_sync_error`` 이벤트가 발생합니다."
+"명령어별 처리 결과입니다. 실패해도 예외가 발생하지 않으며, 실패한 명령어는 :attr:`SyncResult.failures`\\ "
+"에 포함되고 ``on_command_sync_error`` 이벤트로 전달됩니다."
 
-#: ../../source/api_sync.rst
 msgid "Return type"
-msgstr "반환 형식"
+msgstr "반환 타입"
 
-#: ../../source/api_sync.rst
 msgid "Raises"
 msgstr "예외"
 
-#: discord.ext.interaction.guild_scope.GuildScope.add_guild:16 of
+#: discord.ext.interaction.guild_scope.GuildScope.add_guild:18 of
 msgid ""
-"The guild already has a command of this client with the same type and "
-"name.     The guild is not added."
-msgstr "서버에 유형과 이름이 같은 명령어가 이미 있습니다. 서버는 추가되지 않습니다."
+"A command with the same type and name is already registered in the guild."
+"     The guild is not added."
+msgstr "서버에 종류와 이름이 같은 명령어가 이미 등록된 경우. 서버는 추가되지 않습니다."
 
-#: discord.ext.interaction.guild_scope.GuildScope.add_guild:17
-#: discord.ext.interaction.guild_scope.GuildScope.remove_guild:15 of
+#: discord.ext.interaction.guild_scope.GuildScope.add_guild:19
+#: discord.ext.interaction.guild_scope.GuildScope.remove_guild:16 of
 msgid "The client is not logged in."
-msgstr "클라이언트가 로그인하지 않았습니다."
+msgstr "클라이언트가 로그인하지 않은 경우"
 
 #: discord.ext.interaction.guild_scope.GuildScope.remove_guild:1 of
-msgid "Remove a guild and delete all commands of the scope in it."
-msgstr "서버를 제거하고 그 서버에서 범위의 모든 명령어를 삭제합니다."
+msgid "Remove a guild and delete all commands of the scope from it."
+msgstr "서버를 제거하고 해당 서버에서 범위의 모든 명령어를 삭제합니다."
 
 #: discord.ext.interaction.guild_scope.GuildScope.remove_guild:3 of
 msgid ""
-"The commands can not be used any more as soon as this runs, before "
-"Discord is asked to delete them. Other commands of the guild are not "
-"changed."
-msgstr "디스코드에 삭제를 요청하기 전이라도 호출하는 즉시 명령어를 사용할 수 없게 됩니다. 서버의 다른 명령어는 바뀌지 않습니다."
+"The commands are disabled immediately, before the request is sent to "
+"Discord. Other commands of the guild are not changed."
+msgstr "명령어는 디스코드에 삭제를 요청하기 전에 즉시 사용할 수 없게 됩니다. 서버의 다른 명령어는 변경되지 않습니다."
 
 #: discord.ext.interaction.guild_scope.GuildScope.remove_guild:6 of
 msgid ""
-"The commands are deleted even if the guild is not in the scope, so call "
-"it again after a failure. No request is sent for a guild the bot is known"
-" to have left."
-msgstr "범위에 없는 서버여도 명령어를 삭제하므로, 실패했다면 다시 호출하세요. 봇이 이미 나간 서버에는 요청을 보내지 않습니다."
+"The commands are also deleted if the guild is not in the scope, so the "
+"method can be called again after a failure. No request is sent if the bot"
+" is no longer in the guild."
+msgstr ""
+"범위에 없는 서버에서도 명령어를 삭제하므로, 실패한 경우 다시 호출할 수 있습니다. 봇이 참가하지 않은 서버에는 요청을 전송하지 "
+"않습니다."
 
-#: discord.ext.interaction.guild_scope.GuildScope.remove_guild:9 of
+#: discord.ext.interaction.guild_scope.GuildScope.remove_guild:10 of
 msgid "The guild to remove."
 msgstr "제거할 서버입니다."
 
-#: discord.ext.interaction.guild_scope.GuildScope.remove_guild:12 of
-msgid "The same as for :meth:`add_guild`."
-msgstr ":meth:`add_guild`\\ 와 같습니다."
+#: discord.ext.interaction.guild_scope.GuildScope.remove_guild:13 of
+msgid "Same as in :meth:`add_guild`."
+msgstr ":meth:`add_guild`\\ 와 동일합니다."
 
 #: discord.ext.interaction.guild_scope.GlobalScope:1 of
-msgid "The scope of commands that can be used in all guilds."
-msgstr "모든 서버에서 사용할 수 있는 명령어의 범위입니다."
+msgid "The scope of global commands."
+msgstr "전역 명령어의 범위입니다."
 
 #: discord.ext.interaction.guild_scope.GlobalScope:3 of
 msgid ""
-"It is the ``scope`` of a cog that declares none. ``scope=GlobalScope()`` "
-"makes a single command of a cog with a :class:`GuildScope` global."
+"Used as the ``scope`` of cogs that do not define one. To register a "
+"single command of a cog with a :class:`GuildScope` globally, specify "
+"``scope=GlobalScope()`` for the command."
 msgstr ""
-"범위를 지정하지 않은 Cog의 ``scope``\\ 입니다. :class:`GuildScope`\\ 가 있는 Cog에서 명령어 "
-"하나만 전역으로 만들려면 그 명령어에 ``scope=GlobalScope()``\\ 를 지정하세요."
+"``scope``\\ 를 정의하지 않은 Cog의 ``scope``\\ 로 사용됩니다. :class:`GuildScope`\\ 를 "
+"지정한 Cog에서 특정 명령어만 전역으로 등록하려면 해당 명령어에 ``scope=GlobalScope()``\\ 를 지정합니다."
 
