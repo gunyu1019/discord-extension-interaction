@@ -214,7 +214,7 @@ This bot prints the link buttons in the messages of others.
                if isinstance(item, interaction.Button) and item.url:
                    print(f"{message.author}: {item.label} {item.url}")
 
-If another bot sends a button **Tickets**, the terminal shows, for example, "Event Bot#1234: Tickets https://example.com/tickets".
+If another bot sends a button **Tickets**, the terminal shows, for example, ``Event Bot#1234: Tickets https://example.com/tickets``.
 
 This needs the *message content intent*. Turn it on in the Developer Portal, on the **Bot** page under **Privileged Gateway Intents**, and in the code as above.
 Without the first one, the bot does not start and raises :exc:`discord.PrivilegedIntentsRequired`.
