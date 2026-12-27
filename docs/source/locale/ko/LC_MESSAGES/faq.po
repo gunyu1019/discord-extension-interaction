@@ -151,7 +151,7 @@ msgid ""
 msgstr ""
 "설치된 버전은 ``python -m pip show discord-extension-interaction``\\ 으로 확인하고, "
 "``python -m pip install -U discord-extension-interaction``\\ 으로 최신 버전을 "
-"설치합니다. 예전 버전으로 만든 봇이 있다면 먼저 `마이그레이션 가이드 <https://github.com/gunyu1019"
+"설치합니다. 예전 버전으로 만든 봇이 있다면 먼저 `마이그레이션 안내 <https://github.com/gunyu1019"
 "/discord-extension-interaction/blob/main/MIGRATION.md>`__\\ 를 읽어 보세요."
 
 #: ../repo/docs/source/faq.rst:51

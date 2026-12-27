@@ -771,5 +771,5 @@ msgstr ":doc:`guide_permissions`: 모든 명령어에 조건 두기"
 
 #: ../repo/docs/source/guide_events.rst:306
 msgid ":doc:`guide_extensions`: listeners in files that are loaded and unloaded"
-msgstr ":doc:`guide_extensions`: 불러오고 내리는 파일에 리스너 두기"
+msgstr ":doc:`guide_extensions`: 불러오고 해제하는 파일에 리스너 두기"
 

@@ -88,7 +88,7 @@ msgstr ""
 msgid ""
 "**The IDs** of the application, the server and the command, see "
 ":ref:`below <permission-api-ids>`."
-msgstr "**앱, 서버, 명령어의 ID.** 찾는 방법은 :ref:`아래 <permission-api-ids>`\\ 에 있습니다."
+msgstr "**애플리케이션, 서버, 명령어의 ID.** 찾는 방법은 :ref:`아래 <permission-api-ids>`\\ 에 있습니다."
 
 #: ../repo/docs/source/guide_permission_api.rst:28
 msgid ""
@@ -105,8 +105,8 @@ msgstr ""
 "<https://docs.discord.com/developers/topics/oauth2#authorization-code-"
 "grant>`__\\ 로 토큰을 받습니다. 내 서버에서 먼저 써 보고 싶다면 `client credentials grant "
 "<https://docs.discord.com/developers/topics/oauth2#client-credentials-"
-"grant>`__\\ 로 내 계정의 토큰을 받을 수 있습니다. 단, 팀이 소유한 앱에서는 받을 수 없습니다. 이 토큰도 봇 토큰처럼"
-" 다른 사람에게 보이지 않게 보관하세요. 토큰은 일정 시간이 지나면 만료됩니다."
+"grant>`__\\ 로 내 계정의 토큰을 받을 수 있습니다. 단, 팀이 소유한 애플리케이션에서는 받을 수 없습니다. 이 토큰도 봇"
+" 토큰처럼 다른 사람에게 보이지 않게 보관하세요. 토큰은 일정 시간이 지나면 만료됩니다."
 
 #: ../repo/docs/source/guide_permission_api.rst:33
 msgid "Allowing a command for a role"
@@ -306,8 +306,8 @@ msgid ""
 "entries of their own."
 msgstr ""
 ":meth:`~CommandPermissionsAPI.fetch_guild_command_permissions`\\ 는 항목이 있는"
-" 명령어마다 객체를 하나씩 반환합니다. 객체의 ``id``\\ 가 앱의 ID와 같다면, 따로 항목을 두지 않은 모든 명령어에 "
-"적용되는 설정입니다."
+" 명령어마다 객체를 하나씩 반환합니다. 객체의 ``id``\\ 가 애플리케이션의 ID와 같다면, 따로 항목을 두지 않은 모든 "
+"명령어에 적용되는 설정입니다."
 
 #: ../repo/docs/source/guide_permission_api.rst:119
 msgid "Where to find the IDs"
@@ -323,7 +323,7 @@ msgstr "찾는 곳"
 
 #: ../repo/docs/source/guide_permission_api.rst:127
 msgid "Application"
-msgstr "앱"
+msgstr "애플리케이션"
 
 #: ../repo/docs/source/guide_permission_api.rst:128
 msgid ""
