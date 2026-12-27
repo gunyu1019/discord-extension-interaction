@@ -3,16 +3,15 @@ Splitting the code into files
 
 .. currentmodule:: discord.ext.interaction
 
-In this chapter you split ``bot.py``, which has more than 200 lines by now, into several files.
-Commands that belong together move into a file of their own, so that you find them again when the bot grows.
-At the end, the bot does exactly the same as before. Only the code looks different.
+Splits ``bot.py`` into multiple files by feature, using cogs and extensions. The behavior of the bot does not change.
 
-The code
---------
+* **Cog** - A class that groups related commands, listeners and handlers
+* **Extension** - A Python file that is loaded with :meth:`Client.load_extension`
 
-You begin with one command, ``/clean``. The others follow when that works.
+Creating an extension
+---------------------
 
-Create a folder ``cogs`` next to ``bot.py``, and the file ``moderation.py`` in it.
+Move the ``/clean`` command to a separate file. Create the folder ``cogs`` next to ``bot.py``, and the file ``moderation.py`` in it.
 
 .. code-block:: text
 
@@ -21,8 +20,7 @@ Create a folder ``cogs`` next to ``bot.py``, and the file ``moderation.py`` in i
    └── cogs/
        └── moderation.py
 
-Copy the function ``clean`` with its decorators into the new file.
-It goes into a class, so it is indented by four more spaces, and it gets ``self`` as its first parameter.
+Move the function ``clean`` including its decorators into a class, and add ``self`` as the first parameter.
 
 .. code-block:: python
    :caption: cogs/moderation.py
@@ -49,41 +47,27 @@ It goes into a class, so it is indented by four more spaces, and it gets ``self`
    def setup(client: interaction.Client):
        client.add_interaction_cog(Moderation())
 
-Then change two things in ``bot.py``.
+Change ``bot.py`` as follows. The remaining code does not change.
 
-1. Delete the function ``clean`` with its decorators.
-2. Replace the line ``client.add_interaction_command(clean)`` with this one:
+1. Delete the function ``clean`` including its decorators.
+2. Replace ``client.add_interaction_command(clean)`` with the following line.
 
 .. code-block:: python
    :caption: bot.py
 
    client.load_extension("cogs.moderation")
 
-Everything else in ``bot.py`` stays as it is.
+Restart the bot with ``python bot.py`` and run ``/clean``. It works in the same way as in :doc:`tutorial_permissions`.
+The name, description and options are unchanged, so the command on Discord is not modified.
 
-Run it
-------
+Defining a cog
+``````````````
 
-Restart the bot with ``python bot.py`` as before and use ``/clean``.
-It does the same as in :doc:`tutorial_permissions`, and the other commands work too.
+A cog is a regular class. Its methods use the same decorators as functions.
+The first parameter is ``self``, followed by ``ctx`` and the options.
 
-Discord does not notice the move.
-The name, the description and the options of ``/clean`` are the same, so the synchronization has nothing to change.
-
-How it works
-------------
-
-The cog
-```````
-
-The class ``Moderation`` is a *cog*: it groups the commands of one topic.
-Listeners and the functions for buttons, select menus and modals can be in it too.
-
-A cog is an ordinary class, and its methods have the decorators you already know.
-As in every method, the first parameter is ``self``, the object that the method belongs to. ``ctx`` comes second, and the options follow.
-
-Loading the file
-````````````````
+Loading an extension
+````````````````````
 
 .. code-block:: python
    :caption: cogs/moderation.py
@@ -91,23 +75,18 @@ Loading the file
    def setup(client: interaction.Client):
        client.add_interaction_cog(Moderation())
 
-:meth:`Client.load_extension` imports the file and calls its function ``setup``. A file that is loaded like this is called an *extension*.
-The variable ``client`` only exists in ``bot.py``, so ``setup`` receives the client as an argument.
-It is a normal function, without ``async``.
+:meth:`Client.load_extension` imports the file and calls its function ``setup`` with the client.
+``setup`` must be a regular function without ``async``.
 
-:meth:`Client.add_interaction_cog` adds everything in the cog at once. It needs an object, not the class, so do not forget the parentheses in ``Moderation()``.
+* The name of the file is specified in the same way as in an import statement: ``cogs/moderation.py`` is ``cogs.moderation``. The folder ``cogs`` must be in the same location as ``bot.py``.
+* :meth:`Client.add_interaction_cog` registers all commands, listeners and handlers of the cog. An instance (``Moderation()``) must be passed, not the class.
+* If ``load_extension`` is not called, the commands of the file are not registered and are deleted from Discord during the synchronization.
 
-You write the name of the file as in an import: ``cogs.moderation`` stands for ``cogs/moderation.py``.
-Python looks for the folder ``cogs`` next to ``bot.py``.
+Moving the remaining code
+-------------------------
 
-If the line with ``load_extension`` is missing, the client does not know the commands of the file, and the synchronization deletes them at Discord.
-
-Move the rest
--------------
-
-Move the other functions in the same way, one file at a time.
-For each file, delete the functions and their ``client.add_...`` lines in ``bot.py`` and add a line with ``client.load_extension()``.
-The bot works after every file, so restart it each time and try something that you have moved.
+Move the remaining functions in the same way. For each file, delete the functions and their ``client.add_...`` lines from ``bot.py``, and add a ``client.load_extension()`` line.
+The bot can be run after each file, so check the result step by step.
 
 .. list-table::
    :header-rows: 1
@@ -121,20 +100,20 @@ The bot works after every file, so restart it each time and try something that y
      - ``hello``, ``whoami``, ``fortune``, ``lunch``, ``roll``, ``coffee``, ``divide``
    * - ``cogs/panels.py``
      - ``Panels``
-     - ``light``, ``praise``, ``order``, ``feedback`` and the functions for their buttons, select menu and modal
+     - ``light``, ``praise``, ``order``, ``feedback`` and the handlers of their components and modal
    * - ``cogs/errors.py``
      - ``Errors``
      - ``report_error`` and the three listeners
 
-Each file imports what it uses at the top, and has a function ``setup`` below the class.
-This is what changes in the code that you move:
+Import the required modules at the top of each file, and define ``setup`` below the class.
+The following parts of the code must be changed.
 
 .. list-table::
    :header-rows: 1
    :widths: 50 50
 
-   * - In one file
-     - In a cog
+   * - ``bot.py``
+     - Cog
    * - ``async def hello(ctx: ...)``
      - ``async def hello(self, ctx: ...)``
    * - ``@client.listener()``
@@ -144,16 +123,15 @@ This is what changes in the code that you move:
    * - ``await client.wait_for_component(...)``
      - ``await self.client.wait_for_component(...)``
    * - ``client.add_interaction_command(...)``, ``client.add_detect_component(...)``, ``client.add_detect_modal(...)``
-     - Not needed, because ``client.add_interaction_cog()`` adds everything
+     - Not required. Registered by ``client.add_interaction_cog()``
 
-There is no ``client`` yet when Python reads the class.
-That is why listeners have the decorator :func:`@interaction.listener <listener>` here. It marks the method, and the client begins to call it when the cog is added.
+The ``client`` is not available when the class is defined. In a cog, use :func:`@interaction.listener <listener>` to define a listener. It is registered when the cog is added.
 
-The client in a cog
-```````````````````
+Using the client in a cog
+`````````````````````````
 
-``/order`` needs the client to wait for the select menu.
-The cog receives it when it is created and keeps it as ``self.client``.
+``/order`` requires the client for ``wait_for_component()``.
+Pass the client when the cog is created and store it as ``self.client``.
 
 .. code-block:: python
    :caption: cogs/panels.py
@@ -168,13 +146,13 @@ The cog receives it when it is created and keeps it as ``self.client``.
    def setup(client: interaction.Client):
        client.add_interaction_cog(Panels(client))
 
-The other cogs do not use the client, so they have no ``__init__``.
+Cogs that do not use the client do not require ``__init__``.
 
-All files at once
+Loading all files
 `````````````````
 
-``client.load_extensions("cogs")`` loads all files of the folder. It can replace the four lines with ``client.load_extension()``.
-A changed file can even be loaded again while the bot is running. :doc:`guide_extensions` shows how.
+``client.load_extensions("cogs")`` loads all files of a folder and can replace the four ``client.load_extension()`` calls.
+To reload a file while the bot is running, see :doc:`guide_extensions`.
 
 Complete code
 -------------
@@ -435,35 +413,36 @@ Complete code
    def setup(client: interaction.Client):
        client.add_interaction_cog(Errors())
 
-Common mistakes
+Troubleshooting
 ---------------
 
 .. list-table::
    :header-rows: 1
    :widths: 40 60
 
-   * - What you see
-     - What to do
+   * - Symptom
+     - Solution
    * - ``ExtensionNotFound: Extension '...' could not be loaded or found.`` or ``ModuleNotFoundError: No module named 'cogs...'``
-     - Write the name with a dot and without ``.py``: ``"cogs.moderation"``. If it is right, check the name of the file and that the folder ``cogs`` is next to ``bot.py``.
+     - Specify the name with a dot and without ``.py``, such as ``"cogs.moderation"``. Check the name of the file and that the folder ``cogs`` is in the same location as ``bot.py``.
    * - ``NoEntryPointError: Extension 'cogs.moderation' has no 'setup' function.``
-     - Add the function ``setup`` at the end of the file. It is not part of the class, so it is not indented.
+     - Define the function ``setup`` at the end of the file, outside of the class.
    * - ``ExtensionFailed: Extension 'cogs.moderation' raised an error: ...``
-     - There is an error in this file. The end of the message says which one. The next three rows are examples.
+     - An error occurred in the file. The cause is at the end of the message. The next three rows are examples.
    * - ``... TypeError: add_interaction_cog() needs an instance, not the class 'Moderation'.``
-     - The parentheses are missing. Write ``Moderation()``.
+     - The parentheses are missing. Pass ``Moderation()``.
    * - ``... NameError: name 'client' is not defined``
      - Replace ``@client.listener()`` with ``@interaction.listener()``.
    * - ``... CommandRegistrationError: The command clean is already an existing command.``
-     - The command is still in ``bot.py``. Delete the function there, and the line that adds it.
+     - The command is also registered in ``bot.py``. Delete the function and its registration from ``bot.py``.
    * - ``TypeError: Basic.hello() takes 1 positional argument but 2 were given``
      - ``self`` is missing as the first parameter of the method.
 
-Next chapter
-------------
+Next steps
+----------
 
-This was the last chapter. Your bot has commands with options, buttons, select menus and a modal, it checks permissions, and it tells users when something goes wrong.
+This is the last chapter of the tutorial. For details on each feature, see the guides.
 
-From here on, the guides explain one feature each. Begin with :doc:`guide_commands`.
-:doc:`guide_components_v2` and :doc:`guide_extensions` are good ideas after that.
-If something does not work, look for it in :doc:`faq`.
+* :doc:`guide_commands` - Types of commands and subcommands
+* :doc:`guide_components_v2` - Layouts of messages
+* :doc:`guide_extensions` - Loading, unloading and reloading extensions
+* :doc:`faq` - Common errors and solutions
