@@ -3,30 +3,31 @@ Guild commands
 
 .. currentmodule:: discord.ext.interaction
 
-This guide shows how to register commands only in certain servers, and how to add and remove servers while the bot is running.
+Registers commands only in specific servers, and adds or removes servers while the bot is running.
 
-A *global command* is available in every server that the bot is in. A *guild command* only exists in the servers that you choose, and only their members see it.
+* **Global command** - Available in all servers in which the bot is installed
+* **Guild command** - Registered in specific servers and displayed only to their members
 
-Choosing a way
---------------
+Registration methods
+--------------------
 
 .. list-table::
    :header-rows: 1
    :widths: 40 60
 
-   * - What you need
-     - What to use
-   * - Commands for one or a few fixed servers, such as the server of your staff
+   * - Purpose
+     - Method
+   * - Commands for fixed servers, such as a staff server
      - :meth:`Client.add_interaction_guild_command`
-   * - A new command that you try out before everyone gets it
-     - :meth:`Client.add_interaction_guild_command` with your test server
-   * - Commands that each server can switch on and off
+   * - Testing a command before the release
+     - :meth:`Client.add_interaction_guild_command` with a test server
+   * - Commands that are enabled or disabled for each server
      - :class:`GuildScope`
 
-Guild commands do not need ``global_sync_command=True``, which is about global commands only.
+``global_sync_command=True`` applies only to global commands and is not required for guild commands.
 
-Commands for fixed servers
---------------------------
+Registering commands in fixed servers
+-------------------------------------
 
 .. code-block:: python
 
@@ -40,24 +41,23 @@ Commands for fixed servers
 
    client.add_interaction_guild_command(usage, STAFF_SERVER)
 
-``/usage`` is now in the command list of this server and nowhere else.
+``/usage`` is displayed only in the specified server.
 
-The number is the ID of the server. Turn on **Developer Mode** under **Advanced** in your Discord settings, then right-click the server and choose **Copy Server ID**.
-Every method on this page takes an ID or a :class:`discord.Guild`.
+The server is specified by its ID or as a :class:`discord.Guild`. To copy the ID, enable **Developer Mode** under **Advanced** in the user settings of Discord, right-click the server and select **Copy Server ID**.
 
 .. photo:: guild-commands-server-id
 
    **Copy Server ID** in the menu of a server
 
-* The command is registered when the bot is ready, or right away if it is running.
-* For several servers, call the method once for each of them.
-* :meth:`Client.remove_interaction_guild_command` with the same arguments takes the command away while the bot is running.
-* Use either this method or :meth:`Client.add_interaction_command`. With both, the members of the server see the command twice.
+* The command is registered when the bot is ready, or immediately if the bot is already running.
+* To register a command in multiple servers, call the method for each server.
+* To remove a command while the bot is running, call :meth:`Client.remove_interaction_guild_command` with the same arguments.
+* Do not combine the method with :meth:`Client.add_interaction_command` for the same command. The command would be displayed twice in the server.
 
-Trying out new commands
------------------------
+Testing new commands
+--------------------
 
-Only the members of your test server see a command that you add there, so you can try it before everyone gets it.
+Register a command only in a test server to test it before it is released.
 
 .. code-block:: python
 
@@ -72,17 +72,17 @@ Only the members of your test server see a command that you add there, so you ca
    client.add_interaction_guild_command(quiz, TEST_SERVER)
    client.set_sync_command(interaction.SyncCommand(), scope=TEST_SERVER)
 
-Once it is finished, replace ``add_interaction_guild_command(quiz, TEST_SERVER)`` with ``add_interaction_command(quiz)``, and it is a global command.
+To release the command, replace ``add_interaction_guild_command(quiz, TEST_SERVER)`` with ``add_interaction_command(quiz)``.
 
-Keep the last line. At every start, it deletes the commands of the test server that are not in the code any more.
-Without it, the test server would still show the old ``/quiz`` next to the global one, because ``global_sync_command=True`` never deletes guild commands.
-:doc:`guide_synchronization` explains ``SyncCommand``.
+The last line deletes the commands of the test server that are not defined in the code each time the bot starts. Keep it after the release.
+``global_sync_command=True`` does not delete guild commands, so without this line the previous ``/quiz`` remains in the test server together with the global command.
+For details on ``SyncCommand``, see :doc:`guide_synchronization`.
 
-Commands that servers switch on
--------------------------------
+Enabling commands per server
+----------------------------
 
-A :class:`GuildScope` connects a set of servers with a set of commands.
-You declare the commands with ``scope=``. When you add a server later, it gets all of them.
+A :class:`GuildScope` associates a set of servers with a set of commands.
+When a server is added, all commands defined with this ``scope`` are registered in it.
 
 .. code-block:: python
 
@@ -102,10 +102,10 @@ You declare the commands with ``scope=``. When you add a server later, it gets a
    client.add_interaction_command(play)
    client.add_interaction_command(stop)
 
-No server has these commands yet, because the scope is empty.
-With ``interaction.GuildScope([STAFF_SERVER, TEST_SERVER])`` it begins with two servers, which get the commands when the bot is ready.
+The scope in the example has no servers, so the commands are not registered yet.
+With ``interaction.GuildScope([STAFF_SERVER, TEST_SERVER])``, the commands are registered in the two servers when the bot is ready.
 
-This global command lets each server decide for itself.
+The following global command enables or disables the feature for each server.
 
 .. code-block:: python
 
@@ -128,50 +128,50 @@ This global command lets each server decide for itself.
 
    client.add_interaction_command(switch_music)
 
-Both methods send several requests to Discord, so the command defers its response first.
-The table shows what happens in two servers A and B.
+Both methods send multiple requests to Discord, so the response is deferred first.
+The following table shows the results for two servers A and B.
 
 .. list-table::
    :header-rows: 1
    :widths: 46 27 27
 
-   * - What you do
+   * - Operation
      - Server A
      - Server B
    * - ``await music.add_guild(A)``
-     - ``/play`` and ``/stop`` appear
-     - Nothing
+     - ``/play`` and ``/stop`` are registered
+     - No change
    * - ``await music.add_guild(B)``
-     - Nothing
-     - ``/play`` and ``/stop`` appear
-   * - Adding ``/skip`` with ``scope=music`` to the client
-     - ``/skip`` appears
-     - ``/skip`` appears
+     - No change
+     - ``/play`` and ``/stop`` are registered
+   * - Registering ``/skip`` with ``scope=music`` on the client
+     - ``/skip`` is registered
+     - ``/skip`` is registered
    * - ``await music.remove_guild(A)``
-     - All three disappear
-     - Nothing
+     - All three commands are deleted
+     - No change
 
-* After :meth:`GuildScope.remove_guild`, the bot does not run the commands there any more, even if Discord could not delete them.
-* ``music.guilds`` is a tuple with the IDs of the servers, and ``music.commands`` a tuple with the commands.
+* After :meth:`GuildScope.remove_guild`, the commands are not executed in the server, even if deleting them from Discord failed.
+* ``music.guilds`` is a tuple of server IDs, and ``music.commands`` is a tuple of commands.
 
-When a command could not be registered
---------------------------------------
+Checking the registration result
+--------------------------------
 
 :meth:`GuildScope.add_guild` and :meth:`GuildScope.remove_guild` return a :class:`SyncResult`.
-Its list ``failures`` has an entry for each command that failed, with the name in ``item.key.name`` and the reason in ``error``. The other commands are registered or deleted nevertheless.
+``failures`` is a list of the failed commands. The name is available as ``item.key.name`` and the cause as ``error``. The remaining commands are processed regardless of failures.
 
-Nothing is tried again on its own. Call the same method again: ``add_guild()`` registers what is missing, and ``remove_guild()`` deletes what is left.
-The failures are also logged, and they dispatch an event that :doc:`guide_synchronization` describes.
+Failed commands are not retried automatically. If the method is called again, ``add_guild()`` registers the missing commands and ``remove_guild()`` deletes the remaining ones.
+Failures are also logged and dispatched as an event. See :doc:`guide_synchronization`.
 
-Two mistakes raise an exception instead, and the server is not added.
+In the following cases an exception is raised and the server is not added.
 
-* :exc:`CommandRegistrationError`: the server already has another command of your bot with the same name.
-* ``RuntimeError``: the bot is not logged in yet. The earliest place for ``add_guild()`` is a function with ``@client.multiple_setup_hook()``. Servers that you know before go into ``GuildScope([...])``.
+* :exc:`CommandRegistrationError` - The server already has another command of the bot with the same name.
+* ``RuntimeError`` - The bot is not logged in. ``add_guild()`` can be called from a function with ``@client.multiple_setup_hook()`` at the earliest. Specify servers that are known in advance in ``GuildScope([...])``.
 
-Guild commands in a cog
------------------------
+Using guild commands in a cog
+-----------------------------
 
-With an attribute ``scope`` in the class, all commands of a cog belong to that scope.
+If the class has the attribute ``scope``, all commands of the cog are registered with this scope.
 
 .. code-block:: python
 
@@ -187,23 +187,23 @@ With an attribute ``scope`` in the class, all commands of a cog belong to that s
 
    client.add_interaction_cog(Birthdays())
 
-Other parts of the bot reach the scope through :attr:`Client.cog`.
+The scope is accessible through :attr:`Client.cog`.
 
 .. code-block:: python
 
    async def turn_on_birthdays(guild: discord.Guild):
        await client.cog["Birthdays"].scope.add_guild(guild)
 
-* A command of the cog with its own ``scope=`` uses that one. ``scope=interaction.GlobalScope()`` makes it a global command.
-* Without the attribute, the commands are global. ``scope`` is a :class:`GlobalScope` then, which has no ``add_guild()``.
-* The attribute has to be there before ``add_interaction_cog()``. Assigning another scope later has no effect.
-* Reloading an :doc:`extension <guide_extensions>` keeps the servers of its scopes.
+* ``scope`` specified on a command takes precedence. ``scope=interaction.GlobalScope()`` defines a global command.
+* Without the attribute, the commands are global, and ``scope`` is a :class:`GlobalScope`, which has no ``add_guild()``.
+* The attribute must be set before ``add_interaction_cog()`` is called. Later assignments have no effect.
+* The servers of a scope are kept when the :doc:`extension <guide_extensions>` is reloaded.
 
-Keeping the servers after a restart
------------------------------------
+Storing the servers
+-------------------
 
-A ``GuildScope`` does not save its servers. After a restart, it only has those that you give to it.
-If servers can be added while the bot is running, save their IDs yourself, for example in a file.
+A ``GuildScope`` does not store its servers. After a restart, it contains only the servers specified in the code.
+If servers are added while the bot is running, store their IDs, for example in a file.
 
 .. code-block:: python
 
@@ -227,54 +227,54 @@ If servers can be added while the bot is running, save their IDs yourself, for e
 
 The last line replaces ``music = interaction.GuildScope()``. Call ``save_servers()`` after each ``add_guild()`` and ``remove_guild()``, and in a listener for ``on_guild_remove``.
 
-If your data can only be read with ``await``, as from many databases, call ``add_guild()`` for each server in a function with :meth:`@client.multiple_setup_hook() <Client.multiple_setup_hook>` instead.
+If the data must be loaded asynchronously, such as from a database, call ``add_guild()`` for each server in a function registered with :meth:`@client.multiple_setup_hook() <Client.multiple_setup_hook>`.
 
-At every start, the client compares the commands of the scope with each of its servers, one server after the other. Only what is new or different is sent.
-A command that you have renamed or removed in the code stays in the servers, but the bot does not answer to it. Put these lines below the one that creates the scope to delete such commands at the start.
+When the bot starts, the client compares the registered commands of each server with the code and sends only new or changed commands.
+Commands that were renamed or removed in the code remain in the servers, but are not executed. To delete them at the start, add the following code below the creation of the scope.
 
 .. code-block:: python
 
    for server in music.guilds:
        client.set_sync_command(interaction.SyncCommand(), scope=server)
 
-When the bot leaves a server
-----------------------------
+Leaving a server
+----------------
 
 .. list-table::
    :header-rows: 1
    :widths: 40 60
 
-   * - What happens
-     - What the client does
-   * - The bot is removed from a server, or the server is deleted
-     - It removes the server from every scope, and the commands of ``add_interaction_guild_command()`` too. You do not call ``remove_guild()``.
+   * - Situation
+     - Behavior of the client
+   * - The bot is removed from the server, or the server is deleted
+     - Removes the server from all scopes, and the commands added with ``add_interaction_guild_command()``. Calling ``remove_guild()`` is not required.
    * - The bot is invited to the server again
-     - Nothing. Call ``add_guild()`` in a listener for ``on_guild_join`` if the server should get the commands back.
-   * - A server is not available for a while, because Discord has an outage
-     - Nothing. The server stays in the scope.
+     - None. To register the commands again, call ``add_guild()`` in a listener for ``on_guild_join``.
+   * - The server is temporarily unavailable due to an outage of Discord
+     - None. The server remains in the scope.
 
-The first row needs the intent ``guilds``, which is part of ``discord.Intents.default()``.
-If the bot is removed while it is offline, it does not notice. The registration in that server fails at the next start, so remove its ID from your data.
+The first case requires the intent ``guilds``, which is included in ``discord.Intents.default()``.
+If the bot is removed while it is offline, the client is not notified, and the registration fails at the next start. In this case, remove the ID from the stored data.
 
-Commands with the same name
----------------------------
+Using the same name
+-------------------
 
-* A global command and a guild command may have the same name. The guild command does not replace the global one. The members of the server see both, and the bot runs the one that they choose.
-* If one function is used for both, ``ctx.command_guild_id`` tells them apart. It is the ID of the server for the guild command, and ``None`` for the global one.
-* Two scopes may have a command of the same name as long as no server is in both. Each server then has its own version of the command.
-* Otherwise the server would have the name twice. The line that would cause it raises a :exc:`CommandRegistrationError`, whether it adds a command or a server.
+* A global command and a guild command can have the same name. The guild command does not replace the global command: both are displayed in the server, and the selected one is executed.
+* If a function is used for both, distinguish them with ``ctx.command_guild_id``. It is the server ID for a guild command and ``None`` for a global command.
+* Two scopes can contain commands with the same name if they have no server in common. This allows a different implementation for each server.
+* If the name would be duplicated in a server, adding the command or the server raises a :exc:`CommandRegistrationError`.
 
-Limits and rules
-----------------
+Limits
+------
 
-* Each server can have 100 slash commands, 15 user commands and 15 message commands of its own. Global commands do not count.
-* Discord allows 200 new commands per server and day. Switching a scope with 10 commands off and on creates 10 of them.
-* ``guild_only()``, ``has_permission()`` and ``nsfw()`` work as for global commands, see :doc:`guide_permissions`.
-* ``context()`` with ``dm`` or ``private``, and ``install()``, are for global commands only. Adding such a command raises a ``TypeError``.
+* Each server can have 100 slash commands, 15 user commands and 15 message commands, not including global commands.
+* Up to 200 commands per server can be created per day. Removing and adding a server of a scope with 10 commands creates 10 commands.
+* ``guild_only()``, ``has_permission()`` and ``nsfw()`` are used in the same way as for global commands. See :doc:`guide_permissions`.
+* ``context()`` with ``dm`` or ``private``, and ``install()``, are only available for global commands. For guild commands, a ``TypeError`` is raised.
 
 See also
 --------
 
-* :doc:`guide_synchronization`: how the client changes commands at Discord, and what happens after a failure
-* :doc:`guide_permissions`: who can see a command in a server
-* :doc:`api_sync`: all methods of ``GuildScope`` and the attributes of ``SyncResult``
+* :doc:`guide_synchronization` - Synchronization process and failures
+* :doc:`guide_permissions` - Permissions of commands
+* :doc:`api_sync` - Reference of ``GuildScope`` and ``SyncResult``
