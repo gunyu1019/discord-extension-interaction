@@ -203,10 +203,11 @@ class ResponseMixin:
 
     @property
     def callback_response(self) -> discord.InteractionCallbackResponse | None:
-        """What Discord returned for the initial response.
+        """The information returned by Discord for the first response.
 
-        ``None`` if this context has not sent an initial response, also when it was
-        sent through ``interaction.response``, whose methods return it themselves.
+        ``None`` if the first response was not sent with this context. Responses sent
+        through ``interaction.response`` are not included, as its methods return the
+        information directly.
         """
         state = self._response_state
         if state.callback_response is None and state.callback is not None:
@@ -288,20 +289,21 @@ class ResponseMixin:
         asyncio.create_task(delete())
 
     async def defer(self, hidden: bool = False):
-        """Tells the user to wait, for a response that takes longer than 3 seconds.
+        """Defer the response if it takes longer than 3 seconds.
 
-        Discord shows that the bot is thinking until the response follows with
+        Discord displays that the bot is thinking until a response is sent with
         :meth:`send` or :meth:`edit`.
 
         Parameters
         ----------
         hidden: bool
-            Whether only the user can see the response. It can not be changed later.
+            Whether the response is displayed only to the user. Cannot be changed
+            afterwards.
 
         Raises
         ------
         AlreadyDeferred
-            The interaction is already deferred.
+            The response is already deferred.
         RuntimeError
             The interaction has already been responded to.
         """
@@ -310,15 +312,15 @@ class ResponseMixin:
         )
 
     async def launch_activity(self) -> discord.InteractionCallbackResponse | None:
-        """Respond to this interaction by launching the Activity of the application.
+        """Respond by launching the Activity of the application.
 
-        It can only be the initial response, of a command, a component or a modal
-        submission.
+        Only available as the first response to a command, a component or a modal.
 
         Returns
         -------
         Optional[discord.InteractionCallbackResponse]
-            What Discord returned, with the ID of the Activity instance.
+            The information returned by Discord, including the ID of the Activity
+            instance.
 
         Raises
         ------
@@ -350,60 +352,60 @@ class ResponseMixin:
         silent: bool = False,
         delete_after: float = None,
     ):
-        """Responds to this interaction by sending a message.
+        """Respond with a message.
 
-        This is the initial response, completes a :meth:`defer`, or is a followup
-        message if the interaction has already been responded to. After
-        :meth:`defer_update <ComponentsContext.defer_update>` it is a followup message
-        as well, since the original response is the component's message.
+        Sends the first response, completes a response deferred with :meth:`defer`, or
+        sends a follow-up if the interaction has already been responded to. After
+        :meth:`defer_update <ComponentsContext.defer_update>`, a follow-up is sent, as
+        the first response is the message that contains the component.
 
         Parameters
         ----------
         content: Optional[str]
-            The text of the message.
+            The content of the message.
         tts: bool
-            Whether the message is read out by text-to-speech.
+            Whether the message is read out with text-to-speech.
         embed: Optional[discord.Embed]
-            The embed of the message. It cannot be mixed with ``embeds``.
+            The embed of the message. Cannot be used together with ``embeds``.
         embeds: Optional[list[discord.Embed]]
-            The embeds of the message; max 10. They cannot be mixed with ``embed``.
+            The embeds of the message. Max. 10. Cannot be used together with ``embed``.
         file: Optional[discord.File]
-            The file to upload. It cannot be mixed with ``files``.
+            The file to upload. Cannot be used together with ``files``.
         files: Optional[list[discord.File]]
-            The files to upload; max 10. They cannot be mixed with ``file``.
+            The files to upload. Max. 10. Cannot be used together with ``file``.
         hidden: bool
-            Whether only the user can see the message. A deferred response keeps what
-            was passed to :meth:`defer`.
+            Whether the message is displayed only to the user. For a deferred response,
+            the value passed to :meth:`defer` applies.
         allowed_mentions: discord.AllowedMentions
-            Who can be notified by the mentions in the message.
+            The mentions that trigger a notification.
         suppress_embeds: bool
-            Whether to send the message without any embeds, also those of links.
+            Whether to hide all embeds, including link previews.
         components: list[Components]
-            The components of the message. A button or select menu outside of an
-            :class:`ActionRow` gets a row of its own.
+            The components of the message. Buttons and select menus without an
+            :class:`ActionRow` are placed in separate rows.
         poll: discord.Poll
             The poll to send with the message.
         silent: bool
-            Whether to suppress push and desktop notifications for the message.
-            Discord ignores it when this edits a deferred response,
-            as an edit never notifies anyone.
+            Whether to send the message without push and desktop notifications. Discord
+            ignores the argument for a deferred response, as editing a message does not
+            trigger a notification.
         delete_after: Optional[float]
-            If provided, the number of seconds to wait in the background before
-            deleting the message. A failure to delete it is ignored.
+            The number of seconds after which the message is deleted in the background.
+            Errors during the deletion are ignored.
 
         Returns
         -------
         Message
-            The message that was sent.
+            The sent message.
 
         Raises
         ------
         RuntimeError
-            ``hidden`` was passed, but the deferred response is not hidden.
+            ``hidden`` was specified, but the response was deferred without ``hidden``.
         ComponentError
-            Discord would refuse the components. Nothing was sent.
+            The components are invalid. No request was sent.
         TypeError
-            ``embed`` and ``embeds``, or ``file`` and ``files``, were mixed.
+            ``embed`` and ``embeds``, or ``file`` and ``files``, were used together.
         """
         if suppress_embeds or hidden or silent:
             flags = discord.MessageFlags(
@@ -489,34 +491,34 @@ class ResponseMixin:
         poll: discord.Poll = MISSING,
         delete_after: float = None,
     ):
-        """Edits the original response or a followup message.
+        """Edit the first response or a follow-up.
 
-        Only what is passed changes. Editing the original response completes a
-        :meth:`defer`.
+        Only the specified arguments are changed. Editing the first response after
+        :meth:`defer` completes the response.
 
         Parameters
         ----------
         message_id: Union[int, str]
-            The ID of a followup message. The original response if not given.
+            The ID of a follow-up. If omitted, the first response is used.
         content: Optional[str]
-            The new text. ``None`` removes the text.
+            The new content. ``None`` removes the content.
         embed: Optional[discord.Embed]
-            The new embed. It cannot be mixed with ``embeds``.
+            The new embed. Cannot be used together with ``embeds``.
         embeds: Optional[list[discord.Embed]]
-            The new embeds; max 10. They cannot be mixed with ``embed``.
+            The new embeds. Max. 10. Cannot be used together with ``embed``.
         attachments: Optional[list[Union[discord.Attachment, discord.File]]]
             The attachments to keep and the new files to upload. ``[]`` removes all
             attachments.
         allowed_mentions: discord.AllowedMentions
-            Who can be notified by the mentions in the message.
+            The mentions that trigger a notification.
         components: list[Components]
             The new components. ``[]`` removes all components.
         poll: discord.Poll
-            The poll to create. Discord only accepts it when this edits the original
+            The poll to create. Discord supports this only when editing the first
             response of a deferred interaction.
         delete_after: Optional[float]
-            If provided, the number of seconds to wait in the background before
-            deleting the message. A failure to delete it is ignored.
+            The number of seconds after which the message is deleted in the background.
+            Errors during the deletion are ignored.
 
         Returns
         -------
@@ -553,19 +555,20 @@ class ResponseMixin:
         return self._to_message(resp, message_id)
 
     async def fetch(self, message_id="@original") -> Message:
-        """Gets the original response or a followup message.
+        """Fetch the first response or a follow-up.
 
         Parameters
         ----------
         message_id: Union[int, str]
-            The ID of a followup message. The original response if not given, which after
-            :meth:`defer_update <ComponentsContext.defer_update>` or
-            :meth:`update <ComponentsContext.update>` is the component's message.
+            The ID of a follow-up. If omitted, the first response is used. After
+            :meth:`defer_update <ComponentsContext.defer_update>` or :meth:`update
+            <ComponentsContext.update>`, this is the message that contains the
+            component.
 
         Returns
         -------
         Message
-            The message as it is now.
+            The current message.
         """
         if message_id == "@original":
             resp = await self.http.get_initial_response(data=self.data)
@@ -574,12 +577,12 @@ class ResponseMixin:
         return self._to_message(resp, message_id)
 
     async def delete(self, message_id="@original"):
-        """Deletes the original response or a followup message.
+        """Delete the first response or a follow-up.
 
         Parameters
         ----------
         message_id: Union[int, str]
-            The ID of a followup message. The original response if not given.
+            The ID of a follow-up. If omitted, the first response is used.
         """
         if message_id == "@original":
             await self._request_original(
@@ -593,28 +596,28 @@ class ModalResponseMixin:
     """Responding with a modal."""
 
     async def modal(self, custom_id: str, title: str, components: list[Components]):
-        """Respond to this interaction by opening a modal.
+        """Respond by opening a modal.
 
-        It has to be the first response, so it can not follow a
+        Only available as the first response, and therefore not after
         :meth:`~InteractionContext.defer`. The submission is received by a
-        :func:`detect_modal` function or :meth:`Client.wait_for_modal`.
+        :func:`detect_modal` handler or :meth:`Client.wait_for_modal`.
 
         Parameters
         ----------
         custom_id: str
-            The ID that the submission is recognized by; max 100 characters.
+            The ID that identifies the modal. Max. 100 characters.
         title: str
-            The title of the modal; max 45 characters.
+            The title of the modal. Max. 45 characters.
         components: list[Components]
-            1 to 5 components: a :class:`Label` around each input, and
-            :class:`TextDisplay` for texts.
+            1 to 5 components. Each input must be placed in a :class:`Label`. Texts are
+            specified with :class:`TextDisplay`.
 
         Raises
         ------
         RuntimeError
             The interaction has already been deferred or responded to.
         ComponentError
-            Discord would refuse the modal. Nothing was sent.
+            The modal is invalid. No request was sent.
         """
         data = {
             "custom_id": custom_id,
@@ -642,23 +645,23 @@ class ComponentResponseMixin:
             )
 
     async def defer_update(self, hidden: bool = False):
-        """Postpones the response, for an update that takes longer than 3 seconds.
+        """Defer the response if updating the message takes longer than 3 seconds.
 
-        The message stays as it is until :meth:`update` changes it, and the user sees no
-        sign of waiting.
+        The message is not changed until :meth:`update` is called, and no loading state
+        is displayed to the user.
 
         Parameters
         ----------
         hidden: bool
-            Has no effect on the component's message, whose visibility can not change.
+            Has no effect, as the visibility of the message cannot be changed.
 
         Raises
         ------
         AlreadyDeferred
-            The interaction is already deferred.
+            The response is already deferred.
         RuntimeError
-            The interaction has already been responded to, or it is a modal that
-            was not opened from a component.
+            The interaction has already been responded to, or it is a modal that was not
+            opened by a component.
         """
         self._check_message()
         await self._defer(
@@ -701,46 +704,47 @@ class ComponentResponseMixin:
         components: list[ActionRow | Button | Selection] | None = MISSING,
         delete_after: float = None,
     ):
-        """Updates the message the component belongs to, however the interaction has
-        been responded to before.
+        """Edit the message that contains the component, regardless of previous
+        responses.
 
-        Only what is passed changes. Pass ``content=None``, ``embed=None`` or
-        ``components=[]`` to remove something from the message.
+        Only the specified arguments are changed. To remove an element, pass
+        ``content=None``, ``embed=None`` or ``components=[]``.
 
         Parameters
         ----------
         content: Optional[str]
-            The new text.
+            The new content.
         tts: bool
-            Whether the message is read out by text-to-speech.
+            Whether the message is read out with text-to-speech.
         embed: Optional[discord.Embed]
-            The new embed. It cannot be mixed with ``embeds``.
+            The new embed. Cannot be used together with ``embeds``.
         embeds: Optional[list[discord.Embed]]
-            The new embeds; max 10. They cannot be mixed with ``embed``.
+            The new embeds. Max. 10. Cannot be used together with ``embed``.
         file: Optional[discord.File]
-            The file to upload. It replaces the attachments of the message.
+            The file to upload. Replaces the attachments of the message.
         files: Optional[list[discord.File]]
-            The files to upload; max 10. They replace the attachments of the message.
+            The files to upload. Max. 10. Replaces the attachments of the message.
         hidden: bool
-            Has no effect, as the visibility of a message can not change.
+            Has no effect, as the visibility of a message cannot be changed.
         allowed_mentions: discord.AllowedMentions
-            Who can be notified by the mentions in the message.
+            The mentions that trigger a notification.
         suppress_embeds: bool
-            Whether to hide all embeds of the message. ``False`` brings them back.
+            Whether to hide all embeds of the message. ``False`` displays them again.
         components: Optional[list[Components]]
             The new components.
         delete_after: Optional[float]
-            If provided, the number of seconds to wait in the background before
-            deleting the message. A failure to delete it is ignored.
+            The number of seconds after which the message is deleted in the background.
+            Errors during the deletion are ignored.
 
         Raises
         ------
         RuntimeError
-            The interaction is waiting for a reply after
-            :meth:`~InteractionContext.defer`. Use :meth:`defer_update` to update the
-            message later. Also raised for a modal that was not opened from a component.
+            The response was deferred with :meth:`~InteractionContext.defer`, which
+            requires a new message. To update the message later, use
+            :meth:`defer_update`. Also raised for a modal that was not opened by a
+            component.
         ComponentError
-            Discord would refuse the components. Nothing was sent.
+            The components are invalid. No request was sent.
         """
         self._check_message()
         if suppress_embeds is not MISSING:
@@ -806,19 +810,19 @@ class AutocompleteResponseMixin:
         raise RuntimeError("An autocomplete request can not launch an Activity.")
 
     async def autocomplete(self, choices: list[CommandOptionChoice]):
-        """Respond with the choices that the user can pick from.
+        """Respond with a list of choices.
 
         Parameters
         ----------
         choices: list[CommandOptionChoice]
-            The choices; max 25. ``[]`` shows that there are none.
+            The choices. Max. 25. ``[]`` displays an empty list.
 
         Raises
         ------
         RuntimeError
             The interaction has already been responded to.
         CommandLimitError
-            There are more than 25 choices. Nothing is sent.
+            The number of choices exceeds 25. No response is sent.
         """
         data = {"choices": [choice.to_dict() for choice in choices]}
         if len(data["choices"]) > 25:

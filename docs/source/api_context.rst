@@ -3,29 +3,28 @@ Contexts
 
 .. currentmodule:: discord.ext.interaction
 
-A context is the first argument of every function that handles a command, a component or a modal.
-It knows who used it and where, and it has the methods to respond.
+A context is passed as the first argument to all functions that handle a command, a component or a modal. It provides information about the interaction and the methods to respond to it.
 
 .. list-table::
    :header-rows: 1
    :widths: 45 55
 
-   * - What was used
+   * - Interaction
      - Context
-   * - A slash command
+   * - Slash command
      - :class:`ApplicationContext`
-   * - A user command
+   * - User command
      - :class:`UserCommandContext`
-   * - A message command
+   * - Message command
      - :class:`MessageCommandContext`
-   * - A button or select menu
+   * - Button or select menu
      - :class:`ComponentsContext`
-   * - A modal
+   * - Modal
      - :class:`ModalSubmitContext`
-   * - An option with autocomplete
+   * - Autocomplete
      - :class:`AutocompleteContext`
 
-All of them have the attributes and methods of :class:`InteractionContext`.
+All contexts provide the attributes and methods of :class:`InteractionContext`.
 
 InteractionContext
 ------------------
