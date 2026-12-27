@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 03:54+0900\n"
+"POT-Creation-Date: 2026-12-27 18:37+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -20,11 +20,924 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/guide_options.rst:2
+#: ../repo/docs/source/guide_options.rst:2
 msgid "Options"
 msgstr "옵션"
 
-#: ../../source/guide_options.rst:4
-msgid "This page is not written yet."
-msgstr "아직 준비 중인 페이지입니다."
+#: ../repo/docs/source/guide_options.rst:6
+msgid ""
+"This guide shows which values a command can ask for, how to limit them, "
+"and how to describe them to the user."
+msgstr "명령어가 입력받을 수 있는 값의 종류를 살펴보고, 값을 제한하는 방법과 사용자에게 보여 줄 설명을 적는 방법을 알아봅니다."
+
+#: ../repo/docs/source/guide_options.rst:9
+msgid "Required and optional options"
+msgstr "필수 옵션과 선택 옵션"
+
+#: ../repo/docs/source/guide_options.rst:11
+msgid ""
+"An option is optional if its argument has a default value or the type "
+"hint ``Optional``. Otherwise it is required."
+msgstr ""
+"인수에 기본값이 있거나 타입 힌트가 ``Optional``\\ 이면 사용자가 옵션을 비워 둘 수 있습니다. 둘 다 아니면 반드시 "
+"채워야 합니다."
+
+#: ../repo/docs/source/guide_options.rst:13
+#, python-brace-format
+msgid ""
+"from typing import Optional\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Look for players\")\n"
+"async def party(\n"
+"    ctx: interaction.ApplicationContext,\n"
+"    game: str,\n"
+"    note: Optional[str],\n"
+"    players: int = 4,\n"
+"):\n"
+"    text = f\"{ctx.author.display_name} plays {game} and needs {players} "
+"players.\"\n"
+"    if note is not None:\n"
+"        text += f\" Note: {note}\"\n"
+"    await ctx.send(text)\n"
+"\n"
+"\n"
+"client.add_interaction_command(party)"
+msgstr ""
+"from typing import Optional\n"
+"\n"
+"\n"
+"@interaction.command(description=\"함께 게임할 사람을 찾습니다\")\n"
+"async def party(\n"
+"    ctx: interaction.ApplicationContext,\n"
+"    game: str,\n"
+"    note: Optional[str],\n"
+"    players: int = 4,\n"
+"):\n"
+"    text = f\"{ctx.author.display_name}님의 {game} 파티, {players}명을 모집합니다.\""
+"\n"
+"    if note is not None:\n"
+"        text += f\" 메모: {note}\"\n"
+"    await ctx.send(text)\n"
+"\n"
+"\n"
+"client.add_interaction_command(party)"
+
+#: ../repo/docs/source/guide_options.rst:33
+msgid ""
+"If Alex only fills in ``game``, the bot answers \"Alex plays Chess and "
+"needs 4 players.\""
+msgstr "민수가 ``game``\\ 에 \"체스\"만 입력하면 봇이 \"민수님의 체스 파티, 4명을 모집합니다.\"라고 응답합니다."
+
+#: ../repo/docs/source/guide_options.rst:35
+msgid ""
+"An option that is left out has its default value, here ``4``. With "
+"``Optional`` and no default value, it is ``None``."
+msgstr ""
+"비워 둔 옵션에는 기본값이 들어갑니다. 여기서는 ``4``\\ 입니다. ``Optional``\\ 이고 기본값이 없으면 "
+"``None``\\ 입니다."
+
+#: ../repo/docs/source/guide_options.rst:36
+msgid ""
+"Discord does not show the default value. Write it in the description if "
+"the user should know it."
+msgstr "디스코드는 기본값을 보여 주지 않습니다. 사용자가 알아야 한다면 옵션 설명에 적으세요."
+
+#: ../repo/docs/source/guide_options.rst:37
+msgid ""
+"Discord wants the required options first. The package puts them in this "
+"order when it registers the command, so the order of your arguments does "
+"not matter."
+msgstr "디스코드에서는 필수 옵션이 앞에 와야 합니다. 명령어를 등록할 때 패키지가 순서를 맞춰 주므로 인수는 어떤 순서로 적어도 됩니다."
+
+#: ../repo/docs/source/guide_options.rst:40
+msgid "Types"
+msgstr "타입"
+
+#: ../repo/docs/source/guide_options.rst:42
+msgid "The type hint decides what the user can enter."
+msgstr "타입 힌트에 따라 사용자가 입력할 수 있는 값이 정해집니다."
+
+#: ../repo/docs/source/guide_options.rst:48
+#: ../repo/docs/source/guide_options.rst:114
+msgid "Type hint"
+msgstr "타입 힌트"
+
+#: ../repo/docs/source/guide_options.rst:49
+msgid "What the user enters"
+msgstr "사용자가 입력하는 것"
+
+#: ../repo/docs/source/guide_options.rst:50
+msgid "What the function receives"
+msgstr "함수가 받는 값"
+
+#: ../repo/docs/source/guide_options.rst:51
+msgid "``str``"
+msgstr "``str``"
+
+#: ../repo/docs/source/guide_options.rst:52
+msgid "A text"
+msgstr "글자"
+
+#: ../repo/docs/source/guide_options.rst:53
+msgid "The text"
+msgstr "입력한 문자열"
+
+#: ../repo/docs/source/guide_options.rst:54
+msgid "``int``"
+msgstr "``int``"
+
+#: ../repo/docs/source/guide_options.rst:55
+msgid "A whole number"
+msgstr "정수"
+
+#: ../repo/docs/source/guide_options.rst:56
+msgid "The number"
+msgstr "입력한 정수"
+
+#: ../repo/docs/source/guide_options.rst:57
+msgid "``float``"
+msgstr "``float``"
+
+#: ../repo/docs/source/guide_options.rst:58
+msgid "A number, also with decimals"
+msgstr "소수를 포함한 숫자"
+
+#: ../repo/docs/source/guide_options.rst:59
+msgid "A ``float``, so ``3.0`` for 3"
+msgstr "``float`` 값. 3을 입력하면 ``3.0``"
+
+#: ../repo/docs/source/guide_options.rst:60
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../repo/docs/source/guide_options.rst:61
+msgid "True or False"
+msgstr "True 또는 False"
+
+#: ../repo/docs/source/guide_options.rst:62
+msgid "``True`` or ``False``"
+msgstr "``True`` 또는 ``False``"
+
+#: ../repo/docs/source/guide_options.rst:63
+msgid "``discord.Member`` or ``discord.User``"
+msgstr "``discord.Member`` 또는 ``discord.User``"
+
+#: ../repo/docs/source/guide_options.rst:64
+msgid "A user"
+msgstr "사용자"
+
+#: ../repo/docs/source/guide_options.rst:65
+msgid "A :class:`discord.Member` or :class:`discord.User`, see below"
+msgstr ":class:`discord.Member` 또는 :class:`discord.User`. 아래에서 설명합니다."
+
+#: ../repo/docs/source/guide_options.rst:66
+msgid "``discord.Role``"
+msgstr "``discord.Role``"
+
+#: ../repo/docs/source/guide_options.rst:67
+msgid "A role"
+msgstr "역할"
+
+#: ../repo/docs/source/guide_options.rst:68
+msgid "A :class:`discord.Role`"
+msgstr ":class:`discord.Role`"
+
+#: ../repo/docs/source/guide_options.rst:69
+msgid "``interaction.Mentionable``"
+msgstr "``interaction.Mentionable``"
+
+#: ../repo/docs/source/guide_options.rst:70
+msgid "A user or a role"
+msgstr "사용자 또는 역할"
+
+#: ../repo/docs/source/guide_options.rst:71
+msgid "One of the three above"
+msgstr "위의 세 가지 중 하나"
+
+#: ../repo/docs/source/guide_options.rst:72
+msgid "``discord.TextChannel`` and others"
+msgstr "``discord.TextChannel`` 등"
+
+#: ../repo/docs/source/guide_options.rst:73
+msgid "A channel or thread"
+msgstr "채널 또는 스레드"
+
+#: ../repo/docs/source/guide_options.rst:74
+msgid "The channel, see below"
+msgstr "고른 채널. 아래에서 설명합니다."
+
+#: ../repo/docs/source/guide_options.rst:75
+msgid "``discord.Attachment``"
+msgstr "``discord.Attachment``"
+
+#: ../repo/docs/source/guide_options.rst:76
+msgid "A file"
+msgstr "파일"
+
+#: ../repo/docs/source/guide_options.rst:77
+msgid "A :class:`discord.Attachment`"
+msgstr ":class:`discord.Attachment`"
+
+#: ../repo/docs/source/guide_options.rst:79
+msgid ""
+"``int`` and ``float`` end at ``2**53``, a number with 16 digits. The IDs "
+"of Discord are longer, so take them as ``str`` and use ``int()`` in the "
+"function."
+msgstr ""
+"``int``\\ 와 ``float``\\ 는 16자리 숫자인 ``2**53``\\ 까지만 입력할 수 있습니다. 디스코드 ID는 "
+"이보다 길기 때문에 ``str``\\ 로 받아서 함수 안에서 ``int()``\\ 로 바꾸세요."
+
+#: ../repo/docs/source/guide_options.rst:80
+msgid ""
+"There is no type for dates, emojis or messages. Take a ``str`` and check "
+"it in the function. For messages, there are also :doc:`message commands "
+"<guide_commands>`."
+msgstr ""
+"날짜, 이모지, 메시지를 위한 타입은 없습니다. ``str``\\ 로 받아서 함수 안에서 확인하세요. 메시지는 :doc:`메시지 "
+"명령어 <guide_commands>`\\ 로 받을 수도 있습니다."
+
+#: ../repo/docs/source/guide_options.rst:83
+msgid "Members and roles"
+msgstr "멤버와 역할"
+
+#: ../repo/docs/source/guide_options.rst:85
+msgid ""
+"With the type hint ``discord.Member``, the function can still receive a "
+":class:`discord.User`. This happens if the user is not in the server, or "
+"if the command is used in a DM or in a server without the bot. A ``User``"
+" has no roles, no nickname and no ``joined_at``, so check it before you "
+"use them."
+msgstr ""
+"타입 힌트가 ``discord.Member``\\ 여도 함수가 :class:`discord.User`\\ 를 받을 때가 있습니다. "
+"고른 사용자가 서버에 없거나, 명령어를 DM 또는 봇이 없는 서버에서 사용했을 때입니다. ``User``\\ 에는 역할, 별명, "
+"``joined_at``\\ 이 없으므로 이런 정보를 쓰기 전에 확인해야 합니다."
+
+#: ../repo/docs/source/guide_options.rst:89
+#, python-brace-format
+msgid ""
+"@interaction.command(description=\"Show when a member joined\")\n"
+"async def since(ctx: interaction.ApplicationContext, member: "
+"discord.Member):\n"
+"    if not isinstance(member, discord.Member):\n"
+"        await ctx.send(f\"{member.name} is not in this server.\", "
+"hidden=True)\n"
+"        return\n"
+"    date = discord.utils.format_dt(member.joined_at, \"D\")\n"
+"    await ctx.send(f\"{member.display_name} joined on {date}.\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(since)"
+msgstr ""
+"@interaction.command(description=\"멤버가 언제 들어왔는지 보여 줍니다\")\n"
+"async def since(ctx: interaction.ApplicationContext, member: "
+"discord.Member):\n"
+"    if not isinstance(member, discord.Member):\n"
+"        await ctx.send(f\"{member.name}님은 이 서버에 없습니다.\", hidden=True)\n"
+"        return\n"
+"    date = discord.utils.format_dt(member.joined_at, \"D\")\n"
+"    await ctx.send(f\"{member.display_name}님은 {date}에 들어왔습니다.\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(since)"
+
+#: ../repo/docs/source/guide_options.rst:102
+msgid ""
+"With :class:`interaction.Mentionable <Mentionable>`, the user chooses "
+"from users and roles together. ``isinstance(target, discord.Role)`` tells"
+" you which one it is."
+msgstr ""
+":class:`interaction.Mentionable <Mentionable>`\\ 을 쓰면 사용자와 역할 중에서 고를 수 "
+"있습니다. 어느 쪽을 골랐는지는 ``isinstance(target, discord.Role)``\\ 로 확인합니다."
+
+#: ../repo/docs/source/guide_options.rst:106
+msgid "Channels"
+msgstr "채널"
+
+#: ../repo/docs/source/guide_options.rst:108
+msgid "The class of the channel decides which channels Discord offers."
+msgstr "채널 클래스에 따라 디스코드가 보여 주는 채널이 달라집니다."
+
+#: ../repo/docs/source/guide_options.rst:115
+msgid "Channels in the list"
+msgstr "고를 수 있는 채널"
+
+#: ../repo/docs/source/guide_options.rst:116
+msgid "``discord.TextChannel``"
+msgstr "``discord.TextChannel``"
+
+#: ../repo/docs/source/guide_options.rst:117
+msgid "Text and announcement channels"
+msgstr "텍스트 채널과 공지 채널"
+
+#: ../repo/docs/source/guide_options.rst:118
+msgid "``discord.VoiceChannel``"
+msgstr "``discord.VoiceChannel``"
+
+#: ../repo/docs/source/guide_options.rst:119
+msgid "Voice channels"
+msgstr "음성 채널"
+
+#: ../repo/docs/source/guide_options.rst:120
+msgid "``discord.StageChannel``"
+msgstr "``discord.StageChannel``"
+
+#: ../repo/docs/source/guide_options.rst:121
+msgid "Stage channels"
+msgstr "스테이지 채널"
+
+#: ../repo/docs/source/guide_options.rst:122
+msgid "``discord.ForumChannel``"
+msgstr "``discord.ForumChannel``"
+
+#: ../repo/docs/source/guide_options.rst:123
+msgid "Forum and media channels"
+msgstr "포럼 채널과 미디어 채널"
+
+#: ../repo/docs/source/guide_options.rst:124
+msgid "``discord.CategoryChannel``"
+msgstr "``discord.CategoryChannel``"
+
+#: ../repo/docs/source/guide_options.rst:125
+msgid "Categories"
+msgstr "카테고리"
+
+#: ../repo/docs/source/guide_options.rst:126
+msgid "``discord.Thread``"
+msgstr "``discord.Thread``"
+
+#: ../repo/docs/source/guide_options.rst:127
+msgid "Public and private threads, also those of announcement channels"
+msgstr "공개 스레드와 비공개 스레드. 공지 채널의 스레드도 포함"
+
+#: ../repo/docs/source/guide_options.rst:128
+msgid "``discord.abc.GuildChannel``"
+msgstr "``discord.abc.GuildChannel``"
+
+#: ../repo/docs/source/guide_options.rst:129
+msgid "All of them"
+msgstr "모든 채널"
+
+#: ../repo/docs/source/guide_options.rst:130
+msgid "``Union[discord.TextChannel, discord.Thread]``"
+msgstr "``Union[discord.TextChannel, discord.Thread]``"
+
+#: ../repo/docs/source/guide_options.rst:131
+msgid "Those of both types"
+msgstr "두 종류 모두"
+
+#: ../repo/docs/source/guide_options.rst:133
+#, python-brace-format
+msgid ""
+"from typing import Union\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Send a text to a channel\")\n"
+"@interaction.permission.has_permission(manage_messages=True)\n"
+"async def say(\n"
+"    ctx: interaction.ApplicationContext,\n"
+"    channel: Union[discord.TextChannel, discord.Thread],\n"
+"    text: str,\n"
+"):\n"
+"    if not isinstance(channel, (discord.TextChannel, discord.Thread)):\n"
+"        channel = await channel.fetch()  # The bot does not know this "
+"channel yet.\n"
+"    await channel.send(text)\n"
+"    await ctx.send(f\"Sent to {channel.mention}.\", hidden=True)\n"
+"\n"
+"\n"
+"client.add_interaction_command(say)"
+msgstr ""
+"from typing import Union\n"
+"\n"
+"\n"
+"@interaction.command(description=\"채널에 글을 보냅니다\")\n"
+"@interaction.permission.has_permission(manage_messages=True)\n"
+"async def say(\n"
+"    ctx: interaction.ApplicationContext,\n"
+"    channel: Union[discord.TextChannel, discord.Thread],\n"
+"    text: str,\n"
+"):\n"
+"    if not isinstance(channel, (discord.TextChannel, discord.Thread)):\n"
+"        channel = await channel.fetch()  # 봇이 아직 모르는 채널입니다.\n"
+"    await channel.send(text)\n"
+"    await ctx.send(f\"{channel.mention}에 보냈습니다.\", hidden=True)\n"
+"\n"
+"\n"
+"client.add_interaction_command(say)"
+
+#: ../repo/docs/source/guide_options.rst:153
+msgid ""
+"A channel that the bot does not know, such as an archived thread, is an "
+":class:`~discord.app_commands.AppCommandChannel` or "
+":class:`~discord.app_commands.AppCommandThread`. It has a ``name`` and a "
+"``mention``, but no ``send()``. ``fetch()`` returns the real channel if "
+"the bot may see it."
+msgstr ""
+"보관된 스레드처럼 봇이 알지 못하는 채널은 "
+":class:`~discord.app_commands.AppCommandChannel`\\ 이나 "
+":class:`~discord.app_commands.AppCommandThread`\\ 로 받습니다. 여기에는 ``name``\\"
+" 과 ``mention``\\ 은 있지만 ``send()``\\ 는 없습니다. 봇이 볼 수 있는 채널이라면 ``fetch()``\\"
+" 로 실제 채널을 가져올 수 있습니다."
+
+#: ../repo/docs/source/guide_options.rst:154
+msgid ""
+"If a class allows too much, use ``channel_types`` of "
+":func:`@interaction.option <option>`. "
+"``channel_types=[discord.ChannelType.news]`` only allows announcement "
+"channels. It replaces what the type hint says."
+msgstr ""
+"범위를 더 좁히려면 :func:`@interaction.option <option>`\\ 의 ``channel_types``\\ 를"
+" 쓰세요. ``channel_types=[discord.ChannelType.news]``\\ 라고 적으면 공지 채널만 고를 수 "
+"있습니다. 타입 힌트보다 이 설정이 우선합니다."
+
+#: ../repo/docs/source/guide_options.rst:157
+msgid "Files"
+msgstr "파일"
+
+#: ../repo/docs/source/guide_options.rst:159
+#, python-brace-format
+msgid ""
+"@interaction.command(description=\"Send a picture to the photo contest\")"
+"\n"
+"@interaction.option(name=\"photo\", description=\"Your photo\", "
+"file_types=[\"image\"])\n"
+"async def contest(ctx: interaction.ApplicationContext, photo: "
+"discord.Attachment):\n"
+"    await ctx.defer()\n"
+"    await ctx.send(f\"By {ctx.author.mention}\", file=await "
+"photo.to_file())\n"
+"\n"
+"\n"
+"client.add_interaction_command(contest)"
+msgstr ""
+"@interaction.command(description=\"사진전에 사진을 제출합니다\")\n"
+"@interaction.option(name=\"photo\", description=\"제출할 사진\", "
+"file_types=[\"image\"])\n"
+"async def contest(ctx: interaction.ApplicationContext, photo: "
+"discord.Attachment):\n"
+"    await ctx.defer()\n"
+"    await ctx.send(f\"{ctx.author.mention}님의 사진\", file=await "
+"photo.to_file())\n"
+"\n"
+"\n"
+"client.add_interaction_command(contest)"
+
+#: ../repo/docs/source/guide_options.rst:170
+msgid "The user can only choose a picture, and the bot posts it in the channel."
+msgstr "사용자는 이미지만 고를 수 있고, 봇이 그 이미지를 채널에 올립니다."
+
+#: ../repo/docs/source/guide_options.rst:172
+msgid ""
+"``file_types`` has up to 10 items: ``\"image\"``, ``\"video\"``, "
+"``\"audio\"`` or an extension such as ``\".pdf\"``. Without it, every "
+"file is allowed."
+msgstr ""
+"``file_types``\\ 에는 ``\"image\"``, ``\"video\"``, ``\"audio\"`` 또는 "
+"``\".pdf\"`` 같은 확장자를 10개까지 적습니다. 적지 않으면 모든 파일을 고를 수 있습니다."
+
+#: ../repo/docs/source/guide_options.rst:173
+msgid ""
+"Discord only looks at the name of the file. The content can be something "
+"else, so check it if your code opens the file."
+msgstr "디스코드는 파일 이름만 확인합니다. 내용은 다를 수 있으므로 코드에서 파일을 열어 볼 때는 직접 검사해야 합니다."
+
+#: ../repo/docs/source/guide_options.rst:174
+msgid ""
+"The link ``photo.url`` expires. To keep the file, send it in a message as"
+" above, or save it with ``await photo.save(\"photo.png\")``."
+msgstr ""
+"``photo.url`` 링크는 시간이 지나면 만료됩니다. 파일을 보관하려면 위의 예제처럼 메시지로 보내거나 ``await "
+"photo.save(\"photo.png\")``\\ 로 저장하세요."
+
+#: ../repo/docs/source/guide_options.rst:177
+msgid "Choices"
+msgstr "선택지"
+
+#: ../repo/docs/source/guide_options.rst:179
+msgid ""
+"With choices, the user picks a value from a list and can not enter "
+"anything else."
+msgstr "선택지를 만들어 두면 사용자는 목록에 있는 값만 고를 수 있습니다."
+
+#: ../repo/docs/source/guide_options.rst:181
+#, python-brace-format
+msgid ""
+"from typing import Literal\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Get a reminder before the next "
+"event\")\n"
+"@interaction.option(\n"
+"    name=\"time\",\n"
+"    description=\"How long before the event\",\n"
+"    choices=[\n"
+"        interaction.CommandOptionChoice(\"15 minutes\", 15),\n"
+"        interaction.CommandOptionChoice(\"One hour\", 60),\n"
+"        interaction.CommandOptionChoice(\"One day\", 1440),\n"
+"    ],\n"
+")\n"
+"async def remind(\n"
+"    ctx: interaction.ApplicationContext,\n"
+"    time: int,\n"
+"    place: Literal[\"DM\", \"Channel\"] = \"DM\",\n"
+"):\n"
+"    await ctx.send(f\"Place: {place}, minutes before the event: {time}\","
+" hidden=True)\n"
+"\n"
+"\n"
+"client.add_interaction_command(remind)"
+msgstr ""
+"from typing import Literal\n"
+"\n"
+"\n"
+"@interaction.command(description=\"다음 이벤트 전에 알림을 받습니다\")\n"
+"@interaction.option(\n"
+"    name=\"time\",\n"
+"    description=\"알림을 받을 시점\",\n"
+"    choices=[\n"
+"        interaction.CommandOptionChoice(\"15분 전\", 15),\n"
+"        interaction.CommandOptionChoice(\"1시간 전\", 60),\n"
+"        interaction.CommandOptionChoice(\"하루 전\", 1440),\n"
+"    ],\n"
+")\n"
+"async def remind(\n"
+"    ctx: interaction.ApplicationContext,\n"
+"    time: int,\n"
+"    place: Literal[\"DM\", \"채널\"] = \"DM\",\n"
+"):\n"
+"    await ctx.send(f\"알림 장소: {place}, 이벤트 시작 {time}분 전\", hidden=True)\n"
+"\n"
+"\n"
+"client.add_interaction_command(remind)"
+
+#: ../repo/docs/source/guide_options.rst:206
+msgid "If the user picks \"One hour\", ``time`` is ``60``."
+msgstr "사용자가 \"1시간 전\"을 고르면 ``time``\\ 은 ``60``\\ 입니다."
+
+#: ../repo/docs/source/guide_options.rst:208
+msgid ""
+"Use :class:`CommandOptionChoice` if the list shows something else than "
+"the value, or if the names are :doc:`translated <guide_localization>`."
+msgstr ""
+"목록에 보이는 이름과 코드에서 쓰는 값이 다르거나 이름을 :doc:`번역 <guide_localization>`\\ 하려면 "
+":class:`CommandOptionChoice`\\ 를 씁니다."
+
+#: ../repo/docs/source/guide_options.rst:209
+msgid ""
+"Use ``Literal`` if both are the same. Its values are all ``str``, all "
+"``int`` or all ``float``."
+msgstr ""
+"이름과 값이 같으면 ``Literal``\\ 로 충분합니다. 값은 모두 ``str``\\ 이거나, 모두 ``int``\\ 이거나, "
+"모두 ``float``\\ 여야 합니다."
+
+#: ../repo/docs/source/guide_options.rst:210
+msgid ""
+"The values have to fit the type hint. ``time`` is an ``int``, so they are"
+" numbers."
+msgstr "값은 타입 힌트와 맞아야 합니다. ``time``\\ 이 ``int``\\ 이므로 여기서는 정수를 적었습니다."
+
+#: ../repo/docs/source/guide_options.rst:211
+msgid ""
+"An option has up to 25 choices. For more, or for a list that changes, let"
+" the bot suggest values while the user types. See "
+":doc:`guide_autocomplete`."
+msgstr ""
+"선택지는 옵션마다 25개까지입니다. 더 많거나 목록이 자주 바뀐다면 사용자가 입력하는 동안 봇이 값을 추천하게 만드세요. "
+":doc:`guide_autocomplete`\\ 에서 설명합니다."
+
+#: ../repo/docs/source/guide_options.rst:214
+msgid "Ranges and lengths"
+msgstr "숫자의 범위와 글자 수"
+
+#: ../repo/docs/source/guide_options.rst:216
+#, python-brace-format
+msgid ""
+"@interaction.command(description=\"Rate the last event\")\n"
+"@interaction.option(name=\"stars\", description=\"1 to 5\", min_value=1, "
+"max_value=5)\n"
+"@interaction.option(\n"
+"    name=\"comment\", description=\"What did you like?\", min_length=10, "
+"max_length=300\n"
+")\n"
+"async def rate(ctx: interaction.ApplicationContext, stars: int, comment: "
+"str):\n"
+"    await ctx.send(\"⭐\" * stars + f\" {comment}\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(rate)"
+msgstr ""
+"@interaction.command(description=\"지난 이벤트에 별점을 남깁니다\")\n"
+"@interaction.option(name=\"stars\", description=\"1점부터 5점까지\", "
+"min_value=1, max_value=5)\n"
+"@interaction.option(\n"
+"    name=\"comment\", description=\"좋았던 점\", min_length=10, "
+"max_length=300\n"
+")\n"
+"async def rate(ctx: interaction.ApplicationContext, stars: int, comment: "
+"str):\n"
+"    await ctx.send(\"⭐\" * stars + f\" {comment}\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(rate)"
+
+#: ../repo/docs/source/guide_options.rst:229
+msgid "Discord does not send the command until both values fit."
+msgstr "두 값이 모두 조건에 맞아야 명령어를 보낼 수 있습니다."
+
+#: ../repo/docs/source/guide_options.rst:231
+msgid ""
+"``min_value`` and ``max_value`` are for ``int`` and ``float``, "
+"``min_length`` and ``max_length`` for ``str``. You can use one without "
+"the other."
+msgstr ""
+"``min_value``\\ 와 ``max_value``\\ 는 ``int``\\ 와 ``float``\\ 에, "
+"``min_length``\\ 와 ``max_length``\\ 는 ``str``\\ 에 씁니다. 둘 중 하나만 적어도 됩니다."
+
+#: ../repo/docs/source/guide_options.rst:235
+msgid "Three ways to describe an option"
+msgstr "옵션을 설명하는 세 가지 방법"
+
+#: ../repo/docs/source/guide_options.rst:237
+msgid ""
+"Without a description, Discord shows \"No description.\" The description "
+"and all other settings can be in three places."
+msgstr ""
+"설명을 적지 않으면 디스코드에 \"No description.\"이라고 표시됩니다. 설명을 비롯한 모든 설정은 다음 세 곳 중 "
+"하나에 적습니다."
+
+#: ../repo/docs/source/guide_options.rst:243
+msgid "Place"
+msgstr "적는 곳"
+
+#: ../repo/docs/source/guide_options.rst:244
+msgid "When to use it"
+msgstr "쓰는 때"
+
+#: ../repo/docs/source/guide_options.rst:245
+msgid ":func:`@interaction.option(...) <option>`"
+msgstr ":func:`@interaction.option(...) <option>`"
+
+#: ../repo/docs/source/guide_options.rst:246
+msgid "Normally, as in the examples above"
+msgstr "보통은 위의 예제처럼 이 방법을 씁니다."
+
+#: ../repo/docs/source/guide_options.rst:247
+msgid "``Annotated[str, interaction.CommandOption(...)]``"
+msgstr "``Annotated[str, interaction.CommandOption(...)]``"
+
+#: ../repo/docs/source/guide_options.rst:248
+msgid ""
+"If several arguments or commands need the same option, or if its name "
+"differs from the argument"
+msgstr "여러 인수나 명령어에서 같은 옵션을 쓸 때, 옵션 이름이 인수 이름과 다를 때"
+
+#: ../repo/docs/source/guide_options.rst:249
+msgid "``@interaction.command(options=[...])``"
+msgstr "``@interaction.command(options=[...])``"
+
+#: ../repo/docs/source/guide_options.rst:250
+msgid "If you already have a list of :class:`CommandOption` objects"
+msgstr ":class:`CommandOption` 목록을 미리 만들어 두었을 때"
+
+#: ../repo/docs/source/guide_options.rst:252
+msgid ""
+"All three know the same settings. This is an option in ``Annotated`` that"
+" is used twice."
+msgstr "어느 방법으로도 똑같은 설정을 할 수 있습니다. 다음은 ``Annotated``\\ 로 만든 옵션 하나를 두 번 쓰는 예제입니다."
+
+#: ../repo/docs/source/guide_options.rst:254
+#, python-brace-format
+msgid ""
+"from typing import Annotated\n"
+"\n"
+"Player = Annotated[\n"
+"    str, interaction.CommandOption(description=\"Name in the game\", "
+"max_length=16)\n"
+"]\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Compare two players\")\n"
+"async def compare(\n"
+"    ctx: interaction.ApplicationContext, player: Player, opponent: Player"
+"\n"
+"):\n"
+"    await ctx.send(f\"{player} against {opponent}: 3 to 1\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(compare)"
+msgstr ""
+"from typing import Annotated\n"
+"\n"
+"Player = Annotated[\n"
+"    str, interaction.CommandOption(description=\"게임에서 쓰는 이름\", "
+"max_length=16)\n"
+"]\n"
+"\n"
+"\n"
+"@interaction.command(description=\"두 플레이어를 비교합니다\")\n"
+"async def compare(\n"
+"    ctx: interaction.ApplicationContext, player: Player, opponent: Player"
+"\n"
+"):\n"
+"    await ctx.send(f\"{player} 대 {opponent}: 3승 1패\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(compare)"
+
+#: ../repo/docs/source/guide_options.rst:272
+msgid ""
+"Both options have the same description and length. Their names are those "
+"of the arguments."
+msgstr "두 옵션은 설명과 글자 수 제한이 같고, 이름은 각각의 인수 이름을 따릅니다."
+
+#: ../repo/docs/source/guide_options.rst:275
+msgid "Names that differ from the argument"
+msgstr "인수와 다른 옵션 이름"
+
+#: ../repo/docs/source/guide_options.rst:277
+msgid ""
+"The user can see a name that Python does not allow for an argument, such "
+"as ``from``."
+msgstr "``from``\\ 처럼 파이썬에서 인수 이름으로 쓸 수 없는 이름도 사용자에게 보여 줄 수 있습니다."
+
+#: ../repo/docs/source/guide_options.rst:279
+#, python-brace-format
+msgid ""
+"@interaction.command(description=\"Move everyone to another voice "
+"channel\")\n"
+"@interaction.permission.has_permission(move_members=True)\n"
+"@interaction.option(name=\"from\", description=\"Where the members are\")"
+"\n"
+"@interaction.option(name=\"to\", description=\"Where they go\")\n"
+"@interaction.option(name=\"reason\", description=\"Reason for the audit "
+"log\")\n"
+"async def move(\n"
+"    ctx: interaction.ApplicationContext,\n"
+"    source: discord.VoiceChannel,\n"
+"    target: discord.VoiceChannel,\n"
+"    reason: str = None,\n"
+"):\n"
+"    for member in source.members:\n"
+"        await member.move_to(target, reason=reason)\n"
+"    await ctx.send(f\"Everyone from {source.name} is in {target.name} "
+"now.\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(move)"
+msgstr ""
+"@interaction.command(description=\"멤버를 모두 다른 음성 채널로 옮깁니다\")\n"
+"@interaction.permission.has_permission(move_members=True)\n"
+"@interaction.option(name=\"from\", description=\"멤버들이 지금 있는 채널\")\n"
+"@interaction.option(name=\"to\", description=\"옮겨 갈 채널\")\n"
+"@interaction.option(name=\"reason\", description=\"감사 로그에 남길 사유\")\n"
+"async def move(\n"
+"    ctx: interaction.ApplicationContext,\n"
+"    source: discord.VoiceChannel,\n"
+"    target: discord.VoiceChannel,\n"
+"    reason: str = None,\n"
+"):\n"
+"    for member in source.members:\n"
+"        await member.move_to(target, reason=reason)\n"
+"    await ctx.send(f\"{source.name} 채널의 멤버를 모두 {target.name} 채널로 "
+"옮겼습니다.\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(move)"
+
+#: ../repo/docs/source/guide_options.rst:299
+msgid ""
+"An option with the name of an argument belongs to this argument. Here it "
+"is ``reason``."
+msgstr "인수와 이름이 같은 옵션을 먼저 그 인수에 연결합니다. 여기서는 ``reason``\\ 입니다."
+
+#: ../repo/docs/source/guide_options.rst:300
+msgid ""
+"The other options belong to the arguments that are left, in the order in "
+"which they are written. So ``from`` is ``source``, and ``to`` is "
+"``target``."
+msgstr ""
+"나머지 옵션은 남은 인수에 적힌 순서대로 연결합니다. 그래서 ``from``\\ 은 ``source``\\ 에, ``to``\\ 는"
+" ``target``\\ 에 들어갑니다."
+
+#: ../repo/docs/source/guide_options.rst:304
+msgid ""
+"Because of the second rule, a misspelled ``name`` is not an error. The "
+"option has the wrong name then, or belongs to the wrong argument. An "
+"option in ``Annotated`` always belongs to its argument: ``source: "
+"Annotated[discord.VoiceChannel, "
+"interaction.CommandOption(name=\"from\")]``."
+msgstr ""
+"두 번째 규칙 때문에 ``name``\\ 에 오타가 있어도 오류가 나지 않습니다. 대신 옵션 이름이 잘못되거나 다른 인수에 "
+"연결됩니다. ``source: Annotated[discord.VoiceChannel, "
+"interaction.CommandOption(name=\"from\")]``\\ 처럼 ``Annotated``\\ 에 적은 옵션은"
+" 언제나 그 인수에 연결됩니다."
+
+#: ../repo/docs/source/guide_options.rst:308
+msgid "Limits and errors"
+msgstr "제한과 오류"
+
+#: ../repo/docs/source/guide_options.rst:314
+msgid "What"
+msgstr "항목"
+
+#: ../repo/docs/source/guide_options.rst:315
+msgid "Limit"
+msgstr "제한"
+
+#: ../repo/docs/source/guide_options.rst:316
+msgid "Options of a command or subcommand"
+msgstr "명령어나 하위 명령어 하나의 옵션"
+
+#: ../repo/docs/source/guide_options.rst:317
+msgid "25"
+msgstr "25개"
+
+#: ../repo/docs/source/guide_options.rst:318
+msgid "Name of an option"
+msgstr "옵션 이름"
+
+#: ../repo/docs/source/guide_options.rst:319
+msgid ""
+"1 to 32 characters, with the same rules as the name of a :doc:`slash "
+"command <guide_commands>`"
+msgstr "1~32자. 쓸 수 있는 글자는 :doc:`슬래시 명령어 <guide_commands>` 이름과 같음"
+
+#: ../repo/docs/source/guide_options.rst:320
+msgid "Description of an option"
+msgstr "옵션 설명"
+
+#: ../repo/docs/source/guide_options.rst:321
+msgid "1 to 100 characters"
+msgstr "1~100자"
+
+#: ../repo/docs/source/guide_options.rst:322
+msgid "Choices of an option"
+msgstr "옵션 하나의 선택지"
+
+#: ../repo/docs/source/guide_options.rst:323
+msgid ""
+"25, with names of 1 to 100 characters and texts of up to 100 characters "
+"as values"
+msgstr "25개. 이름은 1~100자, 값이 문자열이면 100자까지"
+
+#: ../repo/docs/source/guide_options.rst:324
+msgid "``min_length`` and ``max_length``"
+msgstr "``min_length``\\ 와 ``max_length``"
+
+#: ../repo/docs/source/guide_options.rst:325
+msgid "Up to 6000"
+msgstr "6,000자까지"
+
+#: ../repo/docs/source/guide_options.rst:327
+msgid "A mistake is reported in one of three steps."
+msgstr "잘못된 설정은 다음 세 단계 중 하나에서 드러납니다."
+
+#: ../repo/docs/source/guide_options.rst:329
+msgid ""
+"``@interaction.option()`` raises a ``TypeError`` for ``choices`` together"
+" with ``autocomplete``, and a ``ValueError`` for a length over 6000 or an"
+" unknown file type."
+msgstr ""
+"``@interaction.option()``\\ 은 ``choices``\\ 와 ``autocomplete``\\ 를 함께 쓰면 "
+"``TypeError``\\ 를, 글자 수가 6,000을 넘거나 알 수 없는 파일 형식을 적으면 ``ValueError``\\ 를 "
+"냅니다."
+
+#: ../repo/docs/source/guide_options.rst:330
+msgid ""
+"``client.add_interaction_command()`` raises a ``TypeError`` if a setting "
+"does not fit the type, such as ``min_value`` for a ``str``. It also does "
+"so for more options than arguments, and for two options with the same "
+"name."
+msgstr ""
+"``client.add_interaction_command()``\\ 는 ``str``\\ 에 ``min_value``\\ 를 쓰는"
+" 것처럼 타입에 맞지 않는 설정이 있으면 ``TypeError``\\ 를 냅니다. 옵션이 인수보다 많거나 두 옵션의 이름이 같을 "
+"때도 마찬가지입니다."
+
+#: ../repo/docs/source/guide_options.rst:331
+msgid ""
+"The rest is found when the command is registered: a ``TypeError`` for a "
+"type hint that is missing or not supported, a :exc:`CommandLimitError` "
+"for the limits above. The bot keeps running without this command, and the"
+" terminal shows ``Failed to create command`` and the reason."
+msgstr ""
+"나머지는 명령어를 등록할 때 드러납니다. 타입 힌트가 없거나 지원하지 않는 타입이면 ``TypeError``, 위의 제한을 넘으면 "
+":exc:`CommandLimitError`\\ 입니다. 봇은 이 명령어 없이 계속 실행되고, 터미널에는 ``Failed to "
+"create command``\\ 와 함께 이유가 표시됩니다."
+
+#: ../repo/docs/source/guide_options.rst:334
+msgid "See also"
+msgstr "함께 보기"
+
+#: ../repo/docs/source/guide_options.rst:336
+msgid ":doc:`api_commands`: all arguments of ``option`` and ``CommandOption``"
+msgstr ":doc:`api_commands`: ``option``\\ 과 ``CommandOption``\\ 의 모든 인수"
+
+#: ../repo/docs/source/guide_options.rst:337
+msgid ":doc:`guide_autocomplete`: suggest values while the user types"
+msgstr ":doc:`guide_autocomplete`: 사용자가 입력하는 동안 값 추천하기"
+
+#: ../repo/docs/source/guide_options.rst:338
+msgid ":doc:`tutorial_options`: common mistakes with their messages"
+msgstr ":doc:`tutorial_options`: 자주 하는 실수와 오류 메시지"
 
