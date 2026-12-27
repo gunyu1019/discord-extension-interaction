@@ -3,69 +3,69 @@ Modals
 
 .. currentmodule:: discord.ext.interaction
 
-This guide shows every kind of input that a modal can have, how to read them, and the ways to receive a submitted modal.
+Describes the input components of a modal, how to get the submitted values, and how to handle submissions.
 
 Opening a modal
 ---------------
 
-:meth:`ctx.modal() <ApplicationContext.modal>` opens a modal, as :doc:`tutorial_modals` explains. It takes a ``custom_id``, a title and a list of components.
+Open a modal with :meth:`ctx.modal() <ApplicationContext.modal>`, passing a ``custom_id``, a title and a list of components. For a basic example, see :doc:`tutorial_modals`.
 
-* It works in the functions of commands, buttons and select menus.
-* It has to be the first response. After ``ctx.defer()`` or ``ctx.send()`` it raises a ``RuntimeError``.
-* It does not exist in the function that receives a modal. To ask more questions, send a button that opens the next modal.
+* Available in the functions of commands and in component handlers.
+* A modal must be opened as the first response. After ``ctx.defer()`` or ``ctx.send()``, a ``RuntimeError`` is raised.
+* A modal cannot be opened in a modal handler. To request further input, send a button that opens the next modal.
 
-Kinds of inputs
----------------
+Input components
+----------------
 
-Every input is inside of a :class:`Label`, which has the title and the ``description`` that users see.
+Each input component must be placed in a :class:`Label`, which specifies its title and ``description``.
 
 .. list-table::
    :header-rows: 1
    :widths: 34 24 28 14
 
-   * - Input
-     - What users see
-     - What you read
-     - Left empty
+   * - Component
+     - Description
+     - Submitted value
+     - Empty value
    * - :class:`TextInput`
-     - A field for text with one or several lines
-     - ``value``, a string
-     - ``""``, an empty string
+     - Single-line or multi-line text
+     - ``value`` (``str``)
+     - ``""``
    * - :class:`Selection`
-     - A menu with up to 25 options of yours
-     - ``values``, a list of strings
-     - ``[]``, an empty list
+     - Select menu with up to 25 options
+     - ``values`` (``list[str]``)
+     - ``[]``
    * - :class:`UserSelection`, :class:`RoleSelection`, :class:`MentionableSelection`, :class:`ChannelSelection`
-     - A menu with the users, roles or channels of the server
-     - ``ctx.get_resolved_values()``, a list of members, roles or channels
+     - Select menu of users, roles or channels
+     - ``ctx.get_resolved_values()``, a list of objects
      - ``[]``
    * - :class:`RadioGroup`
-     - 2 to 10 options, of which one can be chosen
-     - ``value``, a string
+     - 2 to 10 options, single selection
+     - ``value`` (``str``)
      - ``None``
    * - :class:`CheckboxGroup`
-     - 1 to 10 options, of which several can be checked
-     - ``values``, a list of strings
+     - 1 to 10 options, multiple selection
+     - ``values`` (``list[str]``)
      - ``[]``
    * - :class:`Checkbox`
-     - One box to check
-     - ``value``, ``True`` or ``False``
+     - Single checkbox
+     - ``value`` (``bool``)
      - ``False``
    * - :class:`FileUpload`
-     - A place to upload up to 10 files
-     - ``ctx.file_uploads``, with a list of :class:`discord.Attachment` for each input
+     - Upload of up to 10 files
+     - ``ctx.file_uploads``, a list of :class:`discord.Attachment` for each input
      - ``[]``
    * - :class:`ColorPicker`
-     - A field to choose a color
-     - ``value``, a :class:`discord.Colour`
+     - Color picker
+     - ``value`` (:class:`discord.Colour`)
      - ``None``
 
-``value`` and ``values`` are attributes of the input that :meth:`ctx.get_component() <ModalSubmitContext.get_component>` returns.
+``value`` and ``values`` are attributes of the component returned by :meth:`ctx.get_component() <ModalSubmitContext.get_component>`.
 
-A text without an input is a :class:`TextDisplay`. Put it directly into the list, without a ``Label``.
+To display text without an input, add a :class:`TextDisplay` directly to the list, without a ``Label``.
 
-Several inputs in one modal
----------------------------
+Using multiple inputs
+---------------------
 
 .. code-block:: python
 
@@ -125,61 +125,61 @@ Several inputs in one modal
    client.add_interaction_command(suggest_event)
    client.add_detect_modal(event_form)
 
-The modal has a field for the title, a menu of voice channels, two options with **Everyone** already chosen, three checkboxes and a place for the poster.
-After submitting, the bot answers with a text such as "Karaoke in #Lounge for everyone" and the days below it. The poster is attached if there is one.
+The modal contains a text input, a menu of voice channels, a radio group with **Everyone** preselected, a checkbox group and a file upload.
+After the submission, the bot responds with the entered values, such as "Karaoke in #Lounge for everyone" and the selected days, and attaches the poster if a file was uploaded.
 
 .. photo:: modals-inputs
 
    The modal of ``/suggest_event``
 
-* The first argument of ``RadioGroupOption`` and ``CheckboxGroupOption`` is the value that you read, the second one is what users see. In a ``SelectOption`` it is the other way round.
-* :meth:`ctx.get_resolved_values() <ModalSubmitContext.get_resolved_values>` and :attr:`ctx.file_uploads <ModalSubmitContext.file_uploads>` give you lists, also for a single choice or file.
-* Discord deletes uploaded files after some time. Send or save a file that you want to keep, not only its ``url``.
-* With a ``custom_id`` that the modal does not have, ``get_component()`` and ``get_resolved_values()`` return ``None``. ``ctx.components`` is a list of all inputs.
+* For ``RadioGroupOption`` and ``CheckboxGroupOption``, the first argument is the value and the second is the label. The order is the reverse of ``SelectOption``.
+* :meth:`ctx.get_resolved_values() <ModalSubmitContext.get_resolved_values>` and :attr:`ctx.file_uploads <ModalSubmitContext.file_uploads>` always provide lists, even for a single item.
+* Uploaded files are deleted from Discord after some time. To keep a file, send it in a message or save it, as its ``url`` expires.
+* If the ``custom_id`` does not exist in the modal, ``get_component()`` and ``get_resolved_values()`` return ``None``. All inputs are available as the list ``ctx.components``.
 
-Rules for an input
+Configuring inputs
 ------------------
 
-Users have to fill in every input except for ``Checkbox``, unless you say something else.
+By default, all inputs except ``Checkbox`` are required.
 
 .. list-table::
    :header-rows: 1
    :widths: 26 30 44
 
    * - Argument
-     - Inputs
-     - What it does
+     - Components
+     - Function
    * - ``required=False``
-     - All but ``Checkbox``
-     - The input can stay empty.
+     - All except ``Checkbox``
+     - Allows the input to be empty
    * - ``min_length``, ``max_length``
      - ``TextInput``
-     - The shortest and the longest text that is possible, up to 4000 characters
+     - The minimum and maximum length of the text, up to 4000 characters
    * - ``min_values``, ``max_values``
      - Select menus, ``CheckboxGroup``, ``FileUpload``
-     - How many choices or files are possible. Both are 1 if you leave them out, but in a ``CheckboxGroup`` all options can be checked. ``min_values=0`` needs ``required=False``.
+     - The minimum and maximum number of items or files. The default is 1, for ``max_values`` of a ``CheckboxGroup`` the number of options. ``min_values=0`` requires ``required=False``.
    * - ``placeholder``
      - ``TextInput``, select menus
-     - A hint that is visible while the input is empty
+     - The text displayed while the input is empty
    * - ``value``
      - ``TextInput``
-     - The text that is already there when the modal opens
+     - The initial text
    * - ``default``
-     - All but ``TextInput`` and ``FileUpload``
-     - What is already chosen: ``default=True`` for a ``Checkbox`` or an option, a color for a ``ColorPicker``, and members, roles or channels for their menus
+     - All except ``TextInput`` and ``FileUpload``
+     - The preselected value: ``default=True`` for a ``Checkbox`` or an option, a color for ``ColorPicker``, and objects for the menus of users, roles and channels
    * - ``channel_types``
      - ``ChannelSelection``
-     - The kinds of channels in the menu
+     - The types of channels in the menu
    * - ``file_types``
      - ``FileUpload``
-     - ``"image"``, ``"video"``, ``"audio"`` or endings such as ``".pdf"``. Discord only looks at the name of the file, not at what is in it.
+     - ``"image"``, ``"video"``, ``"audio"`` or an extension such as ``".pdf"``. Discord checks only the name of the file.
 
-A ``Checkbox`` can not be required. For something like "I have read the rules", use a ``CheckboxGroup`` with one option.
+A ``Checkbox`` cannot be required. For a mandatory confirmation, such as "I have read the rules", use a ``CheckboxGroup`` with one option.
 
-Editing something that exists
------------------------------
+Editing existing data
+---------------------
 
-The function that receives a modal does not know which entry the user is editing. Put the ID of the entry into the ``custom_id``, and receive the modal with a pattern.
+To identify the entry being edited, include its ID in the ``custom_id`` and handle the modal with a regular expression.
 
 .. code-block:: python
 
@@ -224,13 +224,13 @@ The function that receives a modal does not know which entry the user is editing
    client.add_interaction_command(edit_note)
    client.add_detect_modal(save_note)
 
-``/edit_note number:1`` opens a modal that already has the text, the color and the state of the note.
-The pattern has to match the whole ``custom_id``, and ``ctx.custom_id_match`` has the parts in parentheses.
+``/edit_note number:1`` opens a modal in which the text, color and state of the note are filled in.
+The pattern must match the entire ``custom_id``, and the groups are available through ``ctx.custom_id_match``.
 
-Waiting for a modal in the same function
-----------------------------------------
+Waiting for a submission
+------------------------
 
-With :meth:`Client.wait_for_modal`, the function that opens the modal also receives it and keeps its variables, here ``ctx.target``.
+:meth:`Client.wait_for_modal` waits for the submission in the function that opened the modal, so its variables, such as ``ctx.target``, remain accessible.
 
 .. code-block:: python
 
@@ -259,24 +259,24 @@ With :meth:`Client.wait_for_modal`, the function that opens the modal also recei
 
    client.add_interaction_command(report)
 
-``form`` is the context of the submission. Answer with it, not with ``ctx``, which has opened the modal as its response.
+``form`` is the context of the submission. Respond with ``form``, as ``ctx`` has already been responded to by opening the modal.
 
-* Always set a ``timeout`` in seconds. The bot is not told when a user closes the modal, so the function would wait forever.
-* ``ctx.id`` makes the ``custom_id`` different each time. If a user closes the modal and opens it again, two functions are waiting, and each one only takes its own modal.
-* If the ``custom_id`` is always the same, you need a ``check``, such as ``check=lambda form: form.author == ctx.author``. A submission for which it returns ``False`` goes to the next one in the list below.
-* After a restart, nobody waits any more. ``detect_modal`` still receives a modal that was opened before.
+* Always specify ``timeout`` in seconds. No event is sent when the user closes the modal, so the function would wait until the bot is stopped.
+* ``ctx.id`` makes the ``custom_id`` unique. If the user closes the modal and opens it again, each function receives only its own modal.
+* If the ``custom_id`` is fixed, specify a ``check``, such as ``check=lambda form: form.author == ctx.author``. If it returns ``False``, the next handler of the following section is checked.
+* A waiting function ends when the bot is restarted. ``detect_modal`` also handles modals that were opened before a restart.
 
-Who receives a submission
--------------------------
+Handler selection order
+-----------------------
 
-The client goes through this list, and the first match receives the submission.
+A submission is passed to the first matching handler in the following order.
 
-1. The function that waits for it with ``wait_for_modal``. If there are several, the one that has waited longest.
-2. All ``detect_modal`` functions with exactly this ``custom_id``.
-3. The ``detect_modal`` function with a matching pattern. If there are several, the one that was added first.
-4. Listeners of the event ``on_modal``.
+1. The function waiting with ``wait_for_modal``. If there are multiple, the one that started waiting first.
+2. All ``detect_modal`` handlers with an identical ``custom_id``.
+3. The ``detect_modal`` handler with a matching pattern. If there are multiple, the one registered first.
+4. Listeners for the event ``on_modal``.
 
-``on_modal`` is a good place for an answer to modals that nobody waits for any more.
+Use ``on_modal`` to respond to modals that no longer have a handler.
 
 .. code-block:: python
 
@@ -284,13 +284,13 @@ The client goes through this list, and the first match receives the submission.
    async def on_modal(ctx: interaction.ModalSubmitContext):
        await ctx.send("This form has expired. Please open it again.", hidden=True)
 
-Without this listener, Discord shows the user an error, and there is nothing in your terminal.
-:doc:`guide_events` has the events that follow when a ``detect_modal`` function has finished or failed.
+Without this listener, Discord displays an error to the user, and nothing is logged.
+For the events that occur after a ``detect_modal`` handler, see :doc:`guide_events`.
 
-Updating the message with the button
-------------------------------------
+Editing the message of a component
+----------------------------------
 
-If a button or a select menu opened the modal, ``ctx.update()`` changes the message that it belongs to.
+If the modal was opened by a component, ``ctx.update()`` edits the message that contains the component.
 
 .. code-block:: python
 
@@ -320,9 +320,9 @@ If a button or a select menu opened the modal, ``ctx.update()`` changes the mess
    client.add_detect_component(edit_board)
    client.add_detect_modal(board_form)
 
-**Edit** opens a modal with the current text of the message. After submitting, the same message has the new text and still has its button.
+**Edit** opens a modal with the current content of the message. After the submission, the content is changed and the button remains.
 
-If a command opened the modal, there is no such message. ``ctx.message`` is ``None``, and ``ctx.update()`` raises a ``RuntimeError``.
+If the modal was opened by a command, ``ctx.message`` is ``None``, and ``ctx.update()`` raises a ``RuntimeError``.
 
 Limits and errors
 -----------------
@@ -331,33 +331,33 @@ Limits and errors
    :header-rows: 1
    :widths: 56 44
 
-   * - What
+   * - Item
      - Limit
-   * - Components of a modal, including ``TextDisplay``
+   * - Components per modal, including ``TextDisplay``
      - 1 to 5
    * - Title of the modal, ``label`` of a ``Label``
-     - 45 characters each
+     - Up to 45 characters each
    * - ``description`` of a ``Label``
-     - 100 characters
+     - Up to 100 characters
    * - ``custom_id`` of the modal and of an input
-     - 1 to 100 characters, different for every input
-   * - Text and ``value`` of a ``TextInput``
-     - 4000 characters
+     - 1 to 100 characters. Unique among the inputs
+   * - Input and ``value`` of a ``TextInput``
+     - Up to 4000 characters
    * - ``placeholder``
-     - 100 characters in a ``TextInput``, 150 in a menu
+     - Up to 100 characters for ``TextInput``, 150 for select menus
    * - Value, label and description of an option
-     - 100 characters each
+     - Up to 100 characters each
 
-``ctx.modal()`` checks this before it sends anything, and raises a :exc:`ComponentError` that says what is wrong.
+``ctx.modal()`` validates the modal before opening it, and raises one of the following subclasses of :exc:`ComponentError`.
 
-* :exc:`ComponentPlacementError`: an input is not in a ``Label``, or a component is only for messages, such as a button.
-* :exc:`ComponentLimitError`: one of the limits is exceeded.
-* :exc:`ComponentFieldError`: arguments do not fit together, such as ``min_values=0`` without ``required=False``.
-* :exc:`DuplicateComponentError`: two inputs have the same ``custom_id``.
+* :exc:`ComponentPlacementError` - An input is not placed in a ``Label``, or the component is not available in modals, such as a button.
+* :exc:`ComponentLimitError` - A limit is exceeded.
+* :exc:`ComponentFieldError` - The arguments are incompatible, such as ``min_values=0`` without ``required=False``.
+* :exc:`DuplicateComponentError` - Two inputs have the same ``custom_id``.
 
 See also
 --------
 
-* :doc:`api_modals`: all inputs with their arguments
-* :doc:`guide_components`: patterns and waiting for buttons and select menus
-* :doc:`guide_responses`: answering a submission, which works as in a command
+* :doc:`api_modals` - Arguments of the input components
+* :doc:`guide_components` - Regular expressions and waiting for components
+* :doc:`guide_responses` - Response methods, which also apply to modals
