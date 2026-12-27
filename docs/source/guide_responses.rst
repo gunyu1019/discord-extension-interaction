@@ -3,48 +3,47 @@ Responses
 
 .. currentmodule:: discord.ext.interaction
 
-This guide shows everything that commands, buttons and modals can answer with, and how to change or delete an answer later.
-The last part lists what the context knows about the user and the place.
+Describes how to respond to commands, components and modals, how to edit and delete responses, and the attributes of the context.
 
-Ways to respond
----------------
+Response methods
+----------------
 
 .. list-table::
    :header-rows: 1
    :widths: 38 36 26
 
    * - Method
-     - What it does
-     - Where
+     - Description
+     - Available in
    * - :meth:`ctx.send() <InteractionContext.send>`
      - Sends a message
      - Commands, components, modals
    * - :meth:`ctx.defer() <InteractionContext.defer>`
-     - Shows that the bot is thinking, until the answer follows
+     - Defers the response and displays that the bot is thinking
      - Commands, components, modals
    * - :meth:`ctx.edit() <InteractionContext.edit>`, :meth:`ctx.delete() <InteractionContext.delete>`, :meth:`ctx.fetch() <InteractionContext.fetch>`
-     - Changes, deletes or gets a message that was sent
+     - Edits, deletes or fetches a sent message
      - Commands, components, modals
    * - :meth:`ctx.update() <ComponentsContext.update>`
-     - Changes the message that has the button or menu
-     - Components, and modals that a component has opened
+     - Edits the message that contains the component
+     - Components, and modals opened by a component
    * - :meth:`ctx.defer_update() <ComponentsContext.defer_update>`
-     - Announces an ``update()`` that takes longer
-     - The same as ``update()``
+     - Defers ``update()``
+     - Same as ``update()``
    * - :meth:`ctx.modal() <ApplicationContext.modal>`
-     - Opens a modal, see :doc:`guide_modals`
+     - Opens a modal. See :doc:`guide_modals`
      - Commands, components
    * - :meth:`ctx.launch_activity() <InteractionContext.launch_activity>`
-     - Opens the Activity of the bot, see :doc:`guide_activity`
+     - Launches the Activity of the bot. See :doc:`guide_activity`
      - Commands, components, modals
 
-An option with autocomplete is answered with suggestions only, see :doc:`guide_autocomplete`.
+Autocomplete can only be responded to with suggestions. See :doc:`guide_autocomplete`.
 
 First response and follow-ups
 -----------------------------
 
-Discord expects one first response. Every message after it is a *follow-up*.
-You call ``ctx.send()`` for both, and the package decides which one it is.
+Discord accepts one first response for each interaction. Every message sent after it is a *follow-up*.
+Both are sent with ``ctx.send()``, and the package determines the type automatically.
 
 .. code-block:: python
 
@@ -60,71 +59,71 @@ You call ``ctx.send()`` for both, and the package decides which one it is.
 
    client.add_interaction_command(race)
 
-"Ready?" is the response to the command. Three seconds later, "Go!" appears as a message of its own.
+"Ready?" is the first response, and "Go!" is sent as a follow-up after 3 seconds.
 
 .. list-table::
    :header-rows: 1
    :widths: 40 60
 
-   * - What was called before
-     - What ``ctx.send()`` does
-   * - Nothing
-     - It sends the first response.
+   * - Previously called method
+     - Behavior of ``ctx.send()``
+   * - None
+     - Sends the first response
    * - ``ctx.defer()``
-     - It puts the answer in the place where the bot is thinking. ``ctx.edit()`` does the same.
+     - Replaces the thinking state with the message. ``ctx.edit()`` behaves in the same way.
    * - ``ctx.defer_update()``
-     - It sends a new message. The message with the button stays as it is.
-   * - Another response
-     - It sends a follow-up.
+     - Sends a new message. The message with the component remains unchanged.
+   * - Other responses
+     - Sends a follow-up
 
-There are two time limits, and both start when the user does something.
+The following time limits apply from the moment the user uses the command or component.
 
 .. list-table::
    :header-rows: 1
    :widths: 75 25
 
-   * - What
-     - Time
-   * - The first response, also ``ctx.defer()``, ``ctx.defer_update()`` and ``ctx.modal()``
+   * - Operation
+     - Time limit
+   * - First response, including ``ctx.defer()``, ``ctx.defer_update()`` and ``ctx.modal()``
      - 3 seconds
-   * - Everything else: the answer after deferring, follow-ups, editing and deleting
+   * - Response after deferring, follow-ups, editing and deleting
      - 15 minutes
 
-If something has to happen later than that, send a normal message to the channel. :doc:`guide_messages` shows how.
+To send a message after 15 minutes, use a channel message. See :doc:`guide_messages`.
 
-What a message can contain
---------------------------
+Content of a message
+--------------------
 
 .. list-table::
    :header-rows: 1
    :widths: 30 70
 
    * - Argument of ``ctx.send()``
-     - What it is for
+     - Description
    * - ``content``
-     - The text, up to 2000 characters. It is the first argument, so you can leave out the name.
+     - The text of the message, up to 2000 characters. First positional argument.
    * - ``embed`` or ``embeds``
-     - One :class:`discord.Embed`, or a list with up to 10. All of them together can have 6000 characters.
+     - A :class:`discord.Embed`, or a list of up to 10. Up to 6000 characters in total.
    * - ``file`` or ``files``
-     - One :class:`discord.File`, or a list with up to 10
+     - A :class:`discord.File`, or a list of up to 10
    * - ``components``
-     - A list of :doc:`buttons and menus <guide_components>` or :doc:`layouts <guide_components_v2>`
+     - A list of :doc:`buttons and select menus <guide_components>` or :doc:`layout components <guide_components_v2>`
    * - ``poll``
      - A :class:`discord.Poll`
    * - ``hidden``
-     - ``True`` shows the message only to the user.
+     - If ``True``, the message is visible only to the user.
    * - ``silent``
-     - ``True`` sends the message without a push or desktop notification.
+     - If ``True``, the message is sent without push and desktop notifications.
    * - ``allowed_mentions``
-     - Who is notified by the mentions in the message, a :class:`discord.AllowedMentions`
+     - The mentions that trigger a notification (:class:`discord.AllowedMentions`)
    * - ``suppress_embeds``
-     - ``True`` hides all embeds, also the previews of links.
+     - If ``True``, all embeds including link previews are hidden.
    * - ``delete_after``
-     - The number of seconds after which the message is deleted. It has to be within the 15 minutes.
+     - The number of seconds after which the message is deleted, within the limit of 15 minutes.
    * - ``tts``
-     - ``True`` has the message read out by text-to-speech.
+     - If ``True``, the message is read out with text-to-speech.
 
-You can combine them, but not ``embed`` with ``embeds`` or ``file`` with ``files``. A message with a layout has no ``content``, embeds or poll.
+``embed`` and ``embeds``, and ``file`` and ``files``, cannot be used together. A message with layout components cannot contain ``content``, embeds or a poll.
 
 Embeds
 ``````
@@ -143,16 +142,16 @@ Embeds
 
    client.add_interaction_command(server_info)
 
-The answer is a box with a blue bar at the side, the name of the server as its title, and two fields below it.
+The example sends an embed with the name of the server as its title and two fields.
 
 .. photo:: responses-embed
 
-   The embed of ``/server_info``
+   The embed sent by ``/server_info``
 
 Files
 `````
 
-``discord.File`` takes the path of a file, such as ``discord.File("rules.pdf")``, or data from the memory.
+``discord.File`` takes a file path, such as ``discord.File("rules.pdf")``, or data in memory.
 
 .. code-block:: python
 
@@ -169,9 +168,9 @@ Files
 
    client.add_interaction_command(role_list)
 
-* Create a new ``discord.File`` for every message, because sending one closes it.
-* Each file can have up to ``ctx.attachment_size_limit`` bytes, which depends on the user and the server.
-* For an image in an embed, send both together and write ``embed.set_image(url="attachment://chart.png")`` with the name of the file.
+* A ``discord.File`` is closed after it is sent, so create a new object for each message.
+* The maximum size of a file is ``ctx.attachment_size_limit`` bytes, which depends on the user and the server.
+* To display an uploaded image in an embed, send both in the same message and specify the name of the file: ``embed.set_image(url="attachment://chart.png")``.
 
 Polls
 `````
@@ -192,27 +191,29 @@ Polls
 
    client.add_interaction_command(event_day)
 
-With ``multiple=True``, everyone can choose several answers.
-A poll has up to 300 characters for the question and up to 10 answers with 55 characters each, and it ends after 32 days at the latest.
-It can not be changed after it was sent.
+``multiple=True`` allows multiple answers. A poll cannot be edited after it is sent.
+
+* Question: up to 300 characters
+* Answers: up to 10, with up to 55 characters each
+* Duration: up to 32 days
 
 .. photo:: responses-poll
 
-   The poll of ``/event_day``
+   The poll sent by ``/event_day``
 
 Mentions
 ````````
 
-Mentions of users notify them. Mentions of roles and ``@everyone`` appear in a response, but notify nobody.
+In a response, mentions of users trigger a notification. Mentions of roles and ``@everyone`` are displayed, but do not trigger a notification.
 
-* ``allowed_mentions=discord.AllowedMentions(roles=True)`` notifies the mentioned roles as well.
-* ``allowed_mentions=discord.AllowedMentions.none()`` notifies nobody. Use it if the text comes from a user.
-* ``interaction.Client(allowed_mentions=...)`` sets the default for all messages.
+* ``allowed_mentions=discord.AllowedMentions(roles=True)`` - Also notifies the mentioned roles.
+* ``allowed_mentions=discord.AllowedMentions.none()`` - Disables all notifications. Recommended for text entered by users.
+* ``interaction.Client(allowed_mentions=...)`` - Specifies the default for all messages.
 
 Hidden responses
 ----------------
 
-Whether a message is hidden is decided when it is sent, and can not be changed later. Each follow-up can be different.
+``hidden`` is specified when a message is sent and cannot be changed afterwards. It can be different for each follow-up.
 
 .. code-block:: python
 
@@ -225,18 +226,18 @@ Whether a message is hidden is decided when it is sent, and can not be changed l
 
    client.add_interaction_command(suggest)
 
-Everyone sees the idea. Only the user sees the thanks.
+In the example, the idea is visible to everyone, and the confirmation only to the user.
 
-A deferred response is decided by ``ctx.defer()``, because the message is already there while the bot is thinking.
+For a deferred response, the visibility is determined by ``ctx.defer()``.
 
-* After ``ctx.defer(hidden=True)``, the answer is hidden. ``ctx.send()`` does not need ``hidden=True`` any more.
-* After ``ctx.defer()``, the answer is for everyone. ``ctx.send("...", hidden=True)`` raises a ``RuntimeError`` then, and sends nothing.
+* After ``ctx.defer(hidden=True)``, the response is hidden. ``hidden=True`` is not required in ``ctx.send()``.
+* After ``ctx.defer()``, the response is visible to everyone. ``ctx.send("...", hidden=True)`` raises a ``RuntimeError`` and no message is sent.
 
-Editing and deleting
---------------------
+Editing and deleting responses
+------------------------------
 
-``ctx.edit()`` and ``ctx.delete()`` without an ID belong to the first response.
-For a follow-up, pass the ID of the message that ``ctx.send()`` has returned.
+Without an ID, ``ctx.edit()`` and ``ctx.delete()`` apply to the first response.
+For a follow-up, pass the ID of the message returned by ``ctx.send()``.
 
 .. code-block:: python
 
@@ -260,21 +261,21 @@ For a follow-up, pass the ID of the message that ``ctx.send()`` has returned.
 
    client.add_interaction_command(tournament)
 
-After ten minutes, the first message has a new text and no button any more, and the hidden note is gone.
+After 10 minutes, the content of the first message is changed, its button is removed, and the hidden follow-up is deleted.
 
-Only what you pass is changed, also by ``ctx.update()``. To remove something, pass an empty value:
+Only the specified arguments are changed. This also applies to ``ctx.update()``. To remove an element, pass an empty value.
 
-* ``content=None`` removes the text, ``embed=None`` all embeds, and ``components=[]`` all buttons and menus.
-* ``attachments`` of ``ctx.edit()`` is the list of all files that the message has afterwards. ``[]`` removes them, and ``[*message.attachments, discord.File("photo.png")]`` adds one to those of ``message``.
-* ``ctx.update()`` has ``file`` and ``files`` instead, which replace the old files. ``files=[]`` removes them.
+* ``content=None`` removes the content, ``embed=None`` all embeds, and ``components=[]`` all components.
+* ``attachments`` of ``ctx.edit()`` specifies all files of the edited message. ``[]`` removes all files, and ``[*message.attachments, discord.File("photo.png")]`` adds a file to the existing ones.
+* ``ctx.update()`` uses ``file`` and ``files`` instead, which replace the existing files. ``files=[]`` removes all files.
 
-``ctx.send()``, ``ctx.edit()`` and ``ctx.fetch()`` return a :class:`Message`, with attributes such as ``id``, ``jump_url`` and ``components``.
-Its own methods, such as ``message.edit()``, have no limit of 15 minutes. But they need access to the channel, and they do not work for hidden messages. See :doc:`guide_messages`.
+``ctx.send()``, ``ctx.edit()`` and ``ctx.fetch()`` return a :class:`Message`.
+The methods of this object, such as ``message.edit()``, are not subject to the limit of 15 minutes. They require access to the channel and are not available for hidden messages. See :doc:`guide_messages`.
 
-Updating the message of a button
---------------------------------
+Editing the message of a component
+----------------------------------
 
-``ctx.update()`` always changes the message that has the button or menu, whatever you have sent before.
+``ctx.update()`` always edits the message that contains the component, regardless of previous responses.
 
 .. code-block:: python
 
@@ -295,70 +296,85 @@ Updating the message of a button
    client.add_interaction_command(ticket)
    client.add_detect_component(take_ticket)
 
-Pressing the button removes it from the ticket, whose text stays. A new message says who helps.
+When the button is clicked, it is removed from the message and the content remains. The user who clicked it is announced in a new message.
 
-``ctx.edit()`` and ``ctx.delete()`` without an ID are different. They belong to the first response, and that can be either message.
+In contrast, ``ctx.edit()`` and ``ctx.delete()`` without an ID apply to the first response, so the target depends on the method used for it.
 
 .. list-table::
    :header-rows: 1
    :widths: 30 35 35
 
    * - First response
-     - ``ctx.update()`` changes
-     - ``ctx.edit()`` and ``ctx.delete()`` change
-   * - None yet
-     - The message with the button
-     - Nothing, they fail
+     - Target of ``ctx.update()``
+     - Target of ``ctx.edit()`` and ``ctx.delete()``
+   * - No response yet
+     - Message with the component
+     - None (fails)
    * - ``ctx.update()``, ``ctx.defer_update()``
-     - The message with the button
-     - The message with the button
+     - Message with the component
+     - Message with the component
    * - ``ctx.send()``
-     - The message with the button
-     - The new message
+     - Message with the component
+     - New message
    * - ``ctx.defer()``
-     - Nothing until ``ctx.send()`` has answered, it raises a ``RuntimeError``
-     - The new message
+     - Raises a ``RuntimeError`` until ``ctx.send()`` is called
+     - New message
    * - ``ctx.modal()``
-     - The message with the button
-     - Nothing, they fail
+     - Message with the component
+     - None (fails)
 
-* ``ctx.defer()`` announces a new message, so an update does not fit. If the update takes longer than 3 seconds, call ``ctx.defer_update()`` first. The user sees no sign of waiting then.
-* ``ctx.defer_update()`` followed by ``ctx.delete()`` deletes the message with the button, for example for a button **Close**.
-* ``ctx.update()`` returns nothing. ``ctx.message`` is the message as it was when the button was pressed.
-* In the function of a modal, ``ctx.message`` is ``None`` if a command has opened it. ``ctx.update()`` raises a ``RuntimeError`` then.
+* ``ctx.defer()`` is used for a new message. If editing the message takes longer than 3 seconds, call ``ctx.defer_update()`` first. No loading state is displayed to the user in this case.
+* To delete the message with the component, such as for a **Close** button, call ``ctx.defer_update()`` and then ``ctx.delete()``.
+* ``ctx.update()`` has no return value. ``ctx.message`` is the message at the time the component was used.
+* If a modal was opened by a command, ``ctx.message`` of the modal is ``None``, and ``ctx.update()`` raises a ``RuntimeError``.
 
-Responding twice
-----------------
+Checking the response state
+---------------------------
 
-``ctx.send()`` works at any time. The methods that have to be the first response raise an error if there is one already.
+``ctx.send()`` can be called at any time. Methods that must be the first response raise an exception if the interaction has already been responded to.
 
-* ``ctx.defer()`` and ``ctx.defer_update()`` raise :exc:`AlreadyDeferred` if the response is deferred, and a ``RuntimeError`` if there was an answer.
-* ``ctx.modal()`` and ``ctx.launch_activity()`` raise a ``RuntimeError`` in both cases.
+.. list-table::
+   :header-rows: 1
+   :widths: 44 28 28
 
-Two attributes tell what has happened so far. ``ctx.deferred`` is ``True`` while a deferred response waits for its answer, and ``ctx.responded`` is ``True`` after an answer.
-A function that is used by several commands can check ``if not (ctx.deferred or ctx.responded):`` before it calls ``ctx.defer()``.
+   * - Method
+     - Response deferred
+     - Already responded
+   * - ``ctx.defer()``, ``ctx.defer_update()``
+     - :exc:`AlreadyDeferred`
+     - ``RuntimeError``
+   * - ``ctx.modal()``, ``ctx.launch_activity()``
+     - ``RuntimeError``
+     - ``RuntimeError``
 
-Follow-ups of user-installed apps
----------------------------------
+The state is available as the following attributes.
 
-If a user has installed the bot for themselves, but the server has not, Discord allows only five follow-ups. The first response does not count.
-``ctx.followup_remaining`` is the number that is left, or ``None`` if there is no limit.
+* ``ctx.deferred`` - ``True`` while the response is deferred and not yet sent
+* ``ctx.responded`` - ``True`` after a response was sent
 
-At 0, another ``ctx.send()`` raises a :exc:`discord.HTTPException`. Put long lists into one message instead.
+In a function shared by multiple commands, check ``if not (ctx.deferred or ctx.responded):`` before calling ``ctx.defer()``.
 
-What the context knows
-----------------------
+Follow-up limit of user installations
+-------------------------------------
 
-Every context has these attributes. The ones that belong to a command, component or modal are in :doc:`api_context`.
+If the bot is installed only by the user and not in the server, up to five follow-ups can be sent. The first response is not counted.
+The remaining number is available as ``ctx.followup_remaining``, which is ``None`` if there is no limit.
+
+Calling ``ctx.send()`` after the limit is reached raises a :exc:`discord.HTTPException`. Combine long lists in a single message.
+
+Attributes of the context
+-------------------------
+
+The following attributes are common to all contexts. For the attributes of commands, components and modals, see :doc:`api_context`.
 
 .. list-table::
    :header-rows: 1
    :widths: 40 60
 
    * - Attribute
-     - What it is
+     - Description
    * - ``ctx.author``
-     - Who used the command, pressed the button or sent the modal
+     - The user who used the command or component, or submitted the modal
    * - ``ctx.guild``, ``ctx.guild_id``
      - The server and its ID
    * - ``ctx.channel``, ``ctx.channel_id``
@@ -366,25 +382,25 @@ Every context has these attributes. The ones that belong to a command, component
    * - ``ctx.me``
      - The bot as a member of the server
    * - ``ctx.created_at``
-     - When it happened, a ``datetime`` with time zone
+     - The time of the interaction, a timezone-aware ``datetime``
    * - ``ctx.locale``, ``ctx.guild_locale``
-     - The language of the user and of the server, see :doc:`guide_localization`
+     - The language of the user and of the server. See :doc:`guide_localization`
    * - ``ctx.permissions``, ``ctx.app_permissions``
-     - What the user and the bot are allowed to do in this channel, see :doc:`guide_permissions`
+     - The permissions of the user and of the bot in the channel. See :doc:`guide_permissions`
    * - ``ctx.context``
-     - The kind of place, a value of :class:`ApplicationContextType`
+     - The type of the place, a value of :class:`ApplicationContextType`
    * - ``ctx.entitlements``
      - The purchases and subscriptions of the user and the server, a list of :class:`discord.Entitlement`
    * - ``ctx.attachment_size_limit``
-     - The size of the largest file that you can send, in bytes
+     - The maximum size of a file in bytes
    * - ``ctx.command_guild_id``
-     - The server that the command is registered to, or ``None`` for a global command. See :doc:`guide_guild_commands`.
+     - The ID of the server in which the command is registered, or ``None`` for a global command. See :doc:`guide_guild_commands`
    * - ``ctx.voice_client``
-     - The voice connection of the bot in this server, or ``None``
+     - The voice connection of the bot in the server, or ``None``
    * - ``ctx.client``, ``ctx.interaction``
-     - The client, and the :class:`discord.Interaction`
+     - The client and the :class:`discord.Interaction`
    * - ``ctx.envelope``
-     - Everything that Discord has sent, read-only
+     - The raw data sent by Discord (read-only)
 
 .. code-block:: python
 
@@ -398,20 +414,32 @@ Every context has these attributes. The ones that belong to a command, component
 
    client.add_interaction_command(bug_info)
 
-The answer has three lines, for example "Direct message", "Language: en-US" and "Files: up to 20 MB".
+The example responds with three lines, such as "Direct message", "Language: en-US" and "Files: up to 20 MB".
 
-Some attributes depend on the place.
+The values of some attributes depend on the place.
 
-* **Direct messages**: ``ctx.guild``, ``ctx.guild_id`` and ``ctx.guild_locale`` are ``None``. ``ctx.author`` is a :class:`discord.User` instead of a :class:`discord.Member`, ``ctx.me`` is ``client.user``, and ``ctx.permissions`` is empty.
-* **Threads**: ``ctx.channel`` is a :class:`discord.Thread`, and ``ctx.channel.parent`` is the channel that it belongs to.
-* **Servers without the bot**, where only the user has installed it: ``ctx.guild`` is ``None``, but ``ctx.guild_id`` is there. ``ctx.author`` and ``ctx.me`` are the same as in direct messages. Details of the member are in the envelope, for example ``ctx.envelope.member.nick``.
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
 
-``ctx.envelope`` has the names of the `Discord documentation <https://docs.discord.com/developers/interactions/receiving-and-responding>`__, and a missing name is ``None``.
-It contains the token of the interaction, so do not send all of it to a channel.
+   * - Place
+     - Values
+   * - DM
+     - ``ctx.guild``, ``ctx.guild_id`` and ``ctx.guild_locale`` are ``None``. ``ctx.author`` is a :class:`discord.User`, ``ctx.me`` is ``client.user``, and ``ctx.permissions`` is empty.
+   * - Thread
+     - ``ctx.channel`` is a :class:`discord.Thread`. The parent channel is ``ctx.channel.parent``.
+   * - Server without the bot (user installation)
+     - ``ctx.guild`` is ``None``, but ``ctx.guild_id`` is available. ``ctx.author`` and ``ctx.me`` are the same as in DMs. Information about the member is available in the raw data, such as ``ctx.envelope.member.nick``.
+
+The attributes of ``ctx.envelope`` correspond to the `Discord documentation <https://docs.discord.com/developers/interactions/receiving-and-responding>`__. Attributes that do not exist are ``None``.
+
+.. warning::
+
+   ``ctx.envelope`` contains the token of the interaction. Do not send the entire object to a channel.
 
 See also
 --------
 
-* :doc:`api_context`: all methods and attributes of the contexts
-* :doc:`guide_components`: buttons and select menus, and how to react to them
-* :doc:`guide_messages`: messages that do not answer anything
+* :doc:`api_context` - Methods and attributes of the contexts
+* :doc:`guide_components` - Creating and handling buttons and select menus
+* :doc:`guide_messages` - Messages that are not a response
