@@ -3,36 +3,38 @@ Commands
 
 .. currentmodule:: discord.ext.interaction
 
-This guide shows the three kinds of commands, how to put several actions under one name, and how to keep related commands together in a class.
+Describes the types of commands, subcommands, and how to group commands in a class.
 
-The examples of all guides leave out what every bot has: the imports of ``discord`` and ``interaction``, the ``client`` and ``client.run()``.
-They are the same as in :doc:`tutorial_first_command`.
+.. note::
 
-Kinds of commands
+   The examples of the guides omit the imports of ``discord`` and ``interaction``, the creation of the ``client`` and ``client.run()``.
+   For the complete code, see :doc:`tutorial_first_command`.
+
+Types of commands
 -----------------
 
 .. list-table::
    :header-rows: 1
    :widths: 20 40 40
 
-   * - Kind
-     - Where users find it
-     - How you define it
+   * - Type
+     - Usage
+     - Decorator
    * - Slash command
-     - Typing ``/`` in a channel
+     - Type ``/`` in a channel
      - :func:`@interaction.command() <command>`
    * - User command
-     - Right-clicking a user, then **Apps**
+     - Right-click a user and select **Apps**
      - :func:`@interaction.user() <user>`
    * - Message command
-     - Right-clicking a message, then **Apps**
+     - Right-click a message and select **Apps**
      - :func:`@interaction.message() <message>`
 
-All three are functions with a context as the first argument, and all three are added with :meth:`Client.add_interaction_command`.
-What they answer, who may use them and where they are registered works in the same way.
+All types receive a context as the first argument and are registered with :meth:`Client.add_interaction_command`.
+Responses, permissions and server restrictions are configured in the same way for all types.
 
-Slash commands
---------------
+Creating a slash command
+------------------------
 
 .. code-block:: python
 
@@ -43,12 +45,12 @@ Slash commands
 
    client.add_interaction_command(show_rule)
 
-``/rules`` answers "Rule 1: Be kind to each other.", and with ``number`` set to 2 the text begins with "Rule 2".
+``/rules`` responds with "Rule 1: Be kind to each other.". With 2 for ``number``, the response begins with "Rule 2".
 
-Without ``name``, the command has the name of the function.
-Every parameter after ``ctx`` is an option, which :doc:`guide_options` explains.
+If ``name`` is omitted, the name of the function is used as the name of the command.
+Each parameter after ``ctx`` is an option. For details, see :doc:`guide_options`.
 
-The other arguments of the decorator belong to topics that have their own guide.
+The other arguments of the decorator are described in the following guides.
 
 .. list-table::
    :header-rows: 1
@@ -67,11 +69,11 @@ The other arguments of the decorator belong to topics that have their own guide.
    * - ``sync_command``
      - :doc:`guide_synchronization`
 
-User and message commands
--------------------------
+Creating a user or message command
+----------------------------------
 
-These commands belong to something that the user has selected, so they need no options.
-The function receives it as ``ctx.target``.
+User commands and message commands are executed on a selected user or message, and do not support options.
+The selected user or message is available as ``ctx.target``.
 
 .. code-block:: python
 
@@ -88,11 +90,11 @@ The function receives it as ``ctx.target``.
    client.add_interaction_command(wave)
    client.add_interaction_command(save_message)
 
-A right-click on a user now shows **Wave** in the menu **Apps**, and a right-click on a message shows **Save message**.
+**Wave** is displayed in the **Apps** menu of a user, and **Save message** in the **Apps** menu of a message.
 
 .. photo:: commands-user-menu
 
-   **Wave** in the menu **Apps** of a user
+   **Wave** in the **Apps** menu of a user
 
 .. list-table::
    :header-rows: 1
@@ -102,26 +104,26 @@ A right-click on a user now shows **Wave** in the menu **Apps**, and a right-cli
      - :class:`UserCommandContext`
      - :class:`MessageCommandContext`
    * - ``ctx.author``
-     - Who used the command
-     - Who used the command
+     - The user of the command
+     - The user of the command
    * - ``ctx.target``
      - The selected user, a :class:`discord.Member` or :class:`discord.User`
      - The selected message, a :class:`Message`
    * - ``ctx.user``
-     - The same as ``ctx.target``
+     - Same as ``ctx.target``
      - Not available
    * - ``ctx.message``
      - Not available
-     - The same as ``ctx.target``
+     - Same as ``ctx.target``
 
-* The names may have spaces and capital letters, unlike those of slash commands.
-* There is no ``description``, because Discord does not allow one.
-* ``ctx.target`` is a :class:`discord.User` if the selected user is not in the server, for example after leaving it.
+* Unlike the names of slash commands, the names can contain spaces and uppercase letters.
+* ``description`` is not supported by Discord for these types.
+* If the selected user is not a member of the server, ``ctx.target`` is a :class:`discord.User`.
 
-Subcommands
------------
+Creating subcommands
+--------------------
 
-A command can have several actions. Each action is a function of its own with its own options.
+A command can be divided into subcommands. Each subcommand has its own function and options.
 
 .. code-block:: python
 
@@ -142,15 +144,17 @@ A command can have several actions. Each action is a function of its own with it
 
    client.add_interaction_command(note)
 
-Users now see ``/note show`` and ``/note write`` in the list. ``/note`` alone is not there any more.
-Only the command itself is added to the client. Its subcommands come along.
+``/note show`` and ``/note write`` are displayed in the command list. ``/note`` alone cannot be used.
+Only the top-level command is registered. Its subcommands are registered with it.
 
 .. photo:: commands-subcommands
 
    The subcommands of ``/note``
 
-If there are many of them, a group adds one more level.
-Subcommands and groups have to be above the line ``client.add_interaction_command(note)``. The client does not know the options of those that are defined later.
+Subcommand groups
+`````````````````
+
+Subcommands can be divided into groups. The following example defines ``/note reader add`` and ``/note reader show_all``.
 
 .. code-block:: python
 
@@ -168,25 +172,28 @@ Subcommands and groups have to be above the line ``client.add_interaction_comman
    async def show_all(ctx: interaction.ApplicationContext, title: str):
        await ctx.send(f"Nobody can read {title} yet.")
 
-These are ``/note reader add`` and ``/note reader show_all``.
+.. note::
+
+   Define all subcommands and groups before ``client.add_interaction_command(note)`` is called.
+   The options of subcommands that are defined later are not registered.
 
 .. list-table::
    :header-rows: 1
    :widths: 34 66
 
-   * - What it can have
-     - Rule
-   * - A command
-     - Up to 25 subcommands and groups together. It can not have options of its own then.
-   * - A group
-     - Up to 25 subcommands, but no other group.
+   * - Target
+     - Constraints
+   * - Command
+     - Up to 25 subcommands and groups in total. A command with subcommands cannot have options.
+   * - Group
+     - Up to 25 subcommands. Groups cannot be nested.
    * - Permissions and ``scope``
-     - Only the command has them, and they apply to all of its subcommands. Use separate commands if the permissions differ.
+     - Specified on the top-level command and applied to all subcommands. For different permissions, create separate commands.
 
-Commands in a class
--------------------
+Grouping commands in a cog
+--------------------------
 
-A class that keeps commands together is called a *cog*. The commands can share data through ``self``.
+A *cog* is a class that groups commands. The commands can share data through ``self``.
 
 .. code-block:: python
 
@@ -207,14 +214,13 @@ A class that keeps commands together is called a *cog*. The commands can share d
 
    client.add_interaction_cog(Counter(client))
 
-:meth:`Client.add_interaction_cog` adds everything in the class: commands with their subcommands, :doc:`component <guide_components>` and :doc:`modal <guide_modals>` functions, and :doc:`listeners <guide_events>`.
-You do not call ``add_interaction_command()`` for them.
+:meth:`Client.add_interaction_cog` registers all commands, subcommands, :doc:`component handlers <guide_components>`, :doc:`modal handlers <guide_modals>` and :doc:`listeners <guide_events>` of the class.
 
-* Pass an object, so ``Counter(client)`` and not ``Counter``. The class alone raises a ``TypeError``.
-* ``client.cog["Counter"]`` returns the object later. The key is the name of the class, or the ``name`` that you give to ``add_interaction_cog()``.
-* With an attribute ``scope`` in the class, the commands are only available in certain servers. See :doc:`guide_guild_commands`.
+* Pass an instance, such as ``Counter(client)``. Passing the class raises a ``TypeError``.
+* ``client.cog["Counter"]`` returns the registered instance. The key is the name of the class, or the ``name`` passed to ``add_interaction_cog()``.
+* The class attribute ``scope`` restricts the commands to specific servers. See :doc:`guide_guild_commands`.
 
-Usually every cog has its own file, which :doc:`guide_extensions` is about.
+To place each cog in a separate file, see :doc:`guide_extensions`.
 
 Removing commands
 -----------------
@@ -224,37 +230,37 @@ Removing commands
    client.delete_interaction(show_rule)
    client.remove_interaction_cog("Counter")
 
-From then on, the client does not run these commands any more.
-If they are synchronized, they are deleted at Discord as well, with the permissions that administrators have set for them.
+Removed commands are no longer executed.
+If the commands are synchronized, they are also deleted from Discord, including the permissions configured by server administrators.
 
-Names and limits
-----------------
+Limits
+------
 
 .. list-table::
    :header-rows: 1
    :widths: 40 60
 
-   * - What
+   * - Item
      - Limit
    * - Name of a slash command, subcommand or group
-     - 1 to 32 characters: lowercase letters of any language, digits, ``-`` and ``_``
+     - 1 to 32 characters. Lowercase letters of any language, digits, ``-`` and ``_``
    * - Name of a user or message command
      - 1 to 32 characters
    * - Description
      - 1 to 100 characters
-   * - Global commands of a bot
+   * - Global commands per bot
      - 100 slash commands, 15 user commands and 15 message commands
-   * - Commands of one server
-     - The same number again, for each server
-   * - One command with everything in it
-     - 8000 characters for all names, descriptions and values together
+   * - Guild commands per server
+     - Same numbers, counted separately for each server
+   * - Total size of a command
+     - 8000 characters for all names, descriptions and values
 
-Two commands of the same kind can not have the same name. Adding the second one raises a :exc:`CommandRegistrationError`.
-The other limits are checked when the commands are sent to Discord, and a command that breaks one is skipped with a :exc:`CommandLimitError`.
+Commands of the same type must have different names. Registering a duplicate name raises a :exc:`CommandRegistrationError`.
+The other limits are checked during the synchronization. A command that exceeds a limit is skipped with a :exc:`CommandLimitError`.
 
 See also
 --------
 
-* :doc:`api_commands`: all arguments of the decorators
-* :doc:`guide_options`: types, limits and choices of the options
-* :doc:`guide_responses`: everything a command can answer
+* :doc:`api_commands` - Arguments of the decorators
+* :doc:`guide_options` - Types, ranges and choices of options
+* :doc:`guide_responses` - Responding to commands
