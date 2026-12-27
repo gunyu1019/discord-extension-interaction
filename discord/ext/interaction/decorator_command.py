@@ -134,40 +134,39 @@ class _Autocompletable:
     _options_bound = False
 
     def autocomplete(self, option_name: str):
-        """A decorator that sets the autocomplete handler of an option.
+        """A decorator that defines the autocomplete handler of an option.
 
-        The handler is called with the :class:`AutocompleteContext`, after ``self``
-        for a command of a cog. While the user types in that option, only this handler
-        runs: ``on_autocomplete`` is not dispatched.
+        The handler receives the :class:`AutocompleteContext`, preceded by ``self`` in a
+        cog. For this option, only the handler is called, and ``on_autocomplete`` is not
+        dispatched.
 
-        It responds with :meth:`AutocompleteContext.autocomplete`, or returns the
-        choices: a list or other iterable of :class:`CommandOptionChoice`, or of
-        :class:`str`, :class:`int` and :class:`float`, which are both the name and the
-        value of a choice. The return value is ignored if the handler has already
-        responded. If it returns ``None`` without responding, nothing is sent and
-        Discord tells the user that loading the options failed; return ``[]`` to show
-        that there are none.
+        The handler responds with :meth:`AutocompleteContext.autocomplete` or returns
+        the choices as an iterable of :class:`CommandOptionChoice`, :class:`str`,
+        :class:`int` or :class:`float`. For the latter three, the value is used as both
+        the name and the value. The return value is ignored if the handler has already
+        responded. If the handler returns ``None`` without responding, Discord displays
+        that the options could not be loaded. To display an empty list, return ``[]``.
 
-        Errors, including more than 25 choices and a response Discord
-        rejects, are dispatched as ``on_autocomplete_error(ctx, error)``, and logged
-        if nothing listens to it. :meth:`Client.can_run` is not asked.
+        Errors, including more than 25 choices and responses rejected by Discord, are
+        dispatched as ``on_autocomplete_error(ctx, error)``. If no listener is
+        registered, they are logged. :meth:`Client.can_run` is not applied.
 
-        The function is returned unchanged, so it can handle several options. A
-        decorator that wraps it has to be written below this one to take effect.
+        The function is returned unchanged, so it can be used for multiple options.
+        Other decorators that wrap the function must be placed below this decorator.
 
         Parameters
         ----------
         option_name: str
-            The name of the option in Discord, or the name of its parameter if no
-            option has that name in Discord.
+            The name of the option on Discord. If no option has this name, the name of
+            the parameter.
 
         Raises
         ------
         TypeError
             The option already has a handler, or the function is not a coroutine
-            function. When the command is added to a client, or here if that has
-            happened already: it has no such option, or the option does not have
-            ``autocomplete=True``.
+            function. Also raised if the option does not exist or does not have
+            ``autocomplete=True``. This is checked when the command is added to a
+            client, or immediately if it has already been added.
         """
         if not isinstance(option_name, str):
             raise TypeError(
@@ -420,48 +419,48 @@ class _LocalizedCommand(_LocalizedFunctions):
         description: str = None,
         call_original: bool = None,
     ):
-        """A decorator that translates the command to a language.
+        """A decorator that defines the localization of the command for a language.
 
-        Users with that language see the translated name and description, and the
-        decorated function runs for them. If its body is empty, which means ``pass``,
-        ``...``, ``return``, ``return None`` or only a docstring, the function of the
-        command runs instead.
+        The translated name and description are displayed to users with this language,
+        and the decorated function is called. If its body is empty (``pass``, ``...``,
+        ``return``, ``return None`` or only a docstring), the original function is
+        called instead.
 
-        The function receives the options by the names of the parameters in the
-        function of the command. Parameters it does not need can be left out. Types
-        and limits of the options, their translations and autocomplete are those of
-        the command.
+        The function receives the options with the parameter names of the original
+        function. Unused parameters can be omitted. The types, constraints, translations
+        and autocomplete of the options are taken from the original command.
 
-        Without a translation for ``en-US``, Discord shows that for ``en-GB`` and the
-        other way round, and that for ``es-ES`` instead of ``es-419``. The function is
-        chosen in the same way. If the command is in American English and has a
-        translation for ``en-GB``, add one for ``en-US`` too.
+        If there is no translation for ``en-US``, Discord displays the one for ``en-GB``
+        and vice versa. If there is none for ``es-419``, the one for ``es-ES`` is
+        displayed. The function is selected by the same rule. For a command in American
+        English with a translation for ``en-GB``, specify a translation for ``en-US`` as
+        well.
 
-        The function is returned unchanged, so it can be used for several languages.
+        The function is returned unchanged, so it can be used for multiple languages.
 
         Parameters
         ----------
         locale: Union[discord.Locale, str]
-            The language, for example ``discord.Locale.korean`` or ``"ko"``.
+            The language, such as ``discord.Locale.korean`` or ``"ko"``.
         name: Optional[str]
-            The translated name. The name of the function if not given.
+            The translated name. Defaults to the name of the function.
         description: Optional[str]
-            The translated description. That of the command if not given.
+            The translated description. Defaults to the description of the command.
         call_original: Optional[bool]
-            Whether the function of the command runs instead of the decorated one. If
-            not given, it runs if the body of the decorated function is empty. This
-            can not be found out for compiled functions (Cython, Nuitka): they need
-            this argument.
+            Whether to call the original function instead of the decorated function. By
+            default, the original function is called if the body of the decorated
+            function is empty. This cannot be determined for compiled functions (Cython,
+            Nuitka), for which the argument is required.
 
         Raises
         ------
         ValueError
-            The command already has a translation for that language, Discord does not
-            have the language, or does not allow the name or description.
+            The command already has a translation for the language, the language is not
+            supported by Discord, or the name or description is invalid.
         TypeError
-            The function is not a coroutine function. When the command is added to a
-            client, or here if that has happened already: the function has a parameter
-            that the function of the command does not have.
+            The function is not a coroutine function. Also raised if the function has a
+            parameter that the original function does not have. This is checked when the
+            command is added to a client, or immediately if it has already been added.
         """
         return self._localization_decorator(locale, name, description, call_original)
 
@@ -492,28 +491,28 @@ class _LocalizedMenuCommand(_LocalizedFunctions):
         *,
         call_original: bool = None,
     ):
-        """A decorator that translates the command to a language.
+        """A decorator that defines the localization of the command for a language.
 
-        It works like :meth:`Command.localization`, but there is no description, and
-        the name may contain spaces and capital letters.
+        Same as :meth:`Command.localization`, but without a description. The name can
+        contain spaces and uppercase letters.
 
         Parameters
         ----------
         locale: Union[discord.Locale, str]
-            The language, for example ``discord.Locale.korean`` or ``"ko"``.
+            The language, such as ``discord.Locale.korean`` or ``"ko"``.
         name: Optional[str]
-            The translated name. The name of the function if not given.
+            The translated name. Defaults to the name of the function.
         call_original: Optional[bool]
-            Whether the function of the command runs instead of the decorated one.
+            Whether to call the original function instead of the decorated function.
 
         Raises
         ------
         ValueError
-            The command already has a translation for that language, Discord does not
-            have the language, or does not allow the name.
+            The command already has a translation for the language, the language is not
+            supported by Discord, or the name is invalid.
         TypeError
-            The function is not a coroutine function, or does not take the same
-            arguments as the function of the command.
+            The function is not a coroutine function, or its parameters differ from the
+            original function.
         """
         return self._localization_decorator(locale, name, None, call_original)
 
@@ -531,7 +530,7 @@ class _LocalizedMenuCommand(_LocalizedFunctions):
 
 # Subcommand
 class SubCommand(_Autocompletable, _LocalizedCommand, BaseCore, ApplicationSubcommand):
-    """A subcommand, made by :meth:`Command.subcommand` or
+    """A subcommand created by :meth:`Command.subcommand` or
     :meth:`SubCommandGroup.subcommand`.
 
     Attributes
@@ -541,14 +540,15 @@ class SubCommand(_Autocompletable, _LocalizedCommand, BaseCore, ApplicationSubco
     description: str
         The description of the subcommand.
     options: list[CommandOption]
-        The options. Those that come from the parameters of the function are only in it
-        once the command is added to a client.
+        The options. Options defined by the parameters of the function are included
+        after the command is added to a client.
     parents: Union[Command, SubCommandGroup]
-        The command or group that the subcommand belongs to.
+        The command or group to which the subcommand belongs.
     top_parents: Command
-        The command that the subcommand belongs to, also if it is in a group.
+        The top-level command to which the subcommand belongs, including subcommands in
+        a group.
     cog: Optional[object]
-        The cog that the subcommand belongs to.
+        The cog to which the subcommand belongs.
     """
 
     def __init__(self, func: Callable, parents, *args, **kwargs):
@@ -577,9 +577,9 @@ class SubCommand(_Autocompletable, _LocalizedCommand, BaseCore, ApplicationSubco
 
 
 class SubCommandGroup(_Localizable, BaseCore, ApplicationSubcommandGroup):
-    """A group of subcommands, made by :meth:`Command.subcommand_group`.
+    """A group of subcommands created by :meth:`Command.subcommand_group`.
 
-    A group cannot be used itself, so its function never runs.
+    A group cannot be used itself, so its function is not executed.
 
     Attributes
     ----------
@@ -590,9 +590,9 @@ class SubCommandGroup(_Localizable, BaseCore, ApplicationSubcommandGroup):
     options: list[SubCommand]
         The subcommands of the group.
     parents: Command
-        The command that the group belongs to.
+        The command to which the group belongs.
     cog: Optional[object]
-        The cog that the group belongs to.
+        The cog to which the group belongs.
     """
 
     options: list[SubCommand]
@@ -620,17 +620,17 @@ class SubCommandGroup(_Localizable, BaseCore, ApplicationSubcommandGroup):
         Parameters
         ----------
         name: Optional[str]
-            The name of the subcommand. The name of the function if not given.
+            The name of the subcommand. Defaults to the name of the function.
         description: str
-            The description of the subcommand; max 100 characters.
+            The description of the subcommand. Max. 100 characters.
         cls
-            The class to construct with. You usually don't change ``cls``.
+            The class of the created object. Changing it is usually not required.
         options: Optional[list[CommandOption]]
-            The options, if they are not given with :func:`option`.
+            The options, if they are not defined with :func:`option`.
         name_localizations: Mapping[Union[discord.Locale, str], str]
-            The name in other languages, e.g. ``{"ko": "..."}``.
+            The translations of the name, such as ``{"ko": "..."}``.
         description_localizations: Mapping[Union[discord.Locale, str], str]
-            The description in other languages.
+            The translations of the description.
         """
         if cls is None:
             cls = SubCommand
@@ -655,25 +655,26 @@ class SubCommandGroup(_Localizable, BaseCore, ApplicationSubcommandGroup):
         name: str = None,
         description: str = None,
     ):
-        """A decorator that translates the name and description of the group.
+        """A decorator that defines the localization of the name and description of the
+        group.
 
-        A group is not executed, so the decorated function never runs. It is returned
-        unchanged.
+        A group is not executed, so the decorated function is not called. The function
+        is returned unchanged.
 
         Parameters
         ----------
         locale: Union[discord.Locale, str]
-            The language, for example ``discord.Locale.korean`` or ``"ko"``.
+            The language, such as ``discord.Locale.korean`` or ``"ko"``.
         name: Optional[str]
-            The translated name. The name of the function if not given.
+            The translated name. Defaults to the name of the function.
         description: Optional[str]
-            The translated description. That of the group if not given.
+            The translated description. Defaults to the description of the group.
 
         Raises
         ------
         ValueError
-            The group already has a translation for that language, Discord does not
-            have the language, or does not allow the name or description.
+            The group already has a translation for the language, the language is not
+            supported by Discord, or the name or description is invalid.
         """
         locale = _convert_locale(locale)
 
@@ -715,18 +716,18 @@ class BaseCommand(BaseCore):
 
 
 class Command(_Autocompletable, _LocalizedCommand, BaseCommand, SlashCommand):
-    """A slash command, made by :func:`command`.
+    """A slash command created by :func:`command`.
 
-    Besides the attributes below it has those of :class:`SlashCommand`.
+    Also has the attributes of :class:`SlashCommand`.
 
     Attributes
     ----------
     sync_command: Optional[bool]
-        The ``sync_command`` the command was declared with.
+        The value of ``sync_command`` specified in the declaration of the command.
     scope: Optional[Union[GuildScope, GlobalScope]]
-        The scope the command was declared with, or that of its cog.
+        The scope specified in the declaration of the command, or the scope of the cog.
     cog: Optional[object]
-        The cog that the command belongs to.
+        The cog to which the command belongs.
     """
 
     def __init__(
@@ -783,23 +784,24 @@ class Command(_Autocompletable, _LocalizedCommand, BaseCommand, SlashCommand):
     ):
         """A decorator that adds a subcommand.
 
-        A command with subcommands cannot be used itself: its function never runs, and it
-        cannot have options. Permissions and the scope are those of the command.
+        A command with subcommands cannot be used itself: its function is not executed,
+        and it cannot have options. The permissions and the scope of the command apply
+        to all subcommands.
 
         Parameters
         ----------
         name: Optional[str]
-            The name of the subcommand. The name of the function if not given.
+            The name of the subcommand. Defaults to the name of the function.
         description: str
-            The description of the subcommand; max 100 characters.
+            The description of the subcommand. Max. 100 characters.
         cls
-            The class to construct with. You usually don't change ``cls``.
+            The class of the created object. Changing it is usually not required.
         options: Optional[list[CommandOption]]
-            The options, if they are not given with :func:`option`.
+            The options, if they are not defined with :func:`option`.
         name_localizations: Mapping[Union[discord.Locale, str], str]
-            The name in other languages, e.g. ``{"ko": "..."}``.
+            The translations of the name, such as ``{"ko": "..."}``.
         description_localizations: Mapping[Union[discord.Locale, str], str]
-            The description in other languages.
+            The translations of the description.
         """
         if cls is None:
             cls = SubCommand
@@ -832,24 +834,24 @@ class Command(_Autocompletable, _LocalizedCommand, BaseCommand, SlashCommand):
     ):
         """A decorator that adds a group of subcommands.
 
-        The function is only needed for its name and never runs. A group cannot contain
-        another group.
+        The function specifies only the name and is not executed. Groups cannot be
+        nested.
 
         Parameters
         ----------
         name: Optional[str]
-            The name of the group. The name of the function if not given.
+            The name of the group. Defaults to the name of the function.
         description: str
-            The description of the group; max 100 characters.
+            The description of the group. Max. 100 characters.
         cls
-            The class to construct with. You usually don't change ``cls``.
+            The class of the created object. Changing it is usually not required.
         options: Optional[list[SubCommand]]
-            Subcommands that exist already. You usually add them with
+            Existing subcommands. Subcommands are usually added with
             :meth:`SubCommandGroup.subcommand`.
         name_localizations: Mapping[Union[discord.Locale, str], str]
-            The name in other languages, e.g. ``{"ko": "..."}``.
+            The translations of the name, such as ``{"ko": "..."}``.
         description_localizations: Mapping[Union[discord.Locale, str], str]
-            The description in other languages.
+            The translations of the description.
         """
         if cls is None:
             cls = SubCommandGroup
@@ -879,36 +881,36 @@ class Command(_Autocompletable, _LocalizedCommand, BaseCommand, SlashCommand):
 
 
 class MemberCommand(_LocalizedMenuCommand, BaseCommand, UserCommand):
-    """A command of the context menu of users, made by :func:`user`.
+    """A user command created by :func:`user`.
 
-    Besides the attributes below it has those of :class:`UserCommand`.
+    Also has the attributes of :class:`UserCommand`.
 
     Attributes
     ----------
     sync_command: Optional[bool]
-        The ``sync_command`` the command was declared with.
+        The value of ``sync_command`` specified in the declaration of the command.
     scope: Optional[Union[GuildScope, GlobalScope]]
-        The scope the command was declared with, or that of its cog.
+        The scope specified in the declaration of the command, or the scope of the cog.
     cog: Optional[object]
-        The cog that the command belongs to.
+        The cog to which the command belongs.
     """
 
     pass
 
 
 class ContextMenuCommand(_LocalizedMenuCommand, BaseCommand, ContextMenu):
-    """A command of the context menu of messages, made by :func:`message`.
+    """A message command created by :func:`message`.
 
-    Besides the attributes below it has those of :class:`ContextMenu`.
+    Also has the attributes of :class:`ContextMenu`.
 
     Attributes
     ----------
     sync_command: Optional[bool]
-        The ``sync_command`` the command was declared with.
+        The value of ``sync_command`` specified in the declaration of the command.
     scope: Optional[Union[GuildScope, GlobalScope]]
-        The scope the command was declared with, or that of its cog.
+        The scope specified in the declaration of the command, or the scope of the cog.
     cog: Optional[object]
-        The cog that the command belongs to.
+        The cog to which the command belongs.
     """
 
     pass
@@ -1012,44 +1014,45 @@ def command(
     description_localizations: Mapping[discord.Locale | str, str] = None,
     scope: GuildScope | GlobalScope = None,
 ):
-    """A decorator that creates a slash command.
+    """A decorator that defines a slash command.
 
-    ``nsfw``, ``default_member_permissions``, ``contexts`` and ``integration_types``
-    can be given here or with the decorators of
+    ``nsfw``, ``default_member_permissions``, ``contexts`` and ``integration_types`` can
+    be specified as arguments or with the decorators of
     :mod:`~discord.ext.interaction.permission`, but not both for the same field.
 
-    Translations of the name and description are given here, or with
+    Translations of the name and description can be specified as arguments or with
     :meth:`Command.localization`, but not both for the same language.
 
     Parameters
     ----------
     name: Optional[str]
-        The name of the command; max 32 characters, in lowercase and without spaces. The
-        name of the function if not given.
+        The name of the command. Max. 32 characters, lowercase and without spaces.
+        Defaults to the name of the function.
     description: str
-        The description of the command; max 100 characters.
+        The description of the command. Max. 100 characters.
     cls
-        The class to construct with. You usually don't change ``cls``.
+        The class of the created object. Changing it is usually not required.
     options: Optional[list[CommandOption]]
-        The options, if they are not given with :func:`option`.
+        The options, if they are not defined with :func:`option`.
     sync_command: Optional[bool]
-        Whether to register the command at Discord when it is added to a client. See
+        Whether to register the command on Discord when it is added to a client. See
         :meth:`Client.add_interaction_command`.
     nsfw: Optional[bool]
         Whether the command is age-restricted.
     default_member_permissions: Optional[Union[discord.Permissions, int, str]]
-        The permissions a member needs to see the command.
+        The permissions required to view the command.
     contexts: Optional[Iterable[Union[ApplicationContextType, int]]]
-        Where the command can be used. Global commands only.
+        The places in which the command can be used. Only for global commands.
     integration_types: Optional[Iterable[Union[ApplicationIntegrationType, int]]]
-        The installations that have the command. Global commands only.
+        The installation types for which the command is available. Only for global
+        commands.
     name_localizations: Mapping[Union[discord.Locale, str], str]
-        The name in other languages, e.g. ``{"ko": "..."}``.
+        The translations of the name, such as ``{"ko": "..."}``.
     description_localizations: Mapping[Union[discord.Locale, str], str]
-        The description in other languages.
+        The translations of the description.
     scope: Optional[Union[GuildScope, GlobalScope]]
-        With a :class:`GuildScope` the command is registered only in the guilds of that
-        scope. It takes precedence over the ``scope`` of a cog.
+        If a :class:`GuildScope` is specified, the command is registered only in the
+        guilds of the scope. Takes precedence over the ``scope`` of a cog.
     """
     if cls is None:
         cls = Command
@@ -1085,19 +1088,21 @@ def user(
     name_localizations: Mapping[discord.Locale | str, str] = None,
     scope: GuildScope | GlobalScope = None,
 ):
-    """A decorator that creates a command for the context menu of a user.
+    """A decorator that defines a user command, which is displayed in the context menu
+    of a user.
 
-    The function receives a :class:`UserCommandContext`. The command has no description.
+    The function receives a :class:`UserCommandContext`. User commands do not have a
+    description.
 
     Parameters
     ----------
     name: Optional[str]
-        The name of the command; max 32 characters. It may contain spaces and capital
-        letters. The name of the function if not given.
+        The name of the command. Max. 32 characters. Can contain spaces and uppercase
+        letters. Defaults to the name of the function.
     cls
-        The class to construct with. You usually don't change ``cls``.
+        The class of the created object. Changing it is usually not required.
     sync_command: Optional[bool]
-        The same as for :func:`command`, as are the arguments that follow.
+        Same as in :func:`command`. This also applies to the following arguments.
     """
     if cls is None:
         cls = MemberCommand
@@ -1130,20 +1135,21 @@ def message(
     name_localizations: Mapping[discord.Locale | str, str] = None,
     scope: GuildScope | GlobalScope = None,
 ):
-    """A decorator that creates a command for the context menu of a message.
+    """A decorator that defines a message command, which is displayed in the context
+    menu of a message.
 
-    The function receives a :class:`MessageCommandContext`. The command has no
-    description.
+    The function receives a :class:`MessageCommandContext`. Message commands do not have
+    a description.
 
     Parameters
     ----------
     name: Optional[str]
-        The name of the command; max 32 characters. It may contain spaces and capital
-        letters. The name of the function if not given.
+        The name of the command. Max. 32 characters. Can contain spaces and uppercase
+        letters. Defaults to the name of the function.
     cls
-        The class to construct with. You usually don't change ``cls``.
+        The class of the created object. Changing it is usually not required.
     sync_command: Optional[bool]
-        The same as for :func:`command`, as are the arguments that follow.
+        Same as in :func:`command`. This also applies to the following arguments.
     """
     if cls is None:
         cls = ContextMenuCommand

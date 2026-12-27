@@ -102,46 +102,49 @@ def _convert_integration_types(values) -> list[ApplicationIntegrationType] | Non
 
 
 class ApplicationCommand:
-    """An application command as Discord stores it.
+    """An application command registered on Discord.
 
-    The commands that :meth:`Client.fetch_commands` returns are objects of the classes
-    below this one. The commands that the decorators make derive from them.
+    :meth:`Client.fetch_commands` returns objects of the following subclasses. The
+    commands created by the decorators also inherit from them.
 
-    For ``default_member_permissions``, ``nsfw``, ``contexts`` and
-    ``integration_types``, ``None`` means not set: nothing is sent and Discord's default
-    applies. :mod:`~discord.ext.interaction.permission` describes their effect.
+    If ``default_member_permissions``, ``nsfw``, ``contexts`` or ``integration_types``
+    is ``None``, the value is not sent and the default of Discord applies. For the
+    effect of these fields, see :mod:`~discord.ext.interaction.permission`.
 
     Attributes
     ----------
     id: int
-        The ID of the command. ``0`` if it is not known.
+        The ID of the command. ``0`` if unknown.
     name: str
         The name of the command.
     description: Optional[str]
         The description of the command.
     version: int
-        The version of the command. Discord increases it when the command changes.
+        The version of the command. Updated by Discord when the command is changed.
     type: ApplicationCommandType
         The type of the command.
     application_id: int
-        The ID of the application. ``0`` if it is not known.
+        The ID of the application. ``0`` if unknown.
     guild_id: Optional[int]
-        The guild the command is registered in. ``None`` for a global command.
+        The ID of the guild in which the command is registered. ``None`` for a global
+        command.
     default_member_permissions: Optional[str]
-        The permissions a member needs to see the command, as a bit set. ``"0"``
-        leaves it to administrators only. It can be given as
+        The permissions required to view the command, as a bit set. With ``"0"``, the
+        command is available only to administrators. Can be specified as
         :class:`discord.Permissions`, ``int`` or ``str``.
     nsfw: Optional[bool]
         Whether the command is age-restricted.
     contexts: Optional[list[ApplicationContextType]]
-        Where the command can be used. Global commands only.
+        The places in which the command can be used. Only for global commands.
     integration_types: Optional[list[ApplicationIntegrationType]]
-        The installations that have the command. Global commands only.
+        The installation types for which the command is available. Only for global
+        commands.
     name_localizations: Optional[dict[str, str]]
-        The name in other languages. The keys can be given as
-        :class:`discord.Locale` or as strings such as ``"ko"``.
+        The translations of the name. The keys are :class:`discord.Locale` objects or
+        strings such as ``"ko"``.
     description_localizations: Optional[dict[str, str]]
-        The description in other languages. User and message commands have none.
+        The translations of the description. Not available for user and message
+        commands.
     """
 
     # Whether the object was built from data of Discord, see __eq__().
@@ -307,7 +310,7 @@ class ApplicationCommand:
 
 
 class SlashCommand(ApplicationCommand):
-    """A slash command as Discord stores it.
+    """A slash command registered on Discord.
 
     Attributes
     ----------
@@ -354,7 +357,7 @@ class SlashCommand(ApplicationCommand):
 
 
 class UserCommand(ApplicationCommand):
-    """A user command as Discord stores it. It has no description."""
+    """A user command registered on Discord. User commands do not have a description."""
 
     def __init__(self, **kwargs):
         if "description" in kwargs or "description_localizations" in kwargs:
@@ -364,7 +367,9 @@ class UserCommand(ApplicationCommand):
 
 
 class ContextMenu(ApplicationCommand):
-    """A message command as Discord stores it. It has no description."""
+    """A message command registered on Discord. Message commands do not have a
+    description.
+    """
 
     def __init__(self, **kwargs):
         if "description" in kwargs or "description_localizations" in kwargs:
@@ -376,9 +381,10 @@ class ContextMenu(ApplicationCommand):
 class ActivityCommand(ApplicationCommand):
     """The entry point command of an Activity (``PRIMARY_ENTRY_POINT``).
 
-    Register it with :meth:`Client.add_activity_command`. An application has only one,
-    and it is always global. When Activities are enabled, Discord creates one itself;
-    synchronization edits that one, even if the name differs, and never deletes it.
+    Registered with :meth:`Client.add_activity_command`. Each application has only one
+    entry point command, which is always global. When Activities are enabled, Discord
+    creates one automatically. The synchronization edits this command even if its name
+    differs, and does not delete it.
 
     Parameters
     ----------
@@ -387,16 +393,17 @@ class ActivityCommand(ApplicationCommand):
     description: str
         The description of the command.
     handler: ActivityHandler
-        Who handles the command. With ``APP_HANDLER`` it is the callback that is given
-        to :meth:`Client.add_activity_command`; with ``DISCORD_LAUNCH_ACTIVITY``
-        Discord launches the Activity and the bot receives nothing.
+        Specifies how the command is handled. With ``APP_HANDLER``, the callback passed
+        to :meth:`Client.add_activity_command` is called. With
+        ``DISCORD_LAUNCH_ACTIVITY``, Discord launches the Activity and no event is sent
+        to the bot.
     default_member_permissions: discord.Permissions | int | str | None
-        See :class:`ApplicationCommand`, also for ``nsfw``, ``contexts`` and
+        See :class:`ApplicationCommand`. This also applies to ``nsfw``, ``contexts`` and
         ``integration_types``.
     name_localizations: Mapping[discord.Locale | str, str] | None
-        The name in other languages.
+        The translations of the name.
     description_localizations: Mapping[discord.Locale | str, str] | None
-        The description in other languages.
+        The translations of the description.
     """
 
     def __init__(

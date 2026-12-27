@@ -60,10 +60,10 @@ DEFAULT_DESCRIPTION = "No description."
 
 # OptionType
 class Mentionable:
-    """The type hint of an option for which the user can choose a user or a role.
+    """The type hint of an option in which users and roles can be selected.
 
     The function receives a :class:`discord.Member`, a :class:`discord.User` or a
-    :class:`discord.Role`. This class itself has no use beyond the type hint.
+    :class:`discord.Role`. The class is used only as a type hint.
     """
 
     pass
@@ -194,17 +194,18 @@ def _parse_hint(annotation) -> _TypeHint:
 
 # Option
 class CommandOptionChoice:
-    """One of the choices of an option.
+    """A choice of an option.
 
     Attributes
     ----------
     name: str
-        The name of the choice. This is visible to the user; max 100 characters.
+        The name displayed to the user. Max. 100 characters.
     value: Union[str, int, float]
-        The value of the choice. This is not visible to the user; max 100 characters.
+        The value passed to the function. Not displayed to the user. Max. 100
+        characters.
     name_localizations: Optional[dict[str, str]]
-        The name of the choice in other languages. The keys can be given as
-        :class:`discord.Locale` or as strings such as ``"ko"``.
+        The translations of the name of the choice. The keys are :class:`discord.Locale`
+        objects or strings such as ``"ko"``.
     """
 
     def __init__(
@@ -265,48 +266,49 @@ _MERGED_ATTRIBUTES = {
 class CommandOption:
     """An option of a slash command.
 
-    An option belongs to a parameter of the command's function. It is given with
+    An option is assigned to a parameter of the function. It is specified with
     :func:`option`, in the ``options`` argument of the command, or in the type hint as
-    ``typing.Annotated[int, CommandOption(...)]``. The arguments are those of
-    :func:`option`. One that is left out is taken from the parameter: ``name`` from its
+    ``typing.Annotated[int, CommandOption(...)]``. The arguments are the same as in
+    :func:`option`. Omitted arguments are taken from the parameter: ``name`` from its
     name, ``option_type`` from its type hint.
 
-    A parameter may have both an option of the first two kinds and one in its type hint.
-    Their arguments are combined, and an argument given in both places must be the same,
-    otherwise :exc:`TypeError` is raised.
+    An option specified with one of the first two methods can be combined with an option
+    in the type hint. If an argument is specified in both, the values must be identical.
+    Otherwise a :exc:`TypeError` is raised.
 
     Attributes
     ----------
     description: str
-        The description of the option; max 100 characters.
+        The description of the option. Max. 100 characters.
     choices: list[CommandOptionChoice]
-        A list of choices for the command to choose from for this option; max 25.
-        They cannot be used together with ``autocomplete``.
+        The choices of the option. Max. 25. Cannot be used together with
+        ``autocomplete``.
     min_value: Optional[Union[float, int]]
-        For option type ``integer`` and ``number``, the minimum allowed value.
+        The minimum value of an ``integer`` or ``number`` option.
     max_value: Optional[Union[float, int]]
-        For option type ``integer`` and ``number``, the maximum allowed value.
+        The maximum value of an ``integer`` or ``number`` option.
     min_length: Optional[int]
-        For option type ``string``, the minimum allowed length; min 0, max 6000
+        The minimum length of a ``string`` option, from 0 to 6000.
     max_length: Optional[int]
-        For option type ``string``, the maximum allowed length; min 1, max 6000
+        The maximum length of a ``string`` option, from 1 to 6000.
     required: bool
-        Whether the option is required. (defaults to ``false``)
-        An option whose parameter has neither a default value nor an ``Optional`` type
-        hint is always required.
+        Whether the option is required. Defaults to ``False``. If the parameter has
+        neither a default value nor an ``Optional`` type hint, the option is always
+        required.
     autocomplete: bool
-        Whether the option has autocomplete. (defaults to ``false``)
+        Whether the option uses autocomplete. Defaults to ``False``.
     file_types: Optional[list[str]]
-        For option type ``attachment``, the files that can be chosen; max 10. Each is
-        ``image``, ``video``, ``audio`` or an extension such as ``.pdf``. Upper case
-        letters are converted to lower case.
+        The file types allowed for an ``attachment`` option. Max. 10. Each is ``image``,
+        ``video``, ``audio`` or an extension such as ``.pdf``. Uppercase letters are
+        converted to lowercase.
     name_localizations: Optional[dict[str, str]]
-        The name of the option in other languages. The keys can be given as
-        :class:`discord.Locale` or as strings such as ``"ko"``.
+        The translations of the name of the option. The keys are :class:`discord.Locale`
+        objects or strings such as ``"ko"``.
     description_localizations: Optional[dict[str, str]]
-        The description of the option in other languages.
+        The translations of the description of the option.
     parameter_name: Optional[str]
-        The parameter the value is passed to. Set when the command is added to a client.
+        The parameter to which the value is passed. Set when the command is added to a
+        client.
     """
 
     def __init__(
@@ -542,7 +544,7 @@ class CommandOption:
     def name(self) -> str:
         """The name of the option.
 
-        That of the parameter, if the option has no name of its own.
+        If no name was specified, this is the name of the parameter.
         """
         name = self._name or self.parameter_name
         if name is None:
@@ -555,7 +557,7 @@ class CommandOption:
 
     @property
     def type(self) -> type:
-        """The type of the option, e.g. :class:`str` or :class:`discord.User`."""
+        """The type of the option, such as :class:`str` or :class:`discord.User`."""
         option_type = self._annotation if self._type is None else self._type
         if option_type is None:
             raise ValueError("The type of the option must be defined.")
@@ -569,9 +571,9 @@ class CommandOption:
 
     @property
     def channel_type(self) -> list[discord.ChannelType] | None:
-        """The kinds of channel that can be chosen.
+        """The types of channels that can be selected.
 
-        ``None`` if every kind is allowed, or if this is not an option for channels.
+        ``None`` if all types are allowed or if the option is not a channel option.
         """
         channel_types = self._allowed_channel_types
         if _type_id(self.type) != 7 or channel_types is None:
@@ -715,7 +717,8 @@ def _options_to_send(options: list) -> list:
 
 
 class ApplicationSubcommand:
-    """A subcommand as Discord stores it, in the options of a :class:`SlashCommand`.
+    """A subcommand registered on Discord, contained in the options of a
+    :class:`SlashCommand`.
 
     Attributes
     ----------
@@ -726,9 +729,9 @@ class ApplicationSubcommand:
     options: list[CommandOption]
         The options of the subcommand.
     name_localizations: Optional[dict[str, str]]
-        The name in other languages.
+        The translations of the name.
     description_localizations: Optional[dict[str, str]]
-        The description in other languages.
+        The translations of the description.
     """
 
     def __init__(
@@ -788,7 +791,7 @@ class ApplicationSubcommand:
 
 
 class ApplicationSubcommandGroup:
-    """A group of subcommands as Discord stores it, in the options of a
+    """A group of subcommands registered on Discord, contained in the options of a
     :class:`SlashCommand`.
 
     Attributes
@@ -800,9 +803,9 @@ class ApplicationSubcommandGroup:
     options: list[ApplicationSubcommand]
         The subcommands of the group.
     name_localizations: Optional[dict[str, str]]
-        The name in other languages.
+        The translations of the name.
     description_localizations: Optional[dict[str, str]]
-        The description in other languages.
+        The translations of the description.
     """
 
     def __init__(
@@ -881,62 +884,62 @@ def option(
 ):
     """A decorator that adds an option to a command.
 
-    An option belongs to the parameter with the same name. The options that are left
-    belong to the parameters that are left, in the order in which they are written.
-    A parameter without an option gets one from its name and type hint.
+    An option is assigned to the parameter with the same name. The remaining options are
+    assigned to the remaining parameters in the order of definition. For parameters
+    without an option, an option is created from the name and the type hint.
 
-    :class:`CommandOption` explains how an option is combined with a ``CommandOption`` in
-    the type hint of the parameter.
+    For the combination with a ``CommandOption`` in the type hint of the parameter, see
+    :class:`CommandOption`.
 
     Parameters
     ----------
     name: Optional[str]
-        The name of the option; max 32 characters, in lowercase and without spaces. The
-        name of the parameter if not given.
+        The name of the option. Max. 32 characters, lowercase and without spaces.
+        Defaults to the name of the parameter.
     option_type: Optional[Any]
-        The type of the option. That of the type hint if not given: :class:`str`,
-        :class:`int`, :class:`float`, :class:`bool`, :class:`discord.User`,
-        :class:`discord.Member`, a class of channels, :class:`discord.Thread`,
-        :class:`discord.Role`, :class:`Mentionable` or :class:`discord.Attachment`.
+        The type of the option. Defaults to the type hint. Supported types:
+        :class:`str`, :class:`int`, :class:`float`, :class:`bool`,
+        :class:`discord.User`, :class:`discord.Member`, channel classes,
+        :class:`discord.Thread`, :class:`discord.Role`, :class:`Mentionable` and
+        :class:`discord.Attachment`.
     description: str
-        The description of the option; max 100 characters.
+        The description of the option. Max. 100 characters.
     choices: Optional[list[CommandOptionChoice]]
-        The choices for a ``str``, ``int`` or ``float``; max 25. The user can only pick one
-        of them. They cannot be used together with ``autocomplete``.
+        The choices of a ``str``, ``int`` or ``float`` option. Max. 25. Only these
+        values can be selected. Cannot be used together with ``autocomplete``.
     channel_type: Optional[Union[discord.ChannelType, int]]
-        The only kind of channel that can be chosen.
+        The type of channel that can be selected.
     channel_types: Optional[list[Union[discord.ChannelType, int]]]
-        The kinds of channel that can be chosen. It cannot be used together with
-        ``channel_type``. If neither is given, the type hint decides: a
-        :class:`discord.VoiceChannel` allows voice channels only.
+        The types of channels that can be selected. Cannot be used together with
+        ``channel_type``. If both are omitted, the types are determined by the type
+        hint. For example, :class:`discord.VoiceChannel` allows only voice channels.
     min_value: Optional[Union[float, int]]
-        The smallest ``int`` or ``float`` that is allowed.
+        The minimum value of an ``int`` or ``float`` option.
     max_value: Optional[Union[float, int]]
-        The largest ``int`` or ``float`` that is allowed.
+        The maximum value of an ``int`` or ``float`` option.
     required: bool
-        Whether the option is required although its parameter has a default value or an
-        ``Optional`` type hint. Without both, an option is always required.
+        Whether the option is required even if the parameter has a default value or an
+        ``Optional`` type hint. Otherwise an option is always required.
     autocomplete: bool
-        Whether the bot suggests values while the user types. See
-        :meth:`Command.autocomplete`.
+        Whether the option uses autocomplete. See :meth:`Command.autocomplete`.
     min_length: Optional[int]
-        The smallest length of a ``str``; 0 to 6000.
+        The minimum length of a ``str`` option, from 0 to 6000.
     max_length: Optional[int]
-        The largest length of a ``str``; 1 to 6000.
+        The maximum length of a ``str`` option, from 1 to 6000.
     file_types: Optional[list[str]]
-        The files that can be chosen for a :class:`discord.Attachment`; max 10. Each is
-        ``image``, ``video``, ``audio`` or an extension such as ``.pdf``.
+        The file types allowed for a :class:`discord.Attachment` option. Max. 10. Each
+        is ``image``, ``video``, ``audio`` or an extension such as ``.pdf``.
     name_localizations: Mapping[Union[discord.Locale, str], str]
-        The name in other languages, e.g. ``{"ko": "..."}``.
+        The translations of the name, such as ``{"ko": "..."}``.
     description_localizations: Mapping[Union[discord.Locale, str], str]
-        The description in other languages.
+        The translations of the description.
 
     Raises
     ------
     TypeError
-        An argument cannot be used with the type, or ``choices`` and ``autocomplete`` are
-        used together. If the type comes from the type hint, this is only known when the
-        command is added to a client.
+        An argument is not supported for the type, or ``choices`` and ``autocomplete``
+        are used together. If the type is determined by the type hint, the exception is
+        raised when the command is added to a client.
     ValueError
         A length or a file type is invalid.
     InvalidArgument

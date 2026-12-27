@@ -3,8 +3,7 @@ Commands
 
 .. currentmodule:: discord.ext.interaction
 
-Commands are defined by decorating a function, and added to the bot with :meth:`Client.add_interaction_command`.
-The classes on this page are what the decorators make of the function.
+Commands are defined with decorators and registered with :meth:`Client.add_interaction_command`. The decorators return objects of the classes on this page.
 
 Decorators
 ----------
@@ -18,7 +17,7 @@ Decorators
 Command classes
 ---------------
 
-You do not create objects of these classes yourself. Their methods are decorators that add something to a command.
+Objects of these classes are created by the decorators. The methods are decorators that add further elements to a command.
 
 .. autoclass:: Command()
    :members:
@@ -56,10 +55,10 @@ Options
 .. autoclass:: Mentionable()
 
 
-Commands as Discord stores them
--------------------------------
+Registered commands
+-------------------
 
-These classes hold what is registered at Discord. :meth:`Client.fetch_commands` returns them.
+These classes represent the commands registered on Discord, which are returned by :meth:`Client.fetch_commands`.
 
 .. autoclass:: ApplicationCommand
    :members:
