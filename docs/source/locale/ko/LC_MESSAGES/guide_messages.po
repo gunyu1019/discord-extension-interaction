@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 03:54+0900\n"
+"POT-Creation-Date: 2026-12-27 18:35+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -20,11 +20,757 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/guide_messages.rst:2
+#: ../repo/docs/source/guide_messages.rst:2
 msgid "Channel messages"
 msgstr "채널 메시지"
 
-#: ../../source/guide_messages.rst:4
-msgid "This page is not written yet."
-msgstr "아직 준비 중인 페이지입니다."
+#: ../repo/docs/source/guide_messages.rst:6
+msgid ""
+"This guide shows how to send buttons and menus in messages that do not "
+"answer a command, and how to read them in messages that others have sent."
+msgstr "명령어에 대한 응답이 아닌 메시지에 버튼과 메뉴를 넣는 방법과, 다른 사람이 보낸 메시지에서 버튼과 메뉴를 읽는 방법을 알아봅니다."
+
+#: ../repo/docs/source/guide_messages.rst:9
+msgid "When you need it"
+msgstr "언제 필요한가"
+
+#: ../repo/docs/source/guide_messages.rst:11
+msgid ""
+"A response belongs to a command, a button or a modal, and ends after 15 "
+"minutes. A panel that stays in a channel, a welcome message or a reminder"
+" is a normal message instead."
+msgstr ""
+"응답은 명령어, 버튼, 모달에 딸려 있고 15분이 지나면 더 보낼 수 없습니다. 채널에 계속 두는 안내판, 환영 인사, 알림은 일반"
+" 메시지로 보냅니다."
+
+#: ../repo/docs/source/guide_messages.rst:14
+msgid ""
+"``send()`` of discord.py's channels does not know the components of this "
+"package. ``channel.send(components=[...])`` raises ``TypeError: "
+"Messageable.send() got an unexpected keyword argument 'components'``. Use"
+" one of these instead."
+msgstr ""
+"discord.py 채널의 ``send()``\\ 는 이 패키지의 컴포넌트를 알지 못합니다. "
+"``channel.send(components=[...])``\\ 를 부르면 ``TypeError: "
+"Messageable.send() got an unexpected keyword argument 'components'``\\ 가 "
+"발생합니다. 대신 다음 방법을 사용하세요."
+
+#: ../repo/docs/source/guide_messages.rst:22
+msgid "What you have"
+msgstr "가지고 있는 것"
+
+#: ../repo/docs/source/guide_messages.rst:23
+msgid "How you send"
+msgstr "보내는 방법"
+
+#: ../repo/docs/source/guide_messages.rst:24
+msgid "The context of a command, button or modal"
+msgstr "명령어, 버튼, 모달의 컨텍스트"
+
+#: ../repo/docs/source/guide_messages.rst:25
+msgid "``ctx.send()`` for a response, see :doc:`guide_responses`"
+msgstr "``ctx.send()``\\ 로 응답. :doc:`guide_responses` 참고"
+
+#: ../repo/docs/source/guide_messages.rst:26
+msgid "A channel"
+msgstr "채널"
+
+#: ../repo/docs/source/guide_messages.rst:27
+msgid ":class:`MessageTransferable`"
+msgstr ":class:`MessageTransferable`"
+
+#: ../repo/docs/source/guide_messages.rst:28
+msgid ""
+"A :class:`Message`, such as the one that ``ctx.send()`` returns, "
+"``ctx.message`` or ``ctx.target``"
+msgstr ""
+":class:`Message`. ``ctx.send()``\\ 의 반환값, ``ctx.message``, ``ctx.target``"
+" 등"
+
+#: ../repo/docs/source/guide_messages.rst:29
+msgid ""
+":meth:`message.send() <Message.send>` or :meth:`message.reply() "
+"<Message.reply>`"
+msgstr ""
+":meth:`message.send() <Message.send>` 또는 :meth:`message.reply() "
+"<Message.reply>`"
+
+#: ../repo/docs/source/guide_messages.rst:30
+msgid "A :class:`discord.Message`, for example from ``channel.fetch_message()``"
+msgstr ":class:`discord.Message`. ``channel.fetch_message()``\\ 의 반환값 등"
+
+#: ../repo/docs/source/guide_messages.rst:31
+msgid "The same, after ``message = interaction.Message.from_message(message)``"
+msgstr "``message = interaction.Message.from_message(message)``\\ 로 바꾼 뒤 위와 같은 방법"
+
+#: ../repo/docs/source/guide_messages.rst:34
+msgid "Sending to a channel"
+msgstr "채널에 보내기"
+
+#: ../repo/docs/source/guide_messages.rst:36
+msgid ""
+"This command puts a panel into the channel that the user chooses. A "
+"thread works in the same way."
+msgstr "사용자가 고른 채널에 안내판을 올리는 명령어입니다. 스레드에도 같은 방법으로 보냅니다."
+
+#: ../repo/docs/source/guide_messages.rst:38
+#, python-brace-format
+msgid ""
+"@interaction.command(description=\"Put the help panel into a channel\")\n"
+"@interaction.permission.guild_only()\n"
+"@interaction.permission.has_permission(manage_guild=True)\n"
+"async def help_panel(ctx: interaction.ApplicationContext, channel: "
+"discord.TextChannel):\n"
+"    button = interaction.Button(\n"
+"        discord.ButtonStyle.primary, \"Call the team\", "
+"custom_id=\"call_team\"\n"
+"    )\n"
+"    sender = interaction.MessageTransferable(client._connection, channel)"
+"\n"
+"    panel = await sender.send(\"Do you need help?\", components=[button])"
+"\n"
+"    await ctx.send(f\"The panel is here: {panel.jump_url}\", hidden=True)"
+"\n"
+"\n"
+"\n"
+"@interaction.detect_component(custom_id=\"call_team\")\n"
+"async def call_team(ctx: interaction.ComponentsContext):\n"
+"    await ctx.send(f\"{ctx.author.mention} needs help.\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(help_panel)\n"
+"client.add_detect_component(call_team)"
+msgstr ""
+"@interaction.command(description=\"채널에 도움말 안내판을 올립니다\")\n"
+"@interaction.permission.guild_only()\n"
+"@interaction.permission.has_permission(manage_guild=True)\n"
+"async def help_panel(ctx: interaction.ApplicationContext, channel: "
+"discord.TextChannel):\n"
+"    button = interaction.Button(\n"
+"        discord.ButtonStyle.primary, \"운영진 부르기\", custom_id=\"call_team\""
+"\n"
+"    )\n"
+"    sender = interaction.MessageTransferable(client._connection, channel)"
+"\n"
+"    panel = await sender.send(\"도움이 필요하신가요?\", components=[button])\n"
+"    await ctx.send(f\"안내판을 올렸습니다: {panel.jump_url}\", hidden=True)\n"
+"\n"
+"\n"
+"@interaction.detect_component(custom_id=\"call_team\")\n"
+"async def call_team(ctx: interaction.ComponentsContext):\n"
+"    await ctx.send(f\"{ctx.author.mention}님이 도움을 요청했습니다.\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(help_panel)\n"
+"client.add_detect_component(call_team)"
+
+#: ../repo/docs/source/guide_messages.rst:60
+msgid ""
+"The chosen channel shows \"Do you need help?\" with a button. It works "
+"like the button of a response, also after a restart of the bot. See "
+":doc:`guide_components`."
+msgstr ""
+"고른 채널에 버튼이 달린 메시지 \"도움이 필요하신가요?\"가 올라옵니다. 이 버튼은 응답에 넣은 버튼과 똑같이 동작하며, 봇을 "
+"다시 시작해도 계속 쓸 수 있습니다. :doc:`guide_components`\\ 를 참고하세요."
+
+#: ../repo/docs/source/guide_messages.rst:64
+msgid ""
+"``client._connection`` is the connection to Discord. discord.py has no "
+"public name for it, so this is the one place where you need a name that "
+"begins with an underscore. In a cog, it is ``ctx.client._connection``. "
+"With a :class:`Message` you do not need it."
+msgstr ""
+"``client._connection``\\ 은 디스코드와의 연결입니다. discord.py에는 이것을 꺼내는 공개된 이름이 "
+"없어서, 여기서만 밑줄로 시작하는 이름을 사용합니다. Cog 안에서는 ``ctx.client._connection``\\ 으로 "
+"씁니다. :class:`Message`\\ 를 가지고 있다면 필요하지 않습니다."
+
+#: ../repo/docs/source/guide_messages.rst:67
+msgid ""
+"``sender.send()`` has the arguments of ``ctx.send()`` except ``hidden``, "
+"because everyone in the channel sees the message. It has these in "
+"addition."
+msgstr ""
+"``sender.send()``\\ 는 ``ctx.send()``\\ 와 같은 인수를 받습니다. 채널에 있는 모두가 보는 "
+"메시지이므로 ``hidden``\\ 만 없습니다. 추가로 다음 인수를 받습니다."
+
+#: ../repo/docs/source/guide_messages.rst:73
+msgid "Argument"
+msgstr "인수"
+
+#: ../repo/docs/source/guide_messages.rst:74
+msgid "What it is for"
+msgstr "설명"
+
+#: ../repo/docs/source/guide_messages.rst:75
+msgid "``reference``"
+msgstr "``reference``"
+
+#: ../repo/docs/source/guide_messages.rst:76
+msgid "The message that this one replies to"
+msgstr "답장할 메시지"
+
+#: ../repo/docs/source/guide_messages.rst:77
+msgid "``mention_author``"
+msgstr "``mention_author``"
+
+#: ../repo/docs/source/guide_messages.rst:78
+msgid "Whether the author of that message is notified"
+msgstr "답장할 메시지의 작성자에게 알림을 보낼지 여부"
+
+#: ../repo/docs/source/guide_messages.rst:79
+msgid "``stickers``"
+msgstr "``stickers``"
+
+#: ../repo/docs/source/guide_messages.rst:80
+msgid "A list with up to 3 stickers"
+msgstr "스티커 목록. 최대 3개"
+
+#: ../repo/docs/source/guide_messages.rst:81
+msgid "``nonce``"
+msgstr "``nonce``"
+
+#: ../repo/docs/source/guide_messages.rst:82
+msgid ""
+"A text with up to 25 characters. Discord does not create a second message"
+" with the same one within a few minutes."
+msgstr "25자 이하의 텍스트. 몇 분 안에 같은 ``nonce``\\ 로 다시 보내면 디스코드가 메시지를 새로 만들지 않습니다."
+
+#: ../repo/docs/source/guide_messages.rst:84
+msgid "It returns the :class:`Message` that was sent."
+msgstr "보낸 :class:`Message`\\ 를 반환합니다."
+
+#: ../repo/docs/source/guide_messages.rst:88
+msgid ""
+"Mentions of roles and ``@everyone`` notify people here, unlike in a "
+"response, as far as the bot is allowed to do that. Pass "
+"``allowed_mentions=discord.AllowedMentions.none()`` if the text comes "
+"from a user."
+msgstr ""
+"응답과 달리, 봇에게 권한이 있으면 역할과 ``@everyone`` 멘션도 실제로 알림을 보냅니다. 사용자가 입력한 글을 보낼 때는"
+" ``allowed_mentions=discord.AllowedMentions.none()``\\ 을 함께 넘기세요."
+
+#: ../repo/docs/source/guide_messages.rst:92
+msgid "Replying to a message"
+msgstr "메시지에 답장하기"
+
+#: ../repo/docs/source/guide_messages.rst:94
+msgid ""
+"``message.reply()`` sends to the same channel and shows which message it "
+"belongs to."
+msgstr "``message.reply()``\\ 는 같은 채널에 보내면서 어떤 메시지에 대한 답장인지 함께 보여 줍니다."
+
+#: ../repo/docs/source/guide_messages.rst:96
+#, python-brace-format
+msgid ""
+"import asyncio\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Get a reminder in an hour to take a "
+"break\")\n"
+"async def break_time(ctx: interaction.ApplicationContext):\n"
+"    message = await ctx.send(\"I will remind you in an hour.\")\n"
+"    await asyncio.sleep(3600)\n"
+"    button = interaction.Button(\n"
+"        discord.ButtonStyle.success, \"Thanks\", "
+"custom_id=\"break_thanks\"\n"
+"    )\n"
+"    text = f\"{ctx.author.mention}, take a break!\"\n"
+"    await message.reply(text, components=[button])\n"
+"\n"
+"\n"
+"@interaction.detect_component(custom_id=\"break_thanks\")\n"
+"async def break_thanks(ctx: interaction.ComponentsContext):\n"
+"    await ctx.update(components=[])\n"
+"\n"
+"\n"
+"client.add_interaction_command(break_time)\n"
+"client.add_detect_component(break_thanks)"
+msgstr ""
+"import asyncio\n"
+"\n"
+"\n"
+"@interaction.command(description=\"한 시간 뒤에 쉬는 시간을 알려 줍니다\")\n"
+"async def break_time(ctx: interaction.ApplicationContext):\n"
+"    message = await ctx.send(\"한 시간 뒤에 알려 드리겠습니다.\")\n"
+"    await asyncio.sleep(3600)\n"
+"    button = interaction.Button(\n"
+"        discord.ButtonStyle.success, \"고마워요\", custom_id=\"break_thanks\""
+"\n"
+"    )\n"
+"    text = f\"{ctx.author.mention}님, 잠시 쉬세요!\"\n"
+"    await message.reply(text, components=[button])\n"
+"\n"
+"\n"
+"@interaction.detect_component(custom_id=\"break_thanks\")\n"
+"async def break_thanks(ctx: interaction.ComponentsContext):\n"
+"    await ctx.update(components=[])\n"
+"\n"
+"\n"
+"client.add_interaction_command(break_time)\n"
+"client.add_detect_component(break_thanks)"
+
+#: ../repo/docs/source/guide_messages.rst:120
+msgid ""
+"After an hour, ``ctx.send()`` would be too late, but ``message.reply()`` "
+"still works."
+msgstr "한 시간 뒤에는 ``ctx.send()``\\ 를 쓸 수 없지만 ``message.reply()``\\ 는 사용할 수 있습니다."
+
+#: ../repo/docs/source/guide_messages.rst:122
+msgid ""
+"``mention_author=True`` or ``mention_author=False`` decides whether the "
+"author of the message that you reply to is notified."
+msgstr ""
+"답장을 받는 메시지의 작성자에게 알림을 보낼지는 ``mention_author=True`` 또는 "
+"``mention_author=False``\\ 로 정합니다."
+
+#: ../repo/docs/source/guide_messages.rst:123
+msgid "``message.send()`` has the same arguments and sends without a reply."
+msgstr "답장이 아닌 새 메시지를 보내려면 ``message.send()``\\ 를 사용합니다. 받는 인수는 같습니다."
+
+#: ../repo/docs/source/guide_messages.rst:124
+msgid ""
+"With ``MessageTransferable``, pass the message as ``reference=message``. "
+"An ID alone raises a ``TypeError``."
+msgstr ""
+"``MessageTransferable``\\ 로 답장하려면 ``reference=message``\\ 처럼 메시지를 넘깁니다. "
+"ID만 넘기면 ``TypeError``\\ 가 발생합니다."
+
+#: ../repo/docs/source/guide_messages.rst:125
+msgid ""
+"If the message may be deleted by then, "
+"``reference=message.to_reference(fail_if_not_exists=False)`` sends a "
+"normal message instead of raising an error."
+msgstr ""
+"그 사이에 메시지가 삭제될 수 있다면 "
+"``reference=message.to_reference(fail_if_not_exists=False)``\\ 를 넘기세요. 오류"
+" 대신 일반 메시지로 전송됩니다."
+
+#: ../repo/docs/source/guide_messages.rst:128
+msgid "Editing a message"
+msgstr "메시지 수정하기"
+
+#: ../repo/docs/source/guide_messages.rst:130
+msgid ""
+"If you have the :class:`Message`, call :meth:`message.edit() "
+"<Message.edit>`. For an older message, its ID and the ID of its channel "
+"are enough. Save them when you send it, as ``panel.id`` and "
+"``panel.channel.id``."
+msgstr ""
+":class:`Message`\\ 가 있으면 :meth:`message.edit() <Message.edit>`\\ 을 부릅니다. "
+"예전에 보낸 메시지는 메시지 ID와 채널 ID만 있으면 수정할 수 있습니다. 보낼 때 ``panel.id``\\ 와 "
+"``panel.channel.id``\\ 를 저장해 두세요."
+
+#: ../repo/docs/source/guide_messages.rst:133
+msgid ""
+"CHANNEL_ID = 123456789012345678\n"
+"PANEL_ID = 123456789012345678\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Close the help panel\")\n"
+"@interaction.permission.has_permission(manage_guild=True)\n"
+"async def close_panel(ctx: interaction.ApplicationContext):\n"
+"    channel = ctx.client.get_partial_messageable(CHANNEL_ID)\n"
+"    panel = interaction.MessageEditable(channel, PANEL_ID)\n"
+"    await panel.edit(\"The team is on holiday.\", components=[])\n"
+"    await ctx.send(\"The panel is closed.\", hidden=True)\n"
+"\n"
+"\n"
+"client.add_interaction_command(close_panel)"
+msgstr ""
+"CHANNEL_ID = 123456789012345678\n"
+"PANEL_ID = 123456789012345678\n"
+"\n"
+"\n"
+"@interaction.command(description=\"도움말 안내판을 닫습니다\")\n"
+"@interaction.permission.has_permission(manage_guild=True)\n"
+"async def close_panel(ctx: interaction.ApplicationContext):\n"
+"    channel = ctx.client.get_partial_messageable(CHANNEL_ID)\n"
+"    panel = interaction.MessageEditable(channel, PANEL_ID)\n"
+"    await panel.edit(\"운영진이 휴가 중입니다.\", components=[])\n"
+"    await ctx.send(\"안내판을 닫았습니다.\", hidden=True)\n"
+"\n"
+"\n"
+"client.add_interaction_command(close_panel)"
+
+#: ../repo/docs/source/guide_messages.rst:150
+msgid "The panel has a new text, and its button is gone."
+msgstr "안내판의 글이 바뀌고 버튼은 사라집니다."
+
+#: ../repo/docs/source/guide_messages.rst:152
+msgid ""
+"Only what you pass is changed. ``content=None``, ``embed=None``, "
+"``attachments=[]`` and ``components=[]`` remove something."
+msgstr ""
+"넘긴 항목만 바뀝니다. 지우려면 ``content=None``, ``embed=None``, ``attachments=[]``, "
+"``components=[]``\\ 처럼 적습니다."
+
+#: ../repo/docs/source/guide_messages.rst:153
+msgid ""
+"``attachments`` is the list of all files that the message has afterwards,"
+" and ``attachment`` is the only one."
+msgstr ""
+"``attachments``\\ 에는 수정한 뒤에 남을 파일을 모두 넣습니다. ``attachment``\\ 를 쓰면 그 파일 "
+"하나만 남습니다."
+
+#: ../repo/docs/source/guide_messages.rst:154
+msgid ""
+"``edit()`` returns the changed :class:`Message`. The object that you had "
+"before stays as it was."
+msgstr "``edit()``\\ 은 수정된 :class:`Message`\\ 를 반환합니다. 원래 가지고 있던 객체는 바뀌지 않습니다."
+
+#: ../repo/docs/source/guide_messages.rst:155
+msgid "A bot can only edit its own messages."
+msgstr "봇은 자신이 보낸 메시지만 수정할 수 있습니다."
+
+#: ../repo/docs/source/guide_messages.rst:158
+msgid "Direct messages"
+msgstr "DM 보내기"
+
+#: ../repo/docs/source/guide_messages.rst:160
+msgid ""
+"A direct message is sent to a channel as well. ``create_dm()`` gets the "
+"one between the bot and the user."
+msgstr "DM도 채널에 보냅니다. ``create_dm()``\\ 으로 봇과 사용자 사이의 채널을 가져옵니다."
+
+#: ../repo/docs/source/guide_messages.rst:162
+#, python-brace-format
+msgid ""
+"@interaction.command(description=\"Invite a member to the team\")\n"
+"@interaction.permission.guild_only()\n"
+"@interaction.permission.has_permission(manage_guild=True)\n"
+"async def invite(ctx: interaction.ApplicationContext, member: "
+"discord.Member):\n"
+"    await ctx.defer(hidden=True)\n"
+"    button = interaction.Button(\n"
+"        discord.ButtonStyle.success, \"Accept\", "
+"custom_id=\"team_accept\"\n"
+"    )\n"
+"    text = f\"You are invited to the team of {ctx.guild.name}.\"\n"
+"    try:\n"
+"        channel = await member.create_dm()\n"
+"        sender = interaction.MessageTransferable(client._connection, "
+"channel)\n"
+"        await sender.send(text, components=[button])\n"
+"    except discord.Forbidden:\n"
+"        await ctx.send(\"This member does not accept messages from me.\")"
+"\n"
+"    else:\n"
+"        await ctx.send(\"The invitation was sent.\")\n"
+"\n"
+"\n"
+"@interaction.detect_component(custom_id=\"team_accept\")\n"
+"async def accept(ctx: interaction.ComponentsContext):\n"
+"    await ctx.update(\"Welcome to the team!\", components=[])\n"
+"\n"
+"\n"
+"client.add_interaction_command(invite)\n"
+"client.add_detect_component(accept)"
+msgstr ""
+"@interaction.command(description=\"멤버를 운영진으로 초대합니다\")\n"
+"@interaction.permission.guild_only()\n"
+"@interaction.permission.has_permission(manage_guild=True)\n"
+"async def invite(ctx: interaction.ApplicationContext, member: "
+"discord.Member):\n"
+"    await ctx.defer(hidden=True)\n"
+"    button = interaction.Button(\n"
+"        discord.ButtonStyle.success, \"수락\", custom_id=\"team_accept\"\n"
+"    )\n"
+"    text = f\"{ctx.guild.name} 서버의 운영진으로 초대합니다.\"\n"
+"    try:\n"
+"        channel = await member.create_dm()\n"
+"        sender = interaction.MessageTransferable(client._connection, "
+"channel)\n"
+"        await sender.send(text, components=[button])\n"
+"    except discord.Forbidden:\n"
+"        await ctx.send(\"이 멤버에게는 DM을 보낼 수 없습니다.\")\n"
+"    else:\n"
+"        await ctx.send(\"초대장을 보냈습니다.\")\n"
+"\n"
+"\n"
+"@interaction.detect_component(custom_id=\"team_accept\")\n"
+"async def accept(ctx: interaction.ComponentsContext):\n"
+"    await ctx.update(\"운영진이 되신 것을 환영합니다!\", components=[])\n"
+"\n"
+"\n"
+"client.add_interaction_command(invite)\n"
+"client.add_detect_component(accept)"
+
+#: ../repo/docs/source/guide_messages.rst:191
+msgid ""
+"Users can refuse direct messages, so always expect "
+":exc:`discord.Forbidden`."
+msgstr "사용자가 DM을 막아 두었을 수 있으므로 항상 :exc:`discord.Forbidden`\\ 을 처리하세요."
+
+#: ../repo/docs/source/guide_messages.rst:192
+msgid ""
+"Pass the channel to ``MessageTransferable``, not the member. The ID of a "
+"member is not the ID of a channel, and Discord would not find it."
+msgstr ""
+"``MessageTransferable``\\ 에는 멤버가 아니라 채널을 넘깁니다. 멤버 ID는 채널 ID가 아니어서 디스코드가 "
+"찾지 못합니다."
+
+#: ../repo/docs/source/guide_messages.rst:193
+msgid ""
+"``ctx.guild`` is ``None`` when the button is pressed, because the message"
+" is not in a server."
+msgstr "서버에 있는 메시지가 아니므로, 버튼을 눌렀을 때 ``ctx.guild``\\ 는 ``None``\\ 입니다."
+
+#: ../repo/docs/source/guide_messages.rst:196
+msgid "Reading the components of a message"
+msgstr "메시지의 컴포넌트 읽기"
+
+#: ../repo/docs/source/guide_messages.rst:198
+msgid ""
+"The event ``on_interaction_message`` is the same as ``on_message`` of "
+"discord.py, but ``message.components`` has the classes of this package. "
+"This bot prints the link buttons in the messages of others."
+msgstr ""
+"``on_interaction_message`` 이벤트는 discord.py의 ``on_message``\\ 와 같지만, "
+"``message.components``\\ 에 이 패키지의 컴포넌트가 들어 있습니다. 다음 봇은 다른 사람의 메시지에 있는 링크 "
+"버튼을 출력합니다."
+
+#: ../repo/docs/source/guide_messages.rst:201
+#, python-brace-format
+msgid ""
+"intents = discord.Intents.default()\n"
+"intents.message_content = True\n"
+"client = interaction.Client(global_sync_command=True, intents=intents)\n"
+"\n"
+"\n"
+"@client.listener()\n"
+"async def on_interaction_message(message: interaction.Message):\n"
+"    if message.author == client.user:\n"
+"        return\n"
+"    for row in message.components:\n"
+"        for item in getattr(row, \"components\", []):\n"
+"            if isinstance(item, interaction.Button) and item.url:\n"
+"                print(f\"{message.author}: {item.label} {item.url}\")"
+msgstr ""
+"intents = discord.Intents.default()\n"
+"intents.message_content = True\n"
+"client = interaction.Client(global_sync_command=True, intents=intents)\n"
+"\n"
+"\n"
+"@client.listener()\n"
+"async def on_interaction_message(message: interaction.Message):\n"
+"    if message.author == client.user:\n"
+"        return\n"
+"    for row in message.components:\n"
+"        for item in getattr(row, \"components\", []):\n"
+"            if isinstance(item, interaction.Button) and item.url:\n"
+"                print(f\"{message.author}: {item.label} {item.url}\")"
+
+#: ../repo/docs/source/guide_messages.rst:217
+msgid ""
+"If another bot sends a button **Tickets**, the terminal shows, for "
+"example, \"Event Bot#1234: Tickets https://example.com/tickets\"."
+msgstr ""
+"예를 들어 다른 봇이 **예매** 버튼을 보내면 터미널에 \"Event Bot#1234: 예매 "
+"https://example.com/tickets\"가 출력됩니다."
+
+#: ../repo/docs/source/guide_messages.rst:219
+msgid ""
+"This needs the *message content intent*. Turn it on in the Developer "
+"Portal, on the **Bot** page under **Privileged Gateway Intents**, and in "
+"the code as above. Without the first one, the bot does not start and "
+"raises :exc:`discord.PrivilegedIntentsRequired`. Without the second one, "
+"``content``, ``components``, ``embeds``, ``attachments`` and ``poll`` are"
+" empty, except in these messages:"
+msgstr ""
+"이 기능에는 *메시지 내용 인텐트*\\ 가 필요합니다. Developer Portal의 **Bot** 페이지에 있는 "
+"**Privileged Gateway Intents**\\ 에서 켜고, 코드에서도 위와 같이 켭니다. Developer "
+"Portal에서 켜지 않으면 봇이 시작되지 않고 :exc:`discord.PrivilegedIntentsRequired`\\ 가 "
+"발생합니다. 코드에서 켜지 않으면 ``content``, ``components``, ``embeds``, "
+"``attachments``, ``poll``\\ 이 비어 있습니다. 다음 메시지는 예외입니다."
+
+#: ../repo/docs/source/guide_messages.rst:223
+msgid "Messages of the bot itself, and messages that mention it"
+msgstr "봇이 직접 보낸 메시지와 봇을 멘션한 메시지"
+
+#: ../repo/docs/source/guide_messages.rst:224
+msgid "Direct messages to the bot"
+msgstr "봇이 받은 DM"
+
+#: ../repo/docs/source/guide_messages.rst:225
+msgid "The message that a message command was used on, ``ctx.target``"
+msgstr "메시지 명령어로 고른 메시지(``ctx.target``)"
+
+#: ../repo/docs/source/guide_messages.rst:227
+msgid ""
+"The event happens for new messages. For an older one, use "
+"``interaction.Message.from_message(await "
+"channel.fetch_message(message_id))``. Components that discord.py does not"
+" know are missing there."
+msgstr ""
+"이 이벤트는 새 메시지에만 발생합니다. 예전 메시지는 ``interaction.Message.from_message(await "
+"channel.fetch_message(message_id))``\\ 로 가져옵니다. 이때 discord.py가 모르는 컴포넌트는 "
+"빠집니다."
+
+#: ../repo/docs/source/guide_messages.rst:231
+msgid "Sending a received message again"
+msgstr "받은 메시지 다시 보내기"
+
+#: ../repo/docs/source/guide_messages.rst:233
+msgid ""
+"The components that you have read can be sent as they are. This command "
+"moves an old panel to the bottom of the channel."
+msgstr "읽은 컴포넌트는 그대로 다시 보낼 수 있습니다. 다음 명령어는 오래된 안내판을 채널 맨 아래로 옮깁니다."
+
+#: ../repo/docs/source/guide_messages.rst:235
+msgid ""
+"@interaction.message(name=\"Move to the bottom\")\n"
+"@interaction.permission.has_permission(manage_messages=True)\n"
+"async def move_down(ctx: interaction.MessageCommandContext):\n"
+"    await ctx.defer(hidden=True)\n"
+"    old = ctx.target\n"
+"    if old.author != ctx.client.user:\n"
+"        await ctx.send(\"I can only move my own messages.\")\n"
+"        return\n"
+"    await old.send(old.content, embeds=old.embeds, "
+"components=old.components)\n"
+"    await old.delete()\n"
+"    await ctx.send(\"Moved.\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(move_down)"
+msgstr ""
+"@interaction.message(name=\"맨 아래로 옮기기\")\n"
+"@interaction.permission.has_permission(manage_messages=True)\n"
+"async def move_down(ctx: interaction.MessageCommandContext):\n"
+"    await ctx.defer(hidden=True)\n"
+"    old = ctx.target\n"
+"    if old.author != ctx.client.user:\n"
+"        await ctx.send(\"제가 보낸 메시지만 옮길 수 있습니다.\")\n"
+"        return\n"
+"    await old.send(old.content, embeds=old.embeds, "
+"components=old.components)\n"
+"    await old.delete()\n"
+"    await ctx.send(\"옮겼습니다.\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(move_down)"
+
+#: ../repo/docs/source/guide_messages.rst:252
+msgid "The buttons keep their ``custom_id``, so the same functions answer them."
+msgstr "버튼의 ``custom_id``\\ 가 그대로이므로 같은 함수가 응답합니다."
+
+#: ../repo/docs/source/guide_messages.rst:254
+msgid ""
+"The copy belongs to your bot, also if another bot has sent the original. "
+"Your bot then needs functions for its buttons."
+msgstr "원본을 다른 봇이 보냈더라도 다시 보낸 메시지는 내 봇의 메시지입니다. 버튼을 처리하는 함수도 내 봇에 있어야 합니다."
+
+#: ../repo/docs/source/guide_messages.rst:255
+msgid ""
+"Files are not copied. Add ``files=[await x.to_file() for x in "
+"old.attachments]`` for them."
+msgstr ""
+"파일은 복사되지 않습니다. 파일도 옮기려면 ``files=[await x.to_file() for x in "
+"old.attachments]``\\ 를 추가하세요."
+
+#: ../repo/docs/source/guide_messages.rst:256
+msgid ""
+"A type of component that this package does not know becomes an "
+":class:`UnknownComponent`. It is sent again without a change, and its "
+"``data`` is the JSON from Discord."
+msgstr ""
+"이 패키지가 모르는 종류의 컴포넌트는 :class:`UnknownComponent`\\ 가 됩니다. 다시 보낼 때는 원본 그대로 "
+"전송되며, ``data``\\ 에 디스코드가 보낸 JSON이 들어 있습니다."
+
+#: ../repo/docs/source/guide_messages.rst:259
+msgid "Permissions of the bot"
+msgstr "봇에게 필요한 권한"
+
+#: ../repo/docs/source/guide_messages.rst:261
+msgid ""
+"For these messages, the bot needs permissions in the channel. The names "
+"are those of :class:`discord.Permissions`."
+msgstr ""
+"채널 메시지를 보내려면 봇에게 그 채널의 권한이 있어야 합니다. 아래 이름은 :class:`discord.Permissions`\\"
+" 의 이름입니다."
+
+#: ../repo/docs/source/guide_messages.rst:267
+msgid "What the bot does"
+msgstr "봇이 할 일"
+
+#: ../repo/docs/source/guide_messages.rst:268
+msgid "Permission"
+msgstr "권한"
+
+#: ../repo/docs/source/guide_messages.rst:269
+msgid "Sending"
+msgstr "보내기"
+
+#: ../repo/docs/source/guide_messages.rst:270
+msgid "``view_channel``, ``send_messages``"
+msgstr "``view_channel``, ``send_messages``"
+
+#: ../repo/docs/source/guide_messages.rst:271
+msgid "Sending in a thread"
+msgstr "스레드에 보내기"
+
+#: ../repo/docs/source/guide_messages.rst:272
+msgid "``view_channel``, ``send_messages_in_threads``"
+msgstr "``view_channel``, ``send_messages_in_threads``"
+
+#: ../repo/docs/source/guide_messages.rst:273
+msgid "Replying, and reading older messages"
+msgstr "답장하기, 예전 메시지 읽기"
+
+#: ../repo/docs/source/guide_messages.rst:274
+msgid "``read_message_history``"
+msgstr "``read_message_history``"
+
+#: ../repo/docs/source/guide_messages.rst:275
+msgid "Files, embeds, polls"
+msgstr "파일, 임베드, 투표"
+
+#: ../repo/docs/source/guide_messages.rst:276
+msgid "``attach_files``, ``embed_links``, ``send_polls``"
+msgstr "``attach_files``, ``embed_links``, ``send_polls``"
+
+#: ../repo/docs/source/guide_messages.rst:277
+msgid "Notifying roles and ``@everyone``"
+msgstr "역할과 ``@everyone``\\ 에게 알림 보내기"
+
+#: ../repo/docs/source/guide_messages.rst:278
+msgid "``mention_everyone``"
+msgstr "``mention_everyone``"
+
+#: ../repo/docs/source/guide_messages.rst:279
+msgid "Deleting messages of others"
+msgstr "다른 사람의 메시지 삭제하기"
+
+#: ../repo/docs/source/guide_messages.rst:280
+msgid "``manage_messages``"
+msgstr "``manage_messages``"
+
+#: ../repo/docs/source/guide_messages.rst:282
+msgid ""
+"Without them, Discord refuses the message with a "
+":exc:`discord.Forbidden`, such as ``403 Forbidden (error code: 50013): "
+"Missing Permissions``. To check it before, use "
+"``channel.permissions_for(channel.guild.me).send_messages``."
+msgstr ""
+"권한이 없으면 ``403 Forbidden (error code: 50013): Missing Permissions`` 같은 "
+":exc:`discord.Forbidden`\\ 이 발생합니다. 보내기 전에 확인하려면 "
+"``channel.permissions_for(channel.guild.me).send_messages``\\ 를 사용하세요."
+
+#: ../repo/docs/source/guide_messages.rst:286
+msgid "See also"
+msgstr "함께 보기"
+
+#: ../repo/docs/source/guide_messages.rst:288
+msgid ":doc:`api_messages`: all arguments of the classes"
+msgstr ":doc:`api_messages`: 각 클래스의 모든 인수"
+
+#: ../repo/docs/source/guide_messages.rst:289
+msgid ":doc:`guide_components`: buttons and menus, and how to react to them"
+msgstr ":doc:`guide_components`: 버튼과 메뉴를 만들고 처리하는 방법"
+
+#: ../repo/docs/source/guide_messages.rst:290
+msgid ""
+":doc:`guide_responses`: messages that answer a command, a button or a "
+"modal"
+msgstr ":doc:`guide_responses`: 명령어, 버튼, 모달에 응답하는 방법"
 
