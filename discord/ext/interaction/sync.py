@@ -43,7 +43,7 @@ __all__ = [
 
 @dataclasses.dataclass(frozen=True)
 class CommandKey:
-    """What identifies a command at Discord besides its ID.
+    """The attributes that identify a command on Discord, other than its ID.
 
     Attributes
     ----------
@@ -52,7 +52,8 @@ class CommandKey:
     type: ApplicationCommandType
         The type of the command.
     guild_id: int | None
-        The guild the command is registered in, ``None`` for a global command.
+        The ID of the guild in which the command is registered. ``None`` for a global
+        command.
     """
 
     name: str
@@ -62,16 +63,16 @@ class CommandKey:
 
 @dataclasses.dataclass(frozen=True)
 class SyncCommand:
-    """A synchronization policy: which changes may be made at Discord.
+    """The policy that specifies the allowed operations of the synchronization.
 
     Attributes
     ----------
     create: bool
-        Register commands that Discord does not have.
+        Whether to register commands that are not registered on Discord.
     edit: bool
-        Edit commands that differ.
+        Whether to edit commands that differ from the code.
     delete: bool
-        Delete commands that are not in the code.
+        Whether to delete commands that are not defined in the code.
     """
 
     create: bool = True
@@ -79,26 +80,27 @@ class SyncCommand:
     delete: bool = True
 
     def allows(self, operation: SyncOperation) -> bool:
-        """Whether the policy permits the operation."""
+        """Check whether the policy allows an operation."""
         return operation is SyncOperation.unchanged or getattr(self, operation.value)
 
 
 @dataclasses.dataclass(frozen=True, eq=False)
 class SyncPlanItem:
-    """What synchronization has to do with one command.
+    """The operation required to synchronize a command.
 
     Attributes
     ----------
     operation: SyncOperation
-        What is necessary to make Discord match the code.
+        The required operation.
     key: CommandKey
         The name, type and guild of the command.
     local: ApplicationCommand | None
-        The command in the code, if there is one.
+        The command defined in the code, or ``None``.
     remote: ApplicationCommand | None
-        The command registered at Discord, if there is one.
+        The command registered on Discord, or ``None``.
     error: Exception | None
-        Why the command in the code cannot be sent. Applying the item fails with it.
+        The reason why the command cannot be sent. Applying the item fails with this
+        exception.
     """
 
     operation: SyncOperation
@@ -110,14 +112,14 @@ class SyncPlanItem:
 
 @dataclasses.dataclass(frozen=True, eq=False)
 class SyncPlan:
-    """The differences between the code and Discord in one scope.
+    """The differences between the code and Discord for a scope.
 
     Attributes
     ----------
     guild_id: int | None
-        The guild that was compared, ``None`` for the global commands.
+        The ID of the compared guild. ``None`` for the global commands.
     items: Sequence[SyncPlanItem]
-        One item for each command, in the order in which they are applied.
+        An item for each command, in the order of execution.
     """
 
     guild_id: int | None
@@ -126,17 +128,17 @@ class SyncPlan:
 
 @dataclasses.dataclass(frozen=True, eq=False)
 class SyncResultItem:
-    """What happened to one command.
+    """The result of a command.
 
     Attributes
     ----------
     item: SyncPlanItem
-        What was planned.
+        The planned operation.
     status: SyncStatus
-        What happened. ``skipped`` means that the policy forbids the operation, or that
-        the command was added or removed again in the meantime.
+        The status. ``skipped`` means that the operation is not allowed by the policy,
+        or that the command was added or removed again in the meantime.
     error: Exception | None
-        The reason if the status is ``failed``.
+        The cause if the status is ``failed``.
     """
 
     item: SyncPlanItem
@@ -146,18 +148,19 @@ class SyncResultItem:
 
 @dataclasses.dataclass(frozen=True, eq=False)
 class SyncResult:
-    """The outcome of a synchronization.
+    """The result of a synchronization.
 
     Attributes
     ----------
     guild_id: int | None
-        The guild that was synchronized, ``None`` for the global commands.
+        The ID of the synchronized guild. ``None`` for the global commands.
     items: Sequence[SyncResultItem]
-        One item for each command.
+        An item for each command.
     error: Exception | None
-        Set if the commands of Discord could not be fetched, so that nothing was
-        changed. Every command in the code is then in :attr:`failures` with this error,
-        planned as ``create`` because its state at Discord is unknown.
+        Set if the commands registered on Discord could not be fetched. In this case
+        nothing is changed, and all commands defined in the code are included in
+        :attr:`failures` with this exception. The operation is ``create``, as the state
+        on Discord is unknown.
     """
 
     guild_id: int | None

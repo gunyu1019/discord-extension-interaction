@@ -3,8 +3,7 @@ Synchronization
 
 .. currentmodule:: discord.ext.interaction
 
-Synchronization makes the commands at Discord match those of the code.
-:meth:`Client.set_sync_command`, :meth:`Client.plan_sync_commands` and :meth:`Client.apply_sync_commands` use these classes.
+The synchronization applies the commands defined in the code to the commands registered on Discord. The classes on this page are used by :meth:`Client.set_sync_command`, :meth:`Client.plan_sync_commands` and :meth:`Client.apply_sync_commands`.
 
 Policy
 ------
@@ -35,7 +34,7 @@ Result
 Scopes
 ------
 
-A scope decides in which guilds the commands are registered.
+A scope specifies the guilds in which commands are registered.
 
 .. autoclass:: GuildScope
    :members:

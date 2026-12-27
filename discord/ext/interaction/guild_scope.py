@@ -54,10 +54,11 @@ def _check_scope(scope: Any) -> None:
 
 
 class GlobalScope:
-    """The scope of commands that can be used in all guilds.
+    """The scope of global commands.
 
-    It is the ``scope`` of a cog that declares none. ``scope=GlobalScope()`` makes a
-    single command of a cog with a :class:`GuildScope` global.
+    Used as the ``scope`` of cogs that do not define one. To register a single command
+    of a cog with a :class:`GuildScope` globally, specify ``scope=GlobalScope()`` for
+    the command.
     """
 
     def __repr__(self) -> str:
@@ -65,24 +66,24 @@ class GlobalScope:
 
 
 class GuildScope:
-    """Connects a set of guilds with a set of commands.
+    """Associates a set of guilds with a set of commands.
 
-    Every command declared with ``scope=`` this object, or in a cog whose ``scope`` is
-    this object, is registered in each of the guilds. The commands belong to the scope
-    once they are added to a client.
+    All commands with this object as ``scope``, and all commands of cogs with this
+    ``scope``, are registered in each of the guilds. A command belongs to the scope
+    after it is added to a client.
 
-    The guilds are not saved: add them again after a restart. The bot leaving a guild
-    removes it from the scope, which needs the ``guilds`` intent and a gateway
-    connection. It is not added again when the bot is invited back.
+    The guilds are not stored and must be added again after a restart. If the bot leaves
+    a guild, the guild is removed from the scope, which requires the ``guilds`` intent
+    and a gateway connection. It is not added again when the bot is invited back.
 
-    A scope is used by one client at a time.
+    A scope can be used by only one client at a time.
 
     Parameters
     ----------
     guilds: Iterable[discord.Guild | int]
-        The guilds the commands are registered in once the client is ready. A client
-        that only receives interactions over HTTP is never ready; use
-        :meth:`add_guild` there.
+        The guilds in which the commands are registered when the client is ready. A
+        client that receives interactions only over HTTP does not become ready, so
+        :meth:`add_guild` must be used.
     """
 
     def __init__(self, guilds: Iterable[discord.abc.Snowflake | int] = ()):
@@ -100,7 +101,7 @@ class GuildScope:
 
     @property
     def commands(self) -> "tuple[decorator_command_types, ...]":
-        """The commands of this scope that are added to the client."""
+        """The commands of the scope that are registered on the client."""
         if self._client is None:
             return ()
         return tuple(
@@ -110,11 +111,12 @@ class GuildScope:
     async def add_guild(self, guild: discord.abc.Snowflake | int) -> SyncResult:
         """Add a guild and register all commands of the scope in it.
 
-        Commands that are already registered are edited if they differ. Call it again
-        to register what is missing after a failure; nothing is retried on its own.
+        Commands that are already registered are edited if they differ. Failed commands
+        are not retried automatically. To register missing commands, call the method
+        again.
 
-        The client has to be logged in, but not ready. If no command of the scope was
-        added to a client yet, the guild is only remembered.
+        The client must be logged in, but does not need to be ready. If no command of
+        the scope has been added to a client, only the guild is stored.
 
         Parameters
         ----------
@@ -124,13 +126,14 @@ class GuildScope:
         Returns
         -------
         SyncResult
-            What happened to each command. A failure is not raised: it is in
-            :attr:`SyncResult.failures` and dispatches ``on_command_sync_error``.
+            The result for each command. Failures do not raise an exception. They are
+            included in :attr:`SyncResult.failures` and dispatched as
+            ``on_command_sync_error``.
 
         Raises
         ------
         CommandRegistrationError
-            The guild already has a command of this client with the same type and name.
+            A command with the same type and name is already registered in the guild.
             The guild is not added.
         RuntimeError
             The client is not logged in.
@@ -141,13 +144,14 @@ class GuildScope:
         return await self._synchronize(guild_id, registered=True)
 
     async def remove_guild(self, guild: discord.abc.Snowflake | int) -> SyncResult:
-        """Remove a guild and delete all commands of the scope in it.
+        """Remove a guild and delete all commands of the scope from it.
 
-        The commands can not be used any more as soon as this runs, before Discord is
-        asked to delete them. Other commands of the guild are not changed.
+        The commands are disabled immediately, before the request is sent to Discord.
+        Other commands of the guild are not changed.
 
-        The commands are deleted even if the guild is not in the scope, so call it again
-        after a failure. No request is sent for a guild the bot is known to have left.
+        The commands are also deleted if the guild is not in the scope, so the method
+        can be called again after a failure. No request is sent if the bot is no longer
+        in the guild.
 
         Parameters
         ----------
@@ -157,7 +161,7 @@ class GuildScope:
         Returns
         -------
         SyncResult
-            The same as for :meth:`add_guild`.
+            Same as in :meth:`add_guild`.
 
         Raises
         ------
