@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 17:18+0900\n"
+"POT-Creation-Date: 2026-12-27 19:05+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -20,25 +20,25 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../repo/docs/source/faq.rst:2
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:2
 msgid "Frequently asked questions"
 msgstr "자주 묻는 질문"
 
-#: ../repo/docs/source/faq.rst:6
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:6
 msgid ""
 "Look for what you see in Discord or in the terminal. If a problem has "
 "several causes, the most likely one comes first."
 msgstr "디스코드나 터미널에 나온 내용과 같은 질문을 찾아보세요. 원인이 여러 가지라면 가장 흔한 것부터 적었습니다."
 
-#: ../repo/docs/source/faq.rst:9
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:9
 msgid "Starting the bot"
 msgstr "봇 실행하기"
 
-#: ../repo/docs/source/faq.rst:12
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:12
 msgid "``LoginFailure`` or ``KeyError: 'DISCORD_TOKEN'``"
 msgstr "``LoginFailure`` 또는 ``KeyError: 'DISCORD_TOKEN'``"
 
-#: ../repo/docs/source/faq.rst:14
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:14
 msgid ""
 "``LoginFailure: Improper token has been passed.``: the token is wrong or "
 "was reset. Click **Reset Token** on the **Bot** page in the `Developer "
@@ -50,13 +50,13 @@ msgstr ""
 "<https://discord.com/developers/applications>`__\\ 의 **Bot** 페이지에서 "
 "**Reset Token**\\ 을 누르고 새 토큰을 복사하세요. Public Key나 Client Secret은 토큰이 아닙니다."
 
-#: ../repo/docs/source/faq.rst:15
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:15
 msgid ""
 "``KeyError: 'DISCORD_TOKEN'``: the environment variable is not set in "
 "this terminal window. It only exists in the window where you have set it."
 msgstr "``KeyError: 'DISCORD_TOKEN'``: 이 터미널 창에 환경 변수가 없습니다. 환경 변수는 설정한 창에만 있습니다."
 
-#: ../repo/docs/source/faq.rst:17
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:17
 msgid ""
 "In both cases, set the variable as in :doc:`tutorial_setup`, and start "
 "the bot in the same window with ``python bot.py``."
@@ -64,11 +64,11 @@ msgstr ""
 "두 오류 모두 :doc:`tutorial_setup`\\ 의 방법대로 환경 변수를 설정하고, 같은 창에서 ``python "
 "bot.py``\\ 로 봇을 실행하면 됩니다."
 
-#: ../repo/docs/source/faq.rst:20
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:20
 msgid "Somebody has seen my token"
 msgstr "토큰이 다른 사람에게 노출되었습니다"
 
-#: ../repo/docs/source/faq.rst:22
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:22
 msgid ""
 "Click **Reset Token** on the **Bot** page in the Developer Portal right "
 "away. The old token stops working then. Deleting the message or the file "
@@ -79,11 +79,11 @@ msgstr ""
 " 이상 쓸 수 없습니다. 누군가 이미 복사했을 수 있으므로 메시지나 파일을 지우는 것만으로는 부족합니다. 새 토큰은 코드에 적지 "
 "말고 :doc:`tutorial_setup`\\ 의 방법대로 설정하세요."
 
-#: ../repo/docs/source/faq.rst:27
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:27
 msgid "``ModuleNotFoundError: No module named 'discord'``"
 msgstr "``ModuleNotFoundError: No module named 'discord'``"
 
-#: ../repo/docs/source/faq.rst:29
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:29
 msgid ""
 "The virtual environment is not active in this terminal window. Activate "
 "it as in :doc:`tutorial_setup`. If the error stays, or if it is "
@@ -96,7 +96,7 @@ msgstr ""
 "'discord.ext'``\\ 가 나온다면 ``python -m pip install -U discord-extension-"
 "interaction``\\ 으로 패키지를 설치하세요."
 
-#: ../repo/docs/source/faq.rst:32
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:32
 msgid ""
 "If the message ends with ``'discord' is not a package``, your own file is"
 " called ``discord.py``, and Python imports that one. Give it another "
@@ -105,11 +105,11 @@ msgstr ""
 "메시지가 ``'discord' is not a package``\\ 로 끝난다면 직접 만든 파일의 이름이 "
 "``discord.py``\\ 라서 파이썬이 그 파일을 불러온 것입니다. ``bot.py``\\ 처럼 다른 이름으로 바꾸세요."
 
-#: ../repo/docs/source/faq.rst:35
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:35
 msgid "``PrivilegedIntentsRequired``"
 msgstr "``PrivilegedIntentsRequired``"
 
-#: ../repo/docs/source/faq.rst:37
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:37
 msgid ""
 "The code asks for an intent that is turned off in the Developer Portal, "
 "for example with ``discord.Intents.all()``."
@@ -117,13 +117,13 @@ msgstr ""
 "Developer Portal에서 꺼져 있는 인텐트를 코드에서 요청했습니다. ``discord.Intents.all()``\\ 을 "
 "쓰면 이렇게 됩니다."
 
-#: ../repo/docs/source/faq.rst:39
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:39
 msgid ""
 "Commands, buttons, menus and modals do not need such an intent. Write "
 "``discord.Intents.default()``."
 msgstr "명령어, 버튼, 메뉴, 모달에는 이런 인텐트가 필요 없습니다. ``discord.Intents.default()``\\ 로 바꾸세요."
 
-#: ../repo/docs/source/faq.rst:40
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:40
 msgid ""
 "If you need ``message_content``, ``members`` or ``presences``, turn it on"
 " under **Privileged Gateway Intents** on the **Bot** page."
@@ -131,17 +131,17 @@ msgstr ""
 "``message_content``, ``members``, ``presences``\\ 가 필요하다면 **Bot** 페이지의 "
 "**Privileged Gateway Intents**\\ 에서 켜세요."
 
-#: ../repo/docs/source/faq.rst:43
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:43
 msgid "``'Client' object has no attribute 'add_interaction_command'``"
 msgstr "``'Client' object has no attribute 'add_interaction_command'``"
 
-#: ../repo/docs/source/faq.rst:45
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:45
 msgid ""
 "An older version of the package is installed. This documentation is for "
 "version 1.0 and higher."
 msgstr "패키지의 예전 버전이 설치되어 있습니다. 이 문서는 1.0 이상을 기준으로 합니다."
 
-#: ../repo/docs/source/faq.rst:47
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:47
 msgid ""
 "``python -m pip show discord-extension-interaction`` shows your version, "
 "and ``python -m pip install -U discord-extension-interaction`` installs "
@@ -154,50 +154,52 @@ msgstr ""
 "설치합니다. 예전 버전으로 만든 봇이 있다면 먼저 `마이그레이션 안내 <https://github.com/gunyu1019"
 "/discord-extension-interaction/blob/main/MIGRATION.md>`__\\ 를 읽어 보세요."
 
-#: ../repo/docs/source/faq.rst:51
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:51
 msgid "The program ends at once, or the bot goes offline"
 msgstr "프로그램이 바로 끝나거나 봇이 오프라인이 됩니다"
 
-#: ../repo/docs/source/faq.rst:53
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:53
 msgid ""
 "If it ends right after the start with an error, look for its last line on"
 " this page and under **Common mistakes** in the tutorial."
 msgstr "실행하자마자 오류가 나오고 끝난다면 오류의 마지막 줄을 이 페이지와 튜토리얼 각 장의 **자주 하는 실수**\\ 에서 찾아보세요."
 
-#: ../repo/docs/source/faq.rst:54
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:54
 msgid ""
 "If it ends without an error, ``client.run()`` is missing at the end of "
 "the file, or the file was not saved."
 msgstr "오류 없이 끝난다면 파일 맨 끝에 ``client.run()``\\ 이 없거나 파일을 저장하지 않은 것입니다."
 
-#: ../repo/docs/source/faq.rst:55
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:55
 msgid ""
 "If you close the terminal, the program ends, and the bot goes offline "
 "with it. To keep it online, run it on a computer that is always on, such "
 "as a rented server."
 msgstr "터미널을 닫으면 프로그램이 끝나고 봇도 오프라인이 됩니다. 계속 켜 두려면 임대한 서버처럼 항상 켜져 있는 컴퓨터에서 실행하세요."
 
-#: ../repo/docs/source/faq.rst:58
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:58
 msgid "Commands"
 msgstr "명령어"
 
-#: ../repo/docs/source/faq.rst:61
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:61
 msgid "My command is not in the list"
 msgstr "목록에 명령어가 없습니다"
 
-#: ../repo/docs/source/faq.rst:67 ../repo/docs/source/faq.rst:159
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:67
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:163
 msgid "Cause"
 msgstr "원인"
 
-#: ../repo/docs/source/faq.rst:68 ../repo/docs/source/faq.rst:160
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:68
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:164
 msgid "What to do"
 msgstr "해결 방법"
 
-#: ../repo/docs/source/faq.rst:69
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:69
 msgid "The command is not added to the client"
 msgstr "명령어를 클라이언트에 추가하지 않았습니다"
 
-#: ../repo/docs/source/faq.rst:70
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:70
 msgid ""
 "Call ``client.add_interaction_command()`` for it, above ``client.run()``."
 " If it is in another file, load the file with "
@@ -206,27 +208,27 @@ msgstr ""
 "``client.run()``\\ 보다 위에서 ``client.add_interaction_command()``\\ 로 추가하세요."
 " 다른 파일에 있는 명령어라면 ``client.load_extension()``\\ 으로 그 파일을 불러옵니다."
 
-#: ../repo/docs/source/faq.rst:71
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:71
 msgid "The bot was not restarted"
 msgstr "봇을 다시 실행하지 않았습니다"
 
-#: ../repo/docs/source/faq.rst:72
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:72
 msgid "Stop it with :kbd:`Ctrl+C` and start it again after every change."
 msgstr "코드를 바꿀 때마다 :kbd:`Ctrl+C`\\ 로 멈추고 다시 실행하세요."
 
-#: ../repo/docs/source/faq.rst:73
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:73
 msgid "Discord still shows the old list"
 msgstr "디스코드가 예전 목록을 보여 줍니다"
 
-#: ../repo/docs/source/faq.rst:74
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:74
 msgid "Reload it with :kbd:`Ctrl+R`, or :kbd:`Cmd+R` on a Mac."
 msgstr ":kbd:`Ctrl+R`\\ (Mac은 :kbd:`Cmd+R`)로 디스코드를 새로 고치세요."
 
-#: ../repo/docs/source/faq.rst:75
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:75
 msgid "The commands are not synchronized"
 msgstr "명령어 동기화가 꺼져 있습니다"
 
-#: ../repo/docs/source/faq.rst:76
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:76
 msgid ""
 "Write ``interaction.Client(global_sync_command=True, intents=intents)``. "
 "This also **deletes** commands, see :doc:`tutorial_first_command`."
@@ -234,21 +236,21 @@ msgstr ""
 "``interaction.Client(global_sync_command=True, intents=intents)``\\ 라고 "
 "적으세요. 코드에 없는 명령어는 **삭제되므로** :doc:`tutorial_first_command`\\ 를 먼저 읽어 보세요."
 
-#: ../repo/docs/source/faq.rst:77
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:77
 msgid "The terminal shows ``Failed to create command``"
 msgstr "터미널에 ``Failed to create command``\\ 가 나옵니다"
 
-#: ../repo/docs/source/faq.rst:78
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:78
 msgid ""
 "The rest of the line is the reason. :doc:`tutorial_options` explains the "
 "common ones."
 msgstr "그 줄의 나머지 부분이 원인입니다. 자주 나오는 원인은 :doc:`tutorial_options`\\ 에서 설명합니다."
 
-#: ../repo/docs/source/faq.rst:79
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:79
 msgid "You are not allowed to use it"
 msgstr "명령어를 쓸 권한이 없습니다"
 
-#: ../repo/docs/source/faq.rst:80
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:80
 msgid ""
 "Look for ``has_permission()`` above the function, and for the command "
 "under **Integrations** in the server settings. See "
@@ -257,51 +259,51 @@ msgstr ""
 "함수 위에 ``has_permission()``\\ 이 있는지, 서버 설정의 **연동**\\ 에서 명령어를 막아 두었는지 "
 "확인하세요. 자세한 내용은 :doc:`guide_permissions`\\ 에 있습니다."
 
-#: ../repo/docs/source/faq.rst:81
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:81
 msgid "You are in a direct message"
 msgstr "DM에서 찾고 있습니다"
 
-#: ../repo/docs/source/faq.rst:82
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:82
 msgid ""
 "Commands with ``guild_only()`` and commands of certain servers are only "
 "shown in servers."
 msgstr "``guild_only()``\\ 를 붙인 명령어와 서버 명령어는 서버에서만 보입니다."
 
-#: ../repo/docs/source/faq.rst:83
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:83
 msgid "The command is age-restricted (``nsfw``)"
 msgstr "연령 제한 명령어입니다 (``nsfw``)"
 
-#: ../repo/docs/source/faq.rst:84
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:84
 msgid ""
 "Use it in an age-restricted channel. Users have to be at least 18 years "
 "old."
 msgstr "연령 제한 채널에서 사용하세요. 만 18세 이상인 사용자만 쓸 수 있습니다."
 
-#: ../repo/docs/source/faq.rst:85
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:85
 msgid "Its ``GuildScope()`` has no servers"
 msgstr "``GuildScope()``\\ 에 서버가 없습니다"
 
-#: ../repo/docs/source/faq.rst:86
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:86
 msgid ""
 "The command is registered nowhere then. Add your server, see "
 ":doc:`guide_guild_commands`."
 msgstr "이때는 어느 서버에도 등록되지 않습니다. :doc:`guide_guild_commands`\\ 를 참고해서 서버를 추가하세요."
 
-#: ../repo/docs/source/faq.rst:87
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:87
 msgid "The bot is not in this server"
 msgstr "봇이 이 서버에 없습니다"
 
-#: ../repo/docs/source/faq.rst:88
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:88
 msgid ""
 "Open the install link from :doc:`tutorial_setup` again and choose the "
 "server."
 msgstr ":doc:`tutorial_setup`\\ 에서 만든 설치 링크를 다시 열고 서버를 고르세요."
 
-#: ../repo/docs/source/faq.rst:91
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:91
 msgid "A command is in the list twice"
 msgstr "같은 명령어가 두 개 보입니다"
 
-#: ../repo/docs/source/faq.rst:93
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:93
 msgid ""
 "It is registered as a global command and also as a command of this "
 "server. ``global_sync_command=True`` only takes care of the global ones, "
@@ -315,7 +317,7 @@ msgstr ""
 "<guide_guild_commands>`\\ 를 넣어 ``client.run()`` 위에 추가하세요. 봇이 켜질 때, 코드에 없는"
 " 서버 명령어를 이 서버에서 삭제합니다."
 
-#: ../repo/docs/source/faq.rst:96
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:96
 msgid ""
 "client.set_sync_command(interaction.SyncCommand(), "
 "scope=123456789012345678)"
@@ -323,41 +325,41 @@ msgstr ""
 "client.set_sync_command(interaction.SyncCommand(), "
 "scope=123456789012345678)"
 
-#: ../repo/docs/source/faq.rst:100
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:100
 msgid ""
 "If the two commands belong to different bots, this does not help. One of "
 "them needs another name."
 msgstr "두 명령어가 서로 다른 봇의 것이라면 이 방법으로는 해결되지 않습니다. 둘 중 하나의 이름을 바꾸세요."
 
-#: ../repo/docs/source/faq.rst:105
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:105
 msgid "An old command does not go away"
 msgstr "예전 명령어가 사라지지 않습니다"
 
-#: ../repo/docs/source/faq.rst:107
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:107
 msgid "Discord keeps a command until it is deleted, even if the bot is offline."
 msgstr "디스코드는 봇이 꺼져 있어도 명령어를 삭제할 때까지 그대로 둡니다."
 
-#: ../repo/docs/source/faq.rst:109
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:109
 msgid ""
 "Restart the bot with ``global_sync_command=True``. This deletes old "
 "global commands."
 msgstr "``global_sync_command=True``\\ 를 넣고 봇을 다시 실행하세요. 코드에 없는 전역 명령어가 삭제됩니다."
 
-#: ../repo/docs/source/faq.rst:110
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:110
 msgid "Reload Discord with :kbd:`Ctrl+R`."
 msgstr ":kbd:`Ctrl+R`\\ 로 디스코드를 새로 고칩니다."
 
-#: ../repo/docs/source/faq.rst:111
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:111
 msgid ""
 "If the command is still there, it is a command of this server. Use the "
 "line from the previous question."
 msgstr "그래도 남아 있다면 이 서버에 따로 등록한 서버 명령어입니다. 바로 앞 질문의 코드를 추가하세요."
 
-#: ../repo/docs/source/faq.rst:114
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:114
 msgid "The commands of my other program are gone"
 msgstr "다른 프로그램의 명령어가 사라졌습니다"
 
-#: ../repo/docs/source/faq.rst:116
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:116
 msgid ""
 "Both programs use the same token. With ``global_sync_command=True``, each"
 " of them deletes the global commands that are not in its own code. Create"
@@ -368,7 +370,7 @@ msgstr ""
 "전역 명령어를 삭제합니다. :doc:`tutorial_setup`\\ 의 방법대로 프로그램마다 애플리케이션을 따로 만드세요. 사라진"
 " 명령어는 그 프로그램을 다시 실행하면 등록됩니다."
 
-#: ../repo/docs/source/faq.rst:119
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:119
 msgid ""
 "If they have to share a token, put this line into both, so that neither "
 "deletes commands. See :doc:`guide_synchronization`."
@@ -376,15 +378,15 @@ msgstr ""
 "토큰을 함께 써야 한다면 두 프로그램에 모두 아래 줄을 넣어 명령어를 삭제하지 않게 하세요. 자세한 내용은 "
 ":doc:`guide_synchronization`\\ 에 있습니다."
 
-#: ../repo/docs/source/faq.rst:121
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:121
 msgid "client.set_sync_command(interaction.SyncCommand(delete=False))"
 msgstr "client.set_sync_command(interaction.SyncCommand(delete=False))"
 
-#: ../repo/docs/source/faq.rst:126
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:126
 msgid "Discord still shows the old description or options"
 msgstr "설명이나 옵션을 바꿨는데 예전 내용이 보입니다"
 
-#: ../repo/docs/source/faq.rst:128
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:128
 msgid ""
 "The bot sends the changes when it starts, so restart it. Then reload "
 "Discord with :kbd:`Ctrl+R`. If the terminal shows ``Failed to edit "
@@ -393,11 +395,11 @@ msgstr ""
 "바뀐 내용은 봇이 켜질 때 디스코드로 보냅니다. 봇을 다시 실행한 뒤 :kbd:`Ctrl+R`\\ 로 디스코드를 새로 고치세요. "
 "터미널에 ``Failed to edit command``\\ 가 나온다면 그 오류를 고칠 때까지 예전 내용이 남아 있습니다."
 
-#: ../repo/docs/source/faq.rst:132
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:132
 msgid "Do I have to wait an hour for global commands?"
 msgstr "전역 명령어는 한 시간을 기다려야 하나요?"
 
-#: ../repo/docs/source/faq.rst:134
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:134
 msgid ""
 "No. The bot registers them when it starts, and :kbd:`Ctrl+R` loads the "
 "new list. If somebody uses a changed command before their Discord has the"
@@ -406,11 +408,11 @@ msgstr ""
 "아닙니다. 봇이 켜질 때 바로 등록하며, :kbd:`Ctrl+R`\\ 로 새로 고치면 새 목록이 보입니다. 바뀐 내용을 아직 받지 "
 "못한 사용자가 그 명령어를 쓰면 디스코드가 실행을 거부하고 새 내용을 불러옵니다."
 
-#: ../repo/docs/source/faq.rst:138
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:138
 msgid "``message.content`` is empty in ``on_message``"
 msgstr "``on_message``\\ 에서 ``message.content``\\ 가 비어 있습니다"
 
-#: ../repo/docs/source/faq.rst:140
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:140
 msgid ""
 "Discord only sends the texts of most messages to bots with the message "
 "content intent. Turn on **Message Content Intent** on the **Bot** page in"
@@ -419,7 +421,7 @@ msgstr ""
 "메시지 내용 인텐트가 없는 봇은 대부분의 메시지에서 내용을 받지 못합니다. Developer Portal의 **Bot** 페이지에서"
 " **Message Content Intent**\\ 를 켜고, 코드에 둘째 줄을 추가하세요."
 
-#: ../repo/docs/source/faq.rst:143
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:143
 msgid ""
 "intents = discord.Intents.default()\n"
 "intents.message_content = True\n"
@@ -429,19 +431,23 @@ msgstr ""
 "intents.message_content = True\n"
 "client = interaction.Client(global_sync_command=True, intents=intents)"
 
-#: ../repo/docs/source/faq.rst:150
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:151
+msgid "**Message Content Intent** on the **Bot** page"
+msgstr "**Bot** 페이지의 **Message Content Intent**"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:154
 msgid "Responses"
 msgstr "응답"
 
-#: ../repo/docs/source/faq.rst:153
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:157
 msgid "\"The application did not respond\""
 msgstr "\"애플리케이션이 응답하지 않습니다\""
 
-#: ../repo/docs/source/faq.rst:161
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:165
 msgid "There is an error in the terminal"
 msgstr "터미널에 오류가 있습니다"
 
-#: ../repo/docs/source/faq.rst:162
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:166
 msgid ""
 "The function failed before it answered. Fix the error. "
 ":doc:`tutorial_errors` shows how to tell the user as well."
@@ -449,19 +455,19 @@ msgstr ""
 "함수가 답하기 전에 오류가 났습니다. 오류를 고치세요. 사용자에게도 알리는 방법은 :doc:`tutorial_errors`\\ 에 "
 "있습니다."
 
-#: ../repo/docs/source/faq.rst:163
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:167
 msgid "The bot is offline"
 msgstr "봇이 꺼져 있습니다"
 
-#: ../repo/docs/source/faq.rst:164
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:168
 msgid "Start it with ``python bot.py``."
 msgstr "``python bot.py``\\ 로 실행하세요."
 
-#: ../repo/docs/source/faq.rst:165
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:169
 msgid "The function needs longer than 3 seconds"
 msgstr "함수가 답하는 데 3초가 넘게 걸립니다"
 
-#: ../repo/docs/source/faq.rst:166
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:170
 msgid ""
 "Write ``await ctx.defer()`` in its first line, see "
 ":doc:`tutorial_responses`."
@@ -469,11 +475,11 @@ msgstr ""
 "함수의 첫 줄에 ``await ctx.defer()``\\ 를 넣으세요. :doc:`tutorial_responses`\\ 에서 "
 "설명합니다."
 
-#: ../repo/docs/source/faq.rst:167
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:171
 msgid "A slow function stops the whole bot"
 msgstr "느린 함수가 봇 전체를 멈춥니다"
 
-#: ../repo/docs/source/faq.rst:168
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:172
 msgid ""
 "Replace ``time.sleep()`` with ``await asyncio.sleep()``, and ``requests``"
 " with ``aiohttp``."
@@ -481,39 +487,39 @@ msgstr ""
 "``time.sleep()``\\ 은 ``await asyncio.sleep()``\\ 으로, ``requests``\\ 는 "
 "``aiohttp``\\ 로 바꾸세요."
 
-#: ../repo/docs/source/faq.rst:169
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:173
 msgid "The function ends without an answer"
 msgstr "함수가 답하지 않고 끝납니다"
 
-#: ../repo/docs/source/faq.rst:170
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:174
 msgid ""
 "Every way through the function needs a ``ctx.send()``, also the one where"
 " an ``if`` does not apply."
 msgstr "``if`` 조건에 맞지 않을 때도 ``ctx.send()``\\ 를 부르도록 고치세요."
 
-#: ../repo/docs/source/faq.rst:171
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:175
 msgid "The command is not in your code any more"
 msgstr "코드에서 지운 명령어입니다"
 
-#: ../repo/docs/source/faq.rst:172
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:176
 msgid "See :ref:`An old command does not go away <faq-old-command>`."
 msgstr ":ref:`예전 명령어가 사라지지 않습니다 <faq-old-command>`\\ 를 참고하세요."
 
-#: ../repo/docs/source/faq.rst:173
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:177
 msgid "``@client.event`` is above ``on_interaction_command``"
 msgstr "``on_interaction_command``\\ 에 ``@client.event``\\ 를 붙였습니다"
 
-#: ../repo/docs/source/faq.rst:174
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:178
 msgid ""
 "This replaces the part of the client that runs the commands. Use "
 "``@client.listener()``."
 msgstr "클라이언트에서 명령어를 실행하는 부분이 이 함수로 바뀝니다. ``@client.listener()``\\ 를 쓰세요."
 
-#: ../repo/docs/source/faq.rst:177
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:181
 msgid "``Unknown interaction``"
 msgstr "``Unknown interaction``"
 
-#: ../repo/docs/source/faq.rst:179
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:183
 msgid ""
 "``NotFound: 404 Not Found (error code: 10062): Unknown interaction`` "
 "means that the first response came after more than 3 seconds. Write "
@@ -525,15 +531,15 @@ msgstr ""
 "첫 응답이 3초를 넘겼다는 뜻입니다. 함수의 첫 줄에 ``await ctx.defer()``\\ 를 넣으세요. 이미 있다면 다른 "
 "명령어의 ``time.sleep()`` 같은 코드가 봇 전체를 멈추고 있는 것입니다."
 
-#: ../repo/docs/source/faq.rst:184
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:188
 msgid "The bot still answers as before my change"
 msgstr "코드를 고쳤는데 봇이 예전처럼 답합니다"
 
-#: ../repo/docs/source/faq.rst:186
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:190
 msgid "Save the file, stop the bot with :kbd:`Ctrl+C` and start it again."
 msgstr "파일을 저장하고, :kbd:`Ctrl+C`\\ 로 봇을 멈춘 뒤 다시 실행하세요."
 
-#: ../repo/docs/source/faq.rst:188
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:192
 msgid ""
 "If this does not help, a second program with the old code is still "
 "running, for example in another terminal window. Both receive the "
@@ -544,11 +550,11 @@ msgstr ""
 "전달되며, 둘 다 답하면 한쪽에서 ``Interaction has already been acknowledged`` 오류가 납니다."
 " 모두 멈추고 봇을 하나만 실행하세요."
 
-#: ../repo/docs/source/faq.rst:192
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:196
 msgid "How do I hide an answer, and can I make it public later?"
 msgstr "본인에게만 보이는 답은 어떻게 보내나요? 나중에 공개할 수 있나요?"
 
-#: ../repo/docs/source/faq.rst:194
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:198
 msgid ""
 "``ctx.send(\"...\", hidden=True)`` is only visible to the user of the "
 "command or button. If you defer the response, write "
@@ -557,7 +563,7 @@ msgstr ""
 "``ctx.send(\"...\", hidden=True)``\\ 로 보내면 명령어나 버튼을 사용한 본인에게만 보입니다. 응답을 "
 "지연한다면 ``ctx.defer(hidden=True)``\\ 라고 적으세요."
 
-#: ../repo/docs/source/faq.rst:196
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:200
 msgid ""
 "A message stays hidden or public, and editing it does not change that. To"
 " show something to everyone afterwards, call ``ctx.send()`` once more "
@@ -566,11 +572,11 @@ msgstr ""
 "한번 보낸 메시지는 수정해도 보이는 사람이 바뀌지 않습니다. 나중에 모두에게 보여 주려면 ``hidden=True`` 없이 "
 "``ctx.send()``\\ 를 한 번 더 부르세요. 새 메시지로 보냅니다."
 
-#: ../repo/docs/source/faq.rst:200
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:204
 msgid "``This interaction has already been responded to`` or ``deferred``"
 msgstr "``This interaction has already been responded to`` 또는 ``deferred``"
 
-#: ../repo/docs/source/faq.rst:202
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:206
 msgid ""
 "``ctx.defer()`` and ``ctx.modal()`` only work as the first response. "
 "``ctx.send()`` can be called several times."
@@ -578,7 +584,7 @@ msgstr ""
 "``ctx.defer()``\\ 와 ``ctx.modal()``\\ 은 첫 응답으로만 쓸 수 있습니다. "
 "``ctx.send()``\\ 는 여러 번 불러도 됩니다."
 
-#: ../repo/docs/source/faq.rst:204
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:208
 msgid ""
 "``RuntimeError: This interaction has already been responded to.``: "
 "``ctx.defer()`` or ``ctx.modal()`` comes after ``ctx.send()``. Move "
@@ -589,7 +595,7 @@ msgstr ""
 "``ctx.send()`` 뒤에 ``ctx.defer()``\\ 나 ``ctx.modal()``\\ 을 불렀습니다. "
 "``ctx.defer()``\\ 는 첫 줄로 옮기세요. 모달을 열려면 그 앞의 ``ctx.send()``\\ 를 지워야 합니다."
 
-#: ../repo/docs/source/faq.rst:205
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:209
 msgid ""
 "``AlreadyDeferred: This interaction has already been deferred.``: remove "
 "the second ``ctx.defer()``."
@@ -597,7 +603,7 @@ msgstr ""
 "``AlreadyDeferred: This interaction has already been deferred.``: 두 번째 "
 "``ctx.defer()``\\ 를 지우세요."
 
-#: ../repo/docs/source/faq.rst:206
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:210
 msgid ""
 "``RuntimeError: This interaction has already been deferred.``: remove the"
 " ``ctx.defer()`` before ``ctx.modal()``."
@@ -605,11 +611,11 @@ msgstr ""
 "``RuntimeError: This interaction has already been deferred.``: "
 "``ctx.modal()`` 앞에 있는 ``ctx.defer()``\\ 를 지우세요."
 
-#: ../repo/docs/source/faq.rst:209
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:213
 msgid "My text is longer than 2000 characters"
 msgstr "2000자가 넘는 글을 보낼 수 없습니다"
 
-#: ../repo/docs/source/faq.rst:211
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:215
 msgid ""
 "Discord refuses it with ``HTTPException: 400 Bad Request (error code: "
 "50035): Invalid Form Body``. This function sends it in parts."
@@ -617,7 +623,7 @@ msgstr ""
 "디스코드가 거부하고 ``HTTPException: 400 Bad Request (error code: 50035): Invalid "
 "Form Body`` 오류가 납니다. 다음 함수는 글을 나누어 보냅니다."
 
-#: ../repo/docs/source/faq.rst:213
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:217
 msgid ""
 "async def send_parts(ctx: interaction.InteractionContext, text: str):\n"
 "    for start in range(0, len(text), 2000):\n"
@@ -627,7 +633,7 @@ msgstr ""
 "    for start in range(0, len(text), 2000):\n"
 "        await ctx.send(text[start : start + 2000])"
 
-#: ../repo/docs/source/faq.rst:219
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:223
 msgid ""
 "Call it with ``await send_parts(ctx, text)`` instead of ``ctx.send()``. A"
 " very long text is better in a file, see :doc:`guide_responses`."
@@ -635,11 +641,11 @@ msgstr ""
 "``ctx.send()`` 대신 ``await send_parts(ctx, text)``\\ 를 쓰세요. 글이 아주 길다면 파일로 "
 "보내는 편이 낫습니다. 방법은 :doc:`guide_responses`\\ 에 있습니다."
 
-#: ../repo/docs/source/faq.rst:222
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:226
 msgid "``Missing Permissions`` or ``Missing Access``"
 msgstr "``Missing Permissions`` 또는 ``Missing Access``"
 
-#: ../repo/docs/source/faq.rst:224
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:228
 msgid ""
 "The bot is not allowed to do what your code asks for. "
 ":doc:`tutorial_permissions` shows how to check this first and tell the "
@@ -648,11 +654,11 @@ msgstr ""
 "코드에서 하려는 일을 할 권한이 봇에게 없습니다. 미리 확인해서 사용자에게 알리는 방법은 "
 ":doc:`tutorial_permissions`\\ 에 있습니다."
 
-#: ../repo/docs/source/faq.rst:226
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:230
 msgid "Turn on the permission for the role of the bot in the server settings."
 msgstr "서버 설정에서 봇의 역할에 필요한 권한을 켭니다."
 
-#: ../repo/docs/source/faq.rst:227
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:231
 msgid ""
 "Check the settings of the channel, which can deny it again. With "
 "``Missing Access``, the bot usually can not see the channel."
@@ -660,21 +666,21 @@ msgstr ""
 "채널 설정에서 그 권한을 막아 두지 않았는지 확인합니다. ``Missing Access``\\ 는 대부분 봇이 채널을 볼 수 없을 "
 "때 나옵니다."
 
-#: ../repo/docs/source/faq.rst:228
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:232
 msgid ""
 "To kick or ban members or to change their roles, the role of the bot has "
 "to be above theirs in the list of roles."
 msgstr "멤버를 추방하거나 차단하거나 멤버의 역할을 바꾸려면, 역할 목록에서 봇의 역할이 그 멤버의 역할보다 위에 있어야 합니다."
 
-#: ../repo/docs/source/faq.rst:231
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:235
 msgid "Buttons, menus and modals"
 msgstr "버튼, 메뉴, 모달"
 
-#: ../repo/docs/source/faq.rst:234
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:238
 msgid "\"This interaction failed\""
 msgstr "디스코드에 상호작용에 실패했다고 나옵니다"
 
-#: ../repo/docs/source/faq.rst:236
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:240
 msgid ""
 "It has the same causes as \"The application did not respond\" above. "
 "Answer with ``ctx.update()`` or ``ctx.send()``, and first with "
@@ -685,7 +691,11 @@ msgstr ""
 " 로 답하고, 3초가 넘게 걸린다면 ``ctx.defer_update()``\\ 를 먼저 부르세요. 버튼과 메뉴에는 다음 원인도 "
 "있습니다."
 
-#: ../repo/docs/source/faq.rst:239
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:245
+msgid "A button that nothing has answered"
+msgstr "아무도 답하지 않은 버튼"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:247
 msgid ""
 "No function belongs to the button or menu. Call "
 "``client.add_detect_component()``, and write the ``custom_id`` the same "
@@ -694,7 +704,7 @@ msgstr ""
 "버튼이나 메뉴를 처리할 함수가 없습니다. ``client.add_detect_component()``\\ 로 함수를 추가했는지, "
 "양쪽의 ``custom_id``\\ 가 대소문자까지 똑같은지 확인하세요."
 
-#: ../repo/docs/source/faq.rst:240
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:248
 msgid ""
 "The answer goes to the command. After ``wait_for_component``, answer with"
 " the context that it returns, as in ``selected.update()``. See "
@@ -703,15 +713,15 @@ msgstr ""
 "버튼이 아니라 명령어에 답했습니다. ``wait_for_component`` 다음에는 ``selected.update()``\\ "
 "처럼 새로 받은 컨텍스트로 답하세요. :doc:`tutorial_select_menus`\\ 에서 설명합니다."
 
-#: ../repo/docs/source/faq.rst:241
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:249
 msgid "The command has stopped waiting. See the next question."
 msgstr "명령어가 더 이상 기다리지 않습니다. 다음 질문을 보세요."
 
-#: ../repo/docs/source/faq.rst:244
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:252
 msgid "My buttons stop working after a while or after a restart"
 msgstr "시간이 지나거나 봇을 다시 실행하면 버튼이 작동하지 않습니다"
 
-#: ../repo/docs/source/faq.rst:246
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:254
 msgid ""
 "``wait_for_component`` receives one click, and only until its ``timeout``"
 " or until the bot stops."
@@ -719,7 +729,7 @@ msgstr ""
 "``wait_for_component``\\ 는 한 번만 받으며, ``timeout``\\ 이 지나거나 봇이 꺼지면 더 기다리지 "
 "않습니다."
 
-#: ../repo/docs/source/faq.rst:248
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:256
 msgid ""
 "If the buttons should always work, use ``detect_component`` as in "
 ":doc:`tutorial_buttons`. It also answers old messages, as long as the "
@@ -728,7 +738,7 @@ msgstr ""
 "언제나 작동해야 하는 버튼에는 :doc:`tutorial_buttons`\\ 처럼 ``detect_component``\\ 를 "
 "쓰세요. ``custom_id``\\ 를 바꾸지 않는 한 예전 메시지의 버튼도 처리합니다."
 
-#: ../repo/docs/source/faq.rst:249
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:257
 msgid ""
 "Otherwise, remove them when the time is up, with "
 "``ctx.edit(components=[])``. :doc:`tutorial_errors` shows an answer for "
@@ -737,19 +747,19 @@ msgstr ""
 "그럴 필요가 없다면 시간이 지났을 때 ``ctx.edit(components=[])``\\ 로 버튼을 없애세요. 늦게 누른 사람에게"
 " 답하는 방법은 :doc:`tutorial_errors`\\ 에 있습니다."
 
-#: ../repo/docs/source/faq.rst:252
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:260
 msgid "Somebody else presses the button"
 msgstr "다른 사람이 버튼을 누릅니다"
 
-#: ../repo/docs/source/faq.rst:254
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:262
 msgid "Everyone who sees a message can press its buttons."
 msgstr "메시지가 보이는 사람은 누구나 버튼을 누를 수 있습니다."
 
-#: ../repo/docs/source/faq.rst:256
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:264
 msgid "Send the message with ``hidden=True``, so that only one person sees it."
 msgstr "``hidden=True``\\ 로 보내면 한 사람에게만 보입니다."
 
-#: ../repo/docs/source/faq.rst:257
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:265
 msgid ""
 "With ``wait_for_component``, compare the two users in ``check``, as in "
 ":doc:`tutorial_select_menus`."
@@ -757,7 +767,7 @@ msgstr ""
 "``wait_for_component``\\ 를 쓴다면 :doc:`tutorial_select_menus`\\ 처럼 "
 "``check``\\ 에서 두 사용자를 비교하세요."
 
-#: ../repo/docs/source/faq.rst:258
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:266
 msgid ""
 "With ``detect_component``, compare ``ctx.author`` in the function. "
 ":doc:`guide_components` shows how it knows whose button it is."
@@ -765,11 +775,11 @@ msgstr ""
 "``detect_component``\\ 를 쓴다면 함수에서 ``ctx.author``\\ 를 비교하세요. 누구의 버튼인지 알아내는"
 " 방법은 :doc:`guide_components`\\ 에 있습니다."
 
-#: ../repo/docs/source/faq.rst:261
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:269
 msgid "The modal does not open, or can not be submitted"
 msgstr "모달이 열리지 않거나 제출되지 않습니다"
 
-#: ../repo/docs/source/faq.rst:263
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:271
 msgid ""
 "Remove every ``ctx.defer()`` and ``ctx.send()`` before ``ctx.modal()``. "
 "The modal has to be the first response."
@@ -777,25 +787,25 @@ msgstr ""
 "``ctx.modal()`` 앞에 있는 ``ctx.defer()``\\ 와 ``ctx.send()``\\ 를 모두 지우세요. 모달은"
 " 첫 응답이어야 합니다."
 
-#: ../repo/docs/source/faq.rst:264
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:272
 msgid ""
 "After ``wait_for_component``, open it with the new context, as in "
 "``selected.modal()``."
 msgstr "``wait_for_component`` 다음에는 ``selected.modal()``\\ 처럼 새로 받은 컨텍스트로 여세요."
 
-#: ../repo/docs/source/faq.rst:265
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:273
 msgid ""
 "A modal can not follow another modal. Answer the first one with a button "
 "that opens the second one."
 msgstr "모달에 답하면서 다른 모달을 열 수는 없습니다. 첫 번째 모달에는 버튼으로 답하고, 그 버튼에서 두 번째 모달을 여세요."
 
-#: ../repo/docs/source/faq.rst:266
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:274
 msgid ""
 "If the terminal shows a ``ComponentPlacementError``, see the last "
 "question of this section."
 msgstr "터미널에 ``ComponentPlacementError``\\ 가 나온다면 버튼, 메뉴, 모달의 마지막 질문을 보세요."
 
-#: ../repo/docs/source/faq.rst:267
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:275
 msgid ""
 "If Discord shows an error after submitting, no function received the "
 "modal. Add it with ``client.add_detect_modal()``, and write the "
@@ -804,17 +814,17 @@ msgstr ""
 "제출한 뒤에 디스코드에 오류가 나온다면 모달을 받은 함수가 없는 것입니다. ``client.add_detect_modal()``\\"
 " 로 추가했는지, 양쪽의 ``custom_id``\\ 가 똑같은지 확인하세요."
 
-#: ../repo/docs/source/faq.rst:270
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:278
 msgid "``wait_for_component`` never continues"
 msgstr "``wait_for_component``\\ 가 끝나지 않습니다"
 
-#: ../repo/docs/source/faq.rst:272
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:280
 msgid ""
 "Compare the ``custom_id`` with the one of the button, including capital "
 "letters."
 msgstr "``custom_id``\\ 가 버튼에 적은 것과 대소문자까지 똑같은지 확인하세요."
 
-#: ../repo/docs/source/faq.rst:273
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:281
 msgid ""
 "Let ``check`` return ``True``. Without a ``return``, the result is "
 "``None``, which counts as ``False``."
@@ -822,7 +832,7 @@ msgstr ""
 "``check``\\ 가 ``True``\\ 를 반환하는지 확인하세요. ``return``\\ 이 없으면 ``None``\\ 을 "
 "반환하며, ``False``\\ 와 똑같이 처리됩니다."
 
-#: ../repo/docs/source/faq.rst:274
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:282
 msgid ""
 "If several commands wait for the same ``custom_id``, the first one takes "
 "the click. Compare the message in ``check``, as in "
@@ -831,15 +841,15 @@ msgstr ""
 "여러 명령어가 같은 ``custom_id``\\ 를 기다리면 먼저 기다린 쪽이 받습니다. "
 ":doc:`tutorial_select_menus`\\ 처럼 ``check``\\ 에서 메시지를 비교하세요."
 
-#: ../repo/docs/source/faq.rst:275
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:283
 msgid "Set a ``timeout``. Without it, the function waits until the bot stops."
 msgstr "``timeout``\\ 은 항상 정하세요. 정하지 않으면 봇이 꺼질 때까지 기다립니다."
 
-#: ../repo/docs/source/faq.rst:278
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:286
 msgid "``ComponentPlacementError`` and other component errors"
 msgstr "``ComponentPlacementError`` 같은 컴포넌트 오류"
 
-#: ../repo/docs/source/faq.rst:280
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:288
 msgid ""
 "The package checks components before it sends them. The message begins "
 "with the place, counted from 0. ``components[0].components[1]`` is the "
@@ -848,7 +858,7 @@ msgstr ""
 "패키지는 컴포넌트를 보내기 전에 검사합니다. 메시지 앞부분이 문제가 있는 위치이며, 번호는 0부터 셉니다. "
 "``components[0].components[1]``\\ 은 첫째 줄의 두 번째 버튼입니다."
 
-#: ../repo/docs/source/faq.rst:283
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:291
 msgid ""
 ":exc:`ComponentPlacementError`: the component is not allowed there. Often"
 " a :class:`TextInput` is not in a :class:`Label`."
@@ -856,7 +866,7 @@ msgstr ""
 ":exc:`ComponentPlacementError`: 그 자리에 둘 수 없는 컴포넌트입니다. "
 ":class:`TextInput`\\ 을 :class:`Label`\\ 로 감싸지 않았을 때 자주 나옵니다."
 
-#: ../repo/docs/source/faq.rst:284
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:292
 msgid ""
 ":exc:`ComponentLimitError`: there are too many components, or a text is "
 "too long. A row has at most 5 buttons."
@@ -864,27 +874,27 @@ msgstr ""
 ":exc:`ComponentLimitError`: 컴포넌트가 너무 많거나 글이 너무 깁니다. 한 줄에는 버튼을 5개까지 넣을 수 "
 "있습니다."
 
-#: ../repo/docs/source/faq.rst:285
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:293
 msgid ""
 ":exc:`ComponentFieldError`: a value is missing or does not fit, such as "
 "the ``custom_id`` of a button."
 msgstr ":exc:`ComponentFieldError`: 버튼의 ``custom_id`` 같은 값이 빠졌거나 맞지 않습니다."
 
-#: ../repo/docs/source/faq.rst:286
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:294
 msgid ""
 ":exc:`DuplicateComponentError`: two components have the same "
 "``custom_id``."
 msgstr ":exc:`DuplicateComponentError`: 두 컴포넌트의 ``custom_id``\\ 가 같습니다."
 
-#: ../repo/docs/source/faq.rst:289
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:297
 msgid "Finding errors"
 msgstr "오류 찾기"
 
-#: ../repo/docs/source/faq.rst:292
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:300
 msgid "Where do I see the error?"
 msgstr "오류는 어디에서 볼 수 있나요?"
 
-#: ../repo/docs/source/faq.rst:294
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:302
 msgid ""
 "In the terminal where the bot runs. The last line is the error, and the "
 "line with the name of your file says where it happened. If there is "
@@ -895,15 +905,15 @@ msgstr ""
 "함수의 첫 줄에 ``print(\"Here\")``\\ 를 넣어 보세요. 이것도 나오지 않으면 봇이 그 함수를 부르지 않는 "
 "것입니다."
 
-#: ../repo/docs/source/faq.rst:298
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:306
 msgid "How do I write the log to a file?"
 msgstr "로그를 파일에 저장하려면?"
 
-#: ../repo/docs/source/faq.rst:300
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:308
 msgid "Replace the line with ``client.run()``."
 msgstr "``client.run()``\\ 이 있는 줄을 다음과 같이 바꾸세요."
 
-#: ../repo/docs/source/faq.rst:302
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:310
 msgid ""
 "import logging\n"
 "import os\n"
@@ -919,7 +929,7 @@ msgstr ""
 "client.run(os.environ[\"DISCORD_TOKEN\"], log_handler=handler, "
 "log_level=logging.INFO)"
 
-#: ../repo/docs/source/faq.rst:310
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:318
 msgid ""
 "The log is in ``discord.log`` now, and not in the terminal any more. Only"
 " an error that ends the program is still shown there. ``logging.DEBUG`` "
@@ -928,11 +938,11 @@ msgstr ""
 "이제 로그는 터미널이 아니라 ``discord.log``\\ 에 기록됩니다. 프로그램을 끝내는 오류만 여전히 터미널에 나옵니다. "
 "``logging.DEBUG``\\ 로 바꾸면 훨씬 자세히 기록하며, 사용자가 입력한 내용도 함께 남습니다."
 
-#: ../repo/docs/source/faq.rst:314
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:322
 msgid "How do I ask for help?"
 msgstr "질문은 어디에, 어떻게 하나요?"
 
-#: ../repo/docs/source/faq.rst:316
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:324
 msgid ""
 "Search the `issues on GitHub <https://github.com/gunyu1019/discord-"
 "extension-interaction/issues>`__ first, and open a new one if there is no"
@@ -941,19 +951,19 @@ msgstr ""
 "먼저 `GitHub 이슈 <https://github.com/gunyu1019/discord-extension-"
 "interaction/issues>`__\\ 에서 검색하고, 답이 없으면 새 이슈를 여세요. 이슈에는 다음 내용을 적습니다."
 
-#: ../repo/docs/source/faq.rst:318
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:326
 msgid "what you did, what you expected and what happened instead"
 msgstr "무엇을 했고, 무엇을 기대했으며, 실제로는 어떻게 되었는지"
 
-#: ../repo/docs/source/faq.rst:319
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:327
 msgid "the whole error from the terminal, from ``Traceback`` to the last line"
 msgstr "터미널에 나온 오류 전체 (``Traceback``\\ 부터 마지막 줄까지)"
 
-#: ../repo/docs/source/faq.rst:320
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:328
 msgid "the smallest code that shows the problem, **without your token**"
 msgstr "문제가 다시 생기는 가장 짧은 코드. **토큰은 반드시 지우세요**"
 
-#: ../repo/docs/source/faq.rst:321
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/faq.rst:329
 msgid "the version of this package, and what ``python -m discord -v`` prints"
 msgstr "이 패키지의 버전과 ``python -m discord -v``\\ 의 출력"
 

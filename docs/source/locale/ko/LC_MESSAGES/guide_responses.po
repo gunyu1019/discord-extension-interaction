@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 17:14+0900\n"
+"POT-Creation-Date: 2026-12-27 19:05+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -20,11 +20,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../repo/docs/source/guide_responses.rst:2
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:2
 msgid "Responses"
 msgstr "응답"
 
-#: ../repo/docs/source/guide_responses.rst:6
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:6
 msgid ""
 "This guide shows everything that commands, buttons and modals can answer "
 "with, and how to change or delete an answer later. The last part lists "
@@ -33,46 +33,46 @@ msgstr ""
 "명령어, 버튼, 모달에 응답하는 모든 방법과, 보낸 응답을 나중에 수정하거나 삭제하는 방법을 알아봅니다. 마지막에는 컨텍스트에서 "
 "읽을 수 있는 사용자와 장소의 정보를 정리했습니다."
 
-#: ../repo/docs/source/guide_responses.rst:10
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:10
 msgid "Ways to respond"
 msgstr "응답하는 방법"
 
-#: ../repo/docs/source/guide_responses.rst:16
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:16
 msgid "Method"
 msgstr "메서드"
 
-#: ../repo/docs/source/guide_responses.rst:17
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:17
 msgid "What it does"
 msgstr "하는 일"
 
-#: ../repo/docs/source/guide_responses.rst:18
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:18
 msgid "Where"
 msgstr "쓸 수 있는 곳"
 
-#: ../repo/docs/source/guide_responses.rst:19
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:19
 msgid ":meth:`ctx.send() <InteractionContext.send>`"
 msgstr ":meth:`ctx.send() <InteractionContext.send>`"
 
-#: ../repo/docs/source/guide_responses.rst:20
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:20
 msgid "Sends a message"
 msgstr "메시지를 보냅니다"
 
-#: ../repo/docs/source/guide_responses.rst:21
-#: ../repo/docs/source/guide_responses.rst:24
-#: ../repo/docs/source/guide_responses.rst:27
-#: ../repo/docs/source/guide_responses.rst:39
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:21
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:24
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:27
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:39
 msgid "Commands, components, modals"
 msgstr "명령어, 컴포넌트, 모달"
 
-#: ../repo/docs/source/guide_responses.rst:22
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:22
 msgid ":meth:`ctx.defer() <InteractionContext.defer>`"
 msgstr ":meth:`ctx.defer() <InteractionContext.defer>`"
 
-#: ../repo/docs/source/guide_responses.rst:23
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:23
 msgid "Shows that the bot is thinking, until the answer follows"
 msgstr "답을 보낼 때까지 봇이 생각하는 중이라고 표시합니다"
 
-#: ../repo/docs/source/guide_responses.rst:25
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:25
 msgid ""
 ":meth:`ctx.edit() <InteractionContext.edit>`, :meth:`ctx.delete() "
 "<InteractionContext.delete>`, :meth:`ctx.fetch() "
@@ -82,65 +82,65 @@ msgstr ""
 "<InteractionContext.delete>`, :meth:`ctx.fetch() "
 "<InteractionContext.fetch>`"
 
-#: ../repo/docs/source/guide_responses.rst:26
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:26
 msgid "Changes, deletes or gets a message that was sent"
 msgstr "보낸 메시지를 수정하거나 삭제하거나 가져옵니다"
 
-#: ../repo/docs/source/guide_responses.rst:28
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:28
 msgid ":meth:`ctx.update() <ComponentsContext.update>`"
 msgstr ":meth:`ctx.update() <ComponentsContext.update>`"
 
-#: ../repo/docs/source/guide_responses.rst:29
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:29
 msgid "Changes the message that has the button or menu"
 msgstr "버튼이나 메뉴가 있는 메시지를 바꿉니다"
 
-#: ../repo/docs/source/guide_responses.rst:30
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:30
 msgid "Components, and modals that a component has opened"
 msgstr "컴포넌트, 컴포넌트에서 연 모달"
 
-#: ../repo/docs/source/guide_responses.rst:31
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:31
 msgid ":meth:`ctx.defer_update() <ComponentsContext.defer_update>`"
 msgstr ":meth:`ctx.defer_update() <ComponentsContext.defer_update>`"
 
-#: ../repo/docs/source/guide_responses.rst:32
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:32
 msgid "Announces an ``update()`` that takes longer"
 msgstr "``update()``\\ 가 오래 걸린다고 미리 알립니다"
 
-#: ../repo/docs/source/guide_responses.rst:33
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:33
 msgid "The same as ``update()``"
 msgstr "``update()``\\ 와 같음"
 
-#: ../repo/docs/source/guide_responses.rst:34
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:34
 msgid ":meth:`ctx.modal() <ApplicationContext.modal>`"
 msgstr ":meth:`ctx.modal() <ApplicationContext.modal>`"
 
-#: ../repo/docs/source/guide_responses.rst:35
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:35
 msgid "Opens a modal, see :doc:`guide_modals`"
 msgstr "모달을 엽니다. :doc:`guide_modals`\\ 을 참고하세요"
 
-#: ../repo/docs/source/guide_responses.rst:36
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:36
 msgid "Commands, components"
 msgstr "명령어, 컴포넌트"
 
-#: ../repo/docs/source/guide_responses.rst:37
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:37
 msgid ":meth:`ctx.launch_activity() <InteractionContext.launch_activity>`"
 msgstr ":meth:`ctx.launch_activity() <InteractionContext.launch_activity>`"
 
-#: ../repo/docs/source/guide_responses.rst:38
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:38
 msgid "Opens the Activity of the bot, see :doc:`guide_activity`"
 msgstr "봇의 Activity를 엽니다. :doc:`guide_activity`\\ 를 참고하세요"
 
-#: ../repo/docs/source/guide_responses.rst:41
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:41
 msgid ""
 "An option with autocomplete is answered with suggestions only, see "
 ":doc:`guide_autocomplete`."
 msgstr "자동완성을 쓰는 옵션에는 추천 목록으로만 답합니다. :doc:`guide_autocomplete`\\ 을 참고하세요."
 
-#: ../repo/docs/source/guide_responses.rst:44
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:44
 msgid "First response and follow-ups"
 msgstr "첫 응답과 후속 메시지"
 
-#: ../repo/docs/source/guide_responses.rst:46
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:46
 msgid ""
 "Discord expects one first response. Every message after it is a *follow-"
 "up*. You call ``ctx.send()`` for both, and the package decides which one "
@@ -149,7 +149,7 @@ msgstr ""
 "디스코드는 첫 응답을 하나만 받습니다. 그 뒤에 보내는 메시지는 모두 *후속 메시지*\\ 입니다. 둘 다 "
 "``ctx.send()``\\ 로 보내며, 어느 쪽인지는 패키지가 판단합니다."
 
-#: ../repo/docs/source/guide_responses.rst:49
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:49
 msgid ""
 "import asyncio\n"
 "\n"
@@ -175,204 +175,204 @@ msgstr ""
 "\n"
 "client.add_interaction_command(race)"
 
-#: ../repo/docs/source/guide_responses.rst:63
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:63
 msgid ""
 "\"Ready?\" is the response to the command. Three seconds later, \"Go!\" "
 "appears as a message of its own."
 msgstr "\"준비!\"가 명령어의 응답입니다. 3초 뒤에 \"출발!\"이 새 메시지로 나타납니다."
 
-#: ../repo/docs/source/guide_responses.rst:69
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:69
 msgid "What was called before"
 msgstr "앞서 부른 메서드"
 
-#: ../repo/docs/source/guide_responses.rst:70
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:70
 msgid "What ``ctx.send()`` does"
 msgstr "``ctx.send()``\\ 가 하는 일"
 
-#: ../repo/docs/source/guide_responses.rst:71
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:71
 msgid "Nothing"
 msgstr "없음"
 
-#: ../repo/docs/source/guide_responses.rst:72
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:72
 msgid "It sends the first response."
 msgstr "첫 응답을 보냅니다."
 
-#: ../repo/docs/source/guide_responses.rst:73
-#: ../repo/docs/source/guide_responses.rst:310
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:73
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:318
 msgid "``ctx.defer()``"
 msgstr "``ctx.defer()``"
 
-#: ../repo/docs/source/guide_responses.rst:74
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:74
 msgid ""
 "It puts the answer in the place where the bot is thinking. ``ctx.edit()``"
 " does the same."
 msgstr "생각하는 중이라고 표시된 자리에 답을 넣습니다. ``ctx.edit()``\\ 도 같은 일을 합니다."
 
-#: ../repo/docs/source/guide_responses.rst:75
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:75
 msgid "``ctx.defer_update()``"
 msgstr "``ctx.defer_update()``"
 
-#: ../repo/docs/source/guide_responses.rst:76
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:76
 msgid "It sends a new message. The message with the button stays as it is."
 msgstr "새 메시지를 보냅니다. 버튼이 있는 메시지는 그대로 남습니다."
 
-#: ../repo/docs/source/guide_responses.rst:77
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:77
 msgid "Another response"
 msgstr "그 밖의 응답"
 
-#: ../repo/docs/source/guide_responses.rst:78
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:78
 msgid "It sends a follow-up."
 msgstr "후속 메시지를 보냅니다."
 
-#: ../repo/docs/source/guide_responses.rst:80
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:80
 msgid "There are two time limits, and both start when the user does something."
 msgstr "시간 제한은 두 가지이며, 모두 사용자가 명령어를 쓰거나 버튼을 누른 순간부터 셉니다."
 
-#: ../repo/docs/source/guide_responses.rst:86
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:86
 msgid "What"
 msgstr "항목"
 
-#: ../repo/docs/source/guide_responses.rst:87
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:87
 msgid "Time"
 msgstr "시간"
 
-#: ../repo/docs/source/guide_responses.rst:88
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:88
 msgid ""
 "The first response, also ``ctx.defer()``, ``ctx.defer_update()`` and "
 "``ctx.modal()``"
 msgstr "첫 응답. ``ctx.defer()``, ``ctx.defer_update()``, ``ctx.modal()``\\ 도 포함"
 
-#: ../repo/docs/source/guide_responses.rst:89
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:89
 msgid "3 seconds"
 msgstr "3초"
 
-#: ../repo/docs/source/guide_responses.rst:90
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:90
 msgid ""
 "Everything else: the answer after deferring, follow-ups, editing and "
 "deleting"
 msgstr "나머지 전부. 지연한 뒤의 답, 후속 메시지, 수정과 삭제"
 
-#: ../repo/docs/source/guide_responses.rst:91
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:91
 msgid "15 minutes"
 msgstr "15분"
 
-#: ../repo/docs/source/guide_responses.rst:93
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:93
 msgid ""
 "If something has to happen later than that, send a normal message to the "
 "channel. :doc:`guide_messages` shows how."
 msgstr "그보다 나중에 보내야 한다면 채널에 일반 메시지를 보내세요. 방법은 :doc:`guide_messages`\\ 에 있습니다."
 
-#: ../repo/docs/source/guide_responses.rst:96
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:96
 msgid "What a message can contain"
 msgstr "메시지에 넣을 수 있는 것"
 
-#: ../repo/docs/source/guide_responses.rst:102
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:102
 msgid "Argument of ``ctx.send()``"
 msgstr "``ctx.send()``\\ 의 인수"
 
-#: ../repo/docs/source/guide_responses.rst:103
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:103
 msgid "What it is for"
 msgstr "용도"
 
-#: ../repo/docs/source/guide_responses.rst:104
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:104
 msgid "``content``"
 msgstr "``content``"
 
-#: ../repo/docs/source/guide_responses.rst:105
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:105
 msgid ""
 "The text, up to 2000 characters. It is the first argument, so you can "
 "leave out the name."
 msgstr "메시지 내용. 2,000자까지 쓸 수 있습니다. 첫 번째 인수이므로 이름을 생략해도 됩니다."
 
-#: ../repo/docs/source/guide_responses.rst:106
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:106
 msgid "``embed`` or ``embeds``"
 msgstr "``embed`` 또는 ``embeds``"
 
-#: ../repo/docs/source/guide_responses.rst:107
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:107
 msgid ""
 "One :class:`discord.Embed`, or a list with up to 10. All of them together"
 " can have 6000 characters."
 msgstr ":class:`discord.Embed` 하나 또는 10개까지 담은 리스트. 모두 합쳐 6,000자까지 쓸 수 있습니다."
 
-#: ../repo/docs/source/guide_responses.rst:108
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:108
 msgid "``file`` or ``files``"
 msgstr "``file`` 또는 ``files``"
 
-#: ../repo/docs/source/guide_responses.rst:109
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:109
 msgid "One :class:`discord.File`, or a list with up to 10"
 msgstr ":class:`discord.File` 하나 또는 10개까지 담은 리스트"
 
-#: ../repo/docs/source/guide_responses.rst:110
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:110
 msgid "``components``"
 msgstr "``components``"
 
-#: ../repo/docs/source/guide_responses.rst:111
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:111
 msgid ""
 "A list of :doc:`buttons and menus <guide_components>` or :doc:`layouts "
 "<guide_components_v2>`"
 msgstr ":doc:`버튼과 메뉴 <guide_components>` 또는 :doc:`레이아웃 <guide_components_v2>` 리스트"
 
-#: ../repo/docs/source/guide_responses.rst:112
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:112
 msgid "``poll``"
 msgstr "``poll``"
 
-#: ../repo/docs/source/guide_responses.rst:113
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:113
 msgid "A :class:`discord.Poll`"
 msgstr "투표. :class:`discord.Poll`"
 
-#: ../repo/docs/source/guide_responses.rst:114
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:114
 msgid "``hidden``"
 msgstr "``hidden``"
 
-#: ../repo/docs/source/guide_responses.rst:115
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:115
 msgid "``True`` shows the message only to the user."
 msgstr "``True``\\ 이면 메시지가 본인에게만 보입니다."
 
-#: ../repo/docs/source/guide_responses.rst:116
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:116
 msgid "``silent``"
 msgstr "``silent``"
 
-#: ../repo/docs/source/guide_responses.rst:117
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:117
 msgid "``True`` sends the message without a push or desktop notification."
 msgstr "``True``\\ 이면 푸시 알림과 데스크톱 알림 없이 보냅니다."
 
-#: ../repo/docs/source/guide_responses.rst:118
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:118
 msgid "``allowed_mentions``"
 msgstr "``allowed_mentions``"
 
-#: ../repo/docs/source/guide_responses.rst:119
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:119
 msgid ""
 "Who is notified by the mentions in the message, a "
 ":class:`discord.AllowedMentions`"
 msgstr "메시지의 멘션으로 누구에게 알릴지 정합니다. :class:`discord.AllowedMentions`"
 
-#: ../repo/docs/source/guide_responses.rst:120
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:120
 msgid "``suppress_embeds``"
 msgstr "``suppress_embeds``"
 
-#: ../repo/docs/source/guide_responses.rst:121
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:121
 msgid "``True`` hides all embeds, also the previews of links."
 msgstr "``True``\\ 이면 링크 미리보기를 포함한 모든 임베드를 숨깁니다."
 
-#: ../repo/docs/source/guide_responses.rst:122
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:122
 msgid "``delete_after``"
 msgstr "``delete_after``"
 
-#: ../repo/docs/source/guide_responses.rst:123
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:123
 msgid ""
 "The number of seconds after which the message is deleted. It has to be "
 "within the 15 minutes."
 msgstr "메시지를 몇 초 뒤에 삭제할지 정합니다. 15분 안이어야 합니다."
 
-#: ../repo/docs/source/guide_responses.rst:124
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:124
 msgid "``tts``"
 msgstr "``tts``"
 
-#: ../repo/docs/source/guide_responses.rst:125
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:125
 msgid "``True`` has the message read out by text-to-speech."
 msgstr "``True``\\ 이면 메시지를 음성으로 읽어 줍니다."
 
-#: ../repo/docs/source/guide_responses.rst:127
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:127
 msgid ""
 "You can combine them, but not ``embed`` with ``embeds`` or ``file`` with "
 "``files``. A message with a layout has no ``content``, embeds or poll."
@@ -380,11 +380,11 @@ msgstr ""
 "여러 인수를 함께 쓸 수 있지만 ``embed``\\ 와 ``embeds``, ``file``\\ 과 ``files``\\ 는 같이"
 " 쓸 수 없습니다. 레이아웃이 있는 메시지에는 ``content``, 임베드, 투표를 넣을 수 없습니다."
 
-#: ../repo/docs/source/guide_responses.rst:130
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:130
 msgid "Embeds"
 msgstr "임베드"
 
-#: ../repo/docs/source/guide_responses.rst:132
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:132
 msgid ""
 "@interaction.command(description=\"Show facts about this server\")\n"
 "@interaction.permission.guild_only()\n"
@@ -412,17 +412,21 @@ msgstr ""
 "\n"
 "client.add_interaction_command(server_info)"
 
-#: ../repo/docs/source/guide_responses.rst:146
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:146
 msgid ""
 "The answer is a box with a blue bar at the side, the name of the server "
 "as its title, and two fields below it."
 msgstr "옆에 파란 줄이 있는 상자로 응답합니다. 제목은 서버 이름이고 그 아래에 필드가 두 개 있습니다."
 
-#: ../repo/docs/source/guide_responses.rst:149
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:150
+msgid "The embed of ``/server_info``"
+msgstr "``/server_info``\\ 의 임베드"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:153
 msgid "Files"
 msgstr "파일"
 
-#: ../repo/docs/source/guide_responses.rst:151
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:155
 msgid ""
 "``discord.File`` takes the path of a file, such as "
 "``discord.File(\"rules.pdf\")``, or data from the memory."
@@ -430,7 +434,7 @@ msgstr ""
 "``discord.File``\\ 에는 ``discord.File(\"rules.pdf\")``\\ 처럼 파일 경로를 넣거나, "
 "메모리에 있는 데이터를 넣습니다."
 
-#: ../repo/docs/source/guide_responses.rst:153
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:157
 msgid ""
 "import io\n"
 "\n"
@@ -461,19 +465,19 @@ msgstr ""
 "\n"
 "client.add_interaction_command(role_list)"
 
-#: ../repo/docs/source/guide_responses.rst:168
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:172
 msgid ""
 "Create a new ``discord.File`` for every message, because sending one "
 "closes it."
 msgstr "메시지를 보내면 파일이 닫히므로 ``discord.File``\\ 은 메시지마다 새로 만드세요."
 
-#: ../repo/docs/source/guide_responses.rst:169
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:173
 msgid ""
 "Each file can have up to ``ctx.attachment_size_limit`` bytes, which "
 "depends on the user and the server."
 msgstr "파일 하나의 크기는 ``ctx.attachment_size_limit``\\ 바이트까지이며, 이 값은 사용자와 서버에 따라 다릅니다."
 
-#: ../repo/docs/source/guide_responses.rst:170
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:174
 msgid ""
 "For an image in an embed, send both together and write "
 "``embed.set_image(url=\"attachment://chart.png\")`` with the name of the "
@@ -482,11 +486,11 @@ msgstr ""
 "임베드에 이미지를 넣으려면 둘을 함께 보내고, "
 "``embed.set_image(url=\"attachment://chart.png\")``\\ 처럼 파일 이름을 적으세요."
 
-#: ../repo/docs/source/guide_responses.rst:173
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:177
 msgid "Polls"
 msgstr "투표"
 
-#: ../repo/docs/source/guide_responses.rst:175
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:179
 msgid ""
 "import datetime\n"
 "\n"
@@ -518,7 +522,7 @@ msgstr ""
 "\n"
 "client.add_interaction_command(event_day)"
 
-#: ../repo/docs/source/guide_responses.rst:191
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:195
 msgid ""
 "With ``multiple=True``, everyone can choose several answers. A poll has "
 "up to 300 characters for the question and up to 10 answers with 55 "
@@ -528,17 +532,21 @@ msgstr ""
 "``multiple=True``\\ 를 넣으면 답을 여러 개 고를 수 있습니다. 질문은 300자까지, 답은 10개까지이며 답마다 "
 "55자까지 쓸 수 있습니다. 투표 기간은 최대 32일입니다. 이미 보낸 투표는 바꿀 수 없습니다."
 
-#: ../repo/docs/source/guide_responses.rst:196
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:201
+msgid "The poll of ``/event_day``"
+msgstr "``/event_day``\\ 의 투표"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:204
 msgid "Mentions"
 msgstr "멘션"
 
-#: ../repo/docs/source/guide_responses.rst:198
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:206
 msgid ""
 "Mentions of users notify them. Mentions of roles and ``@everyone`` appear"
 " in a response, but notify nobody."
 msgstr "사용자를 멘션하면 알림이 갑니다. 역할과 ``@everyone`` 멘션은 응답에 표시되지만 아무에게도 알림이 가지 않습니다."
 
-#: ../repo/docs/source/guide_responses.rst:200
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:208
 msgid ""
 "``allowed_mentions=discord.AllowedMentions(roles=True)`` notifies the "
 "mentioned roles as well."
@@ -546,7 +554,7 @@ msgstr ""
 "``allowed_mentions=discord.AllowedMentions(roles=True)``\\ 를 넣으면 멘션한 역할에도"
 " 알림이 갑니다."
 
-#: ../repo/docs/source/guide_responses.rst:201
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:209
 msgid ""
 "``allowed_mentions=discord.AllowedMentions.none()`` notifies nobody. Use "
 "it if the text comes from a user."
@@ -554,23 +562,23 @@ msgstr ""
 "``allowed_mentions=discord.AllowedMentions.none()``\\ 을 넣으면 아무에게도 알림이 가지 "
 "않습니다. 사용자가 쓴 글을 그대로 보낼 때 사용하세요."
 
-#: ../repo/docs/source/guide_responses.rst:202
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:210
 msgid ""
 "``interaction.Client(allowed_mentions=...)`` sets the default for all "
 "messages."
 msgstr "모든 메시지에 적용할 기본값은 ``interaction.Client(allowed_mentions=...)``\\ 로 정합니다."
 
-#: ../repo/docs/source/guide_responses.rst:205
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:213
 msgid "Hidden responses"
 msgstr "본인에게만 보이는 응답"
 
-#: ../repo/docs/source/guide_responses.rst:207
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:215
 msgid ""
 "Whether a message is hidden is decided when it is sent, and can not be "
 "changed later. Each follow-up can be different."
 msgstr "본인에게만 보일지는 메시지를 보낼 때 정해지고 나중에 바꿀 수 없습니다. 후속 메시지마다 따로 정할 수 있습니다."
 
-#: ../repo/docs/source/guide_responses.rst:209
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:217
 #, python-brace-format
 msgid ""
 "@interaction.command(description=\"Suggest an idea for the server\")\n"
@@ -592,17 +600,17 @@ msgstr ""
 "\n"
 "client.add_interaction_command(suggest)"
 
-#: ../repo/docs/source/guide_responses.rst:220
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:228
 msgid "Everyone sees the idea. Only the user sees the thanks."
 msgstr "아이디어는 모두에게 보이고, 감사 인사는 본인에게만 보입니다."
 
-#: ../repo/docs/source/guide_responses.rst:222
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:230
 msgid ""
 "A deferred response is decided by ``ctx.defer()``, because the message is"
 " already there while the bot is thinking."
 msgstr "응답을 지연하면 생각하는 중이라는 메시지가 먼저 나타나므로, 누구에게 보일지는 ``ctx.defer()``\\ 에서 정해집니다."
 
-#: ../repo/docs/source/guide_responses.rst:224
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:232
 msgid ""
 "After ``ctx.defer(hidden=True)``, the answer is hidden. ``ctx.send()`` "
 "does not need ``hidden=True`` any more."
@@ -610,7 +618,7 @@ msgstr ""
 "``ctx.defer(hidden=True)`` 뒤의 답은 본인에게만 보입니다. ``ctx.send()``\\ 에는 "
 "``hidden=True``\\ 를 넣지 않아도 됩니다."
 
-#: ../repo/docs/source/guide_responses.rst:225
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:233
 msgid ""
 "After ``ctx.defer()``, the answer is for everyone. ``ctx.send(\"...\", "
 "hidden=True)`` raises a ``RuntimeError`` then, and sends nothing."
@@ -618,11 +626,11 @@ msgstr ""
 "``ctx.defer()`` 뒤의 답은 모두에게 보입니다. 이때 ``ctx.send(\"...\", hidden=True)``\\ "
 "를 부르면 ``RuntimeError``\\ 가 발생하고 아무것도 보내지 않습니다."
 
-#: ../repo/docs/source/guide_responses.rst:228
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:236
 msgid "Editing and deleting"
 msgstr "수정과 삭제"
 
-#: ../repo/docs/source/guide_responses.rst:230
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:238
 msgid ""
 "``ctx.edit()`` and ``ctx.delete()`` without an ID belong to the first "
 "response. For a follow-up, pass the ID of the message that ``ctx.send()``"
@@ -631,7 +639,7 @@ msgstr ""
 "``ctx.edit()``\\ 와 ``ctx.delete()``\\ 는 ID가 없으면 첫 응답을 수정하고 삭제합니다. 후속 "
 "메시지라면 ``ctx.send()``\\ 가 반환한 메시지의 ID를 넣으세요."
 
-#: ../repo/docs/source/guide_responses.rst:233
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:241
 msgid ""
 "import asyncio\n"
 "\n"
@@ -677,19 +685,19 @@ msgstr ""
 "\n"
 "client.add_interaction_command(tournament)"
 
-#: ../repo/docs/source/guide_responses.rst:255
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:263
 msgid ""
 "After ten minutes, the first message has a new text and no button any "
 "more, and the hidden note is gone."
 msgstr "10분이 지나면 첫 메시지의 내용이 바뀌면서 버튼이 사라지고, 본인에게만 보이던 안내도 없어집니다."
 
-#: ../repo/docs/source/guide_responses.rst:257
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:265
 msgid ""
 "Only what you pass is changed, also by ``ctx.update()``. To remove "
 "something, pass an empty value:"
 msgstr "``ctx.update()``\\ 와 마찬가지로 인수로 넣은 것만 바뀝니다. 무언가를 지우려면 빈 값을 넣으세요."
 
-#: ../repo/docs/source/guide_responses.rst:259
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:267
 msgid ""
 "``content=None`` removes the text, ``embed=None`` all embeds, and "
 "``components=[]`` all buttons and menus."
@@ -697,7 +705,7 @@ msgstr ""
 "``content=None``\\ 은 내용을, ``embed=None``\\ 은 모든 임베드를, ``components=[]``\\"
 " 는 모든 버튼과 메뉴를 지웁니다."
 
-#: ../repo/docs/source/guide_responses.rst:260
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:268
 msgid ""
 "``attachments`` of ``ctx.edit()`` is the list of all files that the "
 "message has afterwards. ``[]`` removes them, and ``[*message.attachments,"
@@ -707,7 +715,7 @@ msgstr ""
 " 파일을 전부 지우고, ``[*message.attachments, discord.File(\"photo.png\")]``\\ 는 "
 "``message``\\ 의 파일에 하나를 더합니다."
 
-#: ../repo/docs/source/guide_responses.rst:261
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:269
 msgid ""
 "``ctx.update()`` has ``file`` and ``files`` instead, which replace the "
 "old files. ``files=[]`` removes them."
@@ -715,7 +723,7 @@ msgstr ""
 "``ctx.update()``\\ 에서는 그 대신 ``file``\\ 과 ``files``\\ 를 쓰며, 원래 있던 파일을 새 "
 "파일로 바꿉니다. ``files=[]``\\ 는 파일을 전부 지웁니다."
 
-#: ../repo/docs/source/guide_responses.rst:263
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:271
 msgid ""
 "``ctx.send()``, ``ctx.edit()`` and ``ctx.fetch()`` return a "
 ":class:`Message`, with attributes such as ``id``, ``jump_url`` and "
@@ -728,17 +736,17 @@ msgstr ""
 "``message.edit()``\\ 처럼 이 객체의 메서드를 쓰면 15분 제한이 없습니다. 그 대신 봇이 채널에 접근할 수 있어야"
 " 하고, 본인에게만 보이는 메시지에는 쓸 수 없습니다. :doc:`guide_messages`\\ 를 참고하세요."
 
-#: ../repo/docs/source/guide_responses.rst:267
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:275
 msgid "Updating the message of a button"
 msgstr "버튼이 있는 메시지 바꾸기"
 
-#: ../repo/docs/source/guide_responses.rst:269
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:277
 msgid ""
 "``ctx.update()`` always changes the message that has the button or menu, "
 "whatever you have sent before."
 msgstr "``ctx.update()``\\ 는 앞서 무엇을 보냈든 항상 버튼이나 메뉴가 있는 메시지를 바꿉니다."
 
-#: ../repo/docs/source/guide_responses.rst:271
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:279
 #, python-brace-format
 msgid ""
 "@interaction.command(description=\"Ask the team for help\")\n"
@@ -777,13 +785,13 @@ msgstr ""
 "client.add_interaction_command(ticket)\n"
 "client.add_detect_component(take_ticket)"
 
-#: ../repo/docs/source/guide_responses.rst:290
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:298
 msgid ""
 "Pressing the button removes it from the ticket, whose text stays. A new "
 "message says who helps."
 msgstr "버튼을 누르면 문의 내용은 그대로 남고 버튼만 사라집니다. 누가 맡았는지는 새 메시지로 알려 줍니다."
 
-#: ../repo/docs/source/guide_responses.rst:292
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:300
 msgid ""
 "``ctx.edit()`` and ``ctx.delete()`` without an ID are different. They "
 "belong to the first response, and that can be either message."
@@ -791,57 +799,57 @@ msgstr ""
 "ID가 없는 ``ctx.edit()``\\ 와 ``ctx.delete()``\\ 는 다릅니다. 첫 응답을 다루는데, 첫 응답이 "
 "무엇이었는지에 따라 대상이 달라집니다."
 
-#: ../repo/docs/source/guide_responses.rst:298
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:306
 msgid "First response"
 msgstr "첫 응답"
 
-#: ../repo/docs/source/guide_responses.rst:299
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:307
 msgid "``ctx.update()`` changes"
 msgstr "``ctx.update()``\\ 의 대상"
 
-#: ../repo/docs/source/guide_responses.rst:300
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:308
 msgid "``ctx.edit()`` and ``ctx.delete()`` change"
 msgstr "``ctx.edit()``\\ 와 ``ctx.delete()``\\ 의 대상"
 
-#: ../repo/docs/source/guide_responses.rst:301
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:309
 msgid "None yet"
 msgstr "아직 없음"
 
-#: ../repo/docs/source/guide_responses.rst:302
-#: ../repo/docs/source/guide_responses.rst:305
-#: ../repo/docs/source/guide_responses.rst:306
-#: ../repo/docs/source/guide_responses.rst:308
-#: ../repo/docs/source/guide_responses.rst:314
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:310
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:313
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:314
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:316
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:322
 msgid "The message with the button"
 msgstr "버튼이 있는 메시지"
 
-#: ../repo/docs/source/guide_responses.rst:303
-#: ../repo/docs/source/guide_responses.rst:315
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:311
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:323
 msgid "Nothing, they fail"
 msgstr "없음. 실패합니다"
 
-#: ../repo/docs/source/guide_responses.rst:304
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:312
 msgid "``ctx.update()``, ``ctx.defer_update()``"
 msgstr "``ctx.update()``, ``ctx.defer_update()``"
 
-#: ../repo/docs/source/guide_responses.rst:307
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:315
 msgid "``ctx.send()``"
 msgstr "``ctx.send()``"
 
-#: ../repo/docs/source/guide_responses.rst:309
-#: ../repo/docs/source/guide_responses.rst:312
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:317
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:320
 msgid "The new message"
 msgstr "새로 보낸 메시지"
 
-#: ../repo/docs/source/guide_responses.rst:311
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:319
 msgid "Nothing until ``ctx.send()`` has answered, it raises a ``RuntimeError``"
 msgstr "``ctx.send()``\\ 로 답하기 전에는 ``RuntimeError``\\ 가 발생합니다"
 
-#: ../repo/docs/source/guide_responses.rst:313
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:321
 msgid "``ctx.modal()``"
 msgstr "``ctx.modal()``"
 
-#: ../repo/docs/source/guide_responses.rst:317
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:325
 msgid ""
 "``ctx.defer()`` announces a new message, so an update does not fit. If "
 "the update takes longer than 3 seconds, call ``ctx.defer_update()`` "
@@ -851,7 +859,7 @@ msgstr ""
 "바꾸는 데 3초가 넘게 걸리면 ``ctx.defer_update()``\\ 를 먼저 부르세요. 이때 사용자에게는 기다리라는 표시가 "
 "보이지 않습니다."
 
-#: ../repo/docs/source/guide_responses.rst:318
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:326
 msgid ""
 "``ctx.defer_update()`` followed by ``ctx.delete()`` deletes the message "
 "with the button, for example for a button **Close**."
@@ -859,7 +867,7 @@ msgstr ""
 "``ctx.defer_update()`` 다음에 ``ctx.delete()``\\ 를 부르면 버튼이 있는 메시지를 삭제합니다. "
 "**닫기** 버튼을 만들 때 쓸 수 있습니다."
 
-#: ../repo/docs/source/guide_responses.rst:319
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:327
 msgid ""
 "``ctx.update()`` returns nothing. ``ctx.message`` is the message as it "
 "was when the button was pressed."
@@ -867,7 +875,7 @@ msgstr ""
 "``ctx.update()``\\ 는 아무것도 반환하지 않습니다. ``ctx.message``\\ 에는 버튼을 눌렀을 때의 메시지가"
 " 들어 있습니다."
 
-#: ../repo/docs/source/guide_responses.rst:320
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:328
 msgid ""
 "In the function of a modal, ``ctx.message`` is ``None`` if a command has "
 "opened it. ``ctx.update()`` raises a ``RuntimeError`` then."
@@ -875,17 +883,17 @@ msgstr ""
 "명령어로 연 모달이라면 모달을 처리하는 함수에서 ``ctx.message``\\ 가 ``None``\\ 입니다. 이때 "
 "``ctx.update()``\\ 를 부르면 ``RuntimeError``\\ 가 발생합니다."
 
-#: ../repo/docs/source/guide_responses.rst:323
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:331
 msgid "Responding twice"
 msgstr "두 번 응답할 때"
 
-#: ../repo/docs/source/guide_responses.rst:325
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:333
 msgid ""
 "``ctx.send()`` works at any time. The methods that have to be the first "
 "response raise an error if there is one already."
 msgstr "``ctx.send()``\\ 는 언제든지 부를 수 있습니다. 첫 응답으로만 쓸 수 있는 메서드는 이미 응답했다면 오류를 일으킵니다."
 
-#: ../repo/docs/source/guide_responses.rst:327
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:335
 msgid ""
 "``ctx.defer()`` and ``ctx.defer_update()`` raise :exc:`AlreadyDeferred` "
 "if the response is deferred, and a ``RuntimeError`` if there was an "
@@ -894,7 +902,7 @@ msgstr ""
 "``ctx.defer()``\\ 와 ``ctx.defer_update()``\\ 는 응답을 지연한 상태라면 "
 ":exc:`AlreadyDeferred`, 이미 답했다면 ``RuntimeError``\\ 를 일으킵니다."
 
-#: ../repo/docs/source/guide_responses.rst:328
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:336
 msgid ""
 "``ctx.modal()`` and ``ctx.launch_activity()`` raise a ``RuntimeError`` in"
 " both cases."
@@ -902,7 +910,7 @@ msgstr ""
 "``ctx.modal()``\\ 과 ``ctx.launch_activity()``\\ 는 두 상황 모두 "
 "``RuntimeError``\\ 를 일으킵니다."
 
-#: ../repo/docs/source/guide_responses.rst:330
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:338
 msgid ""
 "Two attributes tell what has happened so far. ``ctx.deferred`` is "
 "``True`` while a deferred response waits for its answer, and "
@@ -914,11 +922,11 @@ msgstr ""
 "``ctx.responded``\\ 는 답한 뒤에 ``True``\\ 입니다. 여러 명령어가 함께 쓰는 함수라면 ``if not "
 "(ctx.deferred or ctx.responded):``\\ 로 확인한 다음 ``ctx.defer()``\\ 를 부르세요."
 
-#: ../repo/docs/source/guide_responses.rst:334
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:342
 msgid "Follow-ups of user-installed apps"
 msgstr "사용자 설치 앱의 후속 메시지 개수"
 
-#: ../repo/docs/source/guide_responses.rst:336
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:344
 msgid ""
 "If a user has installed the bot for themselves, but the server has not, "
 "Discord allows only five follow-ups. The first response does not count. "
@@ -928,7 +936,7 @@ msgstr ""
 "서버에는 없고 사용자가 자기 계정에만 설치한 봇이라면 후속 메시지를 다섯 개까지만 보낼 수 있습니다. 첫 응답은 세지 않습니다. "
 "남은 개수는 ``ctx.followup_remaining``\\ 에 있으며, 제한이 없으면 ``None``\\ 입니다."
 
-#: ../repo/docs/source/guide_responses.rst:339
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:347
 msgid ""
 "At 0, another ``ctx.send()`` raises a :exc:`discord.HTTPException`. Put "
 "long lists into one message instead."
@@ -936,11 +944,11 @@ msgstr ""
 "남은 개수가 0일 때 ``ctx.send()``\\ 를 부르면 :exc:`discord.HTTPException`\\ 이 "
 "발생합니다. 긴 목록은 메시지 하나에 모아서 보내세요."
 
-#: ../repo/docs/source/guide_responses.rst:342
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:350
 msgid "What the context knows"
 msgstr "컨텍스트에 있는 정보"
 
-#: ../repo/docs/source/guide_responses.rst:344
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:352
 msgid ""
 "Every context has these attributes. The ones that belong to a command, "
 "component or modal are in :doc:`api_context`."
@@ -948,103 +956,103 @@ msgstr ""
 "모든 컨텍스트에 있는 속성입니다. 명령어, 컴포넌트, 모달에만 있는 속성은 :doc:`api_context`\\ 에서 볼 수 "
 "있습니다."
 
-#: ../repo/docs/source/guide_responses.rst:350
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:358
 msgid "Attribute"
 msgstr "속성"
 
-#: ../repo/docs/source/guide_responses.rst:351
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:359
 msgid "What it is"
 msgstr "내용"
 
-#: ../repo/docs/source/guide_responses.rst:352
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:360
 msgid "``ctx.author``"
 msgstr "``ctx.author``"
 
-#: ../repo/docs/source/guide_responses.rst:353
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:361
 msgid "Who used the command, pressed the button or sent the modal"
 msgstr "명령어를 사용하거나 버튼을 누르거나 모달을 제출한 사람"
 
-#: ../repo/docs/source/guide_responses.rst:354
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:362
 msgid "``ctx.guild``, ``ctx.guild_id``"
 msgstr "``ctx.guild``, ``ctx.guild_id``"
 
-#: ../repo/docs/source/guide_responses.rst:355
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:363
 msgid "The server and its ID"
 msgstr "서버와 서버 ID"
 
-#: ../repo/docs/source/guide_responses.rst:356
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:364
 msgid "``ctx.channel``, ``ctx.channel_id``"
 msgstr "``ctx.channel``, ``ctx.channel_id``"
 
-#: ../repo/docs/source/guide_responses.rst:357
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:365
 msgid "The channel or thread and its ID"
 msgstr "채널이나 스레드와 그 ID"
 
-#: ../repo/docs/source/guide_responses.rst:358
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:366
 msgid "``ctx.me``"
 msgstr "``ctx.me``"
 
-#: ../repo/docs/source/guide_responses.rst:359
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:367
 msgid "The bot as a member of the server"
 msgstr "서버 멤버로서의 봇"
 
-#: ../repo/docs/source/guide_responses.rst:360
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:368
 msgid "``ctx.created_at``"
 msgstr "``ctx.created_at``"
 
-#: ../repo/docs/source/guide_responses.rst:361
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:369
 msgid "When it happened, a ``datetime`` with time zone"
 msgstr "사용한 시각. 시간대가 있는 ``datetime``"
 
-#: ../repo/docs/source/guide_responses.rst:362
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:370
 msgid "``ctx.locale``, ``ctx.guild_locale``"
 msgstr "``ctx.locale``, ``ctx.guild_locale``"
 
-#: ../repo/docs/source/guide_responses.rst:363
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:371
 msgid "The language of the user and of the server, see :doc:`guide_localization`"
 msgstr "사용자의 언어와 서버의 언어. :doc:`guide_localization`\\ 를 참고하세요."
 
-#: ../repo/docs/source/guide_responses.rst:364
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:372
 msgid "``ctx.permissions``, ``ctx.app_permissions``"
 msgstr "``ctx.permissions``, ``ctx.app_permissions``"
 
-#: ../repo/docs/source/guide_responses.rst:365
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:373
 msgid ""
 "What the user and the bot are allowed to do in this channel, see "
 ":doc:`guide_permissions`"
 msgstr "사용자와 봇이 이 채널에서 가진 권한. :doc:`guide_permissions`\\ 을 참고하세요."
 
-#: ../repo/docs/source/guide_responses.rst:366
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:374
 msgid "``ctx.context``"
 msgstr "``ctx.context``"
 
-#: ../repo/docs/source/guide_responses.rst:367
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:375
 msgid "The kind of place, a value of :class:`ApplicationContextType`"
 msgstr "장소의 종류. :class:`ApplicationContextType` 값"
 
-#: ../repo/docs/source/guide_responses.rst:368
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:376
 msgid "``ctx.entitlements``"
 msgstr "``ctx.entitlements``"
 
-#: ../repo/docs/source/guide_responses.rst:369
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:377
 msgid ""
 "The purchases and subscriptions of the user and the server, a list of "
 ":class:`discord.Entitlement`"
 msgstr "사용자와 서버의 구매와 구독. :class:`discord.Entitlement` 리스트"
 
-#: ../repo/docs/source/guide_responses.rst:370
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:378
 msgid "``ctx.attachment_size_limit``"
 msgstr "``ctx.attachment_size_limit``"
 
-#: ../repo/docs/source/guide_responses.rst:371
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:379
 msgid "The size of the largest file that you can send, in bytes"
 msgstr "보낼 수 있는 가장 큰 파일의 크기(바이트)"
 
-#: ../repo/docs/source/guide_responses.rst:372
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:380
 msgid "``ctx.command_guild_id``"
 msgstr "``ctx.command_guild_id``"
 
-#: ../repo/docs/source/guide_responses.rst:373
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:381
 msgid ""
 "The server that the command is registered to, or ``None`` for a global "
 "command. See :doc:`guide_guild_commands`."
@@ -1052,31 +1060,31 @@ msgstr ""
 "명령어가 등록된 서버의 ID. 전역 명령어라면 ``None``\\ 입니다. :doc:`guide_guild_commands`\\ 를"
 " 참고하세요."
 
-#: ../repo/docs/source/guide_responses.rst:374
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:382
 msgid "``ctx.voice_client``"
 msgstr "``ctx.voice_client``"
 
-#: ../repo/docs/source/guide_responses.rst:375
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:383
 msgid "The voice connection of the bot in this server, or ``None``"
 msgstr "이 서버에서 봇의 음성 연결. 없으면 ``None``"
 
-#: ../repo/docs/source/guide_responses.rst:376
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:384
 msgid "``ctx.client``, ``ctx.interaction``"
 msgstr "``ctx.client``, ``ctx.interaction``"
 
-#: ../repo/docs/source/guide_responses.rst:377
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:385
 msgid "The client, and the :class:`discord.Interaction`"
 msgstr "클라이언트와 :class:`discord.Interaction`"
 
-#: ../repo/docs/source/guide_responses.rst:378
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:386
 msgid "``ctx.envelope``"
 msgstr "``ctx.envelope``"
 
-#: ../repo/docs/source/guide_responses.rst:379
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:387
 msgid "Everything that Discord has sent, read-only"
 msgstr "디스코드가 보낸 데이터 전체. 읽기 전용입니다."
 
-#: ../repo/docs/source/guide_responses.rst:381
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:389
 #, python-brace-format
 msgid ""
 "@interaction.command(description=\"Show what the team needs to know for a"
@@ -1102,17 +1110,17 @@ msgstr ""
 "\n"
 "client.add_interaction_command(bug_info)"
 
-#: ../repo/docs/source/guide_responses.rst:393
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:401
 msgid ""
 "The answer has three lines, for example \"Direct message\", \"Language: "
 "en-US\" and \"Files: up to 20 MB\"."
 msgstr "\"DM\", \"언어: ko\", \"파일: 최대 20MB\"처럼 세 줄로 응답합니다."
 
-#: ../repo/docs/source/guide_responses.rst:395
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:403
 msgid "Some attributes depend on the place."
 msgstr "장소에 따라 값이 달라지는 속성도 있습니다."
 
-#: ../repo/docs/source/guide_responses.rst:397
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:405
 msgid ""
 "**Direct messages**: ``ctx.guild``, ``ctx.guild_id`` and "
 "``ctx.guild_locale`` are ``None``. ``ctx.author`` is a "
@@ -1124,7 +1132,7 @@ msgstr ""
 ":class:`discord.User`\\ 이고, ``ctx.me``\\ 는 ``client.user``\\ 이며, "
 "``ctx.permissions``\\ 는 비어 있습니다."
 
-#: ../repo/docs/source/guide_responses.rst:398
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:406
 msgid ""
 "**Threads**: ``ctx.channel`` is a :class:`discord.Thread`, and "
 "``ctx.channel.parent`` is the channel that it belongs to."
@@ -1132,7 +1140,7 @@ msgstr ""
 "**스레드**: ``ctx.channel``\\ 이 :class:`discord.Thread`\\ 이고, 스레드가 속한 채널은 "
 "``ctx.channel.parent``\\ 입니다."
 
-#: ../repo/docs/source/guide_responses.rst:399
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:407
 msgid ""
 "**Servers without the bot**, where only the user has installed it: "
 "``ctx.guild`` is ``None``, but ``ctx.guild_id`` is there. ``ctx.author`` "
@@ -1143,7 +1151,7 @@ msgstr ""
 "``ctx.guild_id``\\ 는 있습니다. ``ctx.author``\\ 와 ``ctx.me``\\ 는 DM에서와 같습니다. "
 "멤버 정보는 ``ctx.envelope.member.nick``\\ 처럼 원본 데이터에서 읽으세요."
 
-#: ../repo/docs/source/guide_responses.rst:401
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:409
 msgid ""
 "``ctx.envelope`` has the names of the `Discord documentation "
 "<https://docs.discord.com/developers/interactions/receiving-and-"
@@ -1155,21 +1163,21 @@ msgstr ""
 "responding>`__\\ 와 같고, 없는 이름은 ``None``\\ 입니다. 인터랙션 토큰도 들어 있으므로 전체를 채널에 "
 "보내지 마세요."
 
-#: ../repo/docs/source/guide_responses.rst:405
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:413
 msgid "See also"
 msgstr "함께 보기"
 
-#: ../repo/docs/source/guide_responses.rst:407
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:415
 msgid ":doc:`api_context`: all methods and attributes of the contexts"
 msgstr ":doc:`api_context`: 컨텍스트의 모든 메서드와 속성"
 
-#: ../repo/docs/source/guide_responses.rst:408
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:416
 msgid ""
 ":doc:`guide_components`: buttons and select menus, and how to react to "
 "them"
 msgstr ":doc:`guide_components`: 버튼과 선택 메뉴, 그리고 누른 것을 처리하는 방법"
 
-#: ../repo/docs/source/guide_responses.rst:409
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:417
 msgid ":doc:`guide_messages`: messages that do not answer anything"
 msgstr ":doc:`guide_messages`: 응답이 아닌 메시지"
 
