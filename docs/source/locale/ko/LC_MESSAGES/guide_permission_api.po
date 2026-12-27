@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 17:18+0900\n"
+"POT-Creation-Date: 2026-12-27 20:53+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -20,99 +20,130 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../repo/docs/source/guide_permission_api.rst:2
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:2
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:24
 msgid "Command permissions API"
 msgstr "명령어 권한 API"
 
-#: ../repo/docs/source/guide_permission_api.rst:6
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:6
 msgid ""
-"With this API, your code changes what administrators otherwise set by "
-"hand in the server settings under **Integrations**: who can use a command"
-" in their server, and in which channels. It is meant for a web dashboard "
-"where the administrators of a server log in with Discord."
+"Changes the command permissions of a server, which administrators "
+"otherwise configure under **Integrations** in the server settings. The "
+"API is intended for web dashboards in which administrators log in with "
+"their Discord account."
 msgstr ""
-"서버 관리자는 서버 설정의 **연동**\\ 에서 명령어를 쓸 수 있는 사람과 채널을 정합니다. 이 API를 사용하면 같은 설정을 "
-"코드로 바꿀 수 있습니다. 서버 관리자가 디스코드 계정으로 로그인하는 웹 대시보드를 만들 때 사용합니다."
+"서버 관리자가 서버 설정의 **연동**\\ 에서 관리하는 명령어 권한을 코드로 변경합니다. 서버 관리자가 디스코드 계정으로 "
+"로그인하는 웹 대시보드를 구현할 때 사용합니다."
 
-#: ../repo/docs/source/guide_permission_api.rst:11
-msgid "This API has not been tried on the real Discord yet."
-msgstr "이 API는 아직 실제 디스코드에서 시험하지 않았습니다."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:11
+msgid "This API has not been tested on the live Discord service."
+msgstr "이 API는 실제 디스코드 서비스에서 테스트되지 않았습니다."
 
-#: ../repo/docs/source/guide_permission_api.rst:14
-msgid "Do you need it?"
-msgstr "이 API가 필요한 경우"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:14
+msgid "Comparison with has_permission()"
+msgstr "has_permission()과의 차이점"
 
-#: ../repo/docs/source/guide_permission_api.rst:16
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:16
 msgid ""
-"For most bots, ``has_permission()`` is enough, because administrators can"
-" change the rest in Discord."
+"For most bots, ``has_permission()`` is sufficient, as administrators can "
+"change the remaining settings in Discord."
+msgstr "서버 관리자가 디스코드에서 직접 설정을 변경할 수 있으므로 대부분의 봇에는 ``has_permission()``\\ 으로 충분합니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:23
+msgid "``has_permission()``"
+msgstr "``has_permission()``"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:25
+msgid "Setting"
+msgstr "설정 내용"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:26
+msgid "Permissions required to use the command"
+msgstr "명령어를 사용하는 데 필요한 권한"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:27
+msgid "Roles, members and channels for which the command is allowed or denied"
+msgstr "명령어를 허용하거나 차단할 역할, 멤버, 채널"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:28
+msgid "Scope"
+msgstr "적용 범위"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:29
+msgid "All servers"
+msgstr "모든 서버"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:30
+msgid "A specific server"
+msgstr "특정 서버"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:31
+msgid "Changed by"
+msgstr "변경 방법"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:32
+msgid "The code of the bot"
+msgstr "봇의 코드"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:33
+msgid "Requests on behalf of a user who manages the server"
+msgstr "서버를 관리하는 사용자를 대신한 요청"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:35
+msgid "For details on ``has_permission()``, see :doc:`guide_permissions`."
+msgstr "``has_permission()``\\ 에 대한 자세한 내용은 :doc:`guide_permissions`\\ 를 참고합니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:38
+msgid "Prerequisites"
+msgstr "사전 준비"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:40
+msgid ""
+"**Access token of a user** - Requires the scope "
+"``applications.commands.permissions.update``. The token of the bot cannot"
+" be used."
 msgstr ""
-"대부분의 봇에는 ``has_permission()``\\ 만으로 충분합니다. 나머지는 서버 관리자가 디스코드에서 직접 바꿀 수 있기"
-" 때문입니다."
+"**사용자의 액세스 토큰** - ``applications.commands.permissions.update`` 스코프가 "
+"필요합니다. 봇 토큰은 사용할 수 없습니다."
 
-#: ../repo/docs/source/guide_permission_api.rst:18
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:41
 msgid ""
-"``has_permission()`` names the permissions that a member needs. It is "
-"part of the code and applies to all servers, see the guide "
-":doc:`guide_permissions`. This API allows or forbids a command for "
-"certain roles, members and channels of one server. It can do that at any "
-"time, but only in the name of someone who manages the server."
+"**Permissions of the user** - Requires Manage Server and Manage Roles in "
+"the server. The user must also be able to use the command and to manage "
+"the affected roles, members and channels."
 msgstr ""
-"``has_permission()``\\ 에는 명령어를 쓰는 데 필요한 권한을 적습니다. 봇의 코드에 들어 있고 모든 서버에 "
-"적용됩니다. 자세한 내용은 :doc:`guide_permissions` 가이드에 있습니다. 이 API는 서버 하나에서 특정 역할, "
-"멤버, 채널에 명령어를 허용하거나 막습니다. 언제든지 바꿀 수 있지만, 그 서버를 관리하는 사람의 이름으로만 할 수 있습니다."
+"**사용자의 권한** - 서버에서 서버 관리, 역할 관리 권한이 필요합니다. 해당 명령어를 사용할 수 있고, 설정할 역할, 멤버, "
+"채널을 관리할 수 있어야 합니다."
 
-#: ../repo/docs/source/guide_permission_api.rst:22
-msgid "What you need"
-msgstr "준비할 것"
-
-#: ../repo/docs/source/guide_permission_api.rst:24
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:42
 msgid ""
-"**An access token of a user** with the scope "
-"``applications.commands.permissions.update``. The token of the bot does "
-"not work."
-msgstr ""
-"**사용자의 액세스 토큰.** ``applications.commands.permissions.update`` 범위(scope)를 "
-"허용한 토큰이어야 합니다. 봇 토큰은 쓸 수 없습니다."
+"**IDs** - Of the application, the server and the command. See :ref"
+":`permission-api-ids`."
+msgstr "**ID** - 애플리케이션, 서버, 명령어의 ID가 필요합니다. :ref:`permission-api-ids`\\ 를 참고합니다."
 
-#: ../repo/docs/source/guide_permission_api.rst:25
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:44
 msgid ""
-"**The rights of this user.** They need the permissions Manage Server and "
-"Manage Roles in the server. They also have to be able to use the command,"
-" and to manage the roles, members and channels in question."
-msgstr ""
-"**그 사용자의 권한.** 서버에서 서버 관리와 역할 관리 권한이 있어야 합니다. 그 명령어를 직접 쓸 수 있어야 하고, 설정하려는"
-" 역할, 멤버, 채널도 관리할 수 있어야 합니다."
-
-#: ../repo/docs/source/guide_permission_api.rst:26
-msgid ""
-"**The IDs** of the application, the server and the command, see "
-":ref:`below <permission-api-ids>`."
-msgstr "**애플리케이션, 서버, 명령어의 ID.** 찾는 방법은 :ref:`아래 <permission-api-ids>`\\ 에 있습니다."
-
-#: ../repo/docs/source/guide_permission_api.rst:28
-msgid ""
-"A dashboard gets the token when an administrator logs in, through "
-"Discord's `authorization code grant "
+"A dashboard receives the token with the `authorization code grant "
 "<https://docs.discord.com/developers/topics/oauth2#authorization-code-"
-"grant>`__. To try the API on your own server, the `client credentials "
-"grant <https://docs.discord.com/developers/topics/oauth2#client-"
-"credentials-grant>`__ gives you a token of your own account, unless the "
-"application belongs to a team. Keep these tokens as secret as the token "
-"of the bot. They expire after some time."
+"grant>`__ when an administrator logs in. For testing, a token of the "
+"owner of the application can be issued with the `client credentials grant"
+" <https://docs.discord.com/developers/topics/oauth2#client-credentials-"
+"grant>`__. This is not available for applications that belong to a team. "
+"Access tokens are confidential, like the token of the bot, and expire "
+"after some time."
 msgstr ""
-"대시보드에서는 서버 관리자가 로그인할 때 디스코드의 `authorization code grant "
+"대시보드에서는 서버 관리자가 로그인할 때 `authorization code grant "
 "<https://docs.discord.com/developers/topics/oauth2#authorization-code-"
-"grant>`__\\ 로 토큰을 받습니다. 내 서버에서 먼저 써 보고 싶다면 `client credentials grant "
+"grant>`__ 방식으로 토큰을 발급받습니다. 테스트할 때는 `client credentials grant "
 "<https://docs.discord.com/developers/topics/oauth2#client-credentials-"
-"grant>`__\\ 로 내 계정의 토큰을 받을 수 있습니다. 단, 팀이 소유한 애플리케이션에서는 받을 수 없습니다. 이 토큰도 봇"
-" 토큰처럼 다른 사람에게 보이지 않게 보관하세요. 토큰은 일정 시간이 지나면 만료됩니다."
+"grant>`__ 방식으로 애플리케이션 소유자의 토큰을 발급받을 수 있으며, 팀이 소유한 애플리케이션에서는 사용할 수 없습니다. "
+"액세스 토큰은 봇 토큰과 같이 외부에 노출되지 않도록 관리해야 하며, 일정 시간이 지나면 만료됩니다."
 
-#: ../repo/docs/source/guide_permission_api.rst:33
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:49
 msgid "Allowing a command for a role"
 msgstr "역할에 명령어 허용하기"
 
-#: ../repo/docs/source/guide_permission_api.rst:35
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:51
 msgid ""
 "import aiohttp\n"
 "\n"
@@ -152,85 +183,85 @@ msgstr ""
 "            entries = []  # 이 명령어에는 아직 설정이 없습니다.\n"
 "        await api.edit_command_permissions(*command, [*entries, new])"
 
-#: ../repo/docs/source/guide_permission_api.rst:54
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:70
 msgid ""
 ":meth:`~CommandPermissionsAPI.edit_command_permissions` replaces all "
-"entries of the command. That is why the function reads the entries first,"
-" takes out an old one for the same role, and sends the others again "
-"together with the new one. Pass the token as Discord gives it to you, "
-"without ``Bearer`` in front."
+"entries of the command. The example therefore fetches the existing "
+"entries first, replaces the entry of the role, and sends all entries "
+"together. Specify the token as issued by Discord, without the prefix "
+"``Bearer``."
 msgstr ""
 ":meth:`~CommandPermissionsAPI.edit_command_permissions`\\ 는 명령어의 기존 항목을 "
-"모두 새 항목으로 바꿉니다. 그래서 이 함수는 먼저 항목을 읽고, 같은 역할의 옛 항목을 뺀 다음, 나머지를 새 항목과 함께 다시 "
-"보냅니다. 토큰은 앞에 ``Bearer``\\ 를 붙이지 말고 디스코드에서 받은 그대로 넘기세요."
+"모두 대체합니다. 따라서 예제에서는 기존 항목을 먼저 조회하고, 해당 역할의 항목을 교체하여 전체 항목을 전송합니다. 토큰은 "
+"``Bearer``\\ 를 붙이지 않고 디스코드에서 발급된 값을 그대로 지정합니다."
 
-#: ../repo/docs/source/guide_permission_api.rst:59
-msgid "Roles, members and channels"
-msgstr "역할, 멤버, 채널"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:75
+msgid "Permission entries"
+msgstr "권한 항목"
 
-#: ../repo/docs/source/guide_permission_api.rst:61
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:77
 msgid ""
-"An entry is a :class:`CommandPermission` with an ID, a type, and ``True``"
-" to allow the command or ``False`` to forbid it."
+"A :class:`CommandPermission` consists of an ID, a type, and a boolean "
+"that allows (``True``) or denies (``False``) the command."
 msgstr ""
-"항목 하나는 :class:`CommandPermission` 객체이며, ID와 유형을 적습니다. 마지막 값이 ``True``\\ "
-"이면 명령어를 허용하고 ``False``\\ 이면 막습니다."
+":class:`CommandPermission`\\ 은 ID, 종류, 그리고 명령어를 허용(``True``)하거나 "
+"차단(``False``)하는 값으로 구성됩니다."
 
-#: ../repo/docs/source/guide_permission_api.rst:67
-msgid "For"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:83
+msgid "Target"
 msgstr "대상"
 
-#: ../repo/docs/source/guide_permission_api.rst:68
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:84
 msgid "Entry"
 msgstr "항목"
 
-#: ../repo/docs/source/guide_permission_api.rst:69
-msgid "A role"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:85
+msgid "Role"
 msgstr "역할"
 
-#: ../repo/docs/source/guide_permission_api.rst:70
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:86
 msgid "``CommandPermission(role_id, CommandPermissionType.ROLE, True)``"
 msgstr "``CommandPermission(role_id, CommandPermissionType.ROLE, True)``"
 
-#: ../repo/docs/source/guide_permission_api.rst:71
-msgid "A member"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:87
+msgid "Member"
 msgstr "멤버"
 
-#: ../repo/docs/source/guide_permission_api.rst:72
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:88
 msgid "``CommandPermission(user_id, CommandPermissionType.USER, True)``"
 msgstr "``CommandPermission(user_id, CommandPermissionType.USER, True)``"
 
-#: ../repo/docs/source/guide_permission_api.rst:73
-msgid "A channel"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:89
+msgid "Channel"
 msgstr "채널"
 
-#: ../repo/docs/source/guide_permission_api.rst:74
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:90
 msgid "``CommandPermission(channel_id, CommandPermissionType.CHANNEL, True)``"
 msgstr "``CommandPermission(channel_id, CommandPermissionType.CHANNEL, True)``"
 
-#: ../repo/docs/source/guide_permission_api.rst:75
-msgid "Everyone"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:91
+msgid "All members"
 msgstr "모든 멤버"
 
-#: ../repo/docs/source/guide_permission_api.rst:76
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:92
 msgid "``CommandPermission.everyone(guild_id, False)``"
 msgstr "``CommandPermission.everyone(guild_id, False)``"
 
-#: ../repo/docs/source/guide_permission_api.rst:77
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:93
 msgid "All channels"
 msgstr "모든 채널"
 
-#: ../repo/docs/source/guide_permission_api.rst:78
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:94
 msgid "``CommandPermission.all_channels(guild_id, False)``"
 msgstr "``CommandPermission.all_channels(guild_id, False)``"
 
-#: ../repo/docs/source/guide_permission_api.rst:80
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:96
 msgid ""
-"This function gets the ``api`` of the first example, and allows a command"
-" only for one role and only in one channel:"
-msgstr "다음 함수는 첫 예제의 ``api``\\ 를 받아, 역할 하나에만, 채널 하나에서만 명령어를 허용합니다."
+"The following function takes the ``api`` of the first example and allows "
+"a command only for one role in one channel."
+msgstr "첫 번째 예제의 ``api``\\ 를 사용하여 하나의 역할과 하나의 채널에서만 명령어를 허용하는 예제입니다."
 
-#: ../repo/docs/source/guide_permission_api.rst:82
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:98
 msgid ""
 "async def limit_to(api, guild_id: int, command_id: int, role_id: int, "
 "channel_id: int):\n"
@@ -264,25 +295,27 @@ msgstr ""
 "        ],\n"
 "    )"
 
-#: ../repo/docs/source/guide_permission_api.rst:98
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:114
 msgid ""
-"A command can have up to 100 entries, and only one for each role, member "
-"or channel."
-msgstr "항목은 명령어마다 100개까지이고, 같은 역할, 멤버, 채널에는 하나만 둘 수 있습니다."
+"A command can have up to 100 entries. Only one entry is allowed for each "
+"role, member and channel."
+msgstr "명령어마다 최대 100개의 항목을 설정할 수 있으며, 역할, 멤버, 채널마다 하나의 항목만 허용됩니다."
 
-#: ../repo/docs/source/guide_permission_api.rst:99
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:115
 msgid "An empty list removes all entries of the command."
-msgstr "빈 리스트를 보내면 명령어의 항목이 모두 삭제됩니다."
+msgstr "빈 리스트를 전달하면 명령어의 모든 항목이 삭제됩니다."
 
-#: ../repo/docs/source/guide_permission_api.rst:100
-msgid "Administrators can still use every command."
-msgstr "서버의 관리자는 설정과 관계없이 모든 명령어를 쓸 수 있습니다."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:116
+msgid ""
+"Administrators of the server can use all commands regardless of the "
+"entries."
+msgstr "서버 관리자는 설정과 관계없이 모든 명령어를 사용할 수 있습니다."
 
-#: ../repo/docs/source/guide_permission_api.rst:103
-msgid "Showing the current settings"
-msgstr "현재 설정 보기"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:119
+msgid "Fetching the current settings"
+msgstr "현재 설정 조회하기"
 
-#: ../repo/docs/source/guide_permission_api.rst:105
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:121
 msgid ""
 "async def show_settings(api, guild_id: int):\n"
 "    found = await "
@@ -298,137 +331,136 @@ msgstr ""
 "        for entry in command.permissions:\n"
 "            print(command.id, entry.type.name, entry.id, entry.permission)"
 
-#: ../repo/docs/source/guide_permission_api.rst:113
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:129
 msgid ""
-":meth:`~CommandPermissionsAPI.fetch_guild_command_permissions` returns "
-"one object for each command that has entries. If the ``id`` of an object "
-"is that of the application, its entries apply to all commands without "
-"entries of their own."
+":meth:`~CommandPermissionsAPI.fetch_guild_command_permissions` returns an"
+" object for each command that has entries. An object whose ``id`` is the "
+"ID of the application contains the default for all commands without "
+"separate entries."
 msgstr ""
-":meth:`~CommandPermissionsAPI.fetch_guild_command_permissions`\\ 는 항목이 있는"
-" 명령어마다 객체를 하나씩 반환합니다. 객체의 ``id``\\ 가 애플리케이션의 ID와 같다면, 따로 항목을 두지 않은 모든 "
-"명령어에 적용되는 설정입니다."
+":meth:`~CommandPermissionsAPI.fetch_guild_command_permissions`\\ 는 항목이 "
+"설정된 명령어마다 하나의 객체를 반환합니다. ``id``\\ 가 애플리케이션 ID인 객체는 별도의 항목이 없는 모든 명령어에 "
+"적용되는 설정입니다."
 
-#: ../repo/docs/source/guide_permission_api.rst:119
-msgid "Where to find the IDs"
-msgstr "ID를 찾는 곳"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:135
+msgid "Getting the IDs"
+msgstr "ID 확인하기"
 
-#: ../repo/docs/source/guide_permission_api.rst:125
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:141
 msgid "ID"
 msgstr "ID"
 
-#: ../repo/docs/source/guide_permission_api.rst:126
-msgid "Where"
-msgstr "찾는 곳"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:142
+msgid "Source"
+msgstr "확인 방법"
 
-#: ../repo/docs/source/guide_permission_api.rst:127
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:143
 msgid "Application"
 msgstr "애플리케이션"
 
-#: ../repo/docs/source/guide_permission_api.rst:128
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:144
 msgid ""
-"``client.application_id`` once the bot is logged in, or the page "
-"**General Information** of the Developer Portal"
+"``client.application_id`` after the login, or the **General Information**"
+" page of the Developer Portal"
 msgstr ""
-"봇이 로그인한 뒤의 ``client.application_id``, 또는 Developer Portal의 **General "
+"로그인한 후의 ``client.application_id`` 또는 Developer Portal의 **General "
 "Information** 페이지"
 
-#: ../repo/docs/source/guide_permission_api.rst:129
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:145
 msgid "Command"
 msgstr "명령어"
 
-#: ../repo/docs/source/guide_permission_api.rst:130
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:146
 msgid ""
 "``(await client.fetch_commands())[0][\"slowmode\"].id`` for the slash "
-"command ``/slowmode``. Use ``fetch_guild_commands(guild_id)`` for the "
-"commands of a single server."
+"command ``/slowmode``. For guild commands, use "
+"``fetch_guild_commands(guild_id)``"
 msgstr ""
-"슬래시 명령어 ``/slowmode``\\ 라면 ``(await "
+"슬래시 명령어 ``/slowmode``\\ 인 경우 ``(await "
 "client.fetch_commands())[0][\"slowmode\"].id``. 서버 명령어는 "
-"``fetch_guild_commands(guild_id)``\\ 로 가져옵니다."
+"``fetch_guild_commands(guild_id)``\\ 를 사용합니다."
 
-#: ../repo/docs/source/guide_permission_api.rst:131
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:147
 msgid "Server, role, member, channel"
 msgstr "서버, 역할, 멤버, 채널"
 
-#: ../repo/docs/source/guide_permission_api.rst:132
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:148
 msgid ""
 "The attribute ``id`` of the objects of discord.py, such as "
-"``ctx.guild.id``. You can also pass the objects themselves."
-msgstr "``ctx.guild.id``\\ 처럼 discord.py 객체의 ``id`` 속성. 객체를 그대로 넘겨도 됩니다."
+"``ctx.guild.id``. The objects can also be passed directly"
+msgstr "``ctx.guild.id``\\ 와 같은 discord.py 객체의 ``id`` 속성. 객체를 직접 전달할 수도 있습니다."
 
-#: ../repo/docs/source/guide_permission_api.rst:135
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:151
 msgid "Errors"
 msgstr "오류"
 
-#: ../repo/docs/source/guide_permission_api.rst:141
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:157
 msgid "Exception"
 msgstr "예외"
 
-#: ../repo/docs/source/guide_permission_api.rst:142
-msgid "Reason"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:158
+msgid "Cause"
 msgstr "원인"
 
-#: ../repo/docs/source/guide_permission_api.rst:143
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:159
 msgid "``ValueError``"
 msgstr "``ValueError``"
 
-#: ../repo/docs/source/guide_permission_api.rst:144
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:160
 msgid ""
-"The token begins with ``Bot`` or ``Bearer``, or there are too many "
-"entries or two for the same target."
-msgstr "토큰이 ``Bot``\\ 이나 ``Bearer``\\ 로 시작합니다. 또는 항목이 너무 많거나, 같은 대상의 항목이 두 개 있습니다."
+"The token begins with ``Bot`` or ``Bearer``, the number of entries is "
+"exceeded, or the same target is specified twice"
+msgstr "토큰이 ``Bot`` 또는 ``Bearer``\\ 로 시작하는 경우, 항목 개수를 초과한 경우, 같은 대상을 중복하여 지정한 경우"
 
-#: ../repo/docs/source/guide_permission_api.rst:145
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:161
 msgid ":exc:`discord.Forbidden`"
 msgstr ":exc:`discord.Forbidden`"
 
-#: ../repo/docs/source/guide_permission_api.rst:146
-msgid "The user may not change these settings."
-msgstr "사용자에게 이 설정을 바꿀 권한이 없습니다."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:162
+msgid "The user does not have the permission to change the settings"
+msgstr "사용자에게 설정을 변경할 권한이 없는 경우"
 
-#: ../repo/docs/source/guide_permission_api.rst:147
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:163
 msgid ":exc:`discord.NotFound`"
 msgstr ":exc:`discord.NotFound`"
 
-#: ../repo/docs/source/guide_permission_api.rst:148
-msgid "The command does not exist, or nothing has been set for it."
-msgstr "명령어가 없거나, 명령어에 정해 둔 설정이 없습니다."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:164
+msgid "The command does not exist or has no entries"
+msgstr "명령어가 없거나 명령어에 설정된 항목이 없는 경우"
 
-#: ../repo/docs/source/guide_permission_api.rst:149
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:165
 msgid ":exc:`discord.HTTPException`"
 msgstr ":exc:`discord.HTTPException`"
 
-#: ../repo/docs/source/guide_permission_api.rst:150
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:166
 msgid ""
-"Everything else that Discord refuses, such as an expired token with the "
-"``status`` 401. The two exceptions above belong to it too."
-msgstr ""
-"그 밖에 디스코드가 요청을 거절했습니다. 예를 들어 토큰이 만료되었다면 ``status``\\ 가 401입니다. 위의 두 예외도 이"
-" 예외에 속합니다."
+"Other errors, such as an expired token (``status`` 401). Base class of "
+"the two exceptions above"
+msgstr "토큰 만료(``status`` 401) 등 그 외 오류. 위 두 예외의 상위 클래스입니다."
 
-#: ../repo/docs/source/guide_permission_api.rst:152
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:168
 msgid ""
-"If there are too many requests, the methods wait as long as Discord asks "
-"for and try again, with five requests at most. This can take a while. Use"
-" :func:`asyncio.wait_for` if your website has to answer in time."
+"If the rate limit is exceeded, the methods wait for the time specified by"
+" Discord and retry, with up to 5 requests in total. As this can take a "
+"while, use :func:`asyncio.wait_for` to limit the time in web "
+"applications."
 msgstr ""
-"요청이 너무 많으면 디스코드가 알려 준 시간만큼 기다렸다가 다시 보냅니다. 요청은 모두 합쳐 다섯 번까지 보냅니다. 오래 걸릴 수 "
-"있으므로, 웹사이트가 제때 응답해야 한다면 :func:`asyncio.wait_for`\\ 를 사용하세요."
+"요청 제한(rate limit)을 초과하면 디스코드에서 지정한 시간만큼 대기한 뒤 재시도하며, 요청은 최대 5번까지 전송합니다. "
+"시간이 오래 걸릴 수 있으므로 웹 애플리케이션에서는 :func:`asyncio.wait_for`\\ 로 대기 시간을 제한합니다."
 
-#: ../repo/docs/source/guide_permission_api.rst:156
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:172
 msgid "See also"
-msgstr "함께 보기"
+msgstr "관련 문서"
 
-#: ../repo/docs/source/guide_permission_api.rst:158
-msgid ":doc:`api_permissions`: all methods and attributes in the API reference"
-msgstr ":doc:`api_permissions`: API 레퍼런스의 모든 메서드와 속성"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:174
+msgid ":doc:`api_permissions` - Reference of the classes and methods"
+msgstr ":doc:`api_permissions` - 클래스와 메서드 레퍼런스"
 
-#: ../repo/docs/source/guide_permission_api.rst:159
-msgid ":doc:`guide_permissions`: the guide on the settings in the code of the bot"
-msgstr ":doc:`guide_permissions`: 봇의 코드로 정하는 설정을 다루는 가이드"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:175
+msgid ":doc:`guide_permissions` - Permission settings in the code"
+msgstr ":doc:`guide_permissions` - 코드에서 권한 설정"
 
-#: ../repo/docs/source/guide_permission_api.rst:160
-msgid ":doc:`guide_synchronization`: fetching and managing registered commands"
-msgstr ":doc:`guide_synchronization`: 등록된 명령어를 가져오고 관리하는 방법"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permission_api.rst:176
+msgid ":doc:`guide_synchronization` - Fetching and managing registered commands"
+msgstr ":doc:`guide_synchronization` - 등록된 명령어 조회와 관리"
 
