@@ -122,8 +122,8 @@ Translating only the answer
 * Both are :class:`discord.Locale` objects. ``ctx.locale == "ko"`` is always ``False``. Compare with ``discord.Locale.korean``, or use ``ctx.locale.value``.
 * The functions for :doc:`buttons and menus <guide_components>`, :doc:`modals <guide_modals>` and :doc:`autocomplete <guide_autocomplete>` have the same attributes. There, ``ctx.locale`` is the language of whoever pressed, submitted or types.
 
-Arguments of a translated function
-----------------------------------
+Parameters of a translated function
+-----------------------------------
 
 A translated function gets the options under the names that they have in the original function.
 
@@ -141,7 +141,7 @@ A translated function gets the options under the names that they have in the ori
 
    client.add_interaction_command(cheer)
 
-* Arguments that the translated function does not need can be left out.
+* Parameters that the translated function does not need can be left out.
 * If it has a default value of its own, that one is used, as "여러분" here. Otherwise it is the one of the original function.
 * Types, limits and choices always come from the original. ``@interaction.option`` on a translated function has no effect.
 
@@ -259,7 +259,7 @@ Mistakes that raise an error
      - ``ValueError``
    * - A slash command or option name with spaces or capital letters, or a text that is too long. The limits are those of :doc:`the original <guide_commands>`.
      - ``ValueError``
-   * - An argument that the original function does not have
+   * - A parameter that the original function does not have
      - ``TypeError`` in ``add_interaction_command()``
    * - ``@interaction.permission`` on a translated function
      - ``TypeError``

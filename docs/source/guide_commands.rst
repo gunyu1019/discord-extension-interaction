@@ -46,7 +46,7 @@ Slash commands
 ``/rules`` answers "Rule 1: Be kind to each other.", and with ``number`` set to 2 the text begins with "Rule 2".
 
 Without ``name``, the command has the name of the function.
-Every argument after ``ctx`` is an option, which :doc:`guide_options` explains.
+Every parameter after ``ctx`` is an option, which :doc:`guide_options` explains.
 
 The other arguments of the decorator belong to topics that have their own guide.
 

@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 17:19+0900\n"
+"POT-Creation-Date: 2026-12-27 19:00+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -179,7 +179,7 @@ msgstr "사용자는 추천한 값을 고르지 않고 다른 값을 보낼 수�
 
 #: ../repo/docs/source/guide_autocomplete.rst:68
 msgid "In a cog, the function is a method that begins with ``self``, as usual."
-msgstr "Cog에서는 다른 함수와 마찬가지로 첫 인수가 ``self``\\ 인 메서드로 만듭니다."
+msgstr "Cog에서는 다른 함수와 마찬가지로 첫 번째 매개변수가 ``self``\\ 인 메서드로 만듭니다."
 
 #: ../repo/docs/source/guide_autocomplete.rst:71
 msgid "Names and values"
@@ -276,8 +276,10 @@ msgstr "사용자가 입력한 내용"
 #: ../repo/docs/source/guide_autocomplete.rst:112
 msgid ""
 "``ctx.options`` has the input so far. The keys are the names of the "
-"options, even if the arguments have other names."
-msgstr "``ctx.options``\\ 에는 지금까지 입력한 값이 들어 있습니다. 인수 이름이 옵션 이름과 다르더라도 키는 옵션 이름입니다."
+"options, even if the parameters have other names."
+msgstr ""
+"``ctx.options``\\ 에는 지금까지 입력한 값이 들어 있습니다. 매개변수 이름이 옵션 이름과 다르더라도 키는 옵션 "
+"이름입니다."
 
 #: ../repo/docs/source/guide_autocomplete.rst:118
 msgid "Option"

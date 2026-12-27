@@ -109,7 +109,7 @@ It only takes ``CommandOptionChoice`` objects. A returned list can also have ``s
 What the user has entered
 -------------------------
 
-``ctx.options`` has the input so far. The keys are the names of the options, even if the arguments have other names.
+``ctx.options`` has the input so far. The keys are the names of the options, even if the parameters have other names.
 
 .. list-table::
    :header-rows: 1

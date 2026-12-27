@@ -8,7 +8,7 @@ This guide shows which values a command can ask for, how to limit them, and how 
 Required and optional options
 -----------------------------
 
-An option is optional if its argument has a default value or the type hint ``Optional``. Otherwise it is required.
+An option is optional if its parameter has a default value or the type hint ``Optional``. Otherwise it is required.
 
 .. code-block:: python
 
@@ -34,7 +34,7 @@ If Alex only fills in ``game``, the bot answers "Alex plays Chess and needs 4 pl
 
 * An option that is left out has its default value, here ``4``. With ``Optional`` and no default value, it is ``None``.
 * Discord does not show the default value. Write it in the description if the user should know it.
-* Discord wants the required options first. The package puts them in this order when it registers the command, so the order of your arguments does not matter.
+* Discord wants the required options first. The package puts them in this order when it registers the command, so the order of your parameters does not matter.
 
 Types
 -----
@@ -245,7 +245,7 @@ Without a description, Discord shows "No description." The description and all o
    * - :func:`@interaction.option(...) <option>`
      - Normally, as in the examples above
    * - ``Annotated[str, interaction.CommandOption(...)]``
-     - If several arguments or commands need the same option, or if its name differs from the argument
+     - If several parameters or commands need the same option, or if its name differs from the parameter
    * - ``@interaction.command(options=[...])``
      - If you already have a list of :class:`CommandOption` objects
 
@@ -269,12 +269,12 @@ All three know the same settings. This is an option in ``Annotated`` that is use
 
    client.add_interaction_command(compare)
 
-Both options have the same description and length. Their names are those of the arguments.
+Both options have the same description and length. Their names are those of the parameters.
 
-Names that differ from the argument
------------------------------------
+Names that differ from the parameter
+------------------------------------
 
-The user can see a name that Python does not allow for an argument, such as ``from``.
+The user can see a name that Python does not allow for a parameter, such as ``from``.
 
 .. code-block:: python
 
@@ -296,13 +296,13 @@ The user can see a name that Python does not allow for an argument, such as ``fr
 
    client.add_interaction_command(move)
 
-1. An option with the name of an argument belongs to this argument. Here it is ``reason``.
-2. The other options belong to the arguments that are left, in the order in which they are written. So ``from`` is ``source``, and ``to`` is ``target``.
+1. An option with the name of a parameter belongs to this parameter. Here it is ``reason``.
+2. The other options belong to the parameters that are left, in the order in which they are written. So ``from`` is ``source``, and ``to`` is ``target``.
 
 .. warning::
 
-   Because of the second rule, a misspelled ``name`` is not an error. The option has the wrong name then, or belongs to the wrong argument.
-   An option in ``Annotated`` always belongs to its argument: ``source: Annotated[discord.VoiceChannel, interaction.CommandOption(name="from")]``.
+   Because of the second rule, a misspelled ``name`` is not an error. The option has the wrong name then, or belongs to the wrong parameter.
+   An option in ``Annotated`` always belongs to its parameter: ``source: Annotated[discord.VoiceChannel, interaction.CommandOption(name="from")]``.
 
 Limits and errors
 -----------------
@@ -327,7 +327,7 @@ Limits and errors
 A mistake is reported in one of three steps.
 
 * ``@interaction.option()`` raises a ``TypeError`` for ``choices`` together with ``autocomplete``, and a ``ValueError`` for a length over 6000 or an unknown file type.
-* ``client.add_interaction_command()`` raises a ``TypeError`` if a setting does not fit the type, such as ``min_value`` for a ``str``. It also does so for more options than arguments, and for two options with the same name.
+* ``client.add_interaction_command()`` raises a ``TypeError`` if a setting does not fit the type, such as ``min_value`` for a ``str``. It also does so for more options than parameters, and for two options with the same name.
 * The rest is found when the command is registered: a ``TypeError`` for a type hint that is missing or not supported, a :exc:`CommandLimitError` for the limits above. The bot keeps running without this command, and the terminal shows ``Failed to create command`` and the reason.
 
 See also

@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 17:17+0900\n"
+"POT-Creation-Date: 2026-12-27 19:00+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -364,14 +364,14 @@ msgstr ""
 "버튼을 누르거나 모달을 제출한 사람, 또는 옵션을 입력하고 있는 사람의 언어입니다."
 
 #: ../repo/docs/source/guide_localization.rst:126
-msgid "Arguments of a translated function"
-msgstr "언어별 함수의 인수"
+msgid "Parameters of a translated function"
+msgstr "언어별 함수의 매개변수"
 
 #: ../repo/docs/source/guide_localization.rst:128
 msgid ""
 "A translated function gets the options under the names that they have in "
 "the original function."
-msgstr "언어별 함수는 원본 함수와 같은 이름의 인수로 옵션을 받습니다."
+msgstr "언어별 함수는 원본 함수와 같은 이름의 매개변수로 옵션을 받습니다."
 
 #: ../repo/docs/source/guide_localization.rst:130
 #, python-brace-format
@@ -405,8 +405,8 @@ msgstr ""
 "client.add_interaction_command(cheer)"
 
 #: ../repo/docs/source/guide_localization.rst:144
-msgid "Arguments that the translated function does not need can be left out."
-msgstr "언어별 함수에서 쓰지 않는 인수는 생략해도 됩니다."
+msgid "Parameters that the translated function does not need can be left out."
+msgstr "언어별 함수에서 쓰지 않는 매개변수는 생략해도 됩니다."
 
 #: ../repo/docs/source/guide_localization.rst:145
 msgid ""
@@ -693,8 +693,8 @@ msgstr ""
 " 과 같음"
 
 #: ../repo/docs/source/guide_localization.rst:262
-msgid "An argument that the original function does not have"
-msgstr "원본 함수에 없는 인수를 적음"
+msgid "A parameter that the original function does not have"
+msgstr "원본 함수에 없는 매개변수를 적음"
 
 #: ../repo/docs/source/guide_localization.rst:263
 msgid "``TypeError`` in ``add_interaction_command()``"

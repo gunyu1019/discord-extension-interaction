@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 18:37+0900\n"
+"POT-Creation-Date: 2026-12-27 19:00+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -36,11 +36,11 @@ msgstr "필수 옵션과 선택 옵션"
 
 #: ../repo/docs/source/guide_options.rst:11
 msgid ""
-"An option is optional if its argument has a default value or the type "
+"An option is optional if its parameter has a default value or the type "
 "hint ``Optional``. Otherwise it is required."
 msgstr ""
-"인수에 기본값이 있거나 타입 힌트가 ``Optional``\\ 이면 사용자가 옵션을 비워 둘 수 있습니다. 둘 다 아니면 반드시 "
-"채워야 합니다."
+"매개변수에 기본값이 있거나 타입 힌트가 ``Optional``\\ 이면 사용자가 옵션을 비워 둘 수 있습니다. 둘 다 아니면 반드시"
+" 채워야 합니다."
 
 #: ../repo/docs/source/guide_options.rst:13
 #, python-brace-format
@@ -106,9 +106,9 @@ msgstr "디스코드는 기본값을 보여 주지 않습니다. 사용자가 �
 #: ../repo/docs/source/guide_options.rst:37
 msgid ""
 "Discord wants the required options first. The package puts them in this "
-"order when it registers the command, so the order of your arguments does "
-"not matter."
-msgstr "디스코드에서는 필수 옵션이 앞에 와야 합니다. 명령어를 등록할 때 패키지가 순서를 맞춰 주므로 인수는 어떤 순서로 적어도 됩니다."
+"order when it registers the command, so the order of your parameters does"
+" not matter."
+msgstr "디스코드에서는 필수 옵션이 앞에 와야 합니다. 명령어를 등록할 때 패키지가 순서를 맞춰 주므로 매개변수는 어떤 순서로 적어도 됩니다."
 
 #: ../repo/docs/source/guide_options.rst:40
 msgid "Types"
@@ -688,9 +688,9 @@ msgstr "``Annotated[str, interaction.CommandOption(...)]``"
 
 #: ../repo/docs/source/guide_options.rst:248
 msgid ""
-"If several arguments or commands need the same option, or if its name "
-"differs from the argument"
-msgstr "여러 인수나 명령어에서 같은 옵션을 쓸 때, 옵션 이름이 인수 이름과 다를 때"
+"If several parameters or commands need the same option, or if its name "
+"differs from the parameter"
+msgstr "여러 매개변수나 명령어에서 같은 옵션을 쓸 때, 옵션 이름이 매개변수 이름과 다를 때"
 
 #: ../repo/docs/source/guide_options.rst:249
 msgid "``@interaction.command(options=[...])``"
@@ -748,18 +748,18 @@ msgstr ""
 #: ../repo/docs/source/guide_options.rst:272
 msgid ""
 "Both options have the same description and length. Their names are those "
-"of the arguments."
-msgstr "두 옵션은 설명과 글자 수 제한이 같고, 이름은 각각의 인수 이름을 따릅니다."
+"of the parameters."
+msgstr "두 옵션은 설명과 글자 수 제한이 같고, 이름은 각각의 매개변수 이름을 따릅니다."
 
 #: ../repo/docs/source/guide_options.rst:275
-msgid "Names that differ from the argument"
-msgstr "인수와 다른 옵션 이름"
+msgid "Names that differ from the parameter"
+msgstr "매개변수와 다른 옵션 이름"
 
 #: ../repo/docs/source/guide_options.rst:277
 msgid ""
-"The user can see a name that Python does not allow for an argument, such "
+"The user can see a name that Python does not allow for a parameter, such "
 "as ``from``."
-msgstr "``from``\\ 처럼 파이썬에서 인수 이름으로 쓸 수 없는 이름도 사용자에게 보여 줄 수 있습니다."
+msgstr "``from``\\ 처럼 파이썬에서 매개변수 이름으로 쓸 수 없는 이름도 사용자에게 보여 줄 수 있습니다."
 
 #: ../repo/docs/source/guide_options.rst:279
 #, python-brace-format
@@ -807,31 +807,31 @@ msgstr ""
 
 #: ../repo/docs/source/guide_options.rst:299
 msgid ""
-"An option with the name of an argument belongs to this argument. Here it "
-"is ``reason``."
-msgstr "인수와 이름이 같은 옵션을 먼저 그 인수에 연결합니다. 여기서는 ``reason``\\ 입니다."
+"An option with the name of a parameter belongs to this parameter. Here it"
+" is ``reason``."
+msgstr "매개변수와 이름이 같은 옵션을 먼저 그 매개변수에 연결합니다. 여기서는 ``reason``\\ 입니다."
 
 #: ../repo/docs/source/guide_options.rst:300
 msgid ""
-"The other options belong to the arguments that are left, in the order in "
-"which they are written. So ``from`` is ``source``, and ``to`` is "
+"The other options belong to the parameters that are left, in the order in"
+" which they are written. So ``from`` is ``source``, and ``to`` is "
 "``target``."
 msgstr ""
-"나머지 옵션은 남은 인수에 적힌 순서대로 연결합니다. 그래서 ``from``\\ 은 ``source``\\ 에, ``to``\\ 는"
-" ``target``\\ 에 들어갑니다."
+"나머지 옵션은 남은 매개변수에 적힌 순서대로 연결합니다. 그래서 ``from``\\ 은 ``source``\\ 에, ``to``\\"
+" 는 ``target``\\ 에 들어갑니다."
 
 #: ../repo/docs/source/guide_options.rst:304
 msgid ""
 "Because of the second rule, a misspelled ``name`` is not an error. The "
-"option has the wrong name then, or belongs to the wrong argument. An "
-"option in ``Annotated`` always belongs to its argument: ``source: "
+"option has the wrong name then, or belongs to the wrong parameter. An "
+"option in ``Annotated`` always belongs to its parameter: ``source: "
 "Annotated[discord.VoiceChannel, "
 "interaction.CommandOption(name=\"from\")]``."
 msgstr ""
-"두 번째 규칙 때문에 ``name``\\ 에 오타가 있어도 오류가 나지 않습니다. 대신 옵션 이름이 잘못되거나 다른 인수에 "
+"두 번째 규칙 때문에 ``name``\\ 에 오타가 있어도 오류가 나지 않습니다. 대신 옵션 이름이 잘못되거나 다른 매개변수에 "
 "연결됩니다. ``source: Annotated[discord.VoiceChannel, "
 "interaction.CommandOption(name=\"from\")]``\\ 처럼 ``Annotated``\\ 에 적은 옵션은"
-" 언제나 그 인수에 연결됩니다."
+" 언제나 그 매개변수에 연결됩니다."
 
 #: ../repo/docs/source/guide_options.rst:308
 msgid "Limits and errors"
@@ -907,12 +907,12 @@ msgstr ""
 msgid ""
 "``client.add_interaction_command()`` raises a ``TypeError`` if a setting "
 "does not fit the type, such as ``min_value`` for a ``str``. It also does "
-"so for more options than arguments, and for two options with the same "
+"so for more options than parameters, and for two options with the same "
 "name."
 msgstr ""
 "``client.add_interaction_command()``\\ 는 ``str``\\ 에 ``min_value``\\ 를 쓰는"
-" 것처럼 타입에 맞지 않는 설정이 있으면 ``TypeError``\\ 를 냅니다. 옵션이 인수보다 많거나 두 옵션의 이름이 같을 "
-"때도 마찬가지입니다."
+" 것처럼 타입에 맞지 않는 설정이 있으면 ``TypeError``\\ 를 냅니다. 옵션이 매개변수보다 많거나 두 옵션의 이름이 같을"
+" 때도 마찬가지입니다."
 
 #: ../repo/docs/source/guide_options.rst:331
 msgid ""
