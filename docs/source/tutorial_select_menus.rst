@@ -3,14 +3,13 @@ Using select menus
 
 .. currentmodule:: discord.ext.interaction
 
-In this chapter you add two commands that let the user choose from a menu.
-With ``/praise`` the user chooses a member, and the bot praises that member in the channel.
-With ``/order`` the user chooses a drink, and the command itself waits for the choice.
+Adds select menus to a message and processes the selected values.
+The example adds ``/praise``, which handles the selection in a separate handler, and ``/order``, which waits for the selection inside the command.
 
-The code
---------
+Sending a select menu
+---------------------
 
-Start with ``/praise``. Put the command and the function for its menu below ``light_off``.
+Add the command and the handler of its menu below ``light_off``.
 
 .. code-block:: python
 
@@ -25,48 +24,28 @@ Start with ``/praise``. Put the command and the function for its menu below ``li
        member = ctx.resolved_values[0]
        await ctx.send(f"Well done, {member.mention}!")
 
-Add both to the client, right above ``client.run()``.
+Register both above ``client.run()``.
 
 .. code-block:: python
 
    client.add_interaction_command(praise)
    client.add_detect_component(praise_member)
 
-Run it
-------
+A *select menu* is a component in which users select one or more items from a list.
+The first argument is the ``custom_id``, which has the same role as for buttons. ``placeholder`` is the text displayed while nothing is selected.
 
-Restart the bot and use ``/praise``.
-The bot asks "Who did a good job?", and below the text is a menu with the words "Choose a member". Only you see this message.
-
-Open the menu and choose a member, for example yourself.
-The bot sends "Well done" with the name of the member. This is a new message, and everyone in the channel sees it.
-
-.. photo:: select-menus-praise
-
-   The open menu of ``/praise``
-
-How it works
-------------
-
-The menu
-````````
-
-A *select menu* is a component that lets users choose from a list.
-Like a button, it has a ``custom_id``, which is the first argument here.
-The ``placeholder`` is what the menu shows as long as nothing is chosen.
-
-There are five kinds of menus. You write the list of a :class:`Selection`, and Discord fills the others.
+There are five types of select menus. The options of a :class:`Selection` are defined in the code, the lists of the other types are provided by Discord.
 
 .. list-table::
    :header-rows: 1
    :widths: 30 35 35
 
-   * - Menu
-     - What users choose from
-     - What ``ctx.resolved_values`` has
+   * - Class
+     - Items
+     - Type of ``ctx.resolved_values``
    * - :class:`Selection`
-     - Your own options, at most 25
-     - The strings of ``ctx.values``
+     - Options defined in the code, up to 25
+     - ``str``, same as ``ctx.values``
    * - :class:`UserSelection`
      - Users
      - :class:`discord.Member`
@@ -78,32 +57,37 @@ There are five kinds of menus. You write the list of a :class:`Selection`, and D
      - :class:`discord.Member` or :class:`discord.Role`
    * - :class:`ChannelSelection`
      - Channels
-     - The channel, such as a :class:`discord.TextChannel`
+     - Channel objects such as :class:`discord.TextChannel`
 
-A menu always takes a whole line, so it needs no :class:`ActionRow`.
+A select menu always takes up a whole row, so an :class:`ActionRow` is not required.
 
-What the user has chosen
-````````````````````````
+Getting the selected values
+```````````````````````````
 
-``ctx.values`` is a list of strings. In a menu of members, these are the IDs of the chosen members.
-``ctx.resolved_values`` has the members themselves, so ``praise_member`` can use ``member.mention``.
+* ``ctx.values`` - A list of strings. For a menu of members, it contains the IDs of the selected members.
+* ``ctx.resolved_values`` - A list of objects. For a menu of members, it contains :class:`discord.Member` objects, so ``member.mention`` can be used directly.
 
-Both are lists, because a menu can allow more than one choice.
-The limit is 1 if you do not change it, so there is one item, and ``[0]`` takes it.
-With ``max_values=3`` in the menu, users can choose up to three members.
+By default, one item can be selected, which is the first element of the list (``[0]``).
+To allow multiple selections, specify ``max_values``. For example, ``max_values=3`` allows up to three members.
 
-Two messages
-````````````
+Running the command
+```````````````````
 
-Only the user of ``/praise`` needs the menu, so the command sends it with ``hidden=True``.
-The praise is for everyone. That is why ``praise_member`` sends a new message with ``ctx.send()``, without ``hidden``.
-``ctx.update()`` would change the hidden message instead, and nobody else would see the praise.
+Restart the bot and run ``/praise``. A message with the menu is displayed only to the user of the command.
+After a member is selected, the message "Well done" with the mention of the member is sent to the channel.
 
-Wait for a choice in the command
---------------------------------
+.. photo:: select-menus-praise
 
-``/order`` asks a question and goes on with the answer in the same function.
-Put it below ``praise_member``, and add it to the client. It needs no ``detect_component`` function.
+   The menu of ``/praise``
+
+``praise_member`` responds with ``ctx.send()`` to send a new message that is visible to everyone.
+``ctx.update()`` would edit the message with the menu, which is displayed only to the user of the command.
+
+Waiting for a selection in the command
+--------------------------------------
+
+:meth:`Client.wait_for_component` waits for a selection inside the function of the command.
+Add ``/order`` below ``praise_member`` and register it. A handler with ``detect_component`` is not required.
 
 .. code-block:: python
 
@@ -133,38 +117,25 @@ Put it below ``praise_member``, and add it to the client. It needs no ``detect_c
 
    client.add_interaction_command(order)
 
-Restart the bot, use ``/order`` and choose **Green tea**.
-The text of the message changes to "One green tea, please!", and the menu disappears.
-
-.. photo:: select-menus-order
-
-   The menu of ``/order`` with its three drinks
-
-Use the command again, but do not choose anything.
-After 30 seconds, the message changes to "You did not order anything."
-
-Your own options
-````````````````
+SelectOption
+````````````
 
 .. code-block:: python
 
    interaction.SelectOption("Green tea", "green tea")
 
-A :class:`SelectOption` has a label, which the user sees, and a value, which the bot receives in ``selected.values``.
-They can be the same. Here the value is in small letters, so that it fits into the bot's sentence.
+A :class:`SelectOption` consists of the label displayed to the user and the value that is included in ``selected.values``.
+The label and the value can be different.
 
-Waiting
-```````
+wait_for_component
+``````````````````
 
 .. code-block:: python
 
    selected = await client.wait_for_component("drink", check=check, timeout=30)
 
-At :meth:`Client.wait_for_component`, the function waits until someone uses a component with the ``custom_id`` ``drink``.
-Then it continues, and all of its variables are still there.
-``selected`` is a new context, the one of the choice. It is the same kind as the ``ctx`` of a ``detect_component`` function.
-
-You know two ways to receive a component now.
+The function waits until a component with the ``custom_id`` ``drink`` is used, and then continues with the next line.
+The return value ``selected`` is the context of the selection, a :class:`ComponentsContext`.
 
 .. list-table::
    :header-rows: 1
@@ -174,48 +145,54 @@ You know two ways to receive a component now.
      - ``detect_component``
      - ``wait_for_component``
    * - Variables of the command
-     - Not available
-     - Available
+     - Not accessible
+     - Accessible
    * - After a restart
-     - Still answers old messages
-     - Nobody waits any more
-   * - Good for
-     - Messages that stay in the channel, like the one of ``/light``
-     - A question to one user, like the one of ``/order``
+     - Messages sent before remain usable
+     - Messages sent before no longer respond
+   * - Suitable for
+     - Messages that remain in the channel, such as ``/light``
+     - One-time questions, such as ``/order``
 
-Whose choice counts
-```````````````````
-
-Everyone in the channel sees the menu, and the menu of every ``/order`` has the same ``custom_id``.
-Without ``check``, the function would continue with whoever chooses first, even in the menu of another ``/order``.
-
-The client calls ``check`` when someone chooses a drink. With ``True`` the function continues, with ``False`` it keeps waiting.
-
-1. ``selected.message.id == message.id``: the choice comes from the menu of this ``/order``. ``message`` is the message with the menu, because ``ctx.send()`` returns what it has sent.
-2. ``selected.author == ctx.author``: the choice comes from the user of the command.
-
-``check`` is an ordinary function without ``async``. It is defined inside of the command, so that it can use ``message`` and ``ctx``.
-Write ``check=check`` without parentheses, because the client calls the function, not you.
-
-If someone else chooses a drink, nothing answers, and Discord tells that person that the interaction failed.
-In :doc:`tutorial_errors` you add an answer for that.
-
-If nobody chooses
+Checking the user
 `````````````````
 
-Some users never choose. Without a ``timeout``, the function would wait for them until the bot stops.
-After 30 seconds, ``wait_for_component`` raises ``asyncio.TimeoutError`` instead, and ``except`` catches it.
+The menu can be used by everyone in the channel, and each use of ``/order`` sends a menu with the same ``custom_id``.
+``check`` specifies the condition for a selection to be accepted. If it returns ``False``, the function keeps waiting.
 
-:meth:`ctx.edit() <InteractionContext.edit>` changes the answer of the command.
-``components=[]`` removes the menu, because nobody waits for a choice any more.
-Keep the ``timeout`` below 15 minutes. ``ctx.edit()`` does not work after that time.
+1. ``selected.message.id == message.id`` - Checks that the selection was made in the menu of this command. ``ctx.send()`` returns the sent message.
+2. ``selected.author == ctx.author`` - Checks that the selection was made by the user of the command.
 
-Answering the choice
-````````````````````
+``check`` must be a regular function without ``async``, and is passed without parentheses (``check=check``).
+Defining it inside the command gives it access to ``message`` and ``ctx``.
 
-Discord waits for a response to the choice, as it does for a button.
-``ctx`` can not give it, because it belongs to the command, which has its answer already.
-``selected`` belongs to the choice, so the last line of the command uses ``selected.update()``.
+If another user uses the menu, no response is sent and Discord displays that the interaction failed.
+To respond in this case, see :doc:`tutorial_errors`.
+
+Setting a timeout
+`````````````````
+
+``timeout`` specifies the maximum time to wait in seconds. If it is exceeded, ``asyncio.TimeoutError`` is raised.
+Without a ``timeout``, the function waits until the bot is stopped.
+
+In the example, :meth:`ctx.edit() <InteractionContext.edit>` edits the response of the command, and ``components=[]`` removes the menu.
+``ctx.edit()`` is only available for 15 minutes, so ``timeout`` must be shorter than that.
+
+Responding to the selection
+```````````````````````````
+
+Like a button click, a selection requires a response within 3 seconds.
+``ctx`` is the context of the command, which has already been responded to. Respond with the context of the selection instead, such as ``selected.update()``.
+
+Running the command
+```````````````````
+
+Restart the bot, run ``/order`` and select **Green tea**. The content changes to "One green tea, please!" and the menu is removed.
+If nothing is selected for 30 seconds, the content changes to "You did not order anything."
+
+.. photo:: select-menus-order
+
+   The menu of ``/order``
 
 Complete code
 -------------
@@ -355,32 +332,31 @@ Complete code
    client.add_interaction_command(order)
    client.run(os.environ["DISCORD_TOKEN"])
 
-Common mistakes
+Troubleshooting
 ---------------
 
 .. list-table::
    :header-rows: 1
    :widths: 40 60
 
-   * - What you see
-     - What to do
-   * - The bot answers, but Discord shows that the interaction failed
-     - The code uses ``ctx.send()`` or ``ctx.edit()`` after the choice. Use ``selected.update()`` or ``selected.send()``.
+   * - Symptom
+     - Solution
+   * - The bot responds, but Discord displays that the interaction failed
+     - The selection was responded to with ``ctx.send()`` or ``ctx.edit()``. Use ``selected.update()`` or ``selected.send()``.
    * - ``TypeError: check must not be a coroutine function.``
-     - Remove the ``async`` before ``def check``.
+     - Remove ``async`` before ``def check``.
    * - ``AttributeError: 'coroutine' object has no attribute 'update'``
-     - The ``await`` before ``client.wait_for_component()`` is missing.
-   * - ``TimeoutError``, and the menu is still there
-     - Nobody has chosen in time. Catch the error with ``except asyncio.TimeoutError``.
-   * - The text changes, but the menu is still there
+     - ``await`` is missing before ``client.wait_for_component()``.
+   * - ``TimeoutError`` is raised and the menu remains
+     - Nothing was selected within the ``timeout``. Handle the exception with ``except asyncio.TimeoutError``.
+   * - The content changes, but the menu remains
      - ``components=[]`` is missing in ``ctx.edit()`` or ``selected.update()``.
-   * - ``selected.values == "coffee"`` is never ``True``
-     - ``selected.values`` is a list. Compare its first item, ``selected.values[0]``.
+   * - ``selected.values == "coffee"`` is always ``False``
+     - ``selected.values`` is a list. Compare its first element, ``selected.values[0]``.
    * - ``ComponentLimitError: ... Selection has 26 options; the limit is 25.``
-     - Remove some options, or split them into two menus.
+     - Reduce the options to 25 or fewer, or split them into multiple menus.
 
-Next chapter
-------------
+Next steps
+----------
 
-A menu only offers what is on its list. What if users should write something in their own words?
-In :doc:`tutorial_modals` the bot opens a window with text fields for that.
+:doc:`tutorial_modals` describes modals, in which users enter text.
