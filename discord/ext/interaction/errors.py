@@ -48,9 +48,10 @@ __all__ = [
 
 
 class InvalidArgument(discord.DiscordException):
-    """An argument for one item was mixed with the one for several.
+    """An argument for a single item and an argument for multiple items were used
+    together.
 
-    For example ``channel_type`` and ``channel_types`` of :func:`option`.
+    For example, ``channel_type`` and ``channel_types`` of :func:`option`.
     """
 
     def __init__(self):
@@ -60,7 +61,7 @@ class InvalidArgument(discord.DiscordException):
 
 
 class ExtensionError(discord.DiscordException):
-    """The base exception for errors of extensions.
+    """The base class of the exceptions for extensions.
 
     Attributes
     ----------
@@ -76,14 +77,14 @@ class ExtensionError(discord.DiscordException):
 
 
 class ExtensionFailed(ExtensionError):
-    """The module of an extension, or its ``setup`` function, raised an error.
+    """The module of the extension or its ``setup`` raised an exception.
 
     Attributes
     ----------
     name: str
         The name of the extension.
     original: Exception
-        The error that was raised. It is also the ``__cause__``.
+        The original exception. Also available as ``__cause__``.
     """
 
     def __init__(self, name: str, original: Exception):
@@ -96,7 +97,7 @@ class ExtensionFailed(ExtensionError):
 
 
 class NoEntryPointError(ExtensionError):
-    """An extension has no ``setup`` function."""
+    """The extension does not define ``setup``."""
 
     def __init__(self, name: str):
         super().__init__(f"Extension {name!r} has no 'setup' function.", name=name)
@@ -110,33 +111,33 @@ class ExtensionNotFound(ExtensionError):
 
 
 class ExtensionAlreadyLoaded(ExtensionError):
-    """An extension is already loaded."""
+    """The extension is already loaded."""
 
     def __init__(self, name: str):
         super().__init__(f"Extension {name!r} is already loaded.", name=name)
 
 
 class ExtensionNotLoaded(ExtensionError):
-    """An extension is not loaded."""
+    """An extension that is not loaded was unloaded or reloaded."""
 
     def __init__(self, name: str):
         super().__init__(f"Extension {name!r} has not been loaded.", name=name)
 
 
 class AlreadyDeferred(Exception):
-    """An interaction was deferred a second time."""
+    """The response was deferred more than once."""
 
 
 class CheckFailure(discord.DiscordException):
-    """:meth:`Client.can_run` rejected a command or component.
+    """A command or component was rejected by :meth:`Client.can_run`.
 
-    It is raised when ``can_run`` returns ``False``. ``can_run`` can also raise it, or a
-    subclass, to tell the error handler the reason.
+    Raised if ``can_run`` returns ``False``. To pass a cause to the error handler, raise
+    this exception or a subclass in ``can_run``.
     """
 
 
 class CommandRegistrationError(discord.ClientException):
-    """A command can't be added, because another command has the same name.
+    """The name of the command is already in use.
 
     Attributes
     ----------
@@ -150,20 +151,20 @@ class CommandRegistrationError(discord.ClientException):
 
 
 class CommandNotFound(discord.DiscordException):
-    """The client has no such command."""
+    """A command is not registered on the client."""
 
 
 class ComponentError(discord.DiscordException, ValueError):
-    """The base exception for components that Discord would reject.
+    """The base class of the exceptions for invalid components.
 
-    It is also a :exc:`ValueError`.
+    Also inherits from :exc:`ValueError`.
 
     Attributes
     ----------
     message: str
-        What is wrong.
+        The description of the error.
     path: str | None
-        Where the component is, for example ``components[0].components[2]``.
+        The position of the component, such as ``components[0].components[2]``.
     component: Any
         The component that caused the error.
     """
@@ -181,15 +182,15 @@ class ComponentError(discord.DiscordException, ValueError):
 
 
 class ComponentPlacementError(ComponentError):
-    """A component is in a place where it is not allowed."""
+    """A component is not allowed at its position."""
 
 
 class ComponentLimitError(ComponentError):
-    """There are too many components, or a value is too long."""
+    """The number of components or the length of a value exceeds the limit."""
 
 
 class ComponentFieldError(ComponentError):
-    """A value is invalid, or cannot be used together with another one."""
+    """A value is invalid or cannot be used together with another value."""
 
 
 class DuplicateComponentError(ComponentError):
@@ -197,11 +198,11 @@ class DuplicateComponentError(ComponentError):
 
 
 class MissingAttachmentError(ComponentError):
-    """No file matches an ``attachment://`` reference."""
+    """No attached file matches an ``attachment://`` reference."""
 
 
 class CommandLimitError(discord.DiscordException, ValueError):
     """An application command exceeds a limit of Discord.
 
-    It is also a :exc:`ValueError`.
+    Also inherits from :exc:`ValueError`.
     """

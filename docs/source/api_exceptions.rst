@@ -3,7 +3,7 @@ Exceptions
 
 .. currentmodule:: discord.ext.interaction
 
-The exceptions that this package raises. Requests that fail raise the exceptions of discord.py, such as :exc:`discord.HTTPException`.
+The exceptions raised by this package. Failed requests raise the exceptions of discord.py, such as :exc:`discord.HTTPException`.
 
 Commands
 --------
@@ -24,7 +24,7 @@ Responses
 Components
 ----------
 
-They are raised before anything is sent, so nothing has reached Discord.
+These exceptions are raised before a request is sent to Discord.
 
 .. autoexception:: ComponentError()
 .. autoexception:: ComponentPlacementError()
