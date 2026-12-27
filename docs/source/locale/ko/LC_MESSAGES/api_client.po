@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 03:54+0900\n"
+"POT-Creation-Date: 2026-12-27 13:05+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -1541,4 +1541,31 @@ msgid ""
 msgstr ""
 "아주 많은 서버에서 쓰는 봇을 위한 클래스입니다. :class:`discord.AutoShardedClient`\\ 를 상속하며, "
 "인수와 속성, 메서드는 :class:`Client`\\ 와 같습니다. 명령어는 샤드마다가 아니라 한 번만 동기화합니다."
+
+#: ../../source/api_client.rst:122
+msgid "Version"
+msgstr "버전"
+
+#: ../../source/api_client.rst:127
+msgid ""
+"The version of the package that is installed. ``interaction.__version__``"
+" is the same as text."
+msgstr "설치된 패키지의 버전입니다. ``interaction.__version__``\\ 에는 같은 값이 문자열로 있습니다."
+
+#: discord.ext.interaction.VersionInfo:1 of
+msgid "The version of this package, as :data:`version_info`."
+msgstr ":data:`version_info`\\ 가 담고 있는 패키지의 버전입니다."
+
+#: discord.ext.interaction.VersionInfo:3 of
+msgid ""
+"Its parts are ``major``, ``minor``, ``micro``, ``release_level`` and "
+"``serial``. The last two are only of interest for a version before a "
+"release, such as a beta."
+msgstr ""
+"``major``, ``minor``, ``micro``, ``release_level``, ``serial``\\ 로 "
+"이루어집니다. 마지막 두 값은 베타처럼 정식 출시 전의 버전에서만 의미가 있습니다."
+
+#: discord.ext.interaction.VersionInfo.to_string:1 of
+msgid "The version as text, e.g. ``1.0.0``."
+msgstr "``1.0.0`` 같은 문자열로 나타낸 버전입니다."
 
