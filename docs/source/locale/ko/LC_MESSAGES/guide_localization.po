@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 03:54+0900\n"
+"POT-Creation-Date: 2026-12-27 17:17+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -20,11 +20,739 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/guide_localization.rst:2
+#: ../repo/docs/source/guide_localization.rst:2
 msgid "Localization"
 msgstr "지역화"
 
-#: ../../source/guide_localization.rst:4
-msgid "This page is not written yet."
-msgstr "아직 준비 중인 페이지입니다."
+#: ../repo/docs/source/guide_localization.rst:6
+msgid ""
+"This guide shows how users see your commands in the language that they "
+"have set in Discord, and how your bot answers in it. The examples "
+"translate English commands into Korean and Japanese."
+msgstr ""
+"사용자가 디스코드에 설정한 언어로 명령어를 보여 주고, 그 언어로 응답하는 방법을 알아봅니다. 예제에서는 영어로 만든 명령어를 "
+"한국어와 일본어로 번역합니다."
+
+#: ../repo/docs/source/guide_localization.rst:10
+msgid "What can be translated"
+msgstr "번역할 수 있는 것"
+
+#: ../repo/docs/source/guide_localization.rst:12
+msgid ""
+"**Discord** shows translated names and descriptions of commands, "
+"subcommands, groups and options, and translated names of choices."
+msgstr ""
+"**디스코드**\\ 는 번역한 이름과 설명을 보여 줍니다. 명령어, 하위 명령어, 그룹, 옵션의 이름과 설명, 그리고 선택지의 "
+"이름을 번역할 수 있습니다."
+
+#: ../repo/docs/source/guide_localization.rst:13
+msgid ""
+"**Your bot** answers in the right language, with a function for each "
+"language or with ``ctx.locale``. Buttons, menus and modals are part of "
+"the answer."
+msgstr ""
+"**봇**\\ 은 사용자의 언어로 응답합니다. 언어마다 함수를 따로 만들거나 ``ctx.locale``\\ 로 내용을 고릅니다. "
+"버튼, 메뉴, 모달에 적힌 글도 응답에 들어갑니다."
+
+#: ../repo/docs/source/guide_localization.rst:15
+msgid ""
+"Discord does not translate anything on its own. It only picks from the "
+"translations that you have written. The original can be in any language. "
+"Everyone whose language has no translation sees it."
+msgstr ""
+"디스코드가 알아서 번역해 주지는 않습니다. 직접 적어 둔 번역 가운데 사용자에게 맞는 것을 골라 보여 줄 뿐입니다. 원본은 어떤 "
+"언어로 만들어도 됩니다. 번역이 없는 언어를 쓰는 사용자에게는 원본이 보입니다."
+
+#: ../repo/docs/source/guide_localization.rst:19
+msgid "Translating a command"
+msgstr "명령어 번역하기"
+
+#: ../repo/docs/source/guide_localization.rst:21
+msgid ""
+"@interaction.command(description=\"Show when the next game night is\")\n"
+"async def schedule(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(\"The next game night is on Friday.\")\n"
+"\n"
+"\n"
+"@schedule.localization(\n"
+"    discord.Locale.korean, name=\"일정\", description=\"다음 게임 모임 날짜를 보여 "
+"줍니다\"\n"
+")\n"
+"async def schedule_korean(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(\"다음 게임 모임은 금요일입니다.\")\n"
+"\n"
+"\n"
+"@schedule.localization(\n"
+"    discord.Locale.japanese, name=\"予定\", description=\"次のゲーム会の日を表示します\"\n"
+")\n"
+"async def schedule_japanese(ctx: interaction.ApplicationContext):\n"
+"    pass  # Empty, so schedule() runs.\n"
+"\n"
+"\n"
+"client.add_interaction_command(schedule)"
+msgstr ""
+"@interaction.command(description=\"Show when the next game night is\")\n"
+"async def schedule(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(\"The next game night is on Friday.\")\n"
+"\n"
+"\n"
+"@schedule.localization(\n"
+"    discord.Locale.korean, name=\"일정\", description=\"다음 게임 모임 날짜를 보여 "
+"줍니다\"\n"
+")\n"
+"async def schedule_korean(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(\"다음 게임 모임은 금요일입니다.\")\n"
+"\n"
+"\n"
+"@schedule.localization(\n"
+"    discord.Locale.japanese, name=\"予定\", description=\"次のゲーム会の日を表示します\"\n"
+")\n"
+"async def schedule_japanese(ctx: interaction.ApplicationContext):\n"
+"    pass  # 비어 있으므로 schedule()이 실행됩니다.\n"
+"\n"
+"\n"
+"client.add_interaction_command(schedule)"
+
+#: ../repo/docs/source/guide_localization.rst:48
+msgid "Language of the user"
+msgstr "사용자의 언어"
+
+#: ../repo/docs/source/guide_localization.rst:49
+msgid "Shown name"
+msgstr "보이는 이름"
+
+#: ../repo/docs/source/guide_localization.rst:50
+msgid "Function that runs"
+msgstr "실행되는 함수"
+
+#: ../repo/docs/source/guide_localization.rst:51
+msgid "Answer"
+msgstr "응답"
+
+#: ../repo/docs/source/guide_localization.rst:52
+msgid "Korean"
+msgstr "한국어"
+
+#: ../repo/docs/source/guide_localization.rst:53
+msgid "``/일정``"
+msgstr "``/일정``"
+
+#: ../repo/docs/source/guide_localization.rst:54
+msgid "``schedule_korean``"
+msgstr "``schedule_korean``"
+
+#: ../repo/docs/source/guide_localization.rst:55
+msgid "\"다음 게임 모임은 금요일입니다.\""
+msgstr "\"다음 게임 모임은 금요일입니다.\""
+
+#: ../repo/docs/source/guide_localization.rst:56
+msgid "Japanese"
+msgstr "일본어"
+
+#: ../repo/docs/source/guide_localization.rst:57
+msgid "``/予定``"
+msgstr "``/予定``"
+
+#: ../repo/docs/source/guide_localization.rst:58
+#: ../repo/docs/source/guide_localization.rst:62
+msgid "``schedule``"
+msgstr "``schedule``"
+
+#: ../repo/docs/source/guide_localization.rst:59
+#: ../repo/docs/source/guide_localization.rst:63
+msgid "\"The next game night is on Friday.\""
+msgstr "\"The next game night is on Friday.\""
+
+#: ../repo/docs/source/guide_localization.rst:60
+msgid "Any other"
+msgstr "그 밖의 언어"
+
+#: ../repo/docs/source/guide_localization.rst:61
+msgid "``/schedule``"
+msgstr "``/schedule``"
+
+#: ../repo/docs/source/guide_localization.rst:65
+msgid ""
+"The first argument of :meth:`@schedule.localization() "
+"<Command.localization>` is a :class:`discord.Locale` or its value, such "
+"as ``\"ko\"`` and ``\"ja\"``."
+msgstr ""
+":meth:`@schedule.localization() <Command.localization>`\\ 의 첫 인수에는 "
+":class:`discord.Locale`\\ 이나 ``\"ko\"``, ``\"ja\"`` 같은 값을 넣습니다."
+
+#: ../repo/docs/source/guide_localization.rst:66
+msgid ""
+"Without ``name``, the translated name is that of the function. Python "
+"allows letters of all languages there, so ``async def 일정(ctx)`` needs no "
+"``name``. Without ``name`` in the example above, Korean users would see "
+"``/schedule_korean``."
+msgstr ""
+"``name``\\ 을 적지 않으면 함수 이름이 번역된 이름이 됩니다. 파이썬에서는 함수 이름에 한글도 쓸 수 있으므로 "
+"``async def 일정(ctx)``\\ 처럼 만들면 ``name``\\ 이 필요 없습니다. 위 예제에서 ``name``\\ 을 "
+"빠뜨리면 한국어 사용자에게 ``/schedule_korean``\\ 이 보입니다."
+
+#: ../repo/docs/source/guide_localization.rst:67
+msgid "Without ``description``, users see the original description."
+msgstr "``description``\\ 을 적지 않으면 원본 설명이 보입니다."
+
+#: ../repo/docs/source/guide_localization.rst:68
+msgid "Only ``schedule`` is added to the client. Its translations come along."
+msgstr "클라이언트에는 ``schedule``\\ 만 추가합니다. 번역도 함께 추가됩니다."
+
+#: ../repo/docs/source/guide_localization.rst:69
+msgid "Options, permissions and ``scope`` are those of the original command."
+msgstr "옵션과 권한, ``scope``\\ 는 원본 명령어를 따릅니다."
+
+#: ../repo/docs/source/guide_localization.rst:70
+msgid ""
+"Discord always sends the original name to the bot, so ``ctx.name`` is "
+"``\"schedule\"`` in every language."
+msgstr ""
+"디스코드는 봇에게 항상 원본 이름을 보냅니다. 그래서 ``ctx.name``\\ 은 사용자의 언어와 관계없이 "
+"``\"schedule\"``\\ 입니다."
+
+#: ../repo/docs/source/guide_localization.rst:73
+msgid "Translating only the name and description"
+msgstr "이름과 설명만 번역하기"
+
+#: ../repo/docs/source/guide_localization.rst:75
+msgid ""
+"If the body of a translated function is empty, the original function "
+"runs, as for Japanese above."
+msgstr "언어별 함수의 본문이 비어 있으면 원본 함수가 실행됩니다. 위 예제의 일본어 함수가 그렇습니다."
+
+#: ../repo/docs/source/guide_localization.rst:77
+msgid ""
+"Empty means ``pass``, ``...``, ``return``, ``return None`` or only a "
+"docstring."
+msgstr ""
+"본문에 ``pass``, ``...``, ``return``, ``return None`` 또는 독스트링만 있으면 비어 있다고 "
+"봅니다."
+
+#: ../repo/docs/source/guide_localization.rst:78
+msgid ""
+"With any other line in it, the translated function runs and has to answer"
+" itself."
+msgstr "다른 코드가 한 줄이라도 있으면 언어별 함수가 실행됩니다. 이때는 그 함수가 직접 응답해야 합니다."
+
+#: ../repo/docs/source/guide_localization.rst:79
+msgid ""
+"A function inside a decorator of your own is never empty. Add "
+"``call_original=True`` to ``localization()``, and the original runs "
+"whatever the body is. Code that is compiled with Cython or Nuitka needs "
+"this as well."
+msgstr ""
+"직접 만든 데코레이터로 감싼 함수는 비어 있다고 보지 않습니다. ``localization()``\\ 에 "
+"``call_original=True``\\ 를 넣으면 본문과 관계없이 원본이 실행됩니다. Cython이나 Nuitka로 컴파일한 "
+"코드에도 이 인수가 필요합니다."
+
+#: ../repo/docs/source/guide_localization.rst:81
+msgid ""
+"Dictionaries do the same without a function. They are practical if the "
+"translations come from a file."
+msgstr "함수를 만들지 않고 딕셔너리로 번역할 수도 있습니다. 번역을 파일에서 읽어 올 때 편리합니다."
+
+#: ../repo/docs/source/guide_localization.rst:83
+#, python-brace-format
+msgid ""
+"@interaction.command(\n"
+"    description=\"Show how fast the bot answers\",\n"
+"    name_localizations={\"ko\": \"응답속도\", \"ja\": \"応答速度\"},\n"
+"    description_localizations={\"ko\": \"봇의 응답 속도를 보여 줍니다\"},\n"
+")\n"
+"async def speed(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(f\"{client.latency * 1000:.0f} ms\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(speed)"
+msgstr ""
+"@interaction.command(\n"
+"    description=\"Show how fast the bot answers\",\n"
+"    name_localizations={\"ko\": \"응답속도\", \"ja\": \"応答速度\"},\n"
+"    description_localizations={\"ko\": \"봇의 응답 속도를 보여 줍니다\"},\n"
+")\n"
+"async def speed(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(f\"{client.latency * 1000:.0f} ms\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(speed)"
+
+#: ../repo/docs/source/guide_localization.rst:96
+msgid ""
+"Not every text needs a translation. Japanese users see the original "
+"description here. You can use both ways for one command, but not for the "
+"same language."
+msgstr ""
+"모든 글을 번역하지 않아도 됩니다. 이 예제에서 일본어 사용자에게는 원본 설명이 보입니다. 한 명령어에 두 방법을 함께 쓸 수 "
+"있지만, 같은 언어를 양쪽에 적을 수는 없습니다."
+
+#: ../repo/docs/source/guide_localization.rst:100
+msgid "Translating only the answer"
+msgstr "응답만 번역하기"
+
+#: ../repo/docs/source/guide_localization.rst:102
+msgid ""
+"``ctx.locale`` is the language of the user. With it, one function can "
+"answer in many languages."
+msgstr "``ctx.locale``\\ 은 사용자의 언어입니다. 이 값으로 내용을 고르면 함수 하나로도 여러 언어로 응답할 수 있습니다."
+
+#: ../repo/docs/source/guide_localization.rst:104
+#, python-brace-format
+msgid ""
+"RULES = {\n"
+"    discord.Locale.korean: \"서로 존중해 주세요.\",\n"
+"    discord.Locale.japanese: \"お互いを尊重しましょう。\",\n"
+"}\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Show the most important rule\")\n"
+"async def rule(ctx: interaction.ApplicationContext):\n"
+"    text = RULES.get(ctx.locale, \"Be kind to each other.\")\n"
+"    await ctx.send(text, hidden=True)\n"
+"\n"
+"\n"
+"client.add_interaction_command(rule)"
+msgstr ""
+"RULES = {\n"
+"    discord.Locale.korean: \"서로 존중해 주세요.\",\n"
+"    discord.Locale.japanese: \"お互いを尊重しましょう。\",\n"
+"}\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Show the most important rule\")\n"
+"async def rule(ctx: interaction.ApplicationContext):\n"
+"    text = RULES.get(ctx.locale, \"Be kind to each other.\")\n"
+"    await ctx.send(text, hidden=True)\n"
+"\n"
+"\n"
+"client.add_interaction_command(rule)"
+
+#: ../repo/docs/source/guide_localization.rst:120
+msgid ""
+"``ctx.guild_locale`` is the language of the server. It fits messages that"
+" everyone in the channel reads."
+msgstr "``ctx.guild_locale``\\ 은 서버의 언어입니다. 채널에 있는 모든 사람이 읽는 메시지에 알맞습니다."
+
+#: ../repo/docs/source/guide_localization.rst:121
+msgid ""
+"Only a Community server can choose its language. In all others, "
+"``ctx.guild_locale`` is American English, and in direct messages it is "
+"``None``."
+msgstr ""
+"서버의 언어는 커뮤니티 서버에서만 정할 수 있습니다. 다른 서버에서는 ``ctx.guild_locale``\\ 이 미국 영어이고, "
+"DM에서는 ``None``\\ 입니다."
+
+#: ../repo/docs/source/guide_localization.rst:122
+msgid ""
+"Both are :class:`discord.Locale` objects. ``ctx.locale == \"ko\"`` is "
+"always ``False``. Compare with ``discord.Locale.korean``, or use "
+"``ctx.locale.value``."
+msgstr ""
+"둘 다 :class:`discord.Locale` 객체이므로 ``ctx.locale == \"ko\"``\\ 는 항상 "
+"``False``\\ 입니다. ``discord.Locale.korean``\\ 과 비교하거나 "
+"``ctx.locale.value``\\ 를 쓰세요."
+
+#: ../repo/docs/source/guide_localization.rst:123
+msgid ""
+"The functions for :doc:`buttons and menus <guide_components>`, "
+":doc:`modals <guide_modals>` and :doc:`autocomplete <guide_autocomplete>`"
+" have the same attributes. There, ``ctx.locale`` is the language of "
+"whoever pressed, submitted or types."
+msgstr ""
+":doc:`버튼과 메뉴 <guide_components>`, :doc:`모달 <guide_modals>`, :doc:`자동완성 "
+"<guide_autocomplete>`\\ 을 처리하는 함수에도 같은 속성이 있습니다. 여기서 ``ctx.locale``\\ 은 "
+"버튼을 누르거나 모달을 제출한 사람, 또는 옵션을 입력하고 있는 사람의 언어입니다."
+
+#: ../repo/docs/source/guide_localization.rst:126
+msgid "Arguments of a translated function"
+msgstr "언어별 함수의 인수"
+
+#: ../repo/docs/source/guide_localization.rst:128
+msgid ""
+"A translated function gets the options under the names that they have in "
+"the original function."
+msgstr "언어별 함수는 원본 함수와 같은 이름의 인수로 옵션을 받습니다."
+
+#: ../repo/docs/source/guide_localization.rst:130
+#, python-brace-format
+msgid ""
+"@interaction.command(description=\"Cheer someone on\")\n"
+"async def cheer(ctx: interaction.ApplicationContext, name: str = "
+"\"everyone\"):\n"
+"    await ctx.send(f\"Go, {name}!\")\n"
+"\n"
+"\n"
+"@cheer.localization(\"ko\", name=\"응원\", description=\"누군가를 응원합니다\")\n"
+"async def cheer_korean(ctx: interaction.ApplicationContext, name: str = "
+"\"여러분\"):\n"
+"    await ctx.send(f\"{name}, 힘내세요!\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(cheer)"
+msgstr ""
+"@interaction.command(description=\"Cheer someone on\")\n"
+"async def cheer(ctx: interaction.ApplicationContext, name: str = "
+"\"everyone\"):\n"
+"    await ctx.send(f\"Go, {name}!\")\n"
+"\n"
+"\n"
+"@cheer.localization(\"ko\", name=\"응원\", description=\"누군가를 응원합니다\")\n"
+"async def cheer_korean(ctx: interaction.ApplicationContext, name: str = "
+"\"여러분\"):\n"
+"    await ctx.send(f\"{name}, 힘내세요!\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(cheer)"
+
+#: ../repo/docs/source/guide_localization.rst:144
+msgid "Arguments that the translated function does not need can be left out."
+msgstr "언어별 함수에서 쓰지 않는 인수는 생략해도 됩니다."
+
+#: ../repo/docs/source/guide_localization.rst:145
+msgid ""
+"If it has a default value of its own, that one is used, as \"여러분\" here. "
+"Otherwise it is the one of the original function."
+msgstr "예제의 \"여러분\"처럼 언어별 함수에 기본값을 정하면 그 값을 씁니다. 정하지 않으면 원본 함수의 기본값을 씁니다."
+
+#: ../repo/docs/source/guide_localization.rst:146
+msgid ""
+"Types, limits and choices always come from the original. "
+"``@interaction.option`` on a translated function has no effect."
+msgstr ""
+"타입, 제한, 선택지는 항상 원본을 따릅니다. 언어별 함수에 ``@interaction.option``\\ 을 붙여도 효과가 "
+"없습니다."
+
+#: ../repo/docs/source/guide_localization.rst:149
+msgid "Options and choices"
+msgstr "옵션과 선택지 번역하기"
+
+#: ../repo/docs/source/guide_localization.rst:151
+msgid ""
+":func:`@interaction.option <option>` and :class:`CommandOptionChoice` "
+"have arguments for the translations. Without them, the options keep their"
+" original names."
+msgstr ""
+":func:`@interaction.option <option>`\\ 과 :class:`CommandOptionChoice`\\ "
+"에는 번역을 넣는 인수가 있습니다. 이 인수가 없으면 원본 이름이 그대로 보입니다."
+
+#: ../repo/docs/source/guide_localization.rst:153
+#, python-brace-format
+msgid ""
+"@interaction.command(description=\"Order a drink\")\n"
+"@interaction.option(\n"
+"    name=\"size\",\n"
+"    description=\"Size of the cup\",\n"
+"    name_localizations={\"ko\": \"크기\", \"ja\": \"サイズ\"},\n"
+"    description_localizations={\"ko\": \"컵의 크기\", \"ja\": \"カップの大きさ\"},\n"
+"    choices=[\n"
+"        interaction.CommandOptionChoice(\n"
+"            \"Small\", \"small\", name_localizations={\"ko\": \"작은 컵\", "
+"\"ja\": \"小\"}\n"
+"        ),\n"
+"        interaction.CommandOptionChoice(\n"
+"            \"Large\", \"large\", name_localizations={\"ko\": \"큰 컵\", "
+"\"ja\": \"大\"}\n"
+"        ),\n"
+"    ],\n"
+")\n"
+"async def drink(ctx: interaction.ApplicationContext, size: str):\n"
+"    await ctx.send(\"☕\" if size == \"small\" else \"☕☕\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(drink)"
+msgstr ""
+"@interaction.command(description=\"Order a drink\")\n"
+"@interaction.option(\n"
+"    name=\"size\",\n"
+"    description=\"Size of the cup\",\n"
+"    name_localizations={\"ko\": \"크기\", \"ja\": \"サイズ\"},\n"
+"    description_localizations={\"ko\": \"컵의 크기\", \"ja\": \"カップの大きさ\"},\n"
+"    choices=[\n"
+"        interaction.CommandOptionChoice(\n"
+"            \"Small\", \"small\", name_localizations={\"ko\": \"작은 컵\", "
+"\"ja\": \"小\"}\n"
+"        ),\n"
+"        interaction.CommandOptionChoice(\n"
+"            \"Large\", \"large\", name_localizations={\"ko\": \"큰 컵\", "
+"\"ja\": \"大\"}\n"
+"        ),\n"
+"    ],\n"
+")\n"
+"async def drink(ctx: interaction.ApplicationContext, size: str):\n"
+"    await ctx.send(\"☕\" if size == \"small\" else \"☕☕\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(drink)"
+
+#: ../repo/docs/source/guide_localization.rst:176
+msgid ""
+"Korean users choose between \"작은 컵\" and \"큰 컵\". The value is the same "
+"in every language, so ``size`` is ``\"small\"`` or ``\"large\"`` for "
+"everyone."
+msgstr ""
+"한국어 사용자는 \"작은 컵\"과 \"큰 컵\" 가운데 하나를 고릅니다. 값은 번역되지 않으므로, 어떤 언어를 쓰는 사용자든 "
+"``size``\\ 는 ``\"small\"`` 또는 ``\"large\"``\\ 입니다."
+
+#: ../repo/docs/source/guide_localization.rst:179
+msgid "Subcommands and groups"
+msgstr "하위 명령어와 그룹 번역하기"
+
+#: ../repo/docs/source/guide_localization.rst:181
+msgid "Every level has its own translations."
+msgstr "명령어, 그룹, 하위 명령어를 각각 번역합니다."
+
+#: ../repo/docs/source/guide_localization.rst:183
+#, python-brace-format
+msgid ""
+"@interaction.command(\n"
+"    description=\"Songs of this server\", name_localizations={\"ko\": "
+"\"노래\", \"ja\": \"曲\"}\n"
+")\n"
+"async def song(ctx: interaction.ApplicationContext):\n"
+"    pass\n"
+"\n"
+"\n"
+"@song.subcommand_group(\n"
+"    description=\"The song of the week\", name_localizations={\"ko\": "
+"\"투표\", \"ja\": \"投票\"}\n"
+")\n"
+"async def vote(ctx: interaction.ApplicationContext):\n"
+"    pass\n"
+"\n"
+"\n"
+"@vote.subcommand(description=\"Start the vote\")\n"
+"async def start(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(\"Which song is the best?\")\n"
+"\n"
+"\n"
+"@start.localization(\"ko\", name=\"시작\", description=\"투표를 시작합니다\")\n"
+"async def start_korean(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(\"어떤 노래가 가장 좋나요?\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(song)"
+msgstr ""
+"@interaction.command(\n"
+"    description=\"Songs of this server\", name_localizations={\"ko\": "
+"\"노래\", \"ja\": \"曲\"}\n"
+")\n"
+"async def song(ctx: interaction.ApplicationContext):\n"
+"    pass\n"
+"\n"
+"\n"
+"@song.subcommand_group(\n"
+"    description=\"The song of the week\", name_localizations={\"ko\": "
+"\"투표\", \"ja\": \"投票\"}\n"
+")\n"
+"async def vote(ctx: interaction.ApplicationContext):\n"
+"    pass\n"
+"\n"
+"\n"
+"@vote.subcommand(description=\"Start the vote\")\n"
+"async def start(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(\"Which song is the best?\")\n"
+"\n"
+"\n"
+"@start.localization(\"ko\", name=\"시작\", description=\"투표를 시작합니다\")\n"
+"async def start_korean(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(\"어떤 노래가 가장 좋나요?\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(song)"
+
+#: ../repo/docs/source/guide_localization.rst:211
+msgid ""
+"Korean users see ``/노래 투표 시작``. Japanese users see ``/曲 投票 start``, "
+"because ``start`` has no Japanese name."
+msgstr ""
+"한국어 사용자에게는 ``/노래 투표 시작``\\ 이 보입니다. ``start``\\ 에는 일본어 이름이 없으므로 일본어 사용자에게는"
+" ``/曲 投票 start``\\ 가 보입니다."
+
+#: ../repo/docs/source/guide_localization.rst:213
+msgid ""
+"``song`` and ``vote`` never run, so dictionaries are enough for them. "
+"They have ``localization()`` too, but the function below it is not "
+"called."
+msgstr ""
+"``song``\\ 과 ``vote``\\ 는 실행되지 않으므로 딕셔너리로 번역하면 충분합니다. "
+"``localization()``\\ 도 쓸 수 있지만 그 아래의 함수는 실행되지 않습니다."
+
+#: ../repo/docs/source/guide_localization.rst:216
+msgid "User and message commands"
+msgstr "사용자 명령어와 메시지 명령어 번역하기"
+
+#: ../repo/docs/source/guide_localization.rst:218
+msgid ""
+"They have no description, so only the name is translated. It may have "
+"spaces and capital letters."
+msgstr "설명이 없으므로 이름만 번역합니다. 이름에는 공백과 대문자를 쓸 수 있습니다."
+
+#: ../repo/docs/source/guide_localization.rst:220
+#, python-brace-format
+msgid ""
+"@interaction.user(name=\"Give a star\")\n"
+"async def give_star(ctx: interaction.UserCommandContext):\n"
+"    await ctx.send(f\"A star for {ctx.target.mention}!\")\n"
+"\n"
+"\n"
+"@give_star.localization(\"ko\", name=\"별 주기\")\n"
+"async def give_star_korean(ctx: interaction.UserCommandContext):\n"
+"    await ctx.send(f\"{ctx.target.mention}님에게 별을 드립니다!\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(give_star)"
+msgstr ""
+"@interaction.user(name=\"Give a star\")\n"
+"async def give_star(ctx: interaction.UserCommandContext):\n"
+"    await ctx.send(f\"A star for {ctx.target.mention}!\")\n"
+"\n"
+"\n"
+"@give_star.localization(\"ko\", name=\"별 주기\")\n"
+"async def give_star_korean(ctx: interaction.UserCommandContext):\n"
+"    await ctx.send(f\"{ctx.target.mention}님에게 별을 드립니다!\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(give_star)"
+
+#: ../repo/docs/source/guide_localization.rst:235
+msgid "English and Spanish"
+msgstr "영어와 스페인어"
+
+#: ../repo/docs/source/guide_localization.rst:237
+msgid ""
+"These languages have two variants. If one has no translation, Discord may"
+" show the other one instead of the original."
+msgstr "두 언어는 지역에 따라 둘로 나뉩니다. 한쪽 번역이 없으면 디스코드가 원본 대신 다른 쪽 번역을 보여 주기도 합니다."
+
+#: ../repo/docs/source/guide_localization.rst:239
+msgid ""
+"``en-US`` (American English) and ``en-GB`` (British English) stand in for"
+" each other."
+msgstr "``en-US``\\ (미국 영어)와 ``en-GB``\\ (영국 영어)는 서로를 대신합니다."
+
+#: ../repo/docs/source/guide_localization.rst:240
+msgid ""
+"``es-ES`` (Spanish from Spain) stands in for ``es-419`` (Latin American "
+"Spanish), but not the other way round."
+msgstr ""
+"``es-ES``\\ (스페인 스페인어)는 ``es-419``\\ (중남미 스페인어)를 대신합니다. 반대로 ``es-419``\\ "
+"가 ``es-ES``\\ 를 대신하지는 않습니다."
+
+#: ../repo/docs/source/guide_localization.rst:242
+msgid ""
+"The client picks the function in the same way, so the name and the answer"
+" fit together."
+msgstr "클라이언트도 같은 규칙으로 함수를 고르므로, 보이는 이름과 응답의 언어가 어긋나지 않습니다."
+
+#: ../repo/docs/source/guide_localization.rst:244
+#, python-brace-format
+msgid ""
+"If an American command has only a British translation, Americans see the "
+"British name as well. Add the original name to avoid that: "
+"``name_localizations={\"en-GB\": \"colour\", \"en-US\": \"color\"}``."
+msgstr ""
+"미국 영어로 만든 명령어에 영국 영어 번역만 추가하면 미국 영어 사용자에게도 영국식 이름이 보입니다. 이럴 때는 "
+"``name_localizations={\"en-GB\": \"colour\", \"en-US\": \"color\"}``\\ 처럼"
+" 원본 이름도 함께 적으세요."
+
+#: ../repo/docs/source/guide_localization.rst:248
+msgid "Mistakes that raise an error"
+msgstr "오류가 발생하는 실수"
+
+#: ../repo/docs/source/guide_localization.rst:254
+msgid "Mistake"
+msgstr "실수"
+
+#: ../repo/docs/source/guide_localization.rst:255
+msgid "Error"
+msgstr "오류"
+
+#: ../repo/docs/source/guide_localization.rst:256
+msgid ""
+"Two translations for one language, also if one is in "
+"``name_localizations``"
+msgstr "같은 언어를 두 번 번역함. 하나가 ``name_localizations``\\ 에 있어도 마찬가지"
+
+#: ../repo/docs/source/guide_localization.rst:257
+#: ../repo/docs/source/guide_localization.rst:259
+#: ../repo/docs/source/guide_localization.rst:261
+msgid "``ValueError``"
+msgstr "``ValueError``"
+
+#: ../repo/docs/source/guide_localization.rst:258
+msgid "A language that Discord does not have, such as ``\"kr\"`` or ``\"en\"``"
+msgstr "``\"kr\"``\\ 이나 ``\"en\"``\\ 처럼 디스코드에 없는 언어를 적음"
+
+#: ../repo/docs/source/guide_localization.rst:260
+msgid ""
+"A slash command or option name with spaces or capital letters, or a text "
+"that is too long. The limits are those of :doc:`the original "
+"<guide_commands>`."
+msgstr ""
+"슬래시 명령어나 옵션의 이름에 공백이나 대문자가 있거나, 글이 너무 긺. 제한은 :doc:`원본 <guide_commands>`\\"
+" 과 같음"
+
+#: ../repo/docs/source/guide_localization.rst:262
+msgid "An argument that the original function does not have"
+msgstr "원본 함수에 없는 인수를 적음"
+
+#: ../repo/docs/source/guide_localization.rst:263
+msgid "``TypeError`` in ``add_interaction_command()``"
+msgstr "``add_interaction_command()``\\ 에서 ``TypeError``"
+
+#: ../repo/docs/source/guide_localization.rst:264
+msgid "``@interaction.permission`` on a translated function"
+msgstr "언어별 함수에 ``@interaction.permission``\\ 을 붙임"
+
+#: ../repo/docs/source/guide_localization.rst:265
+msgid "``TypeError``"
+msgstr "``TypeError``"
+
+#: ../repo/docs/source/guide_localization.rst:266
+msgid "A translated option name that another option of the command has already"
+msgstr "번역한 옵션 이름이 같은 명령어의 다른 옵션과 겹침"
+
+#: ../repo/docs/source/guide_localization.rst:267
+msgid ""
+":exc:`CommandLimitError` when the commands are synchronized. The command "
+"is skipped."
+msgstr "동기화할 때 :exc:`CommandLimitError`. 그 명령어는 건너뜀"
+
+#: ../repo/docs/source/guide_localization.rst:270
+msgid "Checking the result"
+msgstr "결과 확인하기"
+
+#: ../repo/docs/source/guide_localization.rst:272
+msgid ""
+"Restart the bot, so that the translations are :doc:`synchronized "
+"<guide_synchronization>`."
+msgstr "봇을 다시 실행해 번역을 :doc:`동기화 <guide_synchronization>`\\ 합니다."
+
+#: ../repo/docs/source/guide_localization.rst:273
+msgid "Choose another language in the user settings of Discord and type ``/``."
+msgstr "디스코드의 사용자 설정에서 언어를 바꾸고 ``/``\\ 를 입력합니다."
+
+#: ../repo/docs/source/guide_localization.rst:274
+msgid "If the old names are still there, reload Discord with :kbd:`Ctrl+R`."
+msgstr "예전 이름이 그대로 보이면 :kbd:`Ctrl+R`\\ 을 눌러 디스코드를 새로 고칩니다."
+
+#: ../repo/docs/source/guide_localization.rst:275
+msgid "Use the command in a language with a translation, and in one without."
+msgstr "번역이 있는 언어와 없는 언어에서 명령어를 한 번씩 사용해 봅니다."
+
+#: ../repo/docs/source/guide_localization.rst:278
+msgid "See also"
+msgstr "함께 보기"
+
+#: ../repo/docs/source/guide_localization.rst:280
+msgid ":meth:`Command.localization`: all arguments of the decorator"
+msgstr ":meth:`Command.localization`: 데코레이터의 모든 인수"
+
+#: ../repo/docs/source/guide_localization.rst:281
+msgid ":doc:`guide_options`: everything else about options and choices"
+msgstr ":doc:`guide_options`: 옵션과 선택지의 나머지 기능"
+
+#: ../repo/docs/source/guide_localization.rst:282
+msgid ":doc:`guide_commands`: subcommands, groups, user and message commands"
+msgstr ":doc:`guide_commands`: 하위 명령어와 그룹, 사용자 명령어와 메시지 명령어"
 
