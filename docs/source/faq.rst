@@ -3,142 +3,142 @@ Frequently asked questions
 
 .. currentmodule:: discord.ext.interaction
 
-Look for what you see in Discord or in the terminal. If a problem has several causes, the most likely one comes first.
+Lists common problems by the message or symptom, with their causes and solutions. If there are multiple causes, the most common one is listed first.
 
-Starting the bot
-----------------
+Running the bot
+---------------
 
-``LoginFailure`` or ``KeyError: 'DISCORD_TOKEN'``
-`````````````````````````````````````````````````
+``LoginFailure``, ``KeyError: 'DISCORD_TOKEN'``
+```````````````````````````````````````````````
 
-* ``LoginFailure: Improper token has been passed.``: the token is wrong or was reset. Click **Reset Token** on the **Bot** page in the `Developer Portal <https://discord.com/developers/applications>`__ and copy the new one. The public key and the client secret are not the token.
-* ``KeyError: 'DISCORD_TOKEN'``: the environment variable is not set in this terminal window. It only exists in the window where you have set it.
+* ``LoginFailure: Improper token has been passed.`` - The token is invalid or has been reset. Click **Reset Token** on the **Bot** page of the `Developer Portal <https://discord.com/developers/applications>`__ and copy the new token. The public key and the client secret cannot be used as the token.
+* ``KeyError: 'DISCORD_TOKEN'`` - The environment variable is not set in the current terminal window.
 
-In both cases, set the variable as in :doc:`tutorial_setup`, and start the bot in the same window with ``python bot.py``.
+In both cases, set the environment variable as described in :doc:`tutorial_setup` and run ``python bot.py`` in the same window.
 
-Somebody has seen my token
+The token has been exposed
 ``````````````````````````
 
-Click **Reset Token** on the **Bot** page in the Developer Portal right away. The old token stops working then.
-Deleting the message or the file is not enough, because somebody may have copied the token.
-Set the new one as in :doc:`tutorial_setup`, so that it is not in your code.
+Click **Reset Token** on the **Bot** page of the Developer Portal immediately. The previous token is invalidated.
+Deleting the message or file is not sufficient, as the token may already have been copied.
+Store the new token in an environment variable as described in :doc:`tutorial_setup`, not in the code.
 
 ``ModuleNotFoundError: No module named 'discord'``
 ``````````````````````````````````````````````````
 
-The virtual environment is not active in this terminal window. Activate it as in :doc:`tutorial_setup`.
-If the error stays, or if it is ``ImportError: cannot import name 'interaction' from 'discord.ext'``, install the package with ``python -m pip install -U discord-extension-interaction``.
+The virtual environment is not active in the current terminal window. Activate it as described in :doc:`tutorial_setup`.
+If the error persists, or if ``ImportError: cannot import name 'interaction' from 'discord.ext'`` is raised, install the package with ``python -m pip install -U discord-extension-interaction``.
 
-If the message ends with ``'discord' is not a package``, your own file is called ``discord.py``, and Python imports that one. Give it another name, like ``bot.py``.
+If the message ends with ``'discord' is not a package``, a file of the project is named ``discord.py`` and is imported instead of the package. Rename the file, for example to ``bot.py``.
 
 ``PrivilegedIntentsRequired``
 `````````````````````````````
 
-The code asks for an intent that is turned off in the Developer Portal, for example with ``discord.Intents.all()``.
+The code requests an intent that is not enabled in the Developer Portal, for example with ``discord.Intents.all()``.
 
-* Commands, buttons, menus and modals do not need such an intent. Write ``discord.Intents.default()``.
-* If you need ``message_content``, ``members`` or ``presences``, turn it on under **Privileged Gateway Intents** on the **Bot** page.
+* Commands, components and modals do not require privileged intents. Use ``discord.Intents.default()``.
+* If ``message_content``, ``members`` or ``presences`` is required, enable it under **Privileged Gateway Intents** on the **Bot** page.
 
 ``'Client' object has no attribute 'add_interaction_command'``
 ``````````````````````````````````````````````````````````````
 
-An older version of the package is installed. This documentation is for version 1.0 and higher.
+An older version of the package is installed. This documentation applies to version 1.0 and higher.
 
-``python -m pip show discord-extension-interaction`` shows your version, and ``python -m pip install -U discord-extension-interaction`` installs the latest one.
-If your bot was written for the old version, read the `migration guide <https://github.com/gunyu1019/discord-extension-interaction/blob/main/MIGRATION.md>`__ first.
+Check the installed version with ``python -m pip show discord-extension-interaction``, and install the latest version with ``python -m pip install -U discord-extension-interaction``.
+For bots that were written for an older version, see the `migration guide <https://github.com/gunyu1019/discord-extension-interaction/blob/main/MIGRATION.md>`__.
 
-The program ends at once, or the bot goes offline
-`````````````````````````````````````````````````
+The program exits immediately or the bot goes offline
+`````````````````````````````````````````````````````
 
-* If it ends right after the start with an error, look for its last line on this page and under **Common mistakes** in the tutorial.
-* If it ends without an error, ``client.run()`` is missing at the end of the file, or the file was not saved.
-* If you close the terminal, the program ends, and the bot goes offline with it. To keep it online, run it on a computer that is always on, such as a rented server.
+* If the program exits with an error, search for the last line of the error on this page or under **Troubleshooting** in the chapters of the tutorial.
+* If the program exits without an error, check that ``client.run()`` is the last line of the file and that the file is saved.
+* The bot goes offline when the terminal is closed. For continuous operation, run it on a server that is always online.
 
 Commands
 --------
 
-My command is not in the list
-`````````````````````````````
+A command is not displayed in the list
+``````````````````````````````````````
 
 .. list-table::
    :header-rows: 1
    :widths: 40 60
 
    * - Cause
-     - What to do
-   * - The command is not added to the client
-     - Call ``client.add_interaction_command()`` for it, above ``client.run()``. If it is in another file, load the file with ``client.load_extension()``.
+     - Solution
+   * - The command is not registered on the client
+     - Call ``client.add_interaction_command()`` before ``client.run()``. If the command is in a different file, load the file with ``client.load_extension()``.
    * - The bot was not restarted
-     - Stop it with :kbd:`Ctrl+C` and start it again after every change.
-   * - Discord still shows the old list
-     - Reload it with :kbd:`Ctrl+R`, or :kbd:`Cmd+R` on a Mac.
-   * - The commands are not synchronized
-     - Write ``interaction.Client(global_sync_command=True, intents=intents)``. This also **deletes** commands, see :doc:`tutorial_first_command`.
-   * - The terminal shows ``Failed to create command``
-     - The rest of the line is the reason. :doc:`tutorial_options` explains the common ones.
-   * - You are not allowed to use it
-     - Look for ``has_permission()`` above the function, and for the command under **Integrations** in the server settings. See :doc:`guide_permissions`.
-   * - You are in a direct message
-     - Commands with ``guild_only()`` and commands of certain servers are only shown in servers.
+     - Stop the bot with :kbd:`Ctrl+C` and run it again after each change.
+   * - Discord displays the previous list
+     - Reload Discord with :kbd:`Ctrl+R` (:kbd:`Cmd+R` on macOS).
+   * - Commands are not synchronized
+     - Specify ``interaction.Client(global_sync_command=True, intents=intents)``. This setting also **deletes** commands. See :doc:`tutorial_first_command`.
+   * - ``Failed to create command`` is printed in the terminal
+     - Check the cause in the remaining part of the line. For common causes, see :doc:`tutorial_options`.
+   * - The user does not have the permission
+     - Check ``has_permission()`` in the code and the command under **Integrations** in the server settings. See :doc:`guide_permissions`.
+   * - The command is used in a DM
+     - Commands with ``guild_only()`` and guild commands are displayed only in servers.
    * - The command is age-restricted (``nsfw``)
-     - Use it in an age-restricted channel. Users have to be at least 18 years old.
-   * - Its ``GuildScope()`` has no servers
-     - The command is registered nowhere then. Add your server, see :doc:`guide_guild_commands`.
-   * - The bot is not in this server
-     - Open the install link from :doc:`tutorial_setup` again and choose the server.
+     - Use the command in an age-restricted channel. It is available only to users aged 18 or older.
+   * - The ``GuildScope()`` of the command has no servers
+     - Add a server to the scope. See :doc:`guide_guild_commands`.
+   * - The bot is not in the server
+     - Open the install link of :doc:`tutorial_setup` and select the server.
 
-A command is in the list twice
-``````````````````````````````
+A command is displayed twice
+````````````````````````````
 
-It is registered as a global command and also as a command of this server. ``global_sync_command=True`` only takes care of the global ones, so an old command of the server stays.
-Add this line above ``client.run()``, with the :doc:`ID of your server <guide_guild_commands>`. When the bot starts, it deletes the commands of this server that are not in your code.
+The command is registered both as a global command and as a guild command. ``global_sync_command=True`` applies only to global commands, so guild commands that were registered earlier are kept.
+Add the following line before ``client.run()`` with the :doc:`ID of the server <guide_guild_commands>`. When the bot starts, guild commands of this server that are not defined in the code are deleted.
 
 .. code-block:: python
 
    client.set_sync_command(interaction.SyncCommand(), scope=123456789012345678)
 
-If the two commands belong to different bots, this does not help. One of them needs another name.
+If the commands belong to different bots, rename one of them.
 
 .. _faq-old-command:
 
-An old command does not go away
-```````````````````````````````
+A deleted command is still displayed
+````````````````````````````````````
 
-Discord keeps a command until it is deleted, even if the bot is offline.
+Commands remain registered on Discord until they are deleted, even if the bot is offline.
 
-1. Restart the bot with ``global_sync_command=True``. This deletes old global commands.
+1. Restart the bot with ``global_sync_command=True``. Global commands that are not defined in the code are deleted.
 2. Reload Discord with :kbd:`Ctrl+R`.
-3. If the command is still there, it is a command of this server. Use the line from the previous question.
+3. If the command is still displayed, it is a guild command. Add the line of the previous section.
 
-The commands of my other program are gone
-`````````````````````````````````````````
+Commands of another program are deleted
+```````````````````````````````````````
 
-Both programs use the same token. With ``global_sync_command=True``, each of them deletes the global commands that are not in its own code.
-Create a separate application for each program, as in :doc:`tutorial_setup`. A program registers its commands again when it starts.
+The programs use the same token. With ``global_sync_command=True``, each program deletes the global commands that are not defined in its own code.
+Create a separate application for each program as described in :doc:`tutorial_setup`. The deleted commands are registered again when the program is restarted.
 
-If they have to share a token, put this line into both, so that neither deletes commands. See :doc:`guide_synchronization`.
+If the programs must share a token, add the following line to both of them to prevent deletions. See :doc:`guide_synchronization`.
 
 .. code-block:: python
 
    client.set_sync_command(interaction.SyncCommand(delete=False))
 
-Discord still shows the old description or options
-``````````````````````````````````````````````````
+Changes to descriptions or options are not displayed
+````````````````````````````````````````````````````
 
-The bot sends the changes when it starts, so restart it. Then reload Discord with :kbd:`Ctrl+R`.
-If the terminal shows ``Failed to edit command``, Discord keeps the old version until you fix this error.
+Changes are sent to Discord when the bot starts. Restart the bot and reload Discord with :kbd:`Ctrl+R`.
+If ``Failed to edit command`` is printed in the terminal, the previous version is kept until the error is resolved.
 
-Do I have to wait an hour for global commands?
-``````````````````````````````````````````````
+Update time of global commands
+``````````````````````````````
 
-No. The bot registers them when it starts, and :kbd:`Ctrl+R` loads the new list.
-If somebody uses a changed command before their Discord has the new version, Discord refuses the command and loads the new version.
+Global commands are registered immediately when the bot starts, and are displayed after Discord is reloaded with :kbd:`Ctrl+R`.
+If a user runs a changed command before the client has loaded the new version, Discord rejects the command and loads the new version.
 
 ``message.content`` is empty in ``on_message``
 ``````````````````````````````````````````````
 
-Discord only sends the texts of most messages to bots with the message content intent.
-Turn on **Message Content Intent** on the **Bot** page in the Developer Portal, and add the second line to your code.
+The message content intent is required to receive the content of messages.
+Enable **Message Content Intent** on the **Bot** page of the Developer Portal, and add the second line of the following code.
 
 .. code-block:: python
 
@@ -161,58 +161,58 @@ Responses
    :widths: 40 60
 
    * - Cause
-     - What to do
-   * - There is an error in the terminal
-     - The function failed before it answered. Fix the error. :doc:`tutorial_errors` shows how to tell the user as well.
+     - Solution
+   * - An error occurred in the function
+     - Resolve the error printed in the terminal. To inform the user about errors, see :doc:`tutorial_errors`.
    * - The bot is offline
-     - Start it with ``python bot.py``.
-   * - The function needs longer than 3 seconds
-     - Write ``await ctx.defer()`` in its first line, see :doc:`tutorial_responses`.
-   * - A slow function stops the whole bot
+     - Run ``python bot.py``.
+   * - The function takes longer than 3 seconds
+     - Call ``await ctx.defer()`` in the first line of the function. See :doc:`tutorial_responses`.
+   * - A blocking function stops the entire bot
      - Replace ``time.sleep()`` with ``await asyncio.sleep()``, and ``requests`` with ``aiohttp``.
-   * - The function ends without an answer
-     - Every way through the function needs a ``ctx.send()``, also the one where an ``if`` does not apply.
-   * - The command is not in your code any more
-     - See :ref:`An old command does not go away <faq-old-command>`.
-   * - ``@client.event`` is above ``on_interaction_command``
-     - This replaces the part of the client that runs the commands. Use ``@client.listener()``.
+   * - The function ends without a response
+     - Check that ``ctx.send()`` is called in all branches, including those in which an ``if`` condition is not met.
+   * - The command was removed from the code
+     - See :ref:`A deleted command is still displayed <faq-old-command>`.
+   * - ``on_interaction_command`` is defined with ``@client.event``
+     - This replaces the execution of commands. Use ``@client.listener()``.
 
 ``Unknown interaction``
 ```````````````````````
 
-``NotFound: 404 Not Found (error code: 10062): Unknown interaction`` means that the first response came after more than 3 seconds.
-Write ``await ctx.defer()`` in the first line of the function.
-If it is there already, something else stops the whole bot, such as ``time.sleep()`` in another command.
+``NotFound: 404 Not Found (error code: 10062): Unknown interaction`` is raised if the first response is sent after more than 3 seconds.
+Call ``await ctx.defer()`` in the first line of the function.
+If it is already called, another function blocks the entire bot, such as ``time.sleep()`` in another command.
 
-The bot still answers as before my change
-`````````````````````````````````````````
+Changes to the code are not applied
+```````````````````````````````````
 
-Save the file, stop the bot with :kbd:`Ctrl+C` and start it again.
+Save the file, stop the bot with :kbd:`Ctrl+C` and run it again.
 
-If this does not help, a second program with the old code is still running, for example in another terminal window. Both receive the commands.
-If both answer, one of them gets the error ``Interaction has already been acknowledged``. Stop all of them, and start the bot once.
+If the previous behavior persists, another process is still running with the previous code, for example in a different terminal window. Commands are sent to both processes.
+If both respond, ``Interaction has already been acknowledged`` is raised in one of them. Stop all processes and run the bot once.
 
-How do I hide an answer, and can I make it public later?
-````````````````````````````````````````````````````````
+Changing the visibility of a response
+`````````````````````````````````````
 
-``ctx.send("...", hidden=True)`` is only visible to the user of the command or button. If you defer the response, write ``ctx.defer(hidden=True)``.
+``ctx.send("...", hidden=True)`` sends a message that is displayed only to the user. For a deferred response, use ``ctx.defer(hidden=True)``.
 
-A message stays hidden or public, and editing it does not change that.
-To show something to everyone afterwards, call ``ctx.send()`` once more without ``hidden=True``. This sends a new message.
+The visibility cannot be changed by editing the message.
+To display the content to everyone, send a new message with ``ctx.send()`` without ``hidden=True``.
 
-``This interaction has already been responded to`` or ``deferred``
-``````````````````````````````````````````````````````````````````
+``This interaction has already been responded to``, ``deferred``
+````````````````````````````````````````````````````````````````
 
-``ctx.defer()`` and ``ctx.modal()`` only work as the first response. ``ctx.send()`` can be called several times.
+``ctx.defer()`` and ``ctx.modal()`` can only be used as the first response. ``ctx.send()`` can be called multiple times.
 
-* ``RuntimeError: This interaction has already been responded to.``: ``ctx.defer()`` or ``ctx.modal()`` comes after ``ctx.send()``. Move ``ctx.defer()`` to the first line. A modal can not be combined with ``ctx.send()`` before it.
-* ``AlreadyDeferred: This interaction has already been deferred.``: remove the second ``ctx.defer()``.
-* ``RuntimeError: This interaction has already been deferred.``: remove the ``ctx.defer()`` before ``ctx.modal()``.
+* ``RuntimeError: This interaction has already been responded to.`` - ``ctx.defer()`` or ``ctx.modal()`` was called after ``ctx.send()``. Move ``ctx.defer()`` to the first line. To open a modal, remove the preceding ``ctx.send()``.
+* ``AlreadyDeferred: This interaction has already been deferred.`` - Remove the second ``ctx.defer()``.
+* ``RuntimeError: This interaction has already been deferred.`` - Remove ``ctx.defer()`` before ``ctx.modal()``.
 
-My text is longer than 2000 characters
-``````````````````````````````````````
+Sending more than 2000 characters
+`````````````````````````````````
 
-Discord refuses it with ``HTTPException: 400 Bad Request (error code: 50035): Invalid Form Body``. This function sends it in parts.
+Discord rejects the message with ``HTTPException: 400 Bad Request (error code: 50035): Invalid Form Body``. The following function splits the text into multiple messages.
 
 .. code-block:: python
 
@@ -220,92 +220,92 @@ Discord refuses it with ``HTTPException: 400 Bad Request (error code: 50035): In
        for start in range(0, len(text), 2000):
            await ctx.send(text[start : start + 2000])
 
-Call it with ``await send_parts(ctx, text)`` instead of ``ctx.send()``. A very long text is better in a file, see :doc:`guide_responses`.
+Call ``await send_parts(ctx, text)`` instead of ``ctx.send()``. For very long texts, sending a file is recommended. See :doc:`guide_responses`.
 
-``Missing Permissions`` or ``Missing Access``
-`````````````````````````````````````````````
+``Missing Permissions``, ``Missing Access``
+```````````````````````````````````````````
 
-The bot is not allowed to do what your code asks for. :doc:`tutorial_permissions` shows how to check this first and tell the user.
+The bot does not have the permission required for the operation. To check the permission in advance, see :doc:`tutorial_permissions`.
 
-1. Turn on the permission for the role of the bot in the server settings.
-2. Check the settings of the channel, which can deny it again. With ``Missing Access``, the bot usually can not see the channel.
-3. To kick or ban members or to change their roles, the role of the bot has to be above theirs in the list of roles.
+1. Enable the permission for the role of the bot in the server settings.
+2. Check that the permission is not denied in the channel settings. ``Missing Access`` usually occurs if the bot cannot view the channel.
+3. To kick or ban members or change their roles, the role of the bot must be higher than the highest role of the member.
 
-Buttons, menus and modals
--------------------------
+Components and modals
+---------------------
 
 "This interaction failed"
 `````````````````````````
 
-It has the same causes as "The application did not respond" above. Answer with ``ctx.update()`` or ``ctx.send()``, and first with ``ctx.defer_update()`` if you need longer than 3 seconds.
-There are more causes with buttons and menus.
+The causes of "The application did not respond" also apply to components. Respond with ``ctx.update()`` or ``ctx.send()``, and call ``ctx.defer_update()`` first if the processing takes longer than 3 seconds.
+The following causes are specific to components.
 
 .. photo:: faq-interaction-failed
 
-   A button that nothing has answered
+   A button without a response
 
-* No function belongs to the button or menu. Call ``client.add_detect_component()``, and write the ``custom_id`` the same way in both places, including capital letters.
-* The answer goes to the command. After ``wait_for_component``, answer with the context that it returns, as in ``selected.update()``. See :doc:`tutorial_select_menus`.
-* The command has stopped waiting. See the next question.
+* The component has no handler. Check that the handler is registered with ``client.add_detect_component()`` and that the ``custom_id`` is identical, including the case.
+* The context of the command was used for the response. After ``wait_for_component``, respond with the returned context, such as ``selected.update()``. See :doc:`tutorial_select_menus`.
+* The command is no longer waiting. See the following section.
 
-My buttons stop working after a while or after a restart
-````````````````````````````````````````````````````````
+Buttons stop working after some time or after a restart
+```````````````````````````````````````````````````````
 
-``wait_for_component`` receives one click, and only until its ``timeout`` or until the bot stops.
+``wait_for_component`` accepts one interaction, and only until the ``timeout`` or until the bot is stopped.
 
-* If the buttons should always work, use ``detect_component`` as in :doc:`tutorial_buttons`. It also answers old messages, as long as the ``custom_id`` stays the same.
-* Otherwise, remove them when the time is up, with ``ctx.edit(components=[])``. :doc:`tutorial_errors` shows an answer for late clicks.
+* For permanent buttons, use ``detect_component`` as in :doc:`tutorial_buttons`. It also handles previous messages as long as the ``custom_id`` is unchanged.
+* For temporary buttons, remove them after the timeout with ``ctx.edit(components=[])``. To respond to expired buttons, see :doc:`tutorial_errors`.
 
-Somebody else presses the button
-````````````````````````````````
+Restricting the users of a button
+`````````````````````````````````
 
-Everyone who sees a message can press its buttons.
+By default, all users who can see the message can use its buttons.
 
-* Send the message with ``hidden=True``, so that only one person sees it.
-* With ``wait_for_component``, compare the two users in ``check``, as in :doc:`tutorial_select_menus`.
-* With ``detect_component``, compare ``ctx.author`` in the function. :doc:`guide_components` shows how it knows whose button it is.
+* ``hidden=True`` - The message is displayed only to the user.
+* ``wait_for_component`` - Compare the users in ``check``. See :doc:`tutorial_select_menus`.
+* ``detect_component`` - Compare ``ctx.author`` in the handler. To determine the owner of a button, see :doc:`guide_components`.
 
-The modal does not open, or can not be submitted
-````````````````````````````````````````````````
+A modal does not open or cannot be submitted
+````````````````````````````````````````````
 
-1. Remove every ``ctx.defer()`` and ``ctx.send()`` before ``ctx.modal()``. The modal has to be the first response.
-2. After ``wait_for_component``, open it with the new context, as in ``selected.modal()``.
-3. A modal can not follow another modal. Answer the first one with a button that opens the second one.
-4. If the terminal shows a ``ComponentPlacementError``, see the last question of this section.
-5. If Discord shows an error after submitting, no function received the modal. Add it with ``client.add_detect_modal()``, and write the ``custom_id`` the same way in both places.
+1. Remove ``ctx.defer()`` and ``ctx.send()`` before ``ctx.modal()``. A modal must be the first response.
+2. After ``wait_for_component``, open the modal with the returned context, such as ``selected.modal()``.
+3. A modal cannot be opened in response to a modal. Respond with a button that opens the next modal.
+4. For a ``ComponentPlacementError``, see the last section of **Components and modals**.
+5. If an error is displayed after the submission, the modal has no handler. Check that the handler is registered with ``client.add_detect_modal()`` and that the ``custom_id`` is identical.
 
-``wait_for_component`` never continues
+``wait_for_component`` does not return
 ``````````````````````````````````````
 
-1. Compare the ``custom_id`` with the one of the button, including capital letters.
-2. Let ``check`` return ``True``. Without a ``return``, the result is ``None``, which counts as ``False``.
-3. If several commands wait for the same ``custom_id``, the first one takes the click. Compare the message in ``check``, as in :doc:`tutorial_select_menus`.
-4. Set a ``timeout``. Without it, the function waits until the bot stops.
+1. Check that the ``custom_id`` is identical to the ``custom_id`` of the component, including the case.
+2. Check that ``check`` returns ``True``. Without a ``return`` statement, ``None`` is returned, which is treated as ``False``.
+3. If multiple functions wait for the same ``custom_id``, the first one receives the interaction. Compare the message in ``check``. See :doc:`tutorial_select_menus`.
+4. Specify a ``timeout``. Otherwise the function waits until the bot is stopped.
 
 ``ComponentPlacementError`` and other component errors
 ``````````````````````````````````````````````````````
 
-The package checks components before it sends them.
-The message begins with the place, counted from 0. ``components[0].components[1]`` is the second button in the first row.
+The package validates components before sending them.
+The message begins with the position of the component, with indexes starting at 0. ``components[0].components[1]`` is the second button in the first row.
 
-* :exc:`ComponentPlacementError`: the component is not allowed there. Often a :class:`TextInput` is not in a :class:`Label`.
-* :exc:`ComponentLimitError`: there are too many components, or a text is too long. A row has at most 5 buttons.
-* :exc:`ComponentFieldError`: a value is missing or does not fit, such as the ``custom_id`` of a button.
-* :exc:`DuplicateComponentError`: two components have the same ``custom_id``.
+* :exc:`ComponentPlacementError` - The component is not allowed at this position. Commonly caused by a :class:`TextInput` that is not placed in a :class:`Label`.
+* :exc:`ComponentLimitError` - The number of components or the length of a text exceeds the limit. A row can contain up to 5 buttons.
+* :exc:`ComponentFieldError` - A required value is missing or invalid, such as the ``custom_id`` of a button.
+* :exc:`DuplicateComponentError` - Two components have the same ``custom_id``.
 
-Finding errors
---------------
+Debugging
+---------
 
-Where do I see the error?
+Checking errors
+```````````````
+
+Errors are printed in the terminal in which the bot is running. The last line is the error, and the lines with the names of the project files show where it occurred.
+If no error is printed, add ``print("Here")`` to the first line of the function. If the text is not printed either, the function is not called.
+
+Writing the log to a file
 `````````````````````````
 
-In the terminal where the bot runs. The last line is the error, and the line with the name of your file says where it happened.
-If there is nothing, write ``print("Here")`` in the first line of the function. If this does not appear either, the bot does not call the function.
-
-How do I write the log to a file?
-`````````````````````````````````
-
-Replace the line with ``client.run()``.
+Replace the line with ``client.run()`` with the following code.
 
 .. code-block:: python
 
@@ -315,15 +315,15 @@ Replace the line with ``client.run()``.
    handler = logging.FileHandler("discord.log", encoding="utf-8")
    client.run(os.environ["DISCORD_TOKEN"], log_handler=handler, log_level=logging.INFO)
 
-The log is in ``discord.log`` now, and not in the terminal any more. Only an error that ends the program is still shown there.
-``logging.DEBUG`` writes much more, also what users have entered.
+The log is written to ``discord.log`` instead of the terminal. Only errors that stop the program are printed in the terminal.
+``logging.DEBUG`` provides more detailed logs, which include the input of users.
 
-How do I ask for help?
-``````````````````````
+Reporting an issue
+``````````````````
 
-Search the `issues on GitHub <https://github.com/gunyu1019/discord-extension-interaction/issues>`__ first, and open a new one if there is no answer. It should have:
+Search the `issues on GitHub <https://github.com/gunyu1019/discord-extension-interaction/issues>`__ and create a new issue if the problem has not been reported. Include the following information.
 
-* what you did, what you expected and what happened instead
-* the whole error from the terminal, from ``Traceback`` to the last line
-* the smallest code that shows the problem, **without your token**
-* the version of this package, and what ``python -m discord -v`` prints
+* The steps to reproduce the problem, the expected result and the actual result
+* The complete error in the terminal, from ``Traceback`` to the last line
+* A minimal code example that reproduces the problem, **without the token**
+* The version of the package and the output of ``python -m discord -v``
