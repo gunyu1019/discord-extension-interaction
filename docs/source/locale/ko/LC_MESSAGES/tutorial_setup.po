@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 19:05+0900\n"
+"POT-Creation-Date: 2026-12-27 20:35+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -21,84 +21,69 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:2
-msgid "Preparing your bot"
-msgstr "봇 준비하기"
+msgid "Setting up"
+msgstr "개발 환경 설정하기"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:4
 msgid ""
-"In this chapter you prepare everything a bot needs: Python, this package,"
-" an application at Discord and a server to try the bot in. You do not "
-"write any code yet. At the end, the bot is a member of your server and "
-"your computer knows its token."
+"Prepares the development environment for the tutorial: installing Python "
+"and the package, creating an application on Discord, and adding the bot "
+"to a server. A Discord account and a server with the permission to add "
+"bots are required. A separate server for testing is recommended."
 msgstr ""
-"이번 장에서는 봇을 만들기 전에 필요한 것을 모두 준비합니다. 파이썬과 패키지를 설치하고, 디스코드에 애플리케이션을 만들고, 봇을 "
-"시험할 서버에 초대합니다. 아직 코드는 쓰지 않습니다. 이 장을 마치면 봇이 서버에 들어와 있고, 봇의 토큰이 컴퓨터에 준비됩니다."
+"튜토리얼에 필요한 개발 환경을 설정합니다. 파이썬과 패키지를 설치하고, 디스코드에 애플리케이션을 생성한 뒤 서버에 봇을 초대합니다."
+" 디스코드 계정과 봇을 초대할 권한이 있는 서버가 필요하며, 테스트용 서버를 별도로 생성하는 것을 권장합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:8
+msgid "1. Checking the Python version"
+msgstr "1. 파이썬 버전 확인"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:10
 msgid ""
-"You need a Discord account and a server where you can add bots. If you do"
-" not have one, create a server just for this tutorial, so that your "
-"experiments do not disturb anyone."
-msgstr ""
-"디스코드 계정과 봇을 초대할 수 있는 서버가 필요합니다. 서버가 없다면 튜토리얼용으로 하나 만드세요. 다른 사람에게 방해가 되지 "
-"않아 마음껏 시험할 수 있습니다."
+"Python 3.10 or higher is required. Run the following command in a "
+"terminal to check the installed version."
+msgstr "Python 3.10 이상이 필요합니다. 터미널에서 다음 명령을 실행하여 설치된 버전을 확인합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:12
-msgid "1. Check your Python version"
-msgstr "1. 파이썬 버전 확인하기"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:14
-msgid ""
-"Python 3.10 or higher is required. Open a terminal and check which "
-"version you have."
-msgstr "Python 3.10 이상이 필요합니다. 터미널을 열고 설치된 버전을 확인합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:16
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:36
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:148
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:30
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:136
 msgid "Windows (PowerShell)"
 msgstr "Windows (PowerShell)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:16
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:12
 msgid "py -3 --version"
 msgstr "py -3 --version"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:21
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:44
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:153
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:17
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:38
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:141
 msgid "macOS/Linux"
 msgstr "macOS/Linux"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:21
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:17
 msgid "python3 --version"
 msgstr "python3 --version"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:26
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:22
 msgid ""
-"If the version is older or the command is not found, install Python from "
+"If the version is lower or the command is not found, install Python from "
 "`python.org <https://www.python.org/downloads/>`__."
 msgstr ""
-"버전이 낮거나 명령을 찾을 수 없다고 나오면 `python.org "
-"<https://www.python.org/downloads/>`__\\ 에서 파이썬을 설치하세요."
+"버전이 낮거나 명령을 찾을 수 없는 경우 `python.org "
+"<https://www.python.org/downloads/>`__\\ 에서 파이썬을 설치합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:29
-msgid "2. Create a virtual environment"
-msgstr "2. 가상환경 만들기"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:25
+msgid "2. Creating a virtual environment"
+msgstr "2. 가상환경 생성"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:31
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:27
 msgid ""
-"A virtual environment is a folder with packages of its own. What you "
-"install for this bot stays in there and does not get in the way of your "
-"other projects."
-msgstr "가상환경은 패키지를 따로 모아 두는 폴더입니다. 이 봇을 위해 설치한 패키지가 그 안에만 있으므로 다른 프로젝트와 섞이지 않습니다."
+"A virtual environment is a separate environment in which packages are "
+"installed per project. Create a project folder and a virtual environment,"
+" and activate it."
+msgstr "가상환경은 프로젝트별로 패키지를 분리하여 설치하는 환경입니다. 프로젝트 폴더와 가상환경을 생성하고 활성화합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:34
-msgid ""
-"Create a folder for the bot and a virtual environment in it, and activate"
-" the environment."
-msgstr "봇을 만들 폴더와 그 안의 가상환경을 만들고, 가상환경을 활성화합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:36
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:30
 msgid ""
 "mkdir my-bot\n"
 "cd my-bot\n"
@@ -110,7 +95,7 @@ msgstr ""
 "py -3 -m venv .venv\n"
 ".venv\\Scripts\\Activate.ps1"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:44
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:38
 msgid ""
 "mkdir my-bot\n"
 "cd my-bot\n"
@@ -122,36 +107,35 @@ msgstr ""
 "python3 -m venv .venv\n"
 "source .venv/bin/activate"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:52
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:46
 msgid ""
-"The line in which you type now begins with ``(.venv)``. While it does, "
-"the command is ``python`` on every system."
+"When the environment is active, the prompt of the terminal begins with "
+"``(.venv)``. In this state, the ``python`` command can be used on every "
+"operating system."
 msgstr ""
-"이제 입력하는 줄의 맨 앞에 ``(.venv)``\\ 가 표시됩니다. 이 표시가 있는 동안에는 어느 운영체제에서나 "
-"``python``\\ 이라고 입력합니다."
+"가상환경이 활성화되면 터미널의 프롬프트 앞에 ``(.venv)``\\ 가 표시됩니다. 이 상태에서는 운영체제와 관계없이 "
+"``python`` 명령을 사용할 수 있습니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:51
+msgid ""
+"The activation applies only to the current terminal window. In a new "
+"window, move to the project folder and run the last line of the commands "
+"above again."
+msgstr "가상환경은 현재 터미널 창에서만 활성화됩니다. 새 창을 연 경우 프로젝트 폴더로 이동한 뒤 위 명령의 마지막 줄을 다시 실행합니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:55
+msgid "3. Installing the package"
+msgstr "3. 패키지 설치"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:57
-msgid ""
-"Activating only affects the current terminal window. When you open a new "
-"one, go to the folder and activate the environment again. The last line "
-"above is enough for that."
-msgstr ""
-"가상환경은 지금 열려 있는 터미널 창에서만 활성화됩니다. 새 창을 열었다면 봇 폴더로 이동한 뒤 다시 활성화하세요. 위 명령의 "
-"마지막 줄만 실행하면 됩니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:61
-msgid "3. Install the package"
-msgstr "3. 패키지 설치하기"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:63
 msgid "python -m pip install -U discord-extension-interaction"
 msgstr "python -m pip install -U discord-extension-interaction"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:67
-msgid "Check that it works."
-msgstr "설치가 잘 되었는지 확인합니다."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:61
+msgid "Check the installed version. It must be ``1.0.0`` or higher."
+msgstr "설치된 버전을 확인합니다. ``1.0.0`` 이상이어야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:69
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:63
 msgid ""
 "python -c \"from discord.ext import interaction; "
 "print(interaction.__version__)\""
@@ -159,286 +143,269 @@ msgstr ""
 "python -c \"from discord.ext import interaction; "
 "print(interaction.__version__)\""
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:73
-msgid "This prints the installed version. It has to be ``1.0.0`` or higher."
-msgstr "설치된 버전이 출력됩니다. ``1.0.0`` 이상이어야 합니다."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:68
+msgid "4. Creating an application"
+msgstr "4. 애플리케이션 생성"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:76
-msgid "4. Create an application"
-msgstr "4. 애플리케이션 만들기"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:78
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:70
 msgid ""
-"Discord knows your bot as an *application*. You create it on Discord's "
-"website for developers."
-msgstr "디스코드에서는 봇을 *애플리케이션*\\ 으로 관리합니다. 애플리케이션은 디스코드의 개발자용 사이트에서 만듭니다."
+"On Discord, a bot belongs to an *application*. Applications are created "
+"in the Developer Portal."
+msgstr "디스코드의 봇은 *애플리케이션*\\ 에 속하며, 애플리케이션은 Developer Portal에서 생성합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:80
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:72
 msgid ""
-"Open the `Developer Portal "
-"<https://discord.com/developers/applications>`__ and log in."
+"Log in to the `Developer Portal "
+"<https://discord.com/developers/applications>`__."
 msgstr ""
 "`Developer Portal <https://discord.com/developers/applications>`__\\ 에 "
-"접속해서 로그인합니다."
+"로그인합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:81
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:73
 msgid "Click **New Application**."
-msgstr "**New Application**\\ 을 누릅니다."
+msgstr "**New Application**\\ 을 클릭합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:82
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:74
 msgid "Enter a name and click **Create**."
-msgstr "이름을 입력하고 **Create**\\ 를 누릅니다."
+msgstr "이름을 입력하고 **Create**\\ 를 클릭합니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:76
+msgid "The bot is created together with the application."
+msgstr "봇은 애플리케이션과 함께 생성되므로 별도로 추가하지 않아도 됩니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:80
+msgid "Creating a new application"
+msgstr "새 애플리케이션 생성 화면"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:84
 msgid ""
-"The application has a bot from the start, so there is nothing else to "
-"create."
-msgstr "애플리케이션을 만들면 봇도 함께 생기므로 봇을 따로 만들 필요는 없습니다."
+"Use a new application for the tutorial, not the one of an existing bot. "
+"The code of the next chapter deletes all commands of the application that"
+" are not defined in the code."
+msgstr ""
+"기존에 운영하는 봇이 있더라도 튜토리얼에는 새 애플리케이션을 사용해야 합니다. 다음 단계의 코드를 실행하면 애플리케이션에 등록된 "
+"명령어 중 코드에 없는 명령어가 모두 삭제됩니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:88
-msgid "The window for the new application"
-msgstr "새 애플리케이션을 만드는 창"
+msgid "5. Adding the bot to a server"
+msgstr "5. 서버에 봇 초대"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:90
+msgid ""
+"Configure the permissions of the bot and add it to the server with an "
+"install link."
+msgstr "봇의 권한을 설정하고 설치 링크를 통해 서버에 초대합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:92
-msgid ""
-"Use a new application for this tutorial, even if you already have a bot. "
-"The program of the next chapter deletes the commands of the application "
-"that are not in its code."
-msgstr ""
-"이미 운영하는 봇이 있더라도 튜토리얼에는 새 애플리케이션을 쓰세요. 다음 장에서 만드는 프로그램은 코드에 없는 명령어를 그 "
-"애플리케이션에서 삭제합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:96
-msgid "5. Add the bot to your server"
-msgstr "5. 서버에 봇 초대하기"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:98
-msgid ""
-"An install link adds the bot to a server. You only have to choose what "
-"the bot may do there."
-msgstr "봇은 설치 링크로 초대합니다. 그 전에 봇이 서버에서 할 수 있는 일을 정합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:100
 msgid "Open the **Installation** page in the menu on the left."
 msgstr "왼쪽 메뉴에서 **Installation** 페이지를 엽니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:101
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:93
 msgid ""
-"Under **Installation Contexts**, make sure that **Guild Install** is "
-"selected. *Guild* is Discord's technical term for a server."
+"Check that **Guild Install** is selected under **Installation Contexts**."
+" *Guild* is the term for a server in the Discord API."
 msgstr ""
 "**Installation Contexts**\\ 에서 **Guild Install**\\ 이 선택되어 있는지 확인합니다. "
-"*Guild*\\ 는 디스코드의 개발 문서에서 서버를 부르는 말입니다."
+"*Guild*\\ 는 디스코드 API에서 서버를 의미합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:102
-msgid "Under **Install Link**, select **Discord Provided Link**."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:94
+msgid "Select **Discord Provided Link** under **Install Link**."
 msgstr "**Install Link**\\ 에서 **Discord Provided Link**\\ 를 선택합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:103
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:95
 msgid ""
-"Under **Default Install Settings**, add the scopes "
-"``applications.commands`` and ``bot`` to **Guild Install**."
+"Add the scopes ``applications.commands`` and ``bot`` to **Guild Install**"
+" under **Default Install Settings**."
 msgstr ""
 "**Default Install Settings**\\ 의 **Guild Install**\\ 에 "
 "``applications.commands``\\ 와 ``bot`` 스코프를 추가합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:104
-msgid "Choose **Send Messages** in the **Permissions** menu that appears now."
-msgstr "새로 나타난 **Permissions** 메뉴에서 **Send Messages**\\ 를 고릅니다."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:96
+msgid "Select **Send Messages** in the **Permissions** menu."
+msgstr "**Permissions** 메뉴에서 **Send Messages**\\ 를 선택합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:105
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:97
 msgid "Save the changes and copy the install link."
-msgstr "변경 내용을 저장하고 설치 링크를 복사합니다."
+msgstr "변경 사항을 저장하고 설치 링크를 복사합니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:98
+msgid ""
+"Open the link in a browser, select the option to add the bot to a server,"
+" and select the server."
+msgstr "브라우저에서 링크를 열고, 서버에 추가하는 항목을 선택한 뒤 초대할 서버를 선택합니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:102
+msgid "The completed settings on the **Installation** page"
+msgstr "**Installation** 페이지의 설정 예시"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:106
-msgid ""
-"Open the link in your browser, choose to add the bot to a server, and "
-"select your server."
-msgstr "브라우저에서 링크를 열고, 서버에 추가하는 쪽을 고른 다음 봇을 초대할 서버를 선택합니다."
+msgid "The screen opened by the install link"
+msgstr "설치 링크로 연결되는 화면"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:110
-msgid "The **Installation** page with the finished settings"
-msgstr "설정을 마친 **Installation** 페이지"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:114
-msgid "The window that opens with the install link"
-msgstr "설치 링크를 열면 나오는 창"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:120
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:112
 msgid "Scope"
 msgstr "스코프"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:121
-msgid "What it allows"
-msgstr "허용하는 일"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:113
+msgid "Description"
+msgstr "설명"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:122
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:114
 msgid "``applications.commands``"
 msgstr "``applications.commands``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:123
-msgid "The application can have commands in the server."
-msgstr "애플리케이션이 서버에서 명령어를 제공할 수 있습니다."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:115
+msgid "Allows the application to register commands in the server"
+msgstr "서버에 명령어를 등록할 수 있는 권한"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:124
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:116
 msgid "``bot``"
 msgstr "``bot``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:125
-msgid "The bot joins the server as a member."
-msgstr "봇이 서버에 멤버로 들어옵니다."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:117
+msgid "Adds the bot to the server as a member"
+msgstr "봇이 서버에 멤버로 참가할 수 있는 권한"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:119
+msgid ""
+"The bot is added to the member list of the server. It is displayed as "
+"offline until the program is running."
+msgstr "초대가 완료되면 서버의 멤버 목록에 봇이 추가됩니다. 프로그램을 실행하기 전까지는 오프라인으로 표시됩니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:122
+msgid "6. Storing the token"
+msgstr "6. 토큰 설정"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:124
+msgid ""
+"The token is the credential with which the bot logs in. The bot can be "
+"controlled by anyone who has it, so the token must not be written in the "
+"code. The tutorial stores it in an *environment variable*, which programs"
+" started from the terminal can read."
+msgstr ""
+"토큰은 봇이 로그인할 때 사용하는 인증 정보입니다. 토큰이 유출되면 다른 사람이 봇을 제어할 수 있으므로 코드에 직접 작성하지 "
+"않습니다. 튜토리얼에서는 터미널에서 실행한 프로그램이 읽을 수 있는 *환경 변수*\\ 에 토큰을 저장합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:127
-msgid ""
-"The bot is in the member list of your server now. It is offline, because "
-"the program that controls it does not exist yet."
-msgstr "이제 서버의 멤버 목록에 봇이 보입니다. 봇을 움직일 프로그램이 아직 없으므로 오프라인으로 표시됩니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:131
-msgid "6. Store the token"
-msgstr "6. 토큰 보관하기"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:133
-msgid ""
-"The token is the password of your bot. Whoever knows it controls the bot."
-" That is why it does not belong in your code, which you may want to share"
-" one day."
-msgstr ""
-"토큰은 봇의 비밀번호입니다. 토큰을 아는 사람은 누구나 봇을 조종할 수 있습니다. 코드는 언젠가 다른 사람과 공유할 수도 있으므로 "
-"토큰을 코드에 적으면 안 됩니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:136
-msgid ""
-"Instead, you store it in an *environment variable*. That is a named value"
-" which the terminal keeps and passes on to the programs you start in it."
-msgstr ""
-"대신 *환경 변수*\\ 에 보관합니다. 환경 변수는 터미널이 이름을 붙여 기억하는 값으로, 그 터미널에서 실행한 프로그램이 읽을 수"
-" 있습니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:139
 msgid "Open the **Bot** page in the Developer Portal."
 msgstr "Developer Portal에서 **Bot** 페이지를 엽니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:140
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:128
 msgid ""
-"Click **Reset Token** under **Token** and copy the new token. It is shown"
-" only this once. If you lose it, reset it again."
+"Click **Reset Token** under **Token** and copy the issued token. The "
+"token is displayed only once. If it is lost, it must be reset again."
 msgstr ""
-"**Token** 아래의 **Reset Token**\\ 을 누르고 새 토큰을 복사합니다. 토큰은 이때 한 번만 보여 줍니다. "
-"잃어버렸다면 다시 재설정하세요."
+"**Token** 항목의 **Reset Token**\\ 을 클릭하고 발급된 토큰을 복사합니다. 토큰은 발급 시 한 번만 표시되며,"
+" 분실한 경우 재발급해야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:144
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:132
 msgid "**Reset Token** on the **Bot** page"
 msgstr "**Bot** 페이지의 **Reset Token**"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:146
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:134
 msgid ""
-"Set the variable ``DISCORD_TOKEN`` in the terminal of your virtual "
-"environment. Replace the text between the quotation marks with your "
-"token."
-msgstr "가상환경을 활성화한 터미널에서 ``DISCORD_TOKEN`` 변수를 설정합니다. 따옴표 안의 글을 복사한 토큰으로 바꾸세요."
+"In the terminal with the active virtual environment, set the variable "
+"``DISCORD_TOKEN`` to the copied token."
+msgstr "가상환경이 활성화된 터미널에서 ``DISCORD_TOKEN`` 변수에 복사한 토큰을 설정합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:148
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:136
 msgid "$env:DISCORD_TOKEN = \"paste your token here\""
 msgstr "$env:DISCORD_TOKEN = \"여기에 토큰을 붙여넣으세요\""
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:153
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:141
 msgid "export DISCORD_TOKEN=\"paste your token here\""
 msgstr "export DISCORD_TOKEN=\"여기에 토큰을 붙여넣으세요\""
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:158
-msgid "Check that Python finds the variable. This does not show the token itself."
-msgstr "파이썬이 변수를 읽을 수 있는지 확인합니다. 이 명령은 토큰을 화면에 보여 주지 않습니다."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:146
+msgid ""
+"Check that Python can read the variable. The command does not print the "
+"token."
+msgstr "파이썬에서 변수를 읽을 수 있는지 확인합니다. 토큰 값은 출력되지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:160
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:148
 msgid "python -c \"import os; print('DISCORD_TOKEN' in os.environ)\""
 msgstr "python -c \"import os; print('DISCORD_TOKEN' in os.environ)\""
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:164
-msgid "If it prints ``True``, everything is ready."
-msgstr "``True``\\ 가 출력되면 준비가 끝났습니다."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:152
+msgid "If ``True`` is printed, the setup is complete."
+msgstr "``True``\\ 가 출력되면 설정이 완료된 상태입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:168
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:156
 msgid ""
-"The variable only exists in this terminal window. Set it again when you "
-"open a new one."
-msgstr "이 변수는 지금 열려 있는 터미널 창에만 있습니다. 새 창을 열었다면 다시 설정하세요."
+"The variable applies only to the current terminal window. It must be set "
+"again in a new window."
+msgstr "환경 변수는 현재 터미널 창에만 적용됩니다. 새 창을 연 경우 다시 설정해야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:172
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:160
 msgid ""
-"Never show your token to anyone. Do not post it in a chat, a screenshot "
-"or on GitHub. If someone has seen it, click **Reset Token** right away. "
-"The old token stops working then."
+"Do not share the token in chats, screenshots or public repositories. If "
+"the token is exposed, click **Reset Token** immediately. The previous "
+"token is invalidated."
 msgstr ""
-"토큰을 다른 사람에게 보여 주지 마세요. 채팅이나 화면 사진, GitHub에 올려서도 안 됩니다. 누군가 토큰을 보았다면 바로 "
-"**Reset Token**\\ 을 누르세요. 이전 토큰은 더 이상 쓸 수 없게 됩니다."
+"채팅, 스크린샷, GitHub 등에 토큰을 공개하지 않습니다. 토큰이 유출된 경우 즉시 **Reset Token**\\ 을 클릭하여"
+" 재발급합니다. 재발급하면 이전 토큰은 사용할 수 없습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:176
-msgid "Common mistakes"
-msgstr "자주 하는 실수"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:164
+msgid "Troubleshooting"
+msgstr "문제 해결"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:182
-msgid "What you see"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:170
+msgid "Symptom"
 msgstr "증상"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:183
-msgid "What to do"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:171
+msgid "Solution"
 msgstr "해결 방법"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:184
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:172
 msgid "PowerShell reports that running scripts is disabled on this system"
-msgstr "PowerShell에 \"이 시스템에서 스크립트를 실행할 수 없으므로\"라는 오류가 나옵니다"
+msgstr "PowerShell에서 \"이 시스템에서 스크립트를 실행할 수 없으므로\" 오류 발생"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:185
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:173
 msgid ""
 "Run ``Set-ExecutionPolicy -Scope Process RemoteSigned`` and activate the "
-"environment again. This allows scripts in the current window only."
+"environment again. The setting applies only to the current window."
 msgstr ""
 "``Set-ExecutionPolicy -Scope Process RemoteSigned``\\ 를 실행한 뒤 가상환경을 다시 "
-"활성화하세요. 지금 열려 있는 창에서만 스크립트 실행을 허용합니다."
+"활성화합니다. 이 설정은 현재 창에만 적용됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:186
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:174
 msgid "``ModuleNotFoundError: No module named 'discord'``"
 msgstr "``ModuleNotFoundError: No module named 'discord'``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:187
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:175
 msgid ""
-"The virtual environment is not active in this terminal. Activate it, and "
-"install the package if you did that before activating."
-msgstr "이 터미널에서 가상환경이 활성화되지 않았습니다. 가상환경을 활성화하세요. 활성화하기 전에 패키지를 설치했다면 다시 설치해야 합니다."
+"The virtual environment is not active. Activate it, and install the "
+"package again if it was installed outside of the environment."
+msgstr "가상환경이 활성화되지 않은 상태입니다. 가상환경을 활성화하고, 활성화하기 전에 패키지를 설치했다면 다시 설치합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:188
-msgid "The check of the token prints ``False``"
-msgstr "토큰을 확인하는 명령이 ``False``\\ 를 출력합니다"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:176
+msgid "The token check prints ``False``"
+msgstr "토큰 확인 명령에서 ``False`` 출력"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:189
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:177
 msgid ""
-"The variable was set in another terminal window. Set it in the one you "
-"are using."
-msgstr "다른 터미널 창에서 변수를 설정했습니다. 지금 쓰는 창에서 설정하세요."
+"The variable was set in a different terminal window. Set it in the "
+"current window."
+msgstr "다른 터미널 창에서 환경 변수를 설정한 경우입니다. 현재 창에서 다시 설정합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:190
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:178
 msgid "The bot is not in the member list"
-msgstr "멤버 목록에 봇이 없습니다"
+msgstr "멤버 목록에 봇이 없음"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:191
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:179
 msgid ""
-"The scope ``bot`` was missing in the install link. Add it on the "
-"**Installation** page, save, and open the link again."
+"The install link does not include the ``bot`` scope. Add the scope on the"
+" **Installation** page, save the changes and open the link again."
 msgstr ""
-"설치 링크에 ``bot`` 스코프가 빠져 있었습니다. **Installation** 페이지에서 추가하고 저장한 뒤 링크를 다시 "
-"여세요."
+"설치 링크에 ``bot`` 스코프가 포함되지 않은 경우입니다. **Installation** 페이지에서 스코프를 추가하고 저장한 뒤"
+" 링크를 다시 엽니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:194
-msgid "Next chapter"
-msgstr "다음 장"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:182
+msgid "Next steps"
+msgstr "다음 단계"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:196
-msgid ""
-"Your bot is in the server, but it can not do anything yet. In "
-":doc:`tutorial_first_command` you write the program that brings it to "
-"life."
-msgstr ""
-"봇이 서버에 들어왔지만 아직 아무 일도 하지 못합니다. :doc:`tutorial_first_command`\\ 에서 봇을 움직이는"
-" 프로그램을 만듭니다."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:184
+msgid "Create the first command of the bot in :doc:`tutorial_first_command`."
+msgstr ":doc:`tutorial_first_command`\\ 에서 봇의 첫 번째 명령어를 생성합니다."
 
