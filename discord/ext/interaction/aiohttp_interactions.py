@@ -135,7 +135,9 @@ class AiohttpInteractionAdapter:
         hexadecimal characters or as 32 bytes.
     inline_handler: Optional[Callable[[InteractionContext], Awaitable[Optional[dict]]]]
         A coroutine function that gets the context of every interaction and returns the
-        whole `interaction response`_, e.g. ``{"type": 4, "data": {"content": "Hi"}}``,
+        whole `interaction response
+        <https://docs.discord.com/developers/interactions/receiving-and-responding>`__,
+        e.g. ``{"type": 4, "data": {"content": "Hi"}}``,
         which becomes the body of the HTTP response. No registered command, component
         handler, View or event runs. The raw interaction is ``ctx.envelope``.
 
@@ -164,9 +166,6 @@ class AiohttpInteractionAdapter:
     ------
     ValueError
         The public key or a limit is invalid.
-
-    .. _interaction response:
-        https://docs.discord.com/developers/interactions/receiving-and-responding
     """
 
     def __init__(

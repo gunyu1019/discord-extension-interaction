@@ -98,14 +98,30 @@ class CommandPermission:
     def everyone(
         cls, guild: int | str | _Snowflake, permission: bool
     ) -> CommandPermission:
-        """The overwrite for all members of ``guild``."""
+        """The overwrite for all members of a guild.
+
+        Parameters
+        ----------
+        guild: int | str | discord.abc.Snowflake
+            The guild.
+        permission: bool
+            Whether the command is allowed.
+        """
         return cls(_to_id(guild, "guild"), CommandPermissionType.ROLE, permission)
 
     @classmethod
     def all_channels(
         cls, guild: int | str | _Snowflake, permission: bool
     ) -> CommandPermission:
-        """The overwrite for all channels of ``guild``."""
+        """The overwrite for all channels of a guild.
+
+        Parameters
+        ----------
+        guild: int | str | discord.abc.Snowflake
+            The guild.
+        permission: bool
+            Whether the command is allowed.
+        """
         return cls(
             _to_id(guild, "guild") - 1, CommandPermissionType.CHANNEL, permission
         )
@@ -149,8 +165,11 @@ class GuildCommandPermissions:
         The command ID, or the application ID for the overwrites that apply to every
         command without overwrites of its own.
     application_id: int
+        The ID of the application.
     guild_id: int
+        The ID of the guild.
     permissions: list[CommandPermission]
+        The overwrites.
     """
 
     __slots__ = ("id", "application_id", "guild_id", "permissions")
@@ -227,6 +246,18 @@ class CommandPermissionsAPI:
     ) -> list[GuildCommandPermissions]:
         """Fetches the overwrites of every command of the application in a guild.
 
+        Parameters
+        ----------
+        application_id: int | str | discord.abc.Snowflake
+            The application.
+        guild_id: int | str | discord.abc.Snowflake
+            The guild.
+
+        Returns
+        -------
+        list[GuildCommandPermissions]
+            One object for each command that has overwrites.
+
         Raises
         ------
         discord.HTTPException
@@ -249,6 +280,20 @@ class CommandPermissionsAPI:
     ) -> GuildCommandPermissions:
         """Fetches the overwrites of one command in a guild.
 
+        Parameters
+        ----------
+        application_id: int | str | discord.abc.Snowflake
+            The application.
+        guild_id: int | str | discord.abc.Snowflake
+            The guild.
+        command_id: int | str | discord.abc.Snowflake
+            The command.
+
+        Returns
+        -------
+        GuildCommandPermissions
+            The overwrites of the command.
+
         Raises
         ------
         discord.NotFound
@@ -267,6 +312,22 @@ class CommandPermissionsAPI:
         permissions: Iterable[CommandPermission],
     ) -> GuildCommandPermissions:
         """Replaces all overwrites of one command in a guild.
+
+        Parameters
+        ----------
+        application_id: int | str | discord.abc.Snowflake
+            The application.
+        guild_id: int | str | discord.abc.Snowflake
+            The guild.
+        command_id: int | str | discord.abc.Snowflake
+            The command.
+        permissions: Iterable[CommandPermission]
+            The new overwrites; max 100.
+
+        Returns
+        -------
+        GuildCommandPermissions
+            The overwrites as they are now.
 
         Raises
         ------
