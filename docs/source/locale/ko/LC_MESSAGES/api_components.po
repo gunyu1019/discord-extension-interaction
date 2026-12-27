@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 03:54+0900\n"
+"POT-Creation-Date: 2026-12-27 13:05+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -24,7 +24,854 @@ msgstr ""
 msgid "Components"
 msgstr "컴포넌트"
 
-#: ../../source/api_components.rst:4
-msgid "This page is not written yet."
-msgstr "아직 준비 중인 페이지입니다."
+#: ../../source/api_components.rst:6
+msgid ""
+"Components are the buttons, menus and layouts of a message. They are "
+"passed as a list to ``components=``, for example of "
+":meth:`InteractionContext.send`."
+msgstr ""
+"컴포넌트는 메시지에 넣는 버튼, 메뉴, 레이아웃입니다. :meth:`InteractionContext.send` 같은 메서드의 "
+"``components=``\\ 에 리스트로 전달합니다."
+
+#: ../../source/api_components.rst:10
+msgid "Receiving components"
+msgstr "컴포넌트 받기"
+
+#: discord.ext.interaction.component_events.detect_component:1 of
+msgid ""
+"A decorator that makes a function handle the components with a "
+"``custom_id``."
+msgstr "지정한 ``custom_id``\\ 의 컴포넌트를 처리하는 함수를 만드는 데코레이터입니다."
+
+#: discord.ext.interaction.component_events.detect_component:3 of
+msgid ""
+"Register the result, a :class:`DetectComponent`, with "
+":meth:`Client.add_detect_component`."
+msgstr ""
+"결과로 만들어지는 :class:`DetectComponent`\\ 를 "
+":meth:`Client.add_detect_component`\\ 로 등록하세요."
+
+#: discord.ext.interaction.component_events.detect_component:6 of
+msgid ""
+"``on_component_complete`` or ``on_component_error`` follow the function. "
+"An error also reaches :meth:`discord.Client.on_error`."
+msgstr ""
+"함수가 끝나면 ``on_component_complete``\\ 나 ``on_component_error`` 이벤트가 발생합니다. "
+"오류는 :meth:`discord.Client.on_error`\\ 에도 전달됩니다."
+
+#: ../../source/api_components.rst
+msgid "Parameters"
+msgstr "매개변수"
+
+#: discord.ext.interaction.component_events.detect_component:9 of
+msgid "The class to construct with. You usually don't change ``cls``."
+msgstr "객체를 만들 때 쓸 클래스입니다. 보통은 바꿀 필요가 없습니다."
+
+#: discord.ext.interaction.component_events.detect_component:11 of
+msgid ""
+"The ``custom_id`` to handle. The name of the function if not given. A "
+"pattern has to match the whole ``custom_id``; the function reads the "
+"match from ``ctx.custom_id_match``."
+msgstr ""
+"처리할 ``custom_id``\\ 입니다. 지정하지 않으면 함수 이름을 씁니다. 정규식은 ``custom_id`` 전체와 일치해야"
+" 하며, 일치한 결과는 함수에서 ``ctx.custom_id_match``\\ 로 읽습니다."
+
+#: discord.ext.interaction.component_events.detect_component:15 of
+msgid ""
+"The component class to handle, e.g. :class:`Button`. Every class if not "
+"given."
+msgstr "처리할 컴포넌트의 클래스입니다. 예를 들어 :class:`Button`\\ 입니다. 지정하지 않으면 모든 컴포넌트를 처리합니다."
+
+#: discord.ext.interaction.component_events.DetectComponent:1 of
+msgid "A function that handles the components with a ``custom_id``."
+msgstr "지정한 ``custom_id``\\ 의 컴포넌트를 처리하는 함수입니다."
+
+#: discord.ext.interaction.component_events.DetectComponent:3 of
+msgid ""
+"It is made by :func:`detect_component` and registered with "
+":meth:`Client.add_detect_component`, or together with its cog."
+msgstr ""
+":func:`detect_component`\\ 가 만들며, :meth:`Client.add_detect_component`\\ 로"
+" 등록합니다. Cog 안에 있으면 Cog와 함께 등록됩니다."
+
+#: discord.ext.interaction.component_events.DetectComponent:8 of
+msgid "The ``custom_id`` it handles."
+msgstr "처리하는 ``custom_id``\\ 입니다."
+
+#: discord.ext.interaction.base.Components
+#: discord.ext.interaction.base.UnknownComponent
+#: discord.ext.interaction.component_events.DetectComponent
+#: discord.ext.interaction.interactive_component.BaseSelection
+#: discord.ext.interaction.interactive_component.Button
+#: discord.ext.interaction.interactive_component.ChannelSelection
+#: discord.ext.interaction.interactive_component.SelectOption
+#: discord.ext.interaction.interactive_component.Selection
+#: discord.ext.interaction.layout_component.ActionRow
+#: discord.ext.interaction.layout_component.UnfurledMediaItem of
+msgid "type"
+msgstr "유형"
+
+#: discord.ext.interaction.component_events.DetectComponent:10 of
+msgid "Union[str, re.Pattern]"
+msgstr "Union[str, re.Pattern]"
+
+#: discord.ext.interaction.component_events.DetectComponent:14 of
+msgid "The component class it handles. ``None`` for every class."
+msgstr "처리하는 컴포넌트의 클래스입니다. 모든 컴포넌트를 처리하면 ``None``\\ 입니다."
+
+#: discord.ext.interaction.component_events.DetectComponent:16 of
+msgid "Optional[Type[Components]]"
+msgstr "Optional[Type[Components]]"
+
+#: ../../source/api_components.rst:19
+msgid "Buttons"
+msgstr "버튼"
+
+#: discord.ext.interaction.interactive_component.Button:1 of
+msgid "A button."
+msgstr "버튼입니다."
+
+#: discord.ext.interaction.interactive_component.Button:5 of
+msgid ""
+"The style of the button. It may be left out with ``sku_id``, which makes "
+"a premium button."
+msgstr "버튼의 스타일입니다. ``sku_id``\\ 를 지정하면 생략할 수 있으며, 이때는 프리미엄 버튼이 됩니다."
+
+#: discord.ext.interaction.interactive_component.Button:8 of
+msgid "Union[discord.ButtonStyle, int]"
+msgstr "Union[discord.ButtonStyle, int]"
+
+#: discord.ext.interaction.interactive_component.Button:12 of
+msgid "The text on the button; max 80 characters."
+msgstr "버튼에 보이는 글입니다. 최대 80자입니다."
+
+#: discord.ext.interaction.interactive_component.BaseSelection:20
+#: discord.ext.interaction.interactive_component.Button:14
+#: discord.ext.interaction.interactive_component.Button:28
+#: discord.ext.interaction.interactive_component.Button:35
+#: discord.ext.interaction.interactive_component.SelectOption:19 of
+msgid "Optional[str]"
+msgstr "Optional[str]"
+
+#: discord.ext.interaction.interactive_component.Button:18 of
+msgid ""
+"The emoji of the button, if available. A string is a unicode emoji or "
+"``<:name:id>``. A dict has the keys ``id``, ``name`` and ``animated``."
+msgstr ""
+"버튼에 넣을 이모지입니다. 문자열로는 유니코드 이모지나 ``<:name:id>``\\ 를 적습니다. 딕셔너리에는 ``id``, "
+"``name``, ``animated`` 키를 씁니다."
+
+#: discord.ext.interaction.interactive_component.Button:21
+#: discord.ext.interaction.interactive_component.SelectOption:26 of
+msgid "Optional[Union[str, discord.PartialEmoji, discord.Emoji, dict]]"
+msgstr "Optional[Union[str, discord.PartialEmoji, discord.Emoji, dict]]"
+
+#: discord.ext.interaction.interactive_component.Button:25 of
+msgid ""
+"The ID that the bot recognizes the button by; max 100 characters. The "
+"user does not see it. Link and premium buttons have none."
+msgstr "봇이 버튼을 구분하는 ID입니다. 최대 100자이며 사용자에게는 보이지 않습니다. 링크 버튼과 프리미엄 버튼에는 없습니다."
+
+#: discord.ext.interaction.interactive_component.Button:32 of
+msgid ""
+"Where a button of the style ``link`` (5) leads. The bot is not told when "
+"it is used."
+msgstr "``link``\\ (5) 스타일의 버튼이 여는 주소입니다. 이 버튼을 눌러도 봇에게는 알림이 오지 않습니다."
+
+#: discord.ext.interaction.interactive_component.Button:39 of
+msgid "Whether the button can not be used."
+msgstr "누를 수 없는 버튼인지 정합니다."
+
+#: discord.ext.interaction.interactive_component.BaseSelection:14
+#: discord.ext.interaction.interactive_component.BaseSelection:39
+#: discord.ext.interaction.interactive_component.Button:41
+#: discord.ext.interaction.interactive_component.SelectOption:32 of
+msgid "Optional[bool]"
+msgstr "Optional[bool]"
+
+#: discord.ext.interaction.interactive_component.Button:45 of
+msgid ""
+"The SKU that a button of the style ``premium`` (6) offers. An object with"
+" an ``id`` is accepted. Such a button has no label, emoji, ``custom_id`` "
+"or URL."
+msgstr ""
+"``premium``\\ (6) 스타일의 버튼이 판매하는 SKU입니다. ``id``\\ 가 있는 객체도 받습니다. 이 버튼에는 글,"
+" 이모지, ``custom_id``, 주소를 넣을 수 없습니다."
+
+#: discord.ext.interaction.base.Components:13
+#: discord.ext.interaction.interactive_component.BaseSelection:26
+#: discord.ext.interaction.interactive_component.BaseSelection:32
+#: discord.ext.interaction.interactive_component.Button:48 of
+msgid "Optional[int]"
+msgstr "Optional[int]"
+
+#: discord.ext.interaction.layout_component.ActionRow:1 of
+msgid "A row of buttons, or of one select menu."
+msgstr "버튼 여러 개 또는 선택 메뉴 하나를 놓는 한 줄입니다."
+
+#: discord.ext.interaction.layout_component.ActionRow:3 of
+msgid ""
+"Buttons that belong side by side have to be in the same row. A button or "
+"select menu outside of a row gets a row of its own when a message is "
+"sent."
+msgstr ""
+"버튼을 나란히 놓으려면 같은 ``ActionRow``\\ 에 넣어야 합니다. ``ActionRow`` 밖에 있는 버튼과 선택 메뉴는"
+" 메시지를 보낼 때 하나마다 한 줄을 차지합니다."
+
+#: discord.ext.interaction.layout_component.ActionRow:8 of
+msgid "Up to five :class:`Button` and :class:`OverflowMenu`, or one select menu."
+msgstr ":class:`Button`\\ 과 :class:`OverflowMenu`\\ 를 합쳐 최대 5개, 또는 선택 메뉴 하나입니다."
+
+#: discord.ext.interaction.layout_component.ActionRow:10 of
+msgid "list[Components]"
+msgstr "list[Components]"
+
+#: ../../source/api_components.rst:27
+msgid "Select menus"
+msgstr "선택 메뉴"
+
+#: discord.ext.interaction.interactive_component.Selection:1 of
+msgid "A select menu of options that you define."
+msgstr "선택지를 직접 정하는 선택 메뉴입니다."
+
+#: discord.ext.interaction.interactive_component.ChannelSelection:3
+#: discord.ext.interaction.interactive_component.MentionableSelection:3
+#: discord.ext.interaction.interactive_component.RoleSelection:3
+#: discord.ext.interaction.interactive_component.Selection:3
+#: discord.ext.interaction.interactive_component.UserSelection:3 of
+msgid "The other arguments are the attributes of :class:`BaseSelection`."
+msgstr "나머지 인수는 :class:`BaseSelection`\\ 의 속성과 같습니다."
+
+#: discord.ext.interaction.interactive_component.Selection:7 of
+msgid "The options of the menu; max 25."
+msgstr "메뉴의 선택지입니다. 최대 25개입니다."
+
+#: discord.ext.interaction.interactive_component.Selection:9 of
+msgid "list[SelectOption]"
+msgstr "list[SelectOption]"
+
+#: discord.ext.interaction.interactive_component.SelectOption:1 of
+msgid "An option of a :class:`Selection`."
+msgstr ":class:`Selection`\\ 의 선택지입니다."
+
+#: discord.ext.interaction.interactive_component.SelectOption:5 of
+msgid "What the user sees; max 100 characters."
+msgstr "사용자에게 보이는 글입니다. 최대 100자입니다."
+
+#: discord.ext.interaction.interactive_component.BaseSelection:8
+#: discord.ext.interaction.interactive_component.SelectOption:7
+#: discord.ext.interaction.interactive_component.SelectOption:13 of
+msgid "str"
+msgstr "str"
+
+#: discord.ext.interaction.interactive_component.SelectOption:11 of
+msgid "What the bot receives; max 100 characters."
+msgstr "봇이 받는 값입니다. 최대 100자입니다."
+
+#: discord.ext.interaction.interactive_component.SelectOption:17 of
+msgid "A further text below the label; max 100 characters."
+msgstr "글 아래에 보이는 설명입니다. 최대 100자입니다."
+
+#: discord.ext.interaction.interactive_component.SelectOption:23 of
+msgid ""
+"The emoji of the option, if available. A string is a unicode emoji or "
+"``<:name:id>``. A dict has the keys ``id``, ``name`` and ``animated``."
+msgstr ""
+"선택지에 넣을 이모지입니다. 문자열로는 유니코드 이모지나 ``<:name:id>``\\ 를 적습니다. 딕셔너리에는 ``id``, "
+"``name``, ``animated`` 키를 씁니다."
+
+#: discord.ext.interaction.interactive_component.SelectOption:30 of
+msgid "Whether the option is selected from the start."
+msgstr "처음부터 선택되어 있을지 정합니다."
+
+#: discord.ext.interaction.interactive_component.UserSelection:1 of
+msgid "A select menu of users."
+msgstr "사용자를 고르는 선택 메뉴입니다."
+
+#: discord.ext.interaction.interactive_component.UserSelection:5 of
+msgid ""
+"The preselected users. Takes a :class:`discord.User`, "
+":class:`discord.Member` or user ID, or a list of them. Their number has "
+"to be between ``min_values`` and ``max_values``."
+msgstr ""
+"미리 선택해 둘 사용자입니다. :class:`discord.User`, :class:`discord.Member`, 사용자 ID "
+"또는 그 리스트를 받습니다. 개수는 ``min_values``\\ 와 ``max_values`` 사이여야 합니다."
+
+#: discord.ext.interaction.ChannelSelection.default:1
+#: discord.ext.interaction.MentionableSelection.default:1
+#: discord.ext.interaction.RoleSelection.default:1
+#: discord.ext.interaction.UserSelection.default:1 of
+msgid "The preselected values. What the argument accepts can be assigned too."
+msgstr "미리 선택해 둔 값입니다. 인수로 받을 수 있는 값을 그대로 대입할 수도 있습니다."
+
+#: discord.ext.interaction.interactive_component.RoleSelection:1 of
+msgid "A select menu of roles."
+msgstr "역할을 고르는 선택 메뉴입니다."
+
+#: discord.ext.interaction.interactive_component.RoleSelection:5 of
+msgid ""
+"The preselected roles. Takes a :class:`discord.Role` or role ID, or a "
+"list of them. Their number has to be between ``min_values`` and "
+"``max_values``."
+msgstr ""
+"미리 선택해 둘 역할입니다. :class:`discord.Role`, 역할 ID 또는 그 리스트를 받습니다. 개수는 "
+"``min_values``\\ 와 ``max_values`` 사이여야 합니다."
+
+#: discord.ext.interaction.interactive_component.MentionableSelection:1 of
+msgid "A select menu of users and roles."
+msgstr "사용자와 역할을 고르는 선택 메뉴입니다."
+
+#: discord.ext.interaction.interactive_component.MentionableSelection:5 of
+msgid ""
+"The preselected users and roles. Takes a :class:`discord.User`, "
+":class:`discord.Member`, :class:`discord.Role` or "
+":class:`SelectDefaultValue`, or a list of them. A bare ID is not "
+"accepted, as it does not say what it belongs to. Their number has to be "
+"between ``min_values`` and ``max_values``."
+msgstr ""
+"미리 선택해 둘 사용자와 역할입니다. :class:`discord.User`, :class:`discord.Member`, "
+":class:`discord.Role`, :class:`SelectDefaultValue` 또는 그 리스트를 받습니다. ID만으로는"
+" 사용자인지 역할인지 알 수 없으므로 숫자 ID는 받지 않습니다. 개수는 ``min_values``\\ 와 "
+"``max_values`` 사이여야 합니다."
+
+#: discord.ext.interaction.interactive_component.ChannelSelection:1 of
+msgid "A select menu of channels."
+msgstr "채널을 고르는 선택 메뉴입니다."
+
+#: discord.ext.interaction.interactive_component.ChannelSelection:5 of
+msgid ""
+"The preselected channels. Takes a channel of a server, a "
+":class:`discord.Thread` or a channel ID, or a list of them. Their number "
+"has to be between ``min_values`` and ``max_values``."
+msgstr ""
+"미리 선택해 둘 채널입니다. 서버의 채널, :class:`discord.Thread`, 채널 ID 또는 그 리스트를 받습니다. "
+"개수는 ``min_values``\\ 와 ``max_values`` 사이여야 합니다."
+
+#: discord.ext.interaction.interactive_component.ChannelSelection:11 of
+msgid "The kinds of channel that can be chosen. Every kind if left out."
+msgstr "선택할 수 있는 채널 종류입니다. 지정하지 않으면 모든 종류를 허용합니다."
+
+#: discord.ext.interaction.interactive_component.ChannelSelection:13 of
+msgid "Optional[list[Union[discord.ChannelType, int]]]"
+msgstr "Optional[list[Union[discord.ChannelType, int]]]"
+
+#: discord.ext.interaction.interactive_component.SelectDefaultValue:1 of
+msgid "A preselected user, role or channel of a select menu."
+msgstr "선택 메뉴에서 미리 선택해 둘 사용자, 역할, 채널입니다."
+
+#: discord.ext.interaction.interactive_component.SelectDefaultValue:3 of
+msgid "The ID, or an object that has one."
+msgstr "ID 또는 ID가 있는 객체입니다."
+
+#: discord.ext.interaction.interactive_component.SelectDefaultValue:5 of
+msgid ""
+"``\"user\"``, ``\"role\"`` or ``\"channel\"``, or the matching "
+":class:`discord.SelectDefaultValueType`."
+msgstr ""
+"``\"user\"``, ``\"role\"``, ``\"channel\"`` 중 하나이거나, 같은 뜻의 "
+":class:`discord.SelectDefaultValueType`\\ 입니다."
+
+#: ../../source/api_components.rst
+msgid "Raises"
+msgstr "예외"
+
+#: discord.ext.interaction.interactive_component.SelectDefaultValue:9 of
+msgid "``id`` is not an ID."
+msgstr "``id``\\ 가 ID가 아닙니다."
+
+#: discord.ext.interaction.interactive_component.SelectDefaultValue:10 of
+msgid "``type`` is none of the three."
+msgstr "``type``\\ 이 세 가지 중 하나가 아닙니다."
+
+#: discord.ext.interaction.interactive_component.BaseSelection:1 of
+msgid "What all select menus have in common."
+msgstr "모든 선택 메뉴의 공통 속성입니다."
+
+#: discord.ext.interaction.interactive_component.BaseSelection:5 of
+msgid ""
+"The ID that the bot recognizes the menu by; max 100 characters. The user "
+"does not see it."
+msgstr "봇이 메뉴를 구분하는 ID입니다. 최대 100자이며 사용자에게는 보이지 않습니다."
+
+#: discord.ext.interaction.interactive_component.BaseSelection:12 of
+msgid "Whether the menu can not be used. Only for messages."
+msgstr "사용할 수 없는 메뉴인지 정합니다. 메시지에서만 쓸 수 있습니다."
+
+#: discord.ext.interaction.interactive_component.BaseSelection:18 of
+msgid "What the menu shows while nothing is selected; max 150 characters."
+msgstr "아무것도 선택하지 않았을 때 보이는 글입니다. 최대 150자입니다."
+
+#: discord.ext.interaction.interactive_component.BaseSelection:24 of
+msgid "The least number of items to select; 0 to 25, Discord's default is 1."
+msgstr "선택해야 하는 최소 개수입니다. 0~25이며, 디스코드의 기본값은 1입니다."
+
+#: discord.ext.interaction.interactive_component.BaseSelection:30 of
+msgid "The greatest number of items to select; 1 to 25, Discord's default is 1."
+msgstr "선택할 수 있는 최대 개수입니다. 1~25이며, 디스코드의 기본값은 1입니다."
+
+#: discord.ext.interaction.interactive_component.BaseSelection:36 of
+msgid ""
+"Whether a choice must be made before a modal can be submitted (defaults "
+"to ``true``). Only for modals; leave it out in messages."
+msgstr ""
+"모달을 제출하려면 반드시 골라야 하는지 정합니다. 기본값은 ``true``\\ 입니다. 모달에서만 쓰며, 메시지에서는 지정하지 "
+"않습니다."
+
+#: ../../source/api_components.rst:55
+msgid "Overflow menus"
+msgstr "오버플로 메뉴"
+
+#: discord.ext.interaction.interactive_component.OverflowMenu:1 of
+msgid "A button that opens a menu of actions."
+msgstr "누르면 동작 목록이 열리는 버튼입니다."
+
+#: discord.ext.interaction.interactive_component.OverflowMenu:3 of
+msgid ""
+"It belongs in an action row or is the accessory of a :class:`Section`. At"
+" the top level of a message it is put in an action row automatically."
+msgstr ""
+"``ActionRow``\\ 에 넣거나 :class:`Section` 옆에 놓습니다. 메시지에 바로 넣으면 자동으로 "
+"``ActionRow``\\ 로 감쌉니다."
+
+#: discord.ext.interaction.interactive_component.OverflowMenu:6 of
+msgid "One to eight groups."
+msgstr "그룹 1~8개입니다."
+
+#: discord.ext.interaction.interactive_component.MenuActionItem:20
+#: discord.ext.interaction.interactive_component.OverflowMenu:8
+#: discord.ext.interaction.layout_component.Collapsible:7
+#: discord.ext.interaction.layout_component.Container:9
+#: discord.ext.interaction.layout_component.File:9
+#: discord.ext.interaction.layout_component.MediaGallery:5
+#: discord.ext.interaction.layout_component.Section:7
+#: discord.ext.interaction.layout_component.Separator:7
+#: discord.ext.interaction.layout_component.TextDisplay:5
+#: discord.ext.interaction.layout_component.Thumbnail:11 of
+msgid "The identifier of the component."
+msgstr "컴포넌트의 식별 번호입니다."
+
+#: discord.ext.interaction.interactive_component.OverflowMenuGroup:1 of
+msgid "A group of items of an :class:`OverflowMenu`."
+msgstr ":class:`OverflowMenu`\\ 의 항목을 묶는 그룹입니다."
+
+#: discord.ext.interaction.interactive_component.OverflowMenuGroup:3 of
+msgid "One to eight items; a menu holds at most eight across all its groups."
+msgstr "항목 1~8개입니다. 메뉴 하나에는 모든 그룹을 합쳐 최대 8개까지 넣을 수 있습니다."
+
+#: discord.ext.interaction.interactive_component.OverflowMenuGroup:5 of
+msgid "The header of the group; 1-80 characters."
+msgstr "그룹의 제목입니다. 1~80자입니다."
+
+#: discord.ext.interaction.interactive_component.MenuActionItem:1 of
+msgid "An action of an :class:`OverflowMenu`."
+msgstr ":class:`OverflowMenu`\\ 의 항목입니다."
+
+#: discord.ext.interaction.interactive_component.MenuActionItem:3 of
+msgid ""
+"Clicking it sends a component interaction with the ``custom_id``, unless "
+"it is a link."
+msgstr "누르면 봇이 ``custom_id``\\ 로 컴포넌트 인터랙션을 받습니다. 링크 항목은 제외합니다."
+
+#: discord.ext.interaction.interactive_component.MenuActionItem:6 of
+msgid "The text of the item; 1-80 characters."
+msgstr "항목에 보이는 글입니다. 1~80자입니다."
+
+#: discord.ext.interaction.interactive_component.MenuActionItem:8 of
+msgid "The ID sent with the interaction; 1-100 characters. Not for links."
+msgstr "인터랙션과 함께 전달되는 ID입니다. 1~100자이며, 링크 항목에는 쓰지 않습니다."
+
+#: discord.ext.interaction.interactive_component.MenuActionItem:10 of
+msgid "``link`` if ``url`` is given, else ``default``."
+msgstr "항목의 스타일입니다. 지정하지 않으면 ``url``\\ 이 있을 때는 ``link``, 없을 때는 ``default``\\ 입니다."
+
+#: discord.ext.interaction.interactive_component.MenuActionItem:12 of
+msgid "Text below the label; 1-100 characters."
+msgstr "글 아래에 보이는 설명입니다. 1~100자입니다."
+
+#: discord.ext.interaction.interactive_component.MenuActionItem:14 of
+msgid "Where a link item leads; max 512 characters."
+msgstr "링크 항목이 여는 주소입니다. 최대 512자입니다."
+
+#: discord.ext.interaction.interactive_component.MenuActionItem:16 of
+msgid "A unicode emoji, ``<:name:id>``, or an emoji object."
+msgstr "유니코드 이모지, ``<:name:id>`` 문자열, 또는 이모지 객체입니다."
+
+#: discord.ext.interaction.interactive_component.MenuActionItem:18 of
+msgid "Whether the item cannot be clicked."
+msgstr "누를 수 없는 항목인지 정합니다."
+
+#: ../../source/api_components.rst:65
+msgid "Layout and media"
+msgstr "레이아웃과 미디어"
+
+#: ../../source/api_components.rst:67
+msgid ""
+"These components belong to Components V2. A message that has one of them "
+"cannot have ``content`` or embeds."
+msgstr ""
+"Components V2에 속하는 컴포넌트입니다. 이 중 하나라도 들어 있는 메시지에는 ``content``\\ 와 임베드를 넣을 "
+"수 없습니다."
+
+#: discord.ext.interaction.layout_component.TextDisplay:1 of
+msgid "Markdown text."
+msgstr "마크다운 글입니다."
+
+#: discord.ext.interaction.layout_component.TextDisplay:3 of
+msgid "The text. All text displays of a message share 4000 characters."
+msgstr "보여 줄 글입니다. 메시지에 있는 모든 글을 합쳐 최대 4000자입니다."
+
+#: discord.ext.interaction.layout_component.Section:1 of
+msgid "Text with a component next to it."
+msgstr "글과 그 옆에 놓는 컴포넌트입니다."
+
+#: discord.ext.interaction.layout_component.Section:3 of
+msgid "One to three text displays."
+msgstr "``TextDisplay`` 1~3개입니다."
+
+#: discord.ext.interaction.layout_component.Section:5 of
+msgid "The component on the right side."
+msgstr "오른쪽에 놓을 컴포넌트입니다."
+
+#: discord.ext.interaction.layout_component.Thumbnail:1 of
+msgid "A small image, used as the accessory of a :class:`Section`."
+msgstr ":class:`Section` 옆에 놓는 작은 이미지입니다."
+
+#: discord.ext.interaction.layout_component.Thumbnail:3 of
+msgid "The image."
+msgstr "이미지입니다."
+
+#: discord.ext.interaction.layout_component.MediaGalleryItem:5
+#: discord.ext.interaction.layout_component.Thumbnail:5 of
+msgid "Alternative text; max 1024 characters."
+msgstr "대체 텍스트입니다. 최대 1024자입니다."
+
+#: discord.ext.interaction.layout_component.Thumbnail:7 of
+msgid "Whether the image is blurred out."
+msgstr "이미지를 흐리게 가릴지 정합니다."
+
+#: discord.ext.interaction.layout_component.Thumbnail:9 of
+msgid "The display size."
+msgstr "표시할 크기입니다."
+
+#: discord.ext.interaction.layout_component.MediaGallery:1 of
+msgid "A gallery of images and videos."
+msgstr "이미지와 동영상을 모아 보여 주는 갤러리입니다."
+
+#: discord.ext.interaction.layout_component.Collapsible:5
+#: discord.ext.interaction.layout_component.MediaGallery:3 of
+msgid "One to ten items."
+msgstr "항목 1~10개입니다."
+
+#: discord.ext.interaction.layout_component.MediaGalleryItem:1 of
+msgid "One image or video of a :class:`MediaGallery`."
+msgstr ":class:`MediaGallery`\\ 의 이미지 또는 동영상 하나입니다."
+
+#: discord.ext.interaction.layout_component.MediaGalleryItem:3 of
+msgid "The image or video."
+msgstr "이미지 또는 동영상입니다."
+
+#: discord.ext.interaction.layout_component.MediaGalleryItem:7 of
+msgid "Whether the media is blurred out."
+msgstr "이미지나 동영상을 흐리게 가릴지 정합니다."
+
+#: discord.ext.interaction.layout_component.File:1 of
+msgid "A card for a file sent with the message."
+msgstr "메시지와 함께 보낸 파일을 보여 주는 카드입니다."
+
+#: discord.ext.interaction.layout_component.File:3 of
+msgid ""
+"``attachment://<filename>``. Discord accepts no other URL when sending. "
+"The file of a received component keeps its real URL here and is sent back"
+" as ``attachment://<filename>``, for which the message still needs the "
+"file."
+msgstr ""
+"``attachment://<파일 이름>``\\ 입니다. 디스코드는 보낼 때 다른 주소를 받지 않습니다. 받은 컴포넌트에는 실제 "
+"주소가 들어 있으며, 다시 보낼 때 ``attachment://<파일 이름>``\\ 으로 바뀝니다. 이때 메시지에 그 파일이 남아 "
+"있어야 합니다."
+
+#: discord.ext.interaction.layout_component.File:7 of
+msgid "Whether the file is blurred out."
+msgstr "파일을 흐리게 가릴지 정합니다."
+
+#: discord.ext.interaction.File.name:1 of
+msgid "The name of the file; only known for a received component."
+msgstr "파일의 이름입니다. 받은 컴포넌트에서만 알 수 있습니다."
+
+#: discord.ext.interaction.File.size:1 of
+msgid "The size of the file in bytes; only known for a received component."
+msgstr "파일의 크기(바이트)입니다. 받은 컴포넌트에서만 알 수 있습니다."
+
+#: discord.ext.interaction.layout_component.Separator:1 of
+msgid "Vertical space between components, optionally with a line."
+msgstr "컴포넌트 사이의 여백입니다. 구분선을 넣을 수 있습니다."
+
+#: discord.ext.interaction.layout_component.Separator:3 of
+msgid "Whether a line is drawn."
+msgstr "구분선을 그릴지 정합니다."
+
+#: discord.ext.interaction.layout_component.Separator:5 of
+msgid "``1`` for small and ``2`` for large space."
+msgstr "``1``\\ 은 좁은 여백, ``2``\\ 는 넓은 여백입니다."
+
+#: discord.ext.interaction.layout_component.Container:1 of
+msgid "A box around components, with an optional accent color."
+msgstr "컴포넌트를 묶는 상자입니다. 강조 색을 넣을 수 있습니다."
+
+#: discord.ext.interaction.layout_component.Container:3 of
+msgid "The components in the box."
+msgstr "상자에 넣을 컴포넌트입니다."
+
+#: discord.ext.interaction.layout_component.Container:5 of
+msgid "The color of the accent bar. ``accent_colour`` is accepted as well."
+msgstr "강조 막대의 색입니다. ``accent_colour``\\ 로 적어도 됩니다."
+
+#: discord.ext.interaction.layout_component.Container:7 of
+msgid "Whether the box is blurred out."
+msgstr "상자를 흐리게 가릴지 정합니다."
+
+#: discord.ext.interaction.Container.accent_color:1 of
+msgid "The color of the accent bar, ``None`` for no color."
+msgstr "강조 막대의 색입니다. 색이 없으면 ``None``\\ 입니다."
+
+#: discord.ext.interaction.Container.accent_color:3 of
+msgid ""
+"A :class:`discord.Colour` or :class:`int` can be assigned. "
+"``accent_colour`` is another name for it."
+msgstr ""
+":class:`discord.Colour`\\ 나 :class:`int`\\ 를 대입할 수 있습니다. "
+"``accent_colour``\\ 는 같은 속성의 다른 이름입니다."
+
+#: discord.ext.interaction.layout_component.Collapsible:1 of
+msgid "Items that a user can expand and collapse."
+msgstr "사용자가 펼치고 접을 수 있는 항목입니다."
+
+#: discord.ext.interaction.layout_component.Collapsible:3 of
+msgid "Expanding and collapsing sends no interaction."
+msgstr "펼치거나 접어도 봇은 인터랙션을 받지 않습니다."
+
+#: discord.ext.interaction.layout_component.CollapsibleItem:1 of
+msgid "One entry of a :class:`Collapsible`."
+msgstr ":class:`Collapsible`\\ 의 항목 하나입니다."
+
+#: discord.ext.interaction.layout_component.CollapsibleItem:3 of
+msgid "What is shown when the item is expanded; at least one."
+msgstr "항목을 펼쳤을 때 보이는 컴포넌트입니다. 하나 이상 넣어야 합니다."
+
+#: discord.ext.interaction.layout_component.CollapsibleItem:5 of
+msgid "Plain text; 1-100 characters."
+msgstr "항목의 제목입니다. 서식이 없는 글이며 1~100자입니다."
+
+#: discord.ext.interaction.layout_component.CollapsibleItem:7 of
+msgid "Plain text below the label; 1-100 characters."
+msgstr "제목 아래에 보이는 설명입니다. 서식이 없는 글이며 1~100자입니다."
+
+#: discord.ext.interaction.layout_component.CollapsibleItem:9 of
+msgid "Whether the item is expanded when the message is first displayed."
+msgstr "메시지를 처음 볼 때 펼쳐져 있을지 정합니다."
+
+#: discord.ext.interaction.layout_component.UnfurledMediaItem:1 of
+msgid "Media used by a component, referred to by its URL."
+msgstr "컴포넌트가 주소로 가리키는 미디어입니다."
+
+#: discord.ext.interaction.layout_component.UnfurledMediaItem:3 of
+msgid ""
+"Only ``url`` can be set and is sent. The other attributes are filled in "
+"by Discord and are ``None`` for an item that was not received."
+msgstr ""
+"``url``\\ 만 지정할 수 있고 디스코드에도 ``url``\\ 만 보냅니다. 나머지 속성은 디스코드가 채우며, 받은 것이 "
+"아니면 ``None``\\ 입니다."
+
+#: discord.ext.interaction.layout_component.UnfurledMediaItem:6 of
+msgid "A URL, or ``attachment://<filename>`` for a file sent with the message."
+msgstr "미디어의 주소입니다. 메시지와 함께 보내는 파일은 ``attachment://<파일 이름>``\\ 으로 적습니다."
+
+#: discord.ext.interaction.layout_component.UnfurledMediaItem:11 of
+msgid "The proxied URL of the media."
+msgstr "디스코드의 프록시를 거치는 주소입니다."
+
+#: discord.ext.interaction.layout_component.UnfurledMediaItem:13
+#: discord.ext.interaction.layout_component.UnfurledMediaItem:31
+#: discord.ext.interaction.layout_component.UnfurledMediaItem:43 of
+msgid "str | None"
+msgstr "str | None"
+
+#: discord.ext.interaction.layout_component.UnfurledMediaItem:17 of
+msgid "The height, for images and videos."
+msgstr "이미지나 동영상의 높이입니다."
+
+#: discord.ext.interaction.layout_component.UnfurledMediaItem:19
+#: discord.ext.interaction.layout_component.UnfurledMediaItem:25
+#: discord.ext.interaction.layout_component.UnfurledMediaItem:37
+#: discord.ext.interaction.layout_component.UnfurledMediaItem:49
+#: discord.ext.interaction.layout_component.UnfurledMediaItem:61 of
+msgid "int | None"
+msgstr "int | None"
+
+#: discord.ext.interaction.layout_component.UnfurledMediaItem:23 of
+msgid "The width, for images and videos."
+msgstr "이미지나 동영상의 너비입니다."
+
+#: discord.ext.interaction.layout_component.UnfurledMediaItem:29 of
+msgid "The thumbhash placeholder, for images and videos."
+msgstr "이미지나 동영상을 불러오기 전에 보여 줄 thumbhash 값입니다."
+
+#: discord.ext.interaction.layout_component.UnfurledMediaItem:35 of
+msgid "The version of the placeholder."
+msgstr "``placeholder``\\ 의 버전입니다."
+
+#: discord.ext.interaction.layout_component.UnfurledMediaItem:41 of
+msgid "The media type of the content."
+msgstr "내용의 미디어 유형(MIME)입니다."
+
+#: discord.ext.interaction.layout_component.UnfurledMediaItem:47 of
+msgid "The media flags; ``1 << 0`` marks an animated image."
+msgstr "미디어의 플래그입니다. ``1 << 0``\\ 은 움직이는 이미지를 뜻합니다."
+
+#: discord.ext.interaction.layout_component.UnfurledMediaItem:53 of
+msgid "The result of Discord's content scanning, as received."
+msgstr "디스코드의 콘텐츠 검사 결과입니다. 받은 그대로 들어 있습니다."
+
+#: discord.ext.interaction.layout_component.UnfurledMediaItem:55 of
+msgid "dict | None"
+msgstr "dict | None"
+
+#: discord.ext.interaction.layout_component.UnfurledMediaItem:59 of
+msgid "The ID of the attachment, if the media was uploaded as one."
+msgstr "첨부 파일로 올린 미디어라면 첨부 파일의 ID입니다."
+
+#: ../../source/api_components.rst:96
+msgid "Working with received components"
+msgstr "받은 컴포넌트 다루기"
+
+#: discord.ext.interaction.layout_component.walk_components:1 of
+msgid "Iterate over components and everything nested in them, depth first."
+msgstr "컴포넌트와 그 안에 들어 있는 모든 것을 깊이 우선으로 차례대로 돌려줍니다."
+
+#: discord.ext.interaction.layout_component.walk_components:3 of
+msgid ""
+"A parent is yielded before its children. See :func:`component_children` "
+"for what counts as a child."
+msgstr ""
+"바깥쪽 컴포넌트를 먼저 돌려줍니다. 무엇을 안쪽 컴포넌트로 보는지는 :func:`component_children`\\ 에서 "
+"설명합니다."
+
+#: discord.ext.interaction.layout_component.walk_components:6 of
+msgid "The components, for example those of a message."
+msgstr "메시지의 컴포넌트처럼 살펴볼 컴포넌트입니다."
+
+#: discord.ext.interaction.layout_component.walk_components:8 of
+msgid "The name of the list, used as the start of every path."
+msgstr "리스트의 이름입니다. 모든 경로의 맨 앞에 붙습니다."
+
+#: discord.ext.interaction.layout_component.component_children
+#: discord.ext.interaction.layout_component.walk_components of
+msgid "Yields"
+msgstr "차례로 반환"
+
+#: discord.ext.interaction.layout_component.walk_components:11 of
+msgid ""
+"*tuple[str, Any]* -- The full path, such as "
+"``components[0].items[1].components[0]``, and the object found there."
+msgstr ""
+"*tuple[str, Any]* -- ``components[0].items[1].components[0]`` 같은 전체 경로와 그"
+" 위치에 있는 객체입니다."
+
+#: discord.ext.interaction.layout_component.component_children:1 of
+msgid "Iterate over the direct children of a component."
+msgstr "컴포넌트 바로 안쪽에 있는 것을 차례대로 돌려줍니다."
+
+#: discord.ext.interaction.layout_component.component_children:3 of
+msgid ""
+"This includes the ``accessory`` of a section and the parts that are not "
+"components themselves: collapsible items, overflow menu groups and media "
+"gallery items. Objects without children yield nothing."
+msgstr ""
+"``Section``\\ 의 ``accessory``\\ 와, 컴포넌트가 아닌 구성 요소인 ``CollapsibleItem``, "
+"``OverflowMenuGroup``, ``MediaGalleryItem``\\ 도 포함합니다. 안쪽에 아무것도 없으면 돌려주는 "
+"것도 없습니다."
+
+#: discord.ext.interaction.layout_component.component_children:7 of
+msgid "A component, or a part of one."
+msgstr "컴포넌트 또는 그 구성 요소입니다."
+
+#: discord.ext.interaction.layout_component.component_children:10 of
+msgid ""
+"*tuple[str, Any]* -- Where the child is, relative to ``parent`` "
+"(``components[0]``, ``accessory``), and the child."
+msgstr ""
+"*tuple[str, Any]* -- ``parent``\\ 를 기준으로 한 위치(``components[0]``, "
+"``accessory``)와 그 위치에 있는 객체입니다."
+
+#: discord.ext.interaction.base.Components:1 of
+msgid "Base class of every component."
+msgstr "모든 컴포넌트의 상위 클래스입니다."
+
+#: discord.ext.interaction.base.Components:3 of
+msgid ""
+"A subclass that sets an integer ``TYPE`` in its own body is used for "
+"received components of that type, instead of the class of this package. "
+"It implements ``to_dict``, which returns the complete JSON including any "
+"children, and the class method ``from_dict``, the reverse."
+msgstr ""
+"정수 ``TYPE``\\ 을 직접 지정한 하위 클래스를 만들면, 그 유형의 컴포넌트를 받았을 때 이 패키지의 클래스 대신 쓰입니다."
+" 하위 클래스는 안쪽 컴포넌트까지 포함한 전체 JSON을 반환하는 ``to_dict``\\ 와, 반대로 JSON에서 객체를 만드는 "
+"클래스 메서드 ``from_dict``\\ 를 구현합니다."
+
+#: discord.ext.interaction.base.Components:10 of
+msgid ""
+"The identifier of the component within its message. Discord numbers the "
+"components that have none."
+msgstr "메시지 안에서 컴포넌트를 구분하는 번호입니다. 지정하지 않으면 디스코드가 번호를 매깁니다."
+
+#: discord.ext.interaction.base.Components:17 of
+msgid "The type of the component."
+msgstr "컴포넌트의 유형입니다."
+
+#: discord.ext.interaction.base.Components:19
+#: discord.ext.interaction.base.UnknownComponent:19 of
+msgid "discord.ComponentType"
+msgstr "discord.ComponentType"
+
+#: discord.ext.interaction.Components.TYPE:1 of
+msgid "The number Discord has for the type of the component."
+msgstr "디스코드가 정한 컴포넌트 유형 번호입니다."
+
+#: discord.ext.interaction.Components.AUTO_ROW:1 of
+msgid ""
+"Whether a message puts this component into an :class:`ActionRow` of its "
+"own when it is passed without one."
+msgstr "메시지에 바로 넣었을 때 자동으로 :class:`ActionRow`\\ 로 감싸는지를 나타냅니다."
+
+#: discord.ext.interaction.base.UnknownComponent:1 of
+msgid "A component of a type that this package does not know."
+msgstr "이 패키지가 알지 못하는 유형의 컴포넌트입니다."
+
+#: discord.ext.interaction.base.UnknownComponent:3 of
+msgid ""
+"It takes the place of such a component in what was received, at any "
+"depth, and is sent back as it was received. Where it is put is not "
+"checked."
+msgstr ""
+"알 수 없는 컴포넌트를 받으면 깊이와 관계없이 그 자리에 이 객체가 들어가며, 다시 보낼 때는 받은 그대로 보냅니다. 어디에 "
+"넣었는지는 검사하지 않습니다."
+
+#: discord.ext.interaction.base.UnknownComponent:6 of
+msgid "The complete JSON of the component. It is copied."
+msgstr "컴포넌트의 전체 JSON입니다. 복사해서 보관합니다."
+
+#: discord.ext.interaction.base.UnknownComponent:11 of
+msgid "The JSON that is sent, including everything nested in the component."
+msgstr "안쪽 컴포넌트까지 모두 포함한, 실제로 보내는 JSON입니다."
+
+#: discord.ext.interaction.base.UnknownComponent:13 of
+msgid "dict"
+msgstr "dict"
+
+#: discord.ext.interaction.base.UnknownComponent:17 of
+msgid "The type. ``type.value`` is the number that Discord sent."
+msgstr "컴포넌트의 유형입니다. 디스코드가 보낸 번호는 ``type.value``\\ 에 있습니다."
+
+#: discord.ext.interaction.UnknownComponent.custom_id:1 of
+msgid "The ``custom_id`` of the component. ``None`` if it has none."
+msgstr "컴포넌트의 ``custom_id``\\ 입니다. 없으면 ``None``\\ 입니다."
 
