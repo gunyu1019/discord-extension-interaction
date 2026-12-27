@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 19:05+0900\n"
+"POT-Creation-Date: 2026-12-27 20:37+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -26,26 +26,26 @@ msgstr "오류 처리하기"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:6
 msgid ""
-"In this chapter you write a command that can fail, and see what its user "
-"notices. At the end, the bot tells the user when something goes wrong, "
-"also with buttons and menus."
+"Handles errors of commands, buttons and select menus, and informs the "
+"user about them. The example uses the ``/divide`` command, which raises "
+"an error when dividing by 0."
 msgstr ""
-"이번 장에서는 실패할 수 있는 명령어를 만들고, 그때 사용자에게는 무엇이 보이는지 확인합니다. 장을 마치면 명령어는 물론 버튼과 "
-"메뉴에서 문제가 생겨도 봇이 사용자에게 알려 줍니다."
+"명령어, 버튼, 선택 메뉴에서 발생한 오류를 처리하고 사용자에게 안내합니다. 예제에서는 0으로 나누면 오류가 발생하는 "
+"``/divide`` 명령어를 사용합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:10
-msgid "The code"
-msgstr "코드"
+msgid "Default behavior"
+msgstr "기본 동작"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:12
 msgid ""
-"``/divide`` divides two numbers. Put the function above the lines that "
-"begin with ``client.add_``, and the last line of this block below them."
+"Add the command above the ``client.add_...`` lines, and register it below"
+" them. It does not yet check whether ``b`` is 0."
 msgstr ""
-"``/divide``\\ 는 두 수를 나누는 명령어입니다. 함수는 ``client.add_``\\ 로 시작하는 줄들 위에, 이 "
-"코드의 마지막 줄은 그 줄들 아래에 넣으세요."
+"``client.add_...`` 위에 명령어를 추가하고, 기존의 ``client.add_...`` 아래에서 등록합니다. 이 "
+"코드에서는 ``b``\\ 가 0인지 확인하지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:15
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:14
 #, python-brace-format
 msgid ""
 "@interaction.command(description=\"Divide two numbers\")\n"
@@ -64,85 +64,55 @@ msgstr ""
 "\n"
 "client.add_interaction_command(divide)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:24
-msgid "The command does not check yet whether ``b`` is 0. That is on purpose."
-msgstr "``b``\\ 가 0인지는 아직 확인하지 않습니다. 일부러 빼 두었습니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:27
-msgid "Run it"
-msgstr "실행하기"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:29
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:23
 msgid ""
-"Restart the bot and use ``/divide`` with 1 for ``a`` and 4 for ``b``. The"
-" bot answers \"1.0 / 4.0 = 0.25\"."
+"Restart the bot and run ``/divide``. With 1 for ``a`` and 4 for ``b``, it"
+" responds with \"1.0 / 4.0 = 0.25\". With 0 for ``b``, Discord displays "
+"\"The application did not respond\", and the following error is printed "
+"in the terminal (abbreviated)."
 msgstr ""
-"봇을 다시 실행하고 ``/divide``\\ 의 ``a``\\ 에 1, ``b``\\ 에 4를 입력하세요. 봇이 \"1.0 / "
-"4.0 = 0.25\"라고 답합니다."
+"봇을 다시 실행하고 ``/divide``\\ 의 ``a``\\ 에 1, ``b``\\ 에 4를 입력하면 \"1.0 / 4.0 = "
+"0.25\"로 응답합니다. ``b``\\ 에 0을 입력하면 디스코드에 \"애플리케이션이 응답하지 않습니다\"가 표시되고, 터미널에 "
+"다음과 같은 오류가 출력됩니다(일부 생략)."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:31
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:26
 msgid ""
-"Now use it with 0 for ``b``. There is no answer, and after a few seconds "
-"Discord shows \"The application did not respond\". The reason is only in "
-"the terminal. This is a shortened version:"
+"2026-12-26 12:00:00 ERROR    discord.client Ignoring exception in "
+"on_interaction_command\n"
+"Traceback (most recent call last):\n"
+"  ...\n"
+"  File \".../my-bot/bot.py\", line 167, in divide\n"
+"  ...\n"
+"ZeroDivisionError: division by zero"
 msgstr ""
-"이번에는 ``b``\\ 에 0을 입력하세요. 봇은 답하지 않고, 몇 초 뒤 디스코드에 \"애플리케이션이 응답하지 않습니다\"가 "
-"나옵니다. 이유는 터미널에만 나옵니다. 줄여서 옮기면 다음과 같습니다."
+"2026-12-26 12:00:00 ERROR    discord.client Ignoring exception in "
+"on_interaction_command\n"
+"Traceback (most recent call last):\n"
+"  ...\n"
+"  File \".../my-bot/bot.py\", line 167, in divide\n"
+"  ...\n"
+"ZeroDivisionError: division by zero"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:35
 msgid ""
-"2026-12-26 12:00:00 ERROR    discord.client Ignoring exception in "
-"on_interaction_command\n"
-"Traceback (most recent call last):\n"
-"  ...\n"
-"  File \".../my-bot/bot.py\", line 167, in divide\n"
-"  ...\n"
-"ZeroDivisionError: division by zero"
+"``a / b`` raises a ``ZeroDivisionError``, and the function ends before "
+"``ctx.send()`` is called, so no response is sent. The client logs the "
+"error in the terminal, and the bot keeps running. The user, however, "
+"cannot see the cause."
 msgstr ""
-"2026-12-26 12:00:00 ERROR    discord.client Ignoring exception in "
-"on_interaction_command\n"
-"Traceback (most recent call last):\n"
-"  ...\n"
-"  File \".../my-bot/bot.py\", line 167, in divide\n"
-"  ...\n"
-"ZeroDivisionError: division by zero"
+"``a / b``\\ 에서 ``ZeroDivisionError``\\ 가 발생하면 ``ctx.send()``\\ 를 호출하기 전에 "
+"함수가 종료되므로 응답이 전송되지 않습니다. 클라이언트는 오류를 터미널에 기록하고 봇은 계속 실행되지만, 사용자는 오류의 원인을 "
+"확인할 수 없습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:44
-msgid ""
-"The last line is the error. The line with ``bot.py`` says where it "
-"happened."
-msgstr "마지막 줄이 오류이고, ``bot.py``\\ 가 있는 줄이 오류가 난 위치입니다."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:39
+msgid "Handling command errors"
+msgstr "명령어 오류 처리하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:47
-msgid "How it works"
-msgstr "코드 살펴보기"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:41
+msgid "Add the following two functions below ``divide``."
+msgstr "``divide`` 아래에 다음 두 함수를 추가합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:49
-msgid ""
-"``a / b`` raises a ``ZeroDivisionError``, and the function ends there. "
-"``ctx.send()`` is never called, so Discord gets no answer."
-msgstr ""
-"``a / b``\\ 에서 ``ZeroDivisionError``\\ 가 발생하고 함수는 거기서 끝납니다. "
-"``ctx.send()``\\ 를 부르지 못했으므로 디스코드는 답을 받지 못합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:51
-msgid ""
-"The client catches the error and prints it in the terminal. The bot keeps"
-" running, and all commands still work. But the user does not see your "
-"terminal, and can not tell whether the bot is broken, slow or offline."
-msgstr ""
-"클라이언트는 오류를 잡아서 터미널에 출력합니다. 봇은 멈추지 않고, 모든 명령어도 계속 쓸 수 있습니다. 하지만 사용자는 터미널을 "
-"볼 수 없으니 봇이 고장 났는지, 느린지, 꺼져 있는지 알 수 없습니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:55
-msgid "Tell the user"
-msgstr "사용자에게 알리기"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:57
-msgid "Add these two functions below ``divide``."
-msgstr "``divide`` 아래에 함수 두 개를 추가합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:59
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:43
 msgid ""
 "async def report_error(ctx: interaction.InteractionContext, error: "
 "Exception):\n"
@@ -177,159 +147,149 @@ msgstr ""
 "):\n"
 "    await report_error(ctx, error)"
 
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:60
+msgid ""
+"Restart the bot and divide by 0 again. The message \"Something went "
+"wrong. Please try again later.\" is displayed only to the user. The error"
+" is still printed in the terminal."
+msgstr ""
+"봇을 다시 실행하고 0으로 나누면 \"문제가 생겼습니다. 잠시 후 다시 시도해 주세요.\"라는 메시지가 본인에게만 표시됩니다. "
+"오류는 기존과 같이 터미널에 출력됩니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:65
+msgid "The error message displayed to the user"
+msgstr "사용자에게 표시되는 오류 안내 메시지"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:69
+msgid ""
+"Do not send the content of the exception to the user. It can contain "
+"internal information of the bot."
+msgstr "예외의 내용에는 봇의 내부 정보가 포함될 수 있으므로 사용자에게 그대로 전송하지 않는 것을 권장합니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:72
+msgid "Registering a listener"
+msgstr "리스너 등록하기"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:74
+msgid ""
+"An *event* represents an occurrence such as the use of a command or an "
+"error in a command, and a *listener* is a function that is called when "
+"the event occurs."
+msgstr ""
+"*이벤트(event)*\\ 는 명령어 사용, 명령어의 오류 등 봇에서 발생한 동작을 나타내며, *리스너(listener)*\\ 는 "
+"이벤트가 발생했을 때 호출되는 함수입니다."
+
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:76
 msgid ""
-"Restart the bot and divide by 0 again. Now it answers \"Something went "
-"wrong. Please try again later.\", and only you can see that."
-msgstr ""
-"봇을 다시 실행하고 한 번 더 0으로 나누세요. 이제 봇이 \"문제가 생겼습니다. 잠시 후 다시 시도해 주세요.\"라고 답하고, 이"
-" 답은 본인에게만 보입니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:81
-msgid "The bot tells the user that something went wrong"
-msgstr "문제가 생겼다고 알려 주는 봇"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:83
-msgid ""
-"The error is in the terminal as before, and that is still where you look "
-"for the reason. The user gets no details. They would not help, and an "
-"error message can contain something that is not meant for others."
-msgstr ""
-"오류는 전과 같이 터미널에도 나옵니다. 원인은 여전히 터미널에서 찾으면 됩니다. 사용자에게는 자세한 내용을 알리지 않습니다. 알아도"
-" 도움이 되지 않고, 오류 메시지에는 남에게 보이면 안 되는 내용이 들어 있을 수도 있습니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:87
-msgid "Events and listeners"
-msgstr "이벤트와 리스너"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:89
-msgid ""
-"An *event* is something that happened, for example that somebody used a "
-"command or that a command failed. The client reports every event, and a "
-"*listener* is a function of yours that it calls then."
-msgstr ""
-"*이벤트*\\ 는 봇에 일어난 일입니다. 누가 명령어를 사용한 것도, 명령어가 실패한 것도 이벤트입니다. 클라이언트는 이벤트가 생길"
-" 때마다 알려 주며, 이때 불리는 함수가 *리스너*\\ 입니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:92
-msgid ""
 "The name of the function is the name of the event. "
-"``on_interaction_command_error`` means that the function of a command has"
-" raised an error. The listener receives the context of that command and "
-"the error."
+"``on_interaction_command_error`` occurs when the function of a command "
+"raises an exception, and passes the context and the exception."
 msgstr ""
-"함수 이름이 곧 이벤트 이름입니다. ``on_interaction_command_error``\\ 는 명령어의 함수에서 오류가 "
-"났다는 이벤트입니다. 리스너는 그 명령어의 컨텍스트와 오류를 받습니다."
+"함수 이름은 이벤트 이름과 같아야 합니다. ``on_interaction_command_error``\\ 는 명령어의 함수에서 "
+"예외가 발생했을 때 호출되며, 컨텍스트와 예외가 전달됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:96
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:77
 msgid ""
-"The decorator :meth:`@client.listener() <Client.listener>` adds the "
-"listener to the bot, so it needs no line with ``client.add_...``. Do not "
-"forget the parentheses, even though there is nothing in them."
+":meth:`@client.listener() <Client.listener>` defines and registers the "
+"listener, so a separate ``client.add_...`` call is not required. The "
+"parentheses cannot be omitted."
 msgstr ""
-":meth:`@client.listener() <Client.listener>` 데코레이터는 리스너를 봇에 추가하는 일까지 합니다."
-" 그래서 ``client.add_...`` 줄이 필요 없습니다. 안에 아무것도 적지 않더라도 괄호는 꼭 붙이세요."
+":meth:`@client.listener() <Client.listener>`\\ 는 리스너를 정의하면서 등록하므로 "
+"``client.add_...``\\ 를 호출하지 않아도 됩니다. 괄호는 생략할 수 없습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:99
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:79
 msgid ""
-"The listener passes both on to ``report_error``, an ordinary async "
-"function. You will use it for buttons and menus too, and this way the "
-"texts are in one place."
-msgstr ""
-"리스너는 받은 것을 그대로 ``report_error``\\ 에 넘깁니다. ``report_error``\\ 는 평범한 async "
-"함수입니다. 잠시 뒤 버튼과 메뉴에도 이 함수를 쓰므로 안내 문구가 한곳에 모입니다."
+"``report_error`` is a regular asynchronous function. It is separated from"
+" the listener because the listeners for components use it as well."
+msgstr "``report_error``\\ 는 일반 비동기 함수이며, 컴포넌트의 리스너에서도 사용하기 위해 별도의 함수로 분리했습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:103
-msgid "A better text for a known error"
-msgstr "아는 오류는 더 정확하게 알리기"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:82
+msgid "Handling specific exceptions"
+msgstr "특정 예외 처리하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:105
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:84
 msgid ""
-"discord.py raises ``discord.Forbidden`` when Discord does not allow "
-"something, usually because the bot lacks a permission. Trying again later"
-" does not help then, so this error has a text of its own. ``/clean`` "
-"checks its permission before it starts, but you may write commands that "
-"do not. If another error needs its own text, add an ``elif`` for it."
+"``discord.Forbidden`` is raised when Discord rejects a request, usually "
+"because the bot does not have the required permission. Retrying does not "
+"resolve it, so the example displays a separate message. To handle other "
+"exceptions, add ``elif`` branches."
 msgstr ""
-"``discord.Forbidden``\\ 은 디스코드가 봇의 요청을 거부했을 때 discord.py가 일으키는 오류입니다. 대부분"
-" 봇에게 권한이 없어서 생깁니다. 이때는 나중에 다시 시도해도 소용없으므로 문구를 따로 두었습니다. ``/clean``\\ 은 "
-"시작하기 전에 권한을 확인하지만, 앞으로 만들 명령어는 그렇지 않을 수도 있습니다. 문구를 따로 두고 싶은 오류가 더 있다면 "
-"``elif``\\ 를 추가하세요."
+"``discord.Forbidden``\\ 은 봇에 권한이 없는 경우 등 디스코드에서 요청을 거부했을 때 발생합니다. 다시 시도해도"
+" 해결되지 않으므로 별도의 메시지를 표시합니다. 다른 예외를 구분하려면 ``elif``\\ 를 추가합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:111
-msgid "Hidden or not"
-msgstr "본인에게만 보이게 할지 정하기"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:88
+msgid "Visibility of the response"
+msgstr "응답의 표시 범위"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:113
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:90
 msgid ""
-"A command can fail at any time, also after it has deferred its response "
-"or has already answered. ``ctx.send()`` works in all of these cases, but "
-"``hidden=True`` does not: after ``ctx.defer()`` without ``hidden=True`` "
-"it is an error itself. That is why the code looks at ``ctx.deferred``, "
-"which is ``True`` as long as a deferred response waits for its answer."
+"An error can occur before or after the response. ``ctx.send()`` is "
+"available in all cases, but ``hidden=True`` cannot be used after a "
+"response was deferred without ``hidden=True``. The example therefore "
+"checks ``ctx.deferred``, which is ``True`` while a deferred response has "
+"not been sent."
 msgstr ""
-"명령어는 언제든 실패할 수 있습니다. 응답을 지연한 뒤일 수도 있고, 이미 답한 뒤일 수도 있습니다. ``ctx.send()``\\"
-" 는 언제나 쓸 수 있지만 ``hidden=True``\\ 는 그렇지 않습니다. ``hidden=True`` 없이 "
-"``ctx.defer()``\\ 로 응답을 지연했다면, 답할 때 붙인 ``hidden=True`` 때문에 또 오류가 납니다. 그래서"
-" 코드에서 ``ctx.deferred``\\ 를 확인합니다. 이 값은 응답을 지연하고 아직 답하지 않은 동안 ``True``\\ "
-"입니다."
+"오류는 응답하기 전이나 후에 모두 발생할 수 있습니다. ``ctx.send()``\\ 는 항상 사용할 수 있지만, "
+"``hidden=True`` 없이 응답을 지연한 경우에는 ``hidden=True``\\ 를 사용할 수 없습니다. 따라서 예제에서는"
+" ``ctx.deferred``\\ 를 확인합니다. ``ctx.deferred``\\ 는 응답을 지연하고 아직 전송하지 않은 "
+"상태에서 ``True``\\ 입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:121
-msgid "When the command fails"
-msgstr "실패한 시점"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:97
+msgid "Error occurred"
+msgstr "오류 발생 시점"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:122
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:98
 msgid "``ctx.deferred``"
 msgstr "``ctx.deferred``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:123
-msgid "What the user gets"
-msgstr "사용자가 받는 메시지"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:99
+msgid "Message"
+msgstr "전송되는 메시지"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:124
-msgid "Before it has answered, like ``/divide``"
-msgstr "답하기 전 (``/divide``)"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:100
+msgid "Before the response, as in ``/divide``"
+msgstr "응답하기 전 (``/divide``)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:125
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:131
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:101
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:107
 msgid "``False``"
 msgstr "``False``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:126
-msgid "A hidden answer"
-msgstr "본인에게만 보이는 답"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:102
+msgid "A hidden response"
+msgstr "본인에게만 표시되는 응답"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:127
-msgid "After ``ctx.defer()``, which could happen in ``/lunch``"
-msgstr "``ctx.defer()`` 다음 (``/lunch``\\ 에서 생길 수 있음)"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:103
+msgid "After ``ctx.defer()``, as in ``/lunch``"
+msgstr "``ctx.defer()`` 호출 후 (``/lunch``)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:128
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:104
 msgid "``True``"
 msgstr "``True``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:129
-msgid ""
-"The deferred answer. It is only hidden if ``ctx.defer(hidden=True)`` was "
-"used."
-msgstr "지연했던 답. ``ctx.defer(hidden=True)``\\ 를 썼을 때만 본인에게만 보입니다."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:105
+msgid "The deferred response. Hidden only if ``ctx.defer(hidden=True)`` was used"
+msgstr "지연한 응답. ``ctx.defer(hidden=True)``\\ 를 사용한 경우에만 본인에게 표시"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:130
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:106
 msgid "After ``ctx.send()``"
-msgstr "``ctx.send()`` 다음"
+msgstr "``ctx.send()`` 호출 후"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:132
-msgid "Another message, which is hidden"
-msgstr "본인에게만 보이는 새 메시지"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:108
+msgid "An additional hidden message"
+msgstr "본인에게만 표시되는 추가 메시지"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:135
-msgid "Buttons and menus"
-msgstr "버튼과 메뉴"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:111
+msgid "Handling component errors"
+msgstr "컴포넌트 오류 처리하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:137
-msgid "Buttons and menus have events of their own. Add two more listeners."
-msgstr "버튼과 메뉴의 이벤트는 따로 있습니다. 리스너를 두 개 더 추가합니다."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:113
+msgid ""
+"Buttons and select menus have separate events. Add the following two "
+"listeners."
+msgstr "버튼과 선택 메뉴의 이벤트는 명령어와 구분됩니다. 다음 두 리스너를 추가합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:139
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:115
 msgid ""
 "@client.listener()\n"
 "async def on_component_error(ctx: interaction.ComponentsContext, error: "
@@ -352,59 +312,76 @@ msgstr ""
 "async def on_components_cancelled(ctx: interaction.ComponentsContext):\n"
 "    await ctx.send(\"사용할 수 없거나 만료된 버튼 또는 메뉴입니다.\", hidden=True)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:150
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:130
+msgid "Event"
+msgstr "이벤트"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:131
+msgid "Description"
+msgstr "설명"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:132
+msgid "``on_component_error``"
+msgstr "``on_component_error``"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:133
+msgid "Occurs when a ``detect_component`` handler raises an exception."
+msgstr "``detect_component`` 핸들러에서 예외가 발생한 경우 호출됩니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:134
+msgid "``on_components_cancelled``"
+msgstr "``on_components_cancelled``"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:135
 msgid ""
-"``on_component_error`` means that a function with "
-"``@interaction.detect_component`` has raised an error. To try it, write "
-"``raise RuntimeError(\"test\")`` as the first line in ``light_on``, "
-"restart the bot, use ``/light`` and click **On**. Remove the line "
-"afterwards. For the functions of modals there is ``on_modal_error``, see "
+"Occurs when a component is used that has no handler. No exception is "
+"raised, so only ``ctx`` is passed."
+msgstr "핸들러가 없는 컴포넌트를 사용한 경우 호출됩니다. 예외가 발생한 것이 아니므로 ``ctx``\\ 만 전달됩니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:136
+msgid "``on_modal_error``"
+msgstr "``on_modal_error``"
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:137
+msgid ""
+"Occurs when a ``detect_modal`` handler raises an exception. See "
 ":doc:`api_events`."
-msgstr ""
-"``on_component_error``\\ 는 ``@interaction.detect_component``\\ 를 붙인 함수에서 "
-"오류가 났다는 이벤트입니다. 직접 확인하려면 ``light_on``\\ 의 첫 줄에 ``raise "
-"RuntimeError(\"test\")``\\ 를 넣고 봇을 다시 실행한 뒤, ``/light``\\ 를 사용하고 **켜기**\\"
-" 를 누르세요. 확인했으면 그 줄은 지웁니다. 모달의 함수에는 ``on_modal_error``\\ 가 있으며, "
-":doc:`api_events`\\ 에서 설명합니다."
+msgstr "``detect_modal`` 핸들러에서 예외가 발생한 경우 호출됩니다. :doc:`api_events`\\ 를 참고합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:154
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:139
 msgid ""
-"``on_components_cancelled`` means that somebody has used a button or "
-"menu, but nothing in your code handles it. Without this listener, Discord"
-" shows that the interaction failed. It is not an error, so the listener "
-"only receives ``ctx``. Nobody has answered yet, so ``hidden=True`` always"
-" works here."
+"In the example bot, ``on_components_cancelled`` occurs if the menu of "
+"``/order`` is used by another user, after 30 seconds, or after a restart "
+"of the bot. To test it, run ``/order``, restart the bot and select a "
+"drink in the previous menu. The bot responds with \"You can not use this,"
+" or not any more.\""
 msgstr ""
-"``on_components_cancelled``\\ 는 누가 버튼이나 메뉴를 사용했는데 코드에 처리할 곳이 없다는 이벤트입니다. "
-"이 리스너가 없으면 디스코드에 상호작용에 실패했다고 나옵니다. 오류가 난 것은 아니므로 리스너는 ``ctx``\\ 만 받습니다. "
-"아직 아무 답도 하지 않은 상태라 ``hidden=True``\\ 를 언제나 쓸 수 있습니다."
+"예제에서는 ``/order``\\ 의 메뉴를 다른 사용자가 사용하거나, 30초가 지난 뒤 또는 봇을 다시 실행한 뒤에 사용하면 "
+"``on_components_cancelled``\\ 가 호출됩니다. ``/order``\\ 를 사용한 뒤 봇을 다시 실행하고 이전"
+" 메뉴에서 음료를 선택하면 \"사용할 수 없거나 만료된 버튼 또는 메뉴입니다.\"로 응답합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:158
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:142
 msgid ""
-"In this bot, it happens with the menu of ``/order``, which only waits for"
-" the user of the command, for 30 seconds, and while the bot runs. To try "
-"it, use ``/order``, restart the bot and choose a drink in the old menu. "
-"The bot answers \"You can not use this, or not any more.\""
+"To test ``on_component_error``, temporarily add ``raise "
+"RuntimeError(\"test\")`` to the first line of ``light_on`` and click "
+"**On** in the message of ``/light``."
 msgstr ""
-"이 봇에서는 ``/order``\\ 의 메뉴에서 이런 일이 생깁니다. 이 메뉴는 명령어를 사용한 사람의 선택만, 30초 동안, 봇이"
-" 켜져 있을 때만 기다리기 때문입니다. 직접 확인하려면 ``/order``\\ 를 사용한 다음 봇을 다시 실행하고, 남아 있는 "
-"메뉴에서 음료를 고르세요. 봇이 \"사용할 수 없거나 만료된 버튼 또는 메뉴입니다.\"라고 답합니다."
+"``on_component_error``\\ 를 테스트하려면 ``light_on``\\ 의 첫 줄에 ``raise "
+"RuntimeError(\"test\")``\\ 를 임시로 추가하고, ``/light`` 메시지의 **켜기**\\ 를 클릭합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:162
-msgid "Check what you expect"
-msgstr "예상한 실수는 직접 확인하기"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:145
+msgid "Validating input"
+msgstr "입력 값 검증하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:164
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:147
 msgid ""
-"\"Please try again later\" does not help somebody who divides by 0. It "
-"will not work later either. You know that this can happen, so check it in"
-" the command and say what is wrong. This is the final version of "
-"``/divide``."
+"Check predictable errors, such as dividing by 0, in the command and "
+"respond with the cause. Change ``/divide`` as follows."
 msgstr ""
-"0으로 나눈 사람에게 \"잠시 후 다시 시도해 주세요\"는 도움이 되지 않습니다. 나중에도 안 되기는 마찬가지입니다. 이런 실수는 "
-"미리 예상할 수 있으니, 명령어에서 확인하고 무엇이 잘못되었는지 알려 주세요. ``/divide``\\ 를 다음과 같이 완성합니다."
+"0으로 나누는 경우와 같이 예상할 수 있는 오류는 명령어에서 직접 확인하고 원인을 안내합니다. ``/divide``\\ 를 다음과 "
+"같이 수정합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:167
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:150
 #, python-brace-format
 msgid ""
 "@interaction.command(description=\"Divide two numbers\")\n"
@@ -423,67 +400,65 @@ msgstr ""
 "        return\n"
 "    await ctx.send(f\"{a} / {b} = {a / b}\")"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:176
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:159
 msgid ""
-"Restart the bot and divide by 0 one last time. The bot answers \"I can "
-"not divide by 0.\", and there is no error in the terminal."
-msgstr ""
-"봇을 다시 실행하고 마지막으로 0으로 나누어 보세요. 봇이 \"0으로 나눌 수 없습니다.\"라고 답하고, 터미널에는 오류가 나오지 "
-"않습니다."
+"Restart the bot and divide by 0. The bot responds with \"I can not divide"
+" by 0.\", and no error is printed in the terminal."
+msgstr "봇을 다시 실행하고 0으로 나누면 \"0으로 나눌 수 없습니다.\"로 응답하며, 터미널에 오류가 출력되지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:183
-msgid "Check in the command"
-msgstr "명령어에서 확인"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:166
+msgid "Validation in the command"
+msgstr "명령어에서 검증"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:184
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:167
 msgid "Listener"
 msgstr "리스너"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:185
-msgid "Good for"
-msgstr "쓰는 곳"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:168
+msgid "Target"
+msgstr "대상"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:186
-msgid "Mistakes that you expect from users"
-msgstr "사용자가 할 만한 실수"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:169
+msgid "Predictable input errors"
+msgstr "예상할 수 있는 입력 오류"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:187
-msgid "Errors that you did not expect"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:170
+msgid "Unexpected errors"
 msgstr "예상하지 못한 오류"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:188
-msgid "The user reads"
-msgstr "사용자에게 보이는 내용"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:171
+msgid "Displayed to the user"
+msgstr "사용자에게 표시"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:189
-msgid "What is wrong"
-msgstr "무엇이 잘못되었는지"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:172
+msgid "The cause of the error"
+msgstr "오류의 원인"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:190
-msgid "Only that something went wrong"
-msgstr "문제가 생겼다는 사실만"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:173
+msgid "A general error message"
+msgstr "일반적인 오류 안내"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:191
-msgid "In the terminal"
-msgstr "터미널에 나오는 내용"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:174
+msgid "Printed in the terminal"
+msgstr "터미널 출력"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:192
-msgid "Nothing"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:175
+msgid "None"
 msgstr "없음"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:193
-msgid "The error, so that you can fix it"
-msgstr "고치는 데 필요한 오류 내용"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:176
+msgid "The exception and its traceback"
+msgstr "예외와 트레이스백"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:196
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:179
 msgid "Complete code"
 msgstr "전체 코드"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:198
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:181
 msgid "bot.py"
 msgstr "bot.py"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:198
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:181
 #, python-brace-format
 msgid ""
 "import asyncio\n"
@@ -956,34 +931,35 @@ msgstr ""
 "client.add_interaction_command(divide)\n"
 "client.run(os.environ[\"DISCORD_TOKEN\"])"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:418
-msgid "Common mistakes"
-msgstr "자주 하는 실수"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:401
+msgid "Troubleshooting"
+msgstr "문제 해결"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:424
-msgid "What you see"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:407
+msgid "Symptom"
 msgstr "증상"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:425
-msgid "What to do"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:408
+msgid "Solution"
 msgstr "해결 방법"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:426
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:409
 msgid ""
-"Discord still shows \"The application did not respond\", and the terminal"
-" only shows the error of the command"
-msgstr "여전히 디스코드에 \"애플리케이션이 응답하지 않습니다\"가 나오고, 터미널에는 명령어의 오류만 있습니다"
+"Discord still displays \"The application did not respond\", and the "
+"terminal shows only the error of the command"
+msgstr "디스코드에 \"애플리케이션이 응답하지 않습니다\"가 계속 표시되고 터미널에는 명령어의 오류만 출력됨"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:427
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:410
 msgid ""
-"The listener is not called. Check that ``@client.listener()`` has its "
-"parentheses and that the name of the function is exactly "
-"``on_interaction_command_error``. A wrong name is not reported."
+"The listener is not called. Check that ``@client.listener()`` has "
+"parentheses and that the name of the function is "
+"``on_interaction_command_error``. An incorrect name does not raise an "
+"error."
 msgstr ""
-"리스너가 불리지 않았습니다. ``@client.listener()``\\ 에 괄호가 있는지, 함수 이름이 정확히 "
-"``on_interaction_command_error``\\ 인지 확인하세요. 이름이 틀려도 오류는 나오지 않습니다."
+"리스너가 호출되지 않은 경우입니다. ``@client.listener()``\\ 의 괄호와 함수 이름 "
+"``on_interaction_command_error``\\ 를 확인합니다. 이름이 잘못되어도 오류가 발생하지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:428
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:411
 msgid ""
 "``TypeError: on_interaction_command_error() takes 1 positional argument "
 "but 2 were given``"
@@ -991,25 +967,21 @@ msgstr ""
 "``TypeError: on_interaction_command_error() takes 1 positional argument "
 "but 2 were given``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:429
-msgid ""
-"The listener needs both ``ctx`` and ``error``, even if you use only one "
-"of them."
-msgstr "리스너는 ``ctx``\\ 와 ``error``\\ 를 모두 받아야 합니다. 하나만 쓰더라도 둘 다 적으세요."
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:412
+msgid "The listener must accept both ``ctx`` and ``error``."
+msgstr "리스너는 ``ctx``\\ 와 ``error``\\ 를 모두 매개변수로 정의해야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:430
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:413
 msgid "``Ignoring exception in on_interaction_command_error``"
 msgstr "``Ignoring exception in on_interaction_command_error``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:431
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:414
 msgid ""
-"The listener itself failed. The lines below that show where. The user "
-"gets no answer then, so try every listener once."
-msgstr ""
-"리스너에서 오류가 났습니다. 그 아래에 나오는 줄에서 위치를 확인하세요. 이때는 사용자가 답을 받지 못하므로, 리스너를 만들면 한 "
-"번씩 시험해 보세요."
+"An error occurred in the listener. Check the traceback below the message."
+" The user receives no response in this case."
+msgstr "리스너에서 오류가 발생했습니다. 메시지 아래의 트레이스백을 확인합니다. 이 경우 사용자에게 응답이 전송되지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:432
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:415
 msgid ""
 "``RuntimeError: A deferred response can not be hidden afterwards. Use "
 "ctx.defer(hidden=True).``"
@@ -1017,35 +989,33 @@ msgstr ""
 "``RuntimeError: A deferred response can not be hidden afterwards. Use "
 "ctx.defer(hidden=True).``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:433
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:416
 msgid ""
-"``hidden=True`` was used after a visible ``ctx.defer()``. In "
-"``report_error``, write ``hidden=not ctx.deferred``."
+"``hidden=True`` was used after ``ctx.defer()`` without ``hidden=True``. "
+"Specify ``hidden=not ctx.deferred`` in ``report_error``."
 msgstr ""
-"모두에게 보이는 ``ctx.defer()`` 뒤에 ``hidden=True``\\ 를 썼습니다. ``report_error``\\ "
-"에 ``hidden=not ctx.deferred``\\ 라고 적으세요."
+"``hidden=True`` 없이 ``ctx.defer()``\\ 를 호출한 뒤 ``hidden=True``\\ 를 사용한 "
+"경우입니다. ``report_error``\\ 에서 ``hidden=not ctx.deferred``\\ 로 지정합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:434
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:417
 msgid "``AttributeError: 'function' object has no attribute 'type'``"
 msgstr "``AttributeError: 'function' object has no attribute 'type'``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:435
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:418
 msgid ""
 "The listener was passed to ``client.add_interaction_command()``. Remove "
-"that line. ``@client.listener()`` has already added it."
+"this line, as ``@client.listener()`` already registers the listener."
 msgstr ""
-"리스너를 ``client.add_interaction_command()``\\ 에 넣었습니다. 그 줄을 지우세요. "
-"``@client.listener()``\\ 가 이미 추가했습니다."
+"리스너를 ``client.add_interaction_command()``\\ 에 전달한 경우입니다. "
+"``@client.listener()``\\ 가 리스너를 등록하므로 해당 줄을 삭제합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:438
-msgid "Next chapter"
-msgstr "다음 장"
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:421
+msgid "Next steps"
+msgstr "다음 단계"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:440
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:423
 msgid ""
-"``bot.py`` has more than 200 lines now, and every new command makes it "
-"longer. In :doc:`tutorial_cogs` you split it into several files."
-msgstr ""
-"``bot.py``\\ 가 어느새 200줄을 넘었고, 명령어를 추가할 때마다 더 길어집니다. "
-":doc:`tutorial_cogs`\\ 에서 코드를 여러 파일로 나눕니다."
+":doc:`tutorial_cogs` describes how to split the code, which now exceeds "
+"200 lines, into multiple files."
+msgstr "200줄이 넘은 코드를 여러 파일로 분리하는 방법은 :doc:`tutorial_cogs`\\ 를 참고합니다."
 
