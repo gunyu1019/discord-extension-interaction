@@ -3,14 +3,13 @@ Handling errors
 
 .. currentmodule:: discord.ext.interaction
 
-In this chapter you write a command that can fail, and see what its user notices.
-At the end, the bot tells the user when something goes wrong, also with buttons and menus.
+Handles errors of commands, buttons and select menus, and informs the user about them.
+The example uses the ``/divide`` command, which raises an error when dividing by 0.
 
-The code
---------
+Default behavior
+----------------
 
-``/divide`` divides two numbers.
-Put the function above the lines that begin with ``client.add_``, and the last line of this block below them.
+Add the command above the ``client.add_...`` lines, and register it below them. It does not yet check whether ``b`` is 0.
 
 .. code-block:: python
 
@@ -21,16 +20,8 @@ Put the function above the lines that begin with ``client.add_``, and the last l
 
    client.add_interaction_command(divide)
 
-The command does not check yet whether ``b`` is 0. That is on purpose.
-
-Run it
-------
-
-Restart the bot and use ``/divide`` with 1 for ``a`` and 4 for ``b``. The bot answers "1.0 / 4.0 = 0.25".
-
-Now use it with 0 for ``b``.
-There is no answer, and after a few seconds Discord shows "The application did not respond".
-The reason is only in the terminal. This is a shortened version:
+Restart the bot and run ``/divide``. With 1 for ``a`` and 4 for ``b``, it responds with "1.0 / 4.0 = 0.25".
+With 0 for ``b``, Discord displays "The application did not respond", and the following error is printed in the terminal (abbreviated).
 
 .. code-block:: text
 
@@ -41,20 +32,13 @@ The reason is only in the terminal. This is a shortened version:
      ...
    ZeroDivisionError: division by zero
 
-The last line is the error. The line with ``bot.py`` says where it happened.
+``a / b`` raises a ``ZeroDivisionError``, and the function ends before ``ctx.send()`` is called, so no response is sent.
+The client logs the error in the terminal, and the bot keeps running. The user, however, cannot see the cause.
 
-How it works
-------------
+Handling command errors
+-----------------------
 
-``a / b`` raises a ``ZeroDivisionError``, and the function ends there. ``ctx.send()`` is never called, so Discord gets no answer.
-
-The client catches the error and prints it in the terminal. The bot keeps running, and all commands still work.
-But the user does not see your terminal, and can not tell whether the bot is broken, slow or offline.
-
-Tell the user
--------------
-
-Add these two functions below ``divide``.
+Add the following two functions below ``divide``.
 
 .. code-block:: python
 
@@ -73,68 +57,60 @@ Add these two functions below ``divide``.
    ):
        await report_error(ctx, error)
 
-Restart the bot and divide by 0 again.
-Now it answers "Something went wrong. Please try again later.", and only you can see that.
+Restart the bot and divide by 0 again. The message "Something went wrong. Please try again later." is displayed only to the user.
+The error is still printed in the terminal.
 
 .. photo:: errors-answer
 
-   The bot tells the user that something went wrong
+   The error message displayed to the user
 
-The error is in the terminal as before, and that is still where you look for the reason.
-The user gets no details. They would not help, and an error message can contain something that is not meant for others.
+.. note::
 
-Events and listeners
-````````````````````
+   Do not send the content of the exception to the user. It can contain internal information of the bot.
 
-An *event* is something that happened, for example that somebody used a command or that a command failed.
-The client reports every event, and a *listener* is a function of yours that it calls then.
+Registering a listener
+``````````````````````
 
-The name of the function is the name of the event.
-``on_interaction_command_error`` means that the function of a command has raised an error.
-The listener receives the context of that command and the error.
+An *event* represents an occurrence such as the use of a command or an error in a command, and a *listener* is a function that is called when the event occurs.
 
-The decorator :meth:`@client.listener() <Client.listener>` adds the listener to the bot, so it needs no line with ``client.add_...``.
-Do not forget the parentheses, even though there is nothing in them.
+* The name of the function is the name of the event. ``on_interaction_command_error`` occurs when the function of a command raises an exception, and passes the context and the exception.
+* :meth:`@client.listener() <Client.listener>` defines and registers the listener, so a separate ``client.add_...`` call is not required. The parentheses cannot be omitted.
 
-The listener passes both on to ``report_error``, an ordinary async function.
-You will use it for buttons and menus too, and this way the texts are in one place.
+``report_error`` is a regular asynchronous function. It is separated from the listener because the listeners for components use it as well.
 
-A better text for a known error
-```````````````````````````````
+Handling specific exceptions
+````````````````````````````
 
-discord.py raises ``discord.Forbidden`` when Discord does not allow something, usually because the bot lacks a permission.
-Trying again later does not help then, so this error has a text of its own.
-``/clean`` checks its permission before it starts, but you may write commands that do not.
-If another error needs its own text, add an ``elif`` for it.
+``discord.Forbidden`` is raised when Discord rejects a request, usually because the bot does not have the required permission.
+Retrying does not resolve it, so the example displays a separate message. To handle other exceptions, add ``elif`` branches.
 
-Hidden or not
-`````````````
+Visibility of the response
+``````````````````````````
 
-A command can fail at any time, also after it has deferred its response or has already answered.
-``ctx.send()`` works in all of these cases, but ``hidden=True`` does not: after ``ctx.defer()`` without ``hidden=True`` it is an error itself.
-That is why the code looks at ``ctx.deferred``, which is ``True`` as long as a deferred response waits for its answer.
+An error can occur before or after the response. ``ctx.send()`` is available in all cases, but ``hidden=True`` cannot be used after a response was deferred without ``hidden=True``.
+The example therefore checks ``ctx.deferred``, which is ``True`` while a deferred response has not been sent.
 
 .. list-table::
    :header-rows: 1
    :widths: 40 20 40
 
-   * - When the command fails
+   * - Error occurred
      - ``ctx.deferred``
-     - What the user gets
-   * - Before it has answered, like ``/divide``
+     - Message
+   * - Before the response, as in ``/divide``
      - ``False``
-     - A hidden answer
-   * - After ``ctx.defer()``, which could happen in ``/lunch``
+     - A hidden response
+   * - After ``ctx.defer()``, as in ``/lunch``
      - ``True``
-     - The deferred answer. It is only hidden if ``ctx.defer(hidden=True)`` was used.
+     - The deferred response. Hidden only if ``ctx.defer(hidden=True)`` was used
    * - After ``ctx.send()``
      - ``False``
-     - Another message, which is hidden
+     - An additional hidden message
 
-Buttons and menus
------------------
+Handling component errors
+-------------------------
 
-Buttons and menus have events of their own. Add two more listeners.
+Buttons and select menus have separate events. Add the following two listeners.
 
 .. code-block:: python
 
@@ -147,22 +123,29 @@ Buttons and menus have events of their own. Add two more listeners.
    async def on_components_cancelled(ctx: interaction.ComponentsContext):
        await ctx.send("You can not use this, or not any more.", hidden=True)
 
-``on_component_error`` means that a function with ``@interaction.detect_component`` has raised an error.
-To try it, write ``raise RuntimeError("test")`` as the first line in ``light_on``, restart the bot, use ``/light`` and click **On**. Remove the line afterwards.
-For the functions of modals there is ``on_modal_error``, see :doc:`api_events`.
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
 
-``on_components_cancelled`` means that somebody has used a button or menu, but nothing in your code handles it.
-Without this listener, Discord shows that the interaction failed.
-It is not an error, so the listener only receives ``ctx``. Nobody has answered yet, so ``hidden=True`` always works here.
+   * - Event
+     - Description
+   * - ``on_component_error``
+     - Occurs when a ``detect_component`` handler raises an exception.
+   * - ``on_components_cancelled``
+     - Occurs when a component is used that has no handler. No exception is raised, so only ``ctx`` is passed.
+   * - ``on_modal_error``
+     - Occurs when a ``detect_modal`` handler raises an exception. See :doc:`api_events`.
 
-In this bot, it happens with the menu of ``/order``, which only waits for the user of the command, for 30 seconds, and while the bot runs.
-To try it, use ``/order``, restart the bot and choose a drink in the old menu. The bot answers "You can not use this, or not any more."
+In the example bot, ``on_components_cancelled`` occurs if the menu of ``/order`` is used by another user, after 30 seconds, or after a restart of the bot.
+To test it, run ``/order``, restart the bot and select a drink in the previous menu. The bot responds with "You can not use this, or not any more."
 
-Check what you expect
----------------------
+To test ``on_component_error``, temporarily add ``raise RuntimeError("test")`` to the first line of ``light_on`` and click **On** in the message of ``/light``.
 
-"Please try again later" does not help somebody who divides by 0. It will not work later either.
-You know that this can happen, so check it in the command and say what is wrong. This is the final version of ``/divide``.
+Validating input
+----------------
+
+Check predictable errors, such as dividing by 0, in the command and respond with the cause.
+Change ``/divide`` as follows.
 
 .. code-block:: python
 
@@ -173,24 +156,24 @@ You know that this can happen, so check it in the command and say what is wrong.
            return
        await ctx.send(f"{a} / {b} = {a / b}")
 
-Restart the bot and divide by 0 one last time. The bot answers "I can not divide by 0.", and there is no error in the terminal.
+Restart the bot and divide by 0. The bot responds with "I can not divide by 0.", and no error is printed in the terminal.
 
 .. list-table::
    :header-rows: 1
    :widths: 20 40 40
 
    * -
-     - Check in the command
+     - Validation in the command
      - Listener
-   * - Good for
-     - Mistakes that you expect from users
-     - Errors that you did not expect
-   * - The user reads
-     - What is wrong
-     - Only that something went wrong
-   * - In the terminal
-     - Nothing
-     - The error, so that you can fix it
+   * - Target
+     - Predictable input errors
+     - Unexpected errors
+   * - Displayed to the user
+     - The cause of the error
+     - A general error message
+   * - Printed in the terminal
+     - None
+     - The exception and its traceback
 
 Complete code
 -------------
@@ -414,28 +397,27 @@ Complete code
    client.add_interaction_command(divide)
    client.run(os.environ["DISCORD_TOKEN"])
 
-Common mistakes
+Troubleshooting
 ---------------
 
 .. list-table::
    :header-rows: 1
    :widths: 40 60
 
-   * - What you see
-     - What to do
-   * - Discord still shows "The application did not respond", and the terminal only shows the error of the command
-     - The listener is not called. Check that ``@client.listener()`` has its parentheses and that the name of the function is exactly ``on_interaction_command_error``. A wrong name is not reported.
+   * - Symptom
+     - Solution
+   * - Discord still displays "The application did not respond", and the terminal shows only the error of the command
+     - The listener is not called. Check that ``@client.listener()`` has parentheses and that the name of the function is ``on_interaction_command_error``. An incorrect name does not raise an error.
    * - ``TypeError: on_interaction_command_error() takes 1 positional argument but 2 were given``
-     - The listener needs both ``ctx`` and ``error``, even if you use only one of them.
+     - The listener must accept both ``ctx`` and ``error``.
    * - ``Ignoring exception in on_interaction_command_error``
-     - The listener itself failed. The lines below that show where. The user gets no answer then, so try every listener once.
+     - An error occurred in the listener. Check the traceback below the message. The user receives no response in this case.
    * - ``RuntimeError: A deferred response can not be hidden afterwards. Use ctx.defer(hidden=True).``
-     - ``hidden=True`` was used after a visible ``ctx.defer()``. In ``report_error``, write ``hidden=not ctx.deferred``.
+     - ``hidden=True`` was used after ``ctx.defer()`` without ``hidden=True``. Specify ``hidden=not ctx.deferred`` in ``report_error``.
    * - ``AttributeError: 'function' object has no attribute 'type'``
-     - The listener was passed to ``client.add_interaction_command()``. Remove that line. ``@client.listener()`` has already added it.
+     - The listener was passed to ``client.add_interaction_command()``. Remove this line, as ``@client.listener()`` already registers the listener.
 
-Next chapter
-------------
+Next steps
+----------
 
-``bot.py`` has more than 200 lines now, and every new command makes it longer.
-In :doc:`tutorial_cogs` you split it into several files.
+:doc:`tutorial_cogs` describes how to split the code, which now exceeds 200 lines, into multiple files.
