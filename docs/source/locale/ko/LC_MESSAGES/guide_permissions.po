@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 03:54+0900\n"
+"POT-Creation-Date: 2026-12-27 17:18+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -20,11 +20,808 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/guide_permissions.rst:2
+#: ../repo/docs/source/guide_permissions.rst:2
 msgid "Permissions"
 msgstr "권한"
 
-#: ../../source/guide_permissions.rst:4
-msgid "This page is not written yet."
-msgstr "아직 준비 중인 페이지입니다."
+#: ../repo/docs/source/guide_permissions.rst:6
+msgid ""
+"This guide shows how to decide who can see a command, where it can be "
+"used, and how the bot has to be installed for it. It also shows what your"
+" code has to check itself, for example for buttons."
+msgstr ""
+"명령어를 누구에게 보여 줄지, 어디에서 쓸 수 있게 할지, 봇을 어떻게 설치해야 쓸 수 있는지 정하는 방법을 알아봅니다. 버튼처럼 "
+"코드에서 직접 확인해야 하는 것도 함께 다룹니다."
+
+#: ../repo/docs/source/guide_permissions.rst:10
+msgid "Who can use a command"
+msgstr "명령어를 쓸 수 있는 사람"
+
+#: ../repo/docs/source/guide_permissions.rst:12
+msgid ""
+"With :func:`@interaction.permission.has_permission "
+"<permission.has_permission>`, Discord only shows a command to members who"
+" have certain permissions."
+msgstr ""
+":func:`@interaction.permission.has_permission "
+"<permission.has_permission>`\\ 을 붙이면 디스코드가 정해진 권한이 있는 멤버에게만 명령어를 보여 줍니다."
+
+#: ../repo/docs/source/guide_permissions.rst:14
+#, python-brace-format
+msgid ""
+"@interaction.command(description=\"Let members write only every few "
+"seconds\")\n"
+"@interaction.permission.guild_only()\n"
+"@interaction.permission.has_permission(manage_channels=True, "
+"manage_messages=True)\n"
+"async def slowmode(ctx: interaction.ApplicationContext, seconds: int):\n"
+"    await ctx.channel.edit(slowmode_delay=seconds)\n"
+"    await ctx.send(f\"Everyone can write every {seconds} seconds now.\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(slowmode)"
+msgstr ""
+"@interaction.command(description=\"채널의 슬로우 모드를 설정합니다\")\n"
+"@interaction.permission.guild_only()\n"
+"@interaction.permission.has_permission(manage_channels=True, "
+"manage_messages=True)\n"
+"async def slowmode(ctx: interaction.ApplicationContext, seconds: int):\n"
+"    await ctx.channel.edit(slowmode_delay=seconds)\n"
+"    await ctx.send(f\"이제 {seconds}초에 한 번씩 메시지를 보낼 수 있습니다.\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(slowmode)"
+
+#: ../repo/docs/source/guide_permissions.rst:26
+msgid ""
+"``/slowmode`` is only in the list of members who have both permissions. "
+"Discord checks this, not your bot, so the function needs no code for it."
+msgstr ""
+"``/slowmode``\\ 는 두 권한이 모두 있는 멤버의 명령어 목록에만 나타납니다. 봇이 아니라 디스코드가 확인하므로 함수에 "
+"따로 코드를 쓸 필요가 없습니다."
+
+#: ../repo/docs/source/guide_permissions.rst:29
+msgid ""
+"With several permissions, a member needs all of them. The names are those"
+" of :class:`discord.Permissions`."
+msgstr "권한을 여러 개 적으면 모두 있어야 합니다. 이름은 :class:`discord.Permissions`\\ 에 있는 것과 같습니다."
+
+#: ../repo/docs/source/guide_permissions.rst:30
+msgid "The owner and the administrators of a server can use every command."
+msgstr "서버의 소유자와 관리자는 모든 명령어를 쓸 수 있습니다."
+
+#: ../repo/docs/source/guide_permissions.rst:31
+msgid ""
+"``has_permission(administrator=True)`` is for commands that only they "
+"should use. Otherwise ask for the permission that fits the action, such "
+"as ``ban_members`` for a ban, so that moderators can use the command too."
+msgstr ""
+"관리자만 써야 하는 명령어에는 ``has_permission(administrator=True)``\\ 를 붙입니다. 그 밖에는 "
+"차단 명령어에 ``ban_members``\\ 를 적듯이 하는 일에 맞는 권한을 적으세요. 그래야 관리자가 아닌 운영진도 쓸 수 "
+"있습니다."
+
+#: ../repo/docs/source/guide_permissions.rst:32
+msgid ""
+"The permissions apply to the whole command. On a subcommand, a group or "
+"the function of a button, the decorators raise a ``TypeError``. Make a "
+"separate command if the permissions differ."
+msgstr ""
+"권한은 명령어 전체에 적용됩니다. 하위 명령어, 그룹, 버튼의 함수에 데코레이터를 붙이면 ``TypeError``\\ 가 "
+"발생합니다. 권한이 서로 다르면 명령어를 따로 만드세요."
+
+#: ../repo/docs/source/guide_permissions.rst:33
+msgid ""
+"The decorators work for slash, user and message commands, also in a cog. "
+"It does not matter if they are above or below ``@interaction.command``."
+msgstr ""
+"슬래시 명령어, 사용자 명령어, 메시지 명령어에 모두 쓸 수 있고 Cog 안에서도 똑같이 씁니다. "
+"``@interaction.command``\\ 의 위와 아래 중 어디에 붙여도 됩니다."
+
+#: ../repo/docs/source/guide_permissions.rst:36
+msgid "What administrators can change"
+msgstr "서버 관리자가 바꿀 수 있는 것"
+
+#: ../repo/docs/source/guide_permissions.rst:38
+msgid ""
+"``has_permission()`` is the default for every server. The administrators "
+"of a server can decide differently for theirs."
+msgstr ""
+"``has_permission()``\\ 은 모든 서버에 적용되는 기본값입니다. 서버 관리자는 자기 서버의 설정을 다르게 정할 수 "
+"있습니다."
+
+#: ../repo/docs/source/guide_permissions.rst:40
+msgid ""
+"Open the server settings, choose **Integrations**, and then **Manage** "
+"next to the bot."
+msgstr "서버 설정에서 **연동**\\ 을 고르고, 봇 옆의 **관리**\\ 를 누릅니다."
+
+#: ../repo/docs/source/guide_permissions.rst:41
+msgid ""
+"Allow or forbid the use for roles, members and channels, for the whole "
+"bot or for a single command."
+msgstr "봇 전체 또는 명령어 하나를 골라, 역할, 멤버, 채널마다 사용을 허용하거나 막습니다."
+
+#: ../repo/docs/source/guide_permissions.rst:43
+msgid ""
+"A role that is allowed for a single command can use it even without the "
+"permission in ``has_permission()``. If it is only allowed for the whole "
+"bot, its members still need the permission. Discord deletes the settings "
+"of a command when the command is deleted or gets another name."
+msgstr ""
+"명령어 하나를 따로 허용한 역할의 멤버는 ``has_permission()``\\ 에 적은 권한이 없어도 그 명령어를 쓸 수 "
+"있습니다. 봇 전체에만 허용했다면 그 권한도 있어야 합니다. 명령어를 삭제하거나 이름을 바꾸면 디스코드가 그 명령어의 설정도 "
+"삭제합니다."
+
+#: ../repo/docs/source/guide_permissions.rst:47
+msgid ""
+"So do not treat ``has_permission()`` as a lock. If something must never "
+"happen without a permission, check it :ref:`in the function <permissions-"
+"in-function>` as well. A web dashboard can change the same settings with "
+"the :doc:`guide_permission_api`."
+msgstr ""
+"따라서 ``has_permission()``\\ 만으로 완전히 막을 수 있다고 생각하면 안 됩니다. 권한 없이 절대로 해서는 안 "
+"되는 일이라면 :ref:`함수 안에서 <permissions-in-function>`\\ 도 확인하세요. 웹 대시보드에서 이 설정을"
+" 바꾸려면 :doc:`guide_permission_api`\\ 를 사용합니다."
+
+#: ../repo/docs/source/guide_permissions.rst:51
+msgid "Where a command can be used"
+msgstr "명령어를 쓸 수 있는 곳"
+
+#: ../repo/docs/source/guide_permissions.rst:53
+msgid ""
+"Discord knows three kinds of places. Without a decorator, a command is "
+"available in all of them."
+msgstr "디스코드는 장소를 세 가지로 나눕니다. 데코레이터가 없으면 세 곳 모두에서 명령어를 쓸 수 있습니다."
+
+#: ../repo/docs/source/guide_permissions.rst:59
+#: ../repo/docs/source/guide_permissions.rst:113
+msgid "Argument"
+msgstr "인수"
+
+#: ../repo/docs/source/guide_permissions.rst:60
+msgid "Place"
+msgstr "장소"
+
+#: ../repo/docs/source/guide_permissions.rst:61
+#: ../repo/docs/source/guide_permissions.rst:116
+msgid "``guild``"
+msgstr "``guild``"
+
+#: ../repo/docs/source/guide_permissions.rst:62
+msgid "The channels of a server"
+msgstr "서버의 채널"
+
+#: ../repo/docs/source/guide_permissions.rst:63
+msgid "``dm``"
+msgstr "``dm``"
+
+#: ../repo/docs/source/guide_permissions.rst:64
+msgid "Direct messages with your bot"
+msgstr "봇과의 DM"
+
+#: ../repo/docs/source/guide_permissions.rst:65
+msgid "``private``"
+msgstr "``private``"
+
+#: ../repo/docs/source/guide_permissions.rst:66
+msgid ""
+"Direct messages with other people, and group messages. This only has an "
+"effect if :ref:`users can install the bot <permissions-install>`."
+msgstr ""
+"다른 사람과의 DM, 그룹 DM. :ref:`사용자가 봇을 설치할 수 있을 때 <permissions-install>`\\ 만 "
+"의미가 있습니다."
+
+#: ../repo/docs/source/guide_permissions.rst:68
+msgid ""
+"Turn off the places where the command makes no sense with "
+":func:`@interaction.permission.context <permission.context>`. What you "
+"leave out stays ``True``."
+msgstr ""
+"명령어가 필요 없는 장소는 :func:`@interaction.permission.context "
+"<permission.context>`\\ 로 끕니다. 적지 않은 인수는 ``True``\\ 입니다."
+
+#: ../repo/docs/source/guide_permissions.rst:70
+#, python-brace-format
+msgid ""
+"@interaction.command(description=\"Show what the bot has saved about "
+"you\")\n"
+"@interaction.permission.context(guild=False, private=False)\n"
+"async def my_data(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(f\"Your ID is {ctx.author.id}. Nothing else is "
+"saved.\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(my_data)"
+msgstr ""
+"@interaction.command(description=\"봇이 저장한 내 정보를 보여 줍니다\")\n"
+"@interaction.permission.context(guild=False, private=False)\n"
+"async def my_data(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(f\"저장한 정보는 ID({ctx.author.id})뿐입니다.\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(my_data)"
+
+#: ../repo/docs/source/guide_permissions.rst:80
+msgid ""
+"``/my_data`` is only in the list of the direct messages with the bot. "
+"These are the common combinations:"
+msgstr "``/my_data``\\ 는 봇과의 DM에서만 목록에 보입니다. 자주 쓰는 조합은 다음과 같습니다."
+
+#: ../repo/docs/source/guide_permissions.rst:86
+msgid "Where"
+msgstr "쓸 수 있는 곳"
+
+#: ../repo/docs/source/guide_permissions.rst:87
+msgid "Decorator"
+msgstr "데코레이터"
+
+#: ../repo/docs/source/guide_permissions.rst:88
+msgid "Only in servers"
+msgstr "서버에서만"
+
+#: ../repo/docs/source/guide_permissions.rst:89
+msgid ""
+"``guild_only()``, which is the same as ``context(dm=False, "
+"private=False)``"
+msgstr "``guild_only()``. ``context(dm=False, private=False)``\\ 와 같음"
+
+#: ../repo/docs/source/guide_permissions.rst:90
+msgid "Only in direct messages with the bot"
+msgstr "봇과의 DM에서만"
+
+#: ../repo/docs/source/guide_permissions.rst:91
+msgid "``context(guild=False, private=False)``"
+msgstr "``context(guild=False, private=False)``"
+
+#: ../repo/docs/source/guide_permissions.rst:92
+msgid "In servers and in direct messages with the bot"
+msgstr "서버, 봇과의 DM"
+
+#: ../repo/docs/source/guide_permissions.rst:93
+#: ../repo/docs/source/guide_permissions.rst:171
+msgid "``context(private=False)``"
+msgstr "``context(private=False)``"
+
+#: ../repo/docs/source/guide_permissions.rst:94
+msgid "Everywhere"
+msgstr "모든 곳"
+
+#: ../repo/docs/source/guide_permissions.rst:95
+msgid "None, or ``context()``"
+msgstr "없음 또는 ``context()``"
+
+#: ../repo/docs/source/guide_permissions.rst:97
+msgid ""
+"There are no server permissions in direct messages. That is why "
+"``has_permission()`` nearly always belongs together with "
+"``guild_only()``."
+msgstr ""
+"DM에는 서버 권한이 없습니다. 그래서 ``has_permission()``\\ 은 거의 항상 ``guild_only()``\\ 와"
+" 함께 씁니다."
+
+#: ../repo/docs/source/guide_permissions.rst:98
+msgid ""
+"If all three arguments are ``False``, ``context()`` raises a "
+"``ValueError``."
+msgstr "세 인수를 모두 ``False``\\ 로 적으면 ``context()``\\ 에서 ``ValueError``\\ 가 발생합니다."
+
+#: ../repo/docs/source/guide_permissions.rst:99
+msgid ""
+"A command for :doc:`certain servers <guide_guild_commands>` is only "
+"available there. It can have ``guild_only()``, but every other place "
+"raises a ``TypeError``, and so does ``install()``."
+msgstr ""
+":doc:`서버 명령어 <guide_guild_commands>`\\ 는 원래 정해진 서버에서만 쓸 수 있습니다. "
+"``guild_only()``\\ 는 붙여도 되지만, 다른 장소를 켜거나 ``install()``\\ 을 붙이면 "
+"``TypeError``\\ 가 발생합니다."
+
+#: ../repo/docs/source/guide_permissions.rst:100
+msgid ""
+"Discord keeps the last places if you delete the decorator from your code."
+" Write ``context()`` to allow the command everywhere again."
+msgstr ""
+"코드에서 데코레이터를 지워도 디스코드에는 마지막으로 정한 장소가 남습니다. 모든 곳에서 다시 쓸 수 있게 하려면 "
+"``context()``\\ 를 적으세요."
+
+#: ../repo/docs/source/guide_permissions.rst:105
+msgid "Installed by a server or by a user"
+msgstr "서버 설치와 사용자 설치"
+
+#: ../repo/docs/source/guide_permissions.rst:107
+msgid ""
+"A bot is usually added to a server. But users can also add it to their "
+"own account, and then have its commands everywhere."
+msgstr "봇은 보통 서버에 추가합니다. 하지만 사용자가 자기 계정에 추가할 수도 있으며, 그러면 어디에서나 봇의 명령어를 쓸 수 있습니다."
+
+#: ../repo/docs/source/guide_permissions.rst:114
+msgid "Who installs the bot"
+msgstr "설치하는 사람"
+
+#: ../repo/docs/source/guide_permissions.rst:115
+msgid "Where the commands are"
+msgstr "명령어가 보이는 곳"
+
+#: ../repo/docs/source/guide_permissions.rst:117
+msgid "Someone who manages a server, for the server"
+msgstr "서버를 관리하는 사람이 서버에 추가"
+
+#: ../repo/docs/source/guide_permissions.rst:118
+msgid "For all members in this server, and in direct messages with the bot"
+msgstr "그 서버의 모든 멤버에게, 그리고 봇과의 DM에서"
+
+#: ../repo/docs/source/guide_permissions.rst:119
+msgid "``user``"
+msgstr "``user``"
+
+#: ../repo/docs/source/guide_permissions.rst:120
+msgid "Any user, for themselves"
+msgstr "누구나 자기 계정에 추가"
+
+#: ../repo/docs/source/guide_permissions.rst:121
+msgid "Only for this user, but in all of their servers and direct messages"
+msgstr "추가한 사람에게만, 그 사람이 있는 모든 서버와 DM에서"
+
+#: ../repo/docs/source/guide_permissions.rst:123
+msgid ""
+"New applications can only be added to servers. Turn on **User Install** "
+"on the page **Installation** of the `Developer Portal "
+"<https://discord.com/developers/applications>`__. Then choose with "
+":func:`@interaction.permission.install <permission.install>` which "
+"commands belong to which installation."
+msgstr ""
+"새로 만든 앱은 서버에만 추가할 수 있습니다. `Developer Portal "
+"<https://discord.com/developers/applications>`__\\ 의 **Installation** "
+"페이지에서 **User Install**\\ 을 켜세요. 그런 다음 어느 쪽으로 설치했을 때 명령어를 보여 줄지 "
+":func:`@interaction.permission.install <permission.install>`\\ 로 정합니다."
+
+#: ../repo/docs/source/guide_permissions.rst:126
+#, python-brace-format
+msgid ""
+"@interaction.command(description=\"Convert a temperature to Fahrenheit\")"
+"\n"
+"@interaction.permission.install(guild=False)\n"
+"@interaction.permission.context()\n"
+"async def fahrenheit(ctx: interaction.ApplicationContext, celsius: "
+"float):\n"
+"    await ctx.send(f\"{celsius} °C = {celsius * 1.8 + 32:.1f} °F\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(fahrenheit)"
+msgstr ""
+"@interaction.command(description=\"섭씨온도를 화씨로 바꿉니다\")\n"
+"@interaction.permission.install(guild=False)\n"
+"@interaction.permission.context()\n"
+"async def fahrenheit(ctx: interaction.ApplicationContext, celsius: "
+"float):\n"
+"    await ctx.send(f\"{celsius} °C = {celsius * 1.8 + 32:.1f} °F\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(fahrenheit)"
+
+#: ../repo/docs/source/guide_permissions.rst:137
+msgid ""
+"Users who have added the bot can now use ``/fahrenheit`` in every "
+"conversation, also with friends who do not know the bot. ``install()`` "
+"says for whom the command is there, and ``context()`` in which places. "
+"Both have to fit."
+msgstr ""
+"이제 자기 계정에 봇을 추가한 사용자는 봇을 모르는 친구와의 DM을 포함한 모든 대화에서 ``/fahrenheit``\\ 를 쓸 수"
+" 있습니다. ``install()``\\ 은 어느 쪽으로 설치했을 때 보여 줄지, ``context()``\\ 는 어디에서 보여 "
+"줄지 정합니다. 둘 다 맞아야 명령어가 보입니다."
+
+#: ../repo/docs/source/guide_permissions.rst:140
+msgid "In a server that has not added the bot itself, some things are different:"
+msgstr "봇이 들어와 있지 않은 서버에서 명령어를 쓰면 몇 가지가 다릅니다."
+
+#: ../repo/docs/source/guide_permissions.rst:142
+msgid ""
+"``ctx.guild`` is ``None``, and only ``ctx.guild_id`` is set. "
+"``ctx.author`` is a :class:`discord.User` without roles."
+msgstr ""
+"``ctx.guild``\\ 는 ``None``\\ 이고 ``ctx.guild_id``\\ 에만 값이 있습니다. "
+"``ctx.author``\\ 는 역할 정보가 없는 :class:`discord.User`\\ 입니다."
+
+#: ../repo/docs/source/guide_permissions.rst:143
+msgid ""
+"The bot can answer with the methods of the context, but it can not do "
+"anything else there, such as deleting messages."
+msgstr "컨텍스트의 메서드로 응답할 수는 있지만, 메시지 삭제처럼 서버에서 하는 다른 일은 할 수 없습니다."
+
+#: ../repo/docs/source/guide_permissions.rst:144
+msgid "Others only see the answer if the user may write in the channel."
+msgstr "사용자가 그 채널에 메시지를 보낼 수 있을 때만 다른 사람에게도 응답이 보입니다."
+
+#: ../repo/docs/source/guide_permissions.rst:145
+msgid ""
+"After the first answer, the bot can send at most five more messages. "
+"``ctx.followup_remaining`` is the number that is left, see "
+":doc:`guide_responses`."
+msgstr ""
+"첫 응답 뒤에는 메시지를 다섯 개까지만 더 보낼 수 있습니다. 남은 개수는 ``ctx.followup_remaining``\\ 에 "
+"있습니다. :doc:`guide_responses`\\ 를 참고하세요."
+
+#: ../repo/docs/source/guide_permissions.rst:147
+msgid ""
+"Without ``install()``, new commands follow the page **Installation**. "
+"Commands that Discord already knows keep their old value when you change "
+"something there, so write ``install()`` for them."
+msgstr ""
+"``install()``\\ 이 없으면 새 명령어는 **Installation** 페이지의 설정을 따릅니다. 이미 등록된 명령어는 "
+"그 페이지를 바꾸어도 예전 값을 유지하므로 ``install()``\\ 을 적어 주세요."
+
+#: ../repo/docs/source/guide_permissions.rst:151
+msgid "Age-restricted commands"
+msgstr "연령 제한 명령어"
+
+#: ../repo/docs/source/guide_permissions.rst:153
+msgid ""
+"Add :func:`@interaction.permission.nsfw <permission.nsfw>` to a command "
+"with content for adults. Only users who are at least 18 years old can use"
+" it then, and in a server only in channels that are age-restricted. In "
+"direct messages with the bot, they have to allow such commands in their "
+"settings first."
+msgstr ""
+"성인용 콘텐츠를 다루는 명령어에는 :func:`@interaction.permission.nsfw "
+"<permission.nsfw>`\\ 를 붙입니다. 그러면 18세 이상인 사용자만 쓸 수 있고, 서버에서는 연령 제한 채널에서만 쓸"
+" 수 있습니다. 봇과의 DM에서 쓰려면 사용자가 자기 설정에서 연령 제한 명령어를 먼저 허용해야 합니다."
+
+#: ../repo/docs/source/guide_permissions.rst:157
+msgid "A bot in Discord's App Directory can not have age-restricted commands."
+msgstr "디스코드의 앱 디렉터리에 공개한 봇에는 연령 제한 명령어를 둘 수 없습니다."
+
+#: ../repo/docs/source/guide_permissions.rst:160
+msgid "Which settings for which command"
+msgstr "상황에 맞는 설정"
+
+#: ../repo/docs/source/guide_permissions.rst:166
+msgid "Command"
+msgstr "명령어"
+
+#: ../repo/docs/source/guide_permissions.rst:167
+msgid "Decorators"
+msgstr "데코레이터"
+
+#: ../repo/docs/source/guide_permissions.rst:168
+msgid "Managing a server: bans, deleting messages, settings"
+msgstr "서버 관리: 차단, 메시지 삭제, 설정"
+
+#: ../repo/docs/source/guide_permissions.rst:169
+msgid "``guild_only()`` and ``has_permission(...)``"
+msgstr "``guild_only()``\\ 와 ``has_permission(...)``"
+
+#: ../repo/docs/source/guide_permissions.rst:170
+msgid "Information for everyone: help, rules"
+msgstr "누구나 보는 정보: 도움말, 규칙"
+
+#: ../repo/docs/source/guide_permissions.rst:172
+msgid "Personal tools: converting, translating, notes"
+msgstr "개인용 도구: 단위 변환, 번역, 메모"
+
+#: ../repo/docs/source/guide_permissions.rst:173
+msgid "``install(guild=False)`` and ``context()``"
+msgstr "``install(guild=False)``\\ 와 ``context()``"
+
+#: ../repo/docs/source/guide_permissions.rst:174
+msgid "Content for adults"
+msgstr "성인용 콘텐츠"
+
+#: ../repo/docs/source/guide_permissions.rst:175
+msgid "``nsfw()``, and ``guild_only()`` if it belongs in servers"
+msgstr "``nsfw()``. 서버에서만 쓴다면 ``guild_only()``\\ 도 추가"
+
+#: ../repo/docs/source/guide_permissions.rst:177
+msgid ""
+"If users can install your bot too, add ``install(user=False)`` to the "
+"commands that manage a server. Without the bot in the server, they can "
+"not work."
+msgstr ""
+"사용자도 설치할 수 있는 봇이라면 서버를 관리하는 명령어에는 ``install(user=False)``\\ 도 붙이세요. 봇이 "
+"서버에 없으면 제대로 동작할 수 없는 명령어이기 때문입니다."
+
+#: ../repo/docs/source/guide_permissions.rst:179
+msgid ""
+"The decorators of :func:`command`, :func:`user` and :func:`message` take "
+"the same settings as arguments: ``default_member_permissions``, "
+"``contexts``, ``integration_types`` and ``nsfw``."
+msgstr ""
+"같은 설정을 :func:`command`, :func:`user`, :func:`message` 데코레이터의 "
+"``default_member_permissions``, ``contexts``, ``integration_types``, "
+"``nsfw`` 인수로도 지정할 수 있습니다."
+
+#: ../repo/docs/source/guide_permissions.rst:184
+msgid "Checks in the function"
+msgstr "함수 안에서 확인하기"
+
+#: ../repo/docs/source/guide_permissions.rst:186
+msgid ""
+"Discord does not know what your function does, so you check these things "
+"yourself."
+msgstr "함수가 무슨 일을 하는지 디스코드는 알지 못합니다. 다음과 같은 조건은 코드에서 직접 확인하세요."
+
+#: ../repo/docs/source/guide_permissions.rst:192
+msgid "Question"
+msgstr "확인할 내용"
+
+#: ../repo/docs/source/guide_permissions.rst:193
+msgid "Code"
+msgstr "코드"
+
+#: ../repo/docs/source/guide_permissions.rst:194
+msgid "Does the bot have the permission in this channel?"
+msgstr "봇이 이 채널에서 권한을 가지고 있는지"
+
+#: ../repo/docs/source/guide_permissions.rst:195
+msgid "``ctx.app_permissions.manage_messages``"
+msgstr "``ctx.app_permissions.manage_messages``"
+
+#: ../repo/docs/source/guide_permissions.rst:196
+msgid "Does the user have the permission in this channel?"
+msgstr "사용자가 이 채널에서 권한을 가지고 있는지"
+
+#: ../repo/docs/source/guide_permissions.rst:197
+msgid "``ctx.permissions.manage_messages``"
+msgstr "``ctx.permissions.manage_messages``"
+
+#: ../repo/docs/source/guide_permissions.rst:198
+msgid "Does the user have a role?"
+msgstr "사용자에게 역할이 있는지"
+
+#: ../repo/docs/source/guide_permissions.rst:199
+msgid "``ctx.author.get_role(role_id) is not None``"
+msgstr "``ctx.author.get_role(role_id) is not None``"
+
+#: ../repo/docs/source/guide_permissions.rst:200
+msgid "Is the user the owner of the bot?"
+msgstr "사용자가 봇의 소유자인지"
+
+#: ../repo/docs/source/guide_permissions.rst:201
+msgid "``await client.is_owner(ctx.author)``"
+msgstr "``await client.is_owner(ctx.author)``"
+
+#: ../repo/docs/source/guide_permissions.rst:203
+msgid ""
+"Check the permission of the bot before every action that needs one, as in"
+" :doc:`tutorial_permissions`. ``has_permission()`` only concerns the "
+"user."
+msgstr ""
+"``has_permission()``\\ 은 사용자의 권한만 다룹니다. 봇에게 권한이 필요한 일을 하기 전에는 "
+":doc:`tutorial_permissions`\\ 에서처럼 봇의 권한도 확인하세요."
+
+#: ../repo/docs/source/guide_permissions.rst:205
+#, python-brace-format
+msgid ""
+"SUPPORT_TEAM = 123456789012345678  # The ID of a role\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Take the next question\")\n"
+"@interaction.permission.guild_only()\n"
+"async def next_question(ctx: interaction.ApplicationContext):\n"
+"    if ctx.author.get_role(SUPPORT_TEAM) is None:\n"
+"        await ctx.send(\"Only the support team takes questions.\", "
+"hidden=True)\n"
+"        return\n"
+"    await ctx.send(f\"{ctx.author.mention} takes the next question.\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(next_question)"
+msgstr ""
+"SUPPORT_TEAM = 123456789012345678  # 역할 ID\n"
+"\n"
+"\n"
+"@interaction.command(description=\"다음 질문을 맡습니다\")\n"
+"@interaction.permission.guild_only()\n"
+"async def next_question(ctx: interaction.ApplicationContext):\n"
+"    if ctx.author.get_role(SUPPORT_TEAM) is None:\n"
+"        await ctx.send(\"지원팀만 질문을 맡을 수 있습니다.\", hidden=True)\n"
+"        return\n"
+"    await ctx.send(f\"{ctx.author.mention}님이 다음 질문을 맡았습니다.\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(next_question)"
+
+#: ../repo/docs/source/guide_permissions.rst:221
+msgid ""
+":meth:`Client.is_owner` asks Discord once who owns the bot. If it belongs"
+" to a team, these are the members with the role Admin or Developer. "
+"Everyone sees a command with such a check in the list. Commands that only"
+" you use are better registered in your own server, see "
+":doc:`guide_guild_commands`."
+msgstr ""
+":meth:`Client.is_owner`\\ 는 봇의 소유자가 누구인지 디스코드에 한 번 물어봅니다. 팀이 소유한 봇이라면 "
+"Admin이나 Developer 역할을 맡은 팀원이 소유자입니다. 함수 안에서 막은 명령어는 여전히 모두의 목록에 보입니다. 혼자만"
+" 쓰는 명령어는 자기 서버에만 등록하는 것이 좋습니다. :doc:`guide_guild_commands`\\ 를 참고하세요."
+
+#: ../repo/docs/source/guide_permissions.rst:225
+msgid "Buttons and select menus"
+msgstr "버튼과 선택 메뉴"
+
+#: ../repo/docs/source/guide_permissions.rst:227
+msgid ""
+"Discord has no permissions for components. Whoever sees a button can "
+"press it, even if only moderators can use the command that sent it."
+msgstr ""
+"컴포넌트에는 디스코드의 권한 설정이 없습니다. 운영진만 쓸 수 있는 명령어로 보낸 버튼도, 메시지가 보이는 사람이라면 누구나 누를 "
+"수 있습니다."
+
+#: ../repo/docs/source/guide_permissions.rst:229
+msgid ""
+"@interaction.detect_component(custom_id=\"close_signup\")\n"
+"async def close_signup(ctx: interaction.ComponentsContext):\n"
+"    if not ctx.permissions.manage_events:\n"
+"        await ctx.send(\"You need the permission Manage Events.\", "
+"hidden=True)\n"
+"        return\n"
+"    await ctx.update(content=\"The sign-up is closed.\", components=[])\n"
+"\n"
+"\n"
+"client.add_detect_component(close_signup)"
+msgstr ""
+"@interaction.detect_component(custom_id=\"close_signup\")\n"
+"async def close_signup(ctx: interaction.ComponentsContext):\n"
+"    if not ctx.permissions.manage_events:\n"
+"        await ctx.send(\"이벤트 관리 권한이 필요합니다.\", hidden=True)\n"
+"        return\n"
+"    await ctx.update(content=\"신청을 마감했습니다.\", components=[])\n"
+"\n"
+"\n"
+"client.add_detect_component(close_signup)"
+
+#: ../repo/docs/source/guide_permissions.rst:241
+msgid ""
+"``ctx.permissions`` belongs to the person who pressed the button, not to "
+"the one who used the command."
+msgstr "``ctx.permissions``\\ 는 명령어를 쓴 사람이 아니라 버튼을 누른 사람의 권한입니다."
+
+#: ../repo/docs/source/guide_permissions.rst:243
+msgid ""
+"If only the person who used the command may press the button, compare "
+"``ctx.author`` with ``ctx.message.interaction_metadata.user``."
+msgstr ""
+"명령어를 쓴 사람만 버튼을 누르게 하려면 ``ctx.author``\\ 를 "
+"``ctx.message.interaction_metadata.user``\\ 와 비교하세요."
+
+#: ../repo/docs/source/guide_permissions.rst:244
+msgid ""
+"Nobody else can press the buttons of a message that you sent with "
+"``hidden=True``."
+msgstr "``hidden=True``\\ 로 보낸 메시지의 버튼은 다른 사람이 누를 수 없습니다."
+
+#: ../repo/docs/source/guide_permissions.rst:245
+msgid ""
+"The functions of modals have ``ctx.permissions`` too. It is better to "
+"check before you open the modal, so that nobody fills it out in vain."
+msgstr ""
+"모달의 함수에서도 ``ctx.permissions``\\ 를 쓸 수 있습니다. 하지만 모달을 열기 전에 확인하는 편이 좋습니다. "
+"그러면 다 작성한 뒤에 거절당하는 일이 없습니다."
+
+#: ../repo/docs/source/guide_permissions.rst:248
+msgid "One condition for everything"
+msgstr "모든 기능에 공통 조건 두기"
+
+#: ../repo/docs/source/guide_permissions.rst:250
+msgid ""
+"For a condition that applies to the whole bot, make a subclass of "
+":class:`Client` and override :meth:`Client.can_run`. The bot asks this "
+"method before every command and every component."
+msgstr ""
+"봇 전체에 적용할 조건이 있다면 :class:`Client`\\ 를 상속해 :meth:`Client.can_run`\\ 을 "
+"재정의합니다. 봇은 명령어와 컴포넌트를 처리하기 전에 매번 이 메서드로 확인합니다."
+
+#: ../repo/docs/source/guide_permissions.rst:253
+#, python-brace-format
+msgid ""
+"class Bot(interaction.Client):\n"
+"    blocked = {123456789012345678}  # IDs of users\n"
+"\n"
+"    async def can_run(self, ctx):\n"
+"        if ctx.author.id in self.blocked:\n"
+"            raise interaction.CheckFailure(\"You can not use this bot any"
+" more.\")\n"
+"        return True\n"
+"\n"
+"\n"
+"client = Bot(global_sync_command=True, intents=discord.Intents.default())"
+"\n"
+"\n"
+"\n"
+"@client.listener()\n"
+"async def on_interaction_command_error(ctx, error):\n"
+"    if isinstance(error, interaction.CheckFailure):\n"
+"        await ctx.send(str(error), hidden=True)\n"
+"\n"
+"\n"
+"@client.listener()\n"
+"async def on_component_permission_error(ctx, error):\n"
+"    await ctx.send(str(error), hidden=True)"
+msgstr ""
+"class Bot(interaction.Client):\n"
+"    blocked = {123456789012345678}  # 사용자 ID\n"
+"\n"
+"    async def can_run(self, ctx):\n"
+"        if ctx.author.id in self.blocked:\n"
+"            raise interaction.CheckFailure(\"이 봇을 더 이상 사용할 수 없습니다.\")\n"
+"        return True\n"
+"\n"
+"\n"
+"client = Bot(global_sync_command=True, intents=discord.Intents.default())"
+"\n"
+"\n"
+"\n"
+"@client.listener()\n"
+"async def on_interaction_command_error(ctx, error):\n"
+"    if isinstance(error, interaction.CheckFailure):\n"
+"        await ctx.send(str(error), hidden=True)\n"
+"\n"
+"\n"
+"@client.listener()\n"
+"async def on_component_permission_error(ctx, error):\n"
+"    await ctx.send(str(error), hidden=True)"
+
+#: ../repo/docs/source/guide_permissions.rst:277
+msgid ""
+"A blocked user gets the text of the :exc:`CheckFailure` as an answer. "
+"Without the two listeners, the user only sees an error from Discord."
+msgstr ""
+"차단한 사용자는 :exc:`CheckFailure`\\ 에 적은 글을 응답으로 받습니다. 두 리스너가 없으면 사용자에게는 디스코드의"
+" 오류 표시만 보입니다."
+
+#: ../repo/docs/source/guide_permissions.rst:279
+msgid ""
+"If ``can_run()`` returns ``False`` or raises :exc:`CheckFailure`, the "
+"function does not run. The event ``on_interaction_command_error`` follows"
+" for a command, and ``on_component_permission_error`` for a component."
+msgstr ""
+"``can_run()``\\ 이 ``False``\\ 를 반환하거나 :exc:`CheckFailure`\\ 를 발생시키면 함수가 "
+"실행되지 않습니다. 대신 명령어에서는 ``on_interaction_command_error``, 컴포넌트에서는 "
+"``on_component_permission_error`` 이벤트가 발생합니다."
+
+#: ../repo/docs/source/guide_permissions.rst:280
+msgid ""
+"After another exception, it is ``on_interaction_command_error`` or "
+"``on_component_error``."
+msgstr ""
+"다른 예외가 발생하면 ``on_interaction_command_error``\\ 나 ``on_component_error`` "
+"이벤트가 발생합니다."
+
+#: ../repo/docs/source/guide_permissions.rst:281
+msgid ""
+"Do not forget ``return True`` at the end. Without it, the bot rejects "
+"everything."
+msgstr "마지막에 ``return True``\\ 를 꼭 적으세요. 빠뜨리면 봇이 모든 요청을 거절합니다."
+
+#: ../repo/docs/source/guide_permissions.rst:282
+msgid ""
+"``ctx`` is the context of the command or of the component. A component "
+"for :meth:`Client.wait_for_component` is checked too."
+msgstr ""
+"``ctx``\\ 는 명령어나 컴포넌트의 컨텍스트입니다. :meth:`Client.wait_for_component`\\ 로 "
+"기다리는 컴포넌트도 확인합니다."
+
+#: ../repo/docs/source/guide_permissions.rst:283
+msgid ""
+"Autocomplete and modals are not checked. The command or button that opens"
+" a modal has been checked already."
+msgstr "자동완성과 모달은 확인하지 않습니다. 모달을 여는 명령어나 버튼은 이미 확인을 거쳤습니다."
+
+#: ../repo/docs/source/guide_permissions.rst:284
+msgid ""
+"A rejected command also appears as an error in the log, a rejected "
+"component does not. See :doc:`guide_events`."
+msgstr "명령어를 거절하면 로그에도 오류가 남지만, 컴포넌트를 거절하면 남지 않습니다. :doc:`guide_events`\\ 를 참고하세요."
+
+#: ../repo/docs/source/guide_permissions.rst:287
+msgid "See also"
+msgstr "함께 보기"
+
+#: ../repo/docs/source/guide_permissions.rst:289
+msgid ":doc:`api_permissions`: all decorators with their arguments"
+msgstr ":doc:`api_permissions`: 모든 데코레이터와 인수"
+
+#: ../repo/docs/source/guide_permissions.rst:290
+msgid ":doc:`guide_guild_commands`: commands that only certain servers have"
+msgstr ":doc:`guide_guild_commands`: 정해진 서버에만 있는 명령어"
+
+#: ../repo/docs/source/guide_permissions.rst:291
+msgid ":doc:`guide_events`: listeners, and where errors arrive"
+msgstr ":doc:`guide_events`: 리스너, 오류가 전달되는 곳"
 
