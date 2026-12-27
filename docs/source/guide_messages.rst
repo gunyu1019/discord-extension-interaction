@@ -3,37 +3,35 @@ Channel messages
 
 .. currentmodule:: discord.ext.interaction
 
-This guide shows how to send buttons and menus in messages that do not answer a command, and how to read them in messages that others have sent.
+Sends messages with components to a channel, independent of an interaction, and reads the components of received messages.
 
-When you need it
-----------------
+Methods for sending
+-------------------
 
-A response belongs to a command, a button or a modal, and ends after 15 minutes.
-A panel that stays in a channel, a welcome message or a reminder is a normal message instead.
+Responses to an interaction are only available for 15 minutes. For permanent panels, welcome messages and reminders, send a message to the channel.
 
-``send()`` of discord.py's channels does not know the components of this package.
-``channel.send(components=[...])`` raises ``TypeError: Messageable.send() got an unexpected keyword argument 'components'``.
-Use one of these instead.
+``send()`` of the channels of discord.py does not support the components of this package, and ``channel.send(components=[...])`` raises ``TypeError: Messageable.send() got an unexpected keyword argument 'components'``.
+Use one of the following methods.
 
 .. list-table::
    :header-rows: 1
    :widths: 45 55
 
-   * - What you have
-     - How you send
-   * - The context of a command, button or modal
-     - ``ctx.send()`` for a response, see :doc:`guide_responses`
-   * - A channel
+   * - Available object
+     - Method
+   * - Context of a command, component or modal
+     - ``ctx.send()``. See :doc:`guide_responses`
+   * - Channel
      - :class:`MessageTransferable`
-   * - A :class:`Message`, such as the one that ``ctx.send()`` returns, ``ctx.message`` or ``ctx.target``
+   * - :class:`Message`, such as the return value of ``ctx.send()``, ``ctx.message`` or ``ctx.target``
      - :meth:`message.send() <Message.send>` or :meth:`message.reply() <Message.reply>`
-   * - A :class:`discord.Message`, for example from ``channel.fetch_message()``
-     - The same, after ``message = interaction.Message.from_message(message)``
+   * - :class:`discord.Message`, such as the return value of ``channel.fetch_message()``
+     - Convert it with ``message = interaction.Message.from_message(message)`` and use the methods above
 
 Sending to a channel
 --------------------
 
-This command puts a panel into the channel that the user chooses. A thread works in the same way.
+The following command sends a panel to the selected channel. Threads are supported as well.
 
 .. code-block:: python
 
@@ -57,41 +55,39 @@ This command puts a panel into the channel that the user chooses. A thread works
    client.add_interaction_command(help_panel)
    client.add_detect_component(call_team)
 
-The chosen channel shows "Do you need help?" with a button. It works like the button of a response, also after a restart of the bot. See :doc:`guide_components`.
+A message with the content "Do you need help?" and a button is sent to the channel. The button is handled in the same way as the button of a response, including after a restart. See :doc:`guide_components`.
 
 .. note::
 
-   ``client._connection`` is the connection to Discord. discord.py has no public name for it, so this is the one place where you need a name that begins with an underscore.
-   In a cog, it is ``ctx.client._connection``. With a :class:`Message` you do not need it.
+   ``client._connection`` is the connection state of discord.py. As discord.py provides no public attribute for it, using this private attribute is required.
+   In a cog, use ``ctx.client._connection``. It is not required if a :class:`Message` is available.
 
-``sender.send()`` has the arguments of ``ctx.send()`` except ``hidden``, because everyone in the channel sees the message. It has these in addition.
+``sender.send()`` returns the sent :class:`Message`. It takes the same arguments as ``ctx.send()`` except ``hidden``, and the following additional arguments.
 
 .. list-table::
    :header-rows: 1
    :widths: 25 75
 
    * - Argument
-     - What it is for
+     - Description
    * - ``reference``
-     - The message that this one replies to
+     - The message to reply to
    * - ``mention_author``
-     - Whether the author of that message is notified
+     - Whether to notify the author of the message that is replied to
    * - ``stickers``
-     - A list with up to 3 stickers
+     - A list of up to 3 stickers
    * - ``nonce``
-     - A text with up to 25 characters. Discord does not create a second message with the same one within a few minutes.
-
-It returns the :class:`Message` that was sent.
+     - A string of up to 25 characters that prevents duplicates. If the same value is used again within a few minutes, Discord does not create a new message.
 
 .. warning::
 
-   Mentions of roles and ``@everyone`` notify people here, unlike in a response, as far as the bot is allowed to do that.
-   Pass ``allowed_mentions=discord.AllowedMentions.none()`` if the text comes from a user.
+   Unlike in a response, mentions of roles and ``@everyone`` trigger notifications if the bot has the permission.
+   For text entered by users, specify ``allowed_mentions=discord.AllowedMentions.none()``.
 
 Replying to a message
 ---------------------
 
-``message.reply()`` sends to the same channel and shows which message it belongs to.
+``message.reply()`` sends a reply to the message in the same channel.
 
 .. code-block:: python
 
@@ -117,18 +113,18 @@ Replying to a message
    client.add_interaction_command(break_time)
    client.add_detect_component(break_thanks)
 
-After an hour, ``ctx.send()`` would be too late, but ``message.reply()`` still works.
+The example sends a reply after one hour, when ``ctx.send()`` is no longer available.
 
-* ``mention_author=True`` or ``mention_author=False`` decides whether the author of the message that you reply to is notified.
-* ``message.send()`` has the same arguments and sends without a reply.
-* With ``MessageTransferable``, pass the message as ``reference=message``. An ID alone raises a ``TypeError``.
-* If the message may be deleted by then, ``reference=message.to_reference(fail_if_not_exists=False)`` sends a normal message instead of raising an error.
+* ``mention_author`` specifies whether the author of the original message is notified.
+* ``message.send()`` takes the same arguments and sends a message that is not a reply.
+* To reply with ``MessageTransferable``, specify ``reference=message``. Passing only an ID raises a ``TypeError``.
+* If the original message may have been deleted, specify ``reference=message.to_reference(fail_if_not_exists=False)``. The message is then sent as a regular message instead of raising an error.
 
 Editing a message
 -----------------
 
-If you have the :class:`Message`, call :meth:`message.edit() <Message.edit>`.
-For an older message, its ID and the ID of its channel are enough. Save them when you send it, as ``panel.id`` and ``panel.channel.id``.
+Edit a :class:`Message` with :meth:`message.edit() <Message.edit>`.
+For messages sent earlier, only the ID of the message and the channel are required. Store ``panel.id`` and ``panel.channel.id`` after sending.
 
 .. code-block:: python
 
@@ -147,17 +143,17 @@ For an older message, its ID and the ID of its channel are enough. Save them whe
 
    client.add_interaction_command(close_panel)
 
-The panel has a new text, and its button is gone.
+The example changes the content of the panel and removes its button.
 
-* Only what you pass is changed. ``content=None``, ``embed=None``, ``attachments=[]`` and ``components=[]`` remove something.
-* ``attachments`` is the list of all files that the message has afterwards, and ``attachment`` is the only one.
-* ``edit()`` returns the changed :class:`Message`. The object that you had before stays as it was.
+* Only the specified arguments are changed. To remove an element, specify ``content=None``, ``embed=None``, ``attachments=[]`` or ``components=[]``.
+* ``attachments`` specifies all files of the edited message, ``attachment`` a single file.
+* ``edit()`` returns the edited :class:`Message`. The original object is not updated.
 * A bot can only edit its own messages.
 
-Direct messages
----------------
+Sending a direct message
+------------------------
 
-A direct message is sent to a channel as well. ``create_dm()`` gets the one between the bot and the user.
+Direct messages are also sent to a channel. ``create_dm()`` returns the DM channel of the user.
 
 .. code-block:: python
 
@@ -188,15 +184,15 @@ A direct message is sent to a channel as well. ``create_dm()`` gets the one betw
    client.add_interaction_command(invite)
    client.add_detect_component(accept)
 
-* Users can refuse direct messages, so always expect :exc:`discord.Forbidden`.
-* Pass the channel to ``MessageTransferable``, not the member. The ID of a member is not the ID of a channel, and Discord would not find it.
-* ``ctx.guild`` is ``None`` when the button is pressed, because the message is not in a server.
+* If the user does not accept direct messages, :exc:`discord.Forbidden` is raised and must be handled.
+* Pass the DM channel to ``MessageTransferable``, not the member. The ID of a member is not a channel ID.
+* For components of a direct message, ``ctx.guild`` is ``None``.
 
 Reading the components of a message
 -----------------------------------
 
-The event ``on_interaction_message`` is the same as ``on_message`` of discord.py, but ``message.components`` has the classes of this package.
-This bot prints the link buttons in the messages of others.
+The event ``on_interaction_message`` corresponds to ``on_message`` of discord.py. ``message.components`` contains the component classes of this package.
+The following example prints the link buttons of messages sent by others.
 
 .. code-block:: python
 
@@ -214,23 +210,26 @@ This bot prints the link buttons in the messages of others.
                if isinstance(item, interaction.Button) and item.url:
                    print(f"{message.author}: {item.label} {item.url}")
 
-If another bot sends a button **Tickets**, the terminal shows, for example, ``Event Bot#1234: Tickets https://example.com/tickets``.
+If another bot sends a message with the button **Tickets**, the output is, for example, ``Event Bot#1234: Tickets https://example.com/tickets``.
 
-This needs the *message content intent*. Turn it on in the Developer Portal, on the **Bot** page under **Privileged Gateway Intents**, and in the code as above.
-Without the first one, the bot does not start and raises :exc:`discord.PrivilegedIntentsRequired`.
-Without the second one, ``content``, ``components``, ``embeds``, ``attachments`` and ``poll`` are empty, except in these messages:
+The *message content intent* is required. Enable it under **Privileged Gateway Intents** on the **Bot** page of the Developer Portal, and in the code.
 
-* Messages of the bot itself, and messages that mention it
+* If it is not enabled in the Developer Portal, the bot does not start and :exc:`discord.PrivilegedIntentsRequired` is raised.
+* If it is not enabled in the code, ``content``, ``components``, ``embeds``, ``attachments`` and ``poll`` are empty.
+
+The content of the following messages is available without the intent.
+
+* Messages sent by the bot, and messages that mention the bot
 * Direct messages to the bot
-* The message that a message command was used on, ``ctx.target``
+* The target of a message command (``ctx.target``)
 
-The event happens for new messages. For an older one, use ``interaction.Message.from_message(await channel.fetch_message(message_id))``.
-Components that discord.py does not know are missing there.
+The event occurs only for new messages. For older messages, use ``interaction.Message.from_message(await channel.fetch_message(message_id))``.
+In this case, components that are not supported by discord.py are not included.
 
-Sending a received message again
---------------------------------
+Resending components
+--------------------
 
-The components that you have read can be sent as they are. This command moves an old panel to the bottom of the channel.
+The components of a received message can be sent again without conversion. The following command moves a panel to the end of the channel.
 
 .. code-block:: python
 
@@ -249,28 +248,28 @@ The components that you have read can be sent as they are. This command moves an
 
    client.add_interaction_command(move_down)
 
-The buttons keep their ``custom_id``, so the same functions answer them.
+The ``custom_id`` of the buttons is unchanged, so the same handlers are called.
 
-* The copy belongs to your bot, also if another bot has sent the original. Your bot then needs functions for its buttons.
-* Files are not copied. Add ``files=[await x.to_file() for x in old.attachments]`` for them.
-* A type of component that this package does not know becomes an :class:`UnknownComponent`. It is sent again without a change, and its ``data`` is the JSON from Discord.
+* If the original message was sent by another bot, the handlers for the buttons must be defined in the bot that sends the copy.
+* Files are not included. To copy them, add ``files=[await x.to_file() for x in old.attachments]``.
+* Unsupported components are represented as :class:`UnknownComponent` and sent unchanged. The JSON is available as ``data``.
 
-Permissions of the bot
-----------------------
+Required permissions
+--------------------
 
-For these messages, the bot needs permissions in the channel. The names are those of :class:`discord.Permissions`.
+The bot requires the following permissions in the channel. For the names, see :class:`discord.Permissions`.
 
 .. list-table::
    :header-rows: 1
    :widths: 50 50
 
-   * - What the bot does
+   * - Operation
      - Permission
-   * - Sending
+   * - Sending messages
      - ``view_channel``, ``send_messages``
-   * - Sending in a thread
+   * - Sending messages in threads
      - ``view_channel``, ``send_messages_in_threads``
-   * - Replying, and reading older messages
+   * - Replying and fetching older messages
      - ``read_message_history``
    * - Files, embeds, polls
      - ``attach_files``, ``embed_links``, ``send_polls``
@@ -279,12 +278,12 @@ For these messages, the bot needs permissions in the channel. The names are thos
    * - Deleting messages of others
      - ``manage_messages``
 
-Without them, Discord refuses the message with a :exc:`discord.Forbidden`, such as ``403 Forbidden (error code: 50013): Missing Permissions``.
-To check it before, use ``channel.permissions_for(channel.guild.me).send_messages``.
+If a permission is missing, :exc:`discord.Forbidden` is raised, such as ``403 Forbidden (error code: 50013): Missing Permissions``.
+To check the permissions in advance, use ``channel.permissions_for(channel.guild.me).send_messages``.
 
 See also
 --------
 
-* :doc:`api_messages`: all arguments of the classes
-* :doc:`guide_components`: buttons and menus, and how to react to them
-* :doc:`guide_responses`: messages that answer a command, a button or a modal
+* :doc:`api_messages` - Reference of the message classes
+* :doc:`guide_components` - Creating and handling buttons and select menus
+* :doc:`guide_responses` - Responses to interactions
