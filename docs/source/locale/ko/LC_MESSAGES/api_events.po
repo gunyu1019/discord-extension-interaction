@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 03:54+0900\n"
+"POT-Creation-Date: 2026-12-27 13:05+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -24,7 +24,273 @@ msgstr ""
 msgid "Events"
 msgstr "이벤트"
 
-#: ../../source/api_events.rst:4
-msgid "This page is not written yet."
-msgstr "아직 준비 중인 페이지입니다."
+#: ../../source/api_events.rst:6
+msgid ""
+"The client dispatches these events in addition to :ref:`those of "
+"discord.py <discord-api-events>`. Add a listener for an event with "
+":meth:`Client.listener`. The name of the function is the name of the "
+"event."
+msgstr ""
+":ref:`discord.py의 이벤트 <discord-api-events>` 외에 클라이언트가 추가로 발생시키는 이벤트입니다. "
+":meth:`Client.listener`\\ 로 이벤트의 리스너를 추가합니다. 함수의 이름이 곧 이벤트의 이름입니다."
+
+#: ../../source/api_events.rst:9
+#, python-brace-format
+msgid ""
+"@client.listener()\n"
+"async def on_command_complete(ctx: interaction.ApplicationContext):\n"
+"    print(f\"{ctx.author} used {ctx.content}\")"
+msgstr ""
+"@client.listener()\n"
+"async def on_command_complete(ctx: interaction.ApplicationContext):\n"
+"    print(f\"{ctx.author}님이 {ctx.content} 명령어를 사용했습니다\")"
+
+#: ../../source/api_events.rst:15
+msgid ""
+"A listener has to be a coroutine function. An event can have several "
+"listeners."
+msgstr "리스너는 코루틴 함수여야 합니다. 이벤트 하나에 리스너를 여러 개 둘 수 있습니다."
+
+#: ../../source/api_events.rst:18
+msgid "Listeners in a cog"
+msgstr "Cog의 리스너"
+
+#: discord.ext.interaction.listener.listener:1 of
+msgid "A decorator that makes a method of a cog a listener."
+msgstr "Cog의 메서드를 리스너로 만드는 데코레이터입니다."
+
+#: discord.ext.interaction.listener.listener:3 of
+msgid ""
+"It takes effect when the cog is added with "
+":meth:`Client.add_interaction_cog`. Outside of a cog, use "
+":meth:`Client.listener`. A method that has the decorator several times "
+"listens to several events."
+msgstr ""
+"Cog를 :meth:`Client.add_interaction_cog`\\ 로 추가할 때 등록됩니다. Cog 밖에서는 "
+":meth:`Client.listener`\\ 를 쓰세요. 데코레이터를 여러 번 붙이면 메서드 하나로 여러 이벤트를 받습니다."
+
+#: ../../source/api_events.rst
+msgid "Parameters"
+msgstr "매개변수"
+
+#: discord.ext.interaction.listener.listener:7 of
+msgid ""
+"The name of the event, e.g. ``on_ready``. The name of the method if not "
+"given."
+msgstr "``on_ready`` 같은 이벤트의 이름입니다. 지정하지 않으면 메서드 이름을 씁니다."
+
+#: ../../source/api_events.rst
+msgid "Raises"
+msgstr "예외"
+
+#: discord.ext.interaction.listener.listener:10 of
+msgid "The method is not a coroutine function."
+msgstr "메서드가 코루틴 함수가 아닙니다."
+
+#: ../../source/api_events.rst:23
+msgid "Commands"
+msgstr "명령어"
+
+#: ../../source/api_events.rst:28
+msgid ""
+"A command was used, also one that the client does not have. "
+"``ctx.is_context`` is ``False`` then."
+msgstr ""
+"명령어를 사용했을 때 발생합니다. 클라이언트에 없는 명령어여도 발생하며, 이때 ``ctx.is_context``\\ 는 "
+"``False``\\ 입니다."
+
+#: ../../source/api_events.rst:30
+msgid ""
+"The client runs commands in its own handler of this event, so only add a "
+"listener to it. See :meth:`Client.on_interaction_command`."
+msgstr ""
+"클라이언트가 이 이벤트의 기본 처리 함수에서 명령어를 실행하므로 반드시 리스너로만 받으세요. 자세한 내용은 "
+":meth:`Client.on_interaction_command`\\ 를 참고하세요."
+
+#: ../../source/api_events.rst:32 ../../source/api_events.rst:39
+#: ../../source/api_events.rst:48
+msgid "The context of the command."
+msgstr "명령어의 컨텍스트입니다."
+
+#: ../../source/api_events.rst:37
+msgid "The function of a command finished without an error."
+msgstr "명령어의 함수가 오류 없이 끝났을 때 발생합니다."
+
+#: ../../source/api_events.rst:44
+msgid ""
+"The function of a command raised an exception, or :meth:`Client.can_run` "
+"rejected the command. The error is a :exc:`CheckFailure` in the second "
+"case."
+msgstr ""
+"명령어의 함수에서 예외가 나거나 :meth:`Client.can_run`\\ 이 명령어를 거부했을 때 발생합니다. 거부한 경우의 "
+"오류는 :exc:`CheckFailure`\\ 입니다."
+
+#: ../../source/api_events.rst:46
+msgid "The error is passed to :func:`discord.on_error` as well, which logs it."
+msgstr "오류는 :func:`discord.on_error`\\ 에도 전달되어 로그로 남습니다."
+
+#: ../../source/api_events.rst:49 ../../source/api_events.rst:75
+#: ../../source/api_events.rst:111 ../../source/api_events.rst:146
+msgid "The exception."
+msgstr "발생한 예외입니다."
+
+#: ../../source/api_events.rst:54
+msgid ""
+"A command could not be registered, edited or deleted at Discord. The "
+"other commands are still synchronized."
+msgstr "디스코드에 명령어를 등록하거나 수정하거나 삭제하지 못했을 때 발생합니다. 나머지 명령어는 계속 동기화합니다."
+
+#: ../../source/api_events.rst:56
+msgid "The command."
+msgstr "대상 명령어입니다."
+
+#: ../../source/api_events.rst:57
+msgid ""
+"Why it failed, e.g. a :exc:`CommandLimitError` or "
+":exc:`discord.HTTPException`."
+msgstr "실패한 이유입니다. :exc:`CommandLimitError`\\ 나 :exc:`discord.HTTPException` 등입니다."
+
+#: ../../source/api_events.rst:60
+msgid "Autocomplete"
+msgstr "자동완성"
+
+#: ../../source/api_events.rst:65
+msgid ""
+"The user types in an option that has no handler of its own, see "
+":meth:`Command.autocomplete`. Respond with "
+":meth:`AutocompleteContext.autocomplete`; the return value of a listener "
+"is ignored."
+msgstr ""
+"전용 핸들러가 없는 옵션을 사용자가 입력할 때 발생합니다. 전용 핸들러는 :meth:`Command.autocomplete`\\ 로"
+" 만듭니다. :meth:`AutocompleteContext.autocomplete`\\ 로 응답하세요. 리스너의 반환값은 "
+"무시합니다."
+
+#: ../../source/api_events.rst:67 ../../source/api_events.rst:74
+msgid "The context of the request."
+msgstr "요청의 컨텍스트입니다."
+
+#: ../../source/api_events.rst:72
+msgid ""
+"The autocomplete handler of an option raised an exception, or Discord "
+"refused its choices. If nothing listens to this event, the error is "
+"logged."
+msgstr ""
+"옵션의 자동완성 핸들러에서 예외가 나거나 디스코드가 선택지를 거부했을 때 발생합니다. 이 이벤트를 받는 곳이 없으면 오류를 로그로 "
+"남깁니다."
+
+#: ../../source/api_events.rst:78
+msgid "Components"
+msgstr "컴포넌트"
+
+#: ../../source/api_events.rst:83
+msgid ""
+"A button or select menu was used. It is dispatched for every component, "
+"after the functions that handle it have finished."
+msgstr "버튼이나 선택 메뉴를 사용했을 때 발생합니다. 모든 컴포넌트에 발생하며, 컴포넌트를 처리하는 함수가 끝난 뒤에 발생합니다."
+
+#: ../../source/api_events.rst:85 ../../source/api_events.rst:94
+#: ../../source/api_events.rst:101 ../../source/api_events.rst:110
+#: ../../source/api_events.rst:118
+msgid "The context of the component."
+msgstr "컴포넌트의 컨텍스트입니다."
+
+#: ../../source/api_events.rst:90
+msgid ""
+"Nothing handled a component: no :func:`detect_component` function, no "
+":meth:`Client.wait_for_component` and no ``discord.ui.View``. This "
+"happens to the buttons of old messages after a restart."
+msgstr ""
+"컴포넌트를 처리한 곳이 없을 때 발생합니다. :func:`detect_component` 함수, "
+":meth:`Client.wait_for_component`, ``discord.ui.View``\\ 가 모두 받지 않은 "
+"경우입니다. 봇을 다시 시작한 뒤 예전 메시지의 버튼을 누르면 이런 일이 생깁니다."
+
+#: ../../source/api_events.rst:92
+msgid ""
+"The interaction has no response yet, so you can tell the user here. "
+"Components in :attr:`Client.ignore_component_custom_id` do not cause this"
+" event."
+msgstr ""
+"아직 응답하지 않은 상태이므로 여기에서 사용자에게 알려 줄 수 있습니다. "
+":attr:`Client.ignore_component_custom_id`\\ 에 있는 컴포넌트에는 발생하지 않습니다."
+
+#: ../../source/api_events.rst:99
+msgid "A :func:`detect_component` function finished without an error."
+msgstr ":func:`detect_component` 함수가 오류 없이 끝났을 때 발생합니다."
+
+#: ../../source/api_events.rst:106
+msgid ""
+"A :func:`detect_component` function raised an exception, or "
+":meth:`Client.can_run` raised one that is not a :exc:`CheckFailure`."
+msgstr ""
+":func:`detect_component` 함수에서 예외가 나거나 :meth:`Client.can_run`\\ 에서 "
+":exc:`CheckFailure`\\ 가 아닌 예외가 났을 때 발생합니다."
+
+#: ../../source/api_events.rst:108
+msgid ""
+"The error is passed to :func:`discord.on_error` as well, with "
+"``detect_component`` as the name of the event."
+msgstr ""
+"오류는 :func:`discord.on_error`\\ 에도 전달됩니다. 이때 이벤트 이름은 "
+"``detect_component``\\ 입니다."
+
+#: ../../source/api_events.rst:116
+msgid ":meth:`Client.can_run` rejected a component. No other error event follows."
+msgstr ":meth:`Client.can_run`\\ 이 컴포넌트를 거부했을 때 발생합니다. 다른 오류 이벤트는 이어서 발생하지 않습니다."
+
+#: ../../source/api_events.rst:119
+msgid "The reason."
+msgstr "거부한 이유입니다."
+
+#: ../../source/api_events.rst:122
+msgid "Modals"
+msgstr "모달"
+
+#: ../../source/api_events.rst:127
+msgid ""
+"A modal was submitted that nothing else handled: no :func:`detect_modal` "
+"function, no :meth:`Client.wait_for_modal` and no ``discord.ui.Modal``."
+msgstr ""
+"제출한 모달을 처리한 곳이 없을 때 발생합니다. :func:`detect_modal` 함수, "
+":meth:`Client.wait_for_modal`, ``discord.ui.Modal``\\ 이 모두 받지 않은 경우입니다."
+
+#: ../../source/api_events.rst:129 ../../source/api_events.rst:136
+#: ../../source/api_events.rst:145
+msgid "The context of the submission."
+msgstr "제출된 모달의 컨텍스트입니다."
+
+#: ../../source/api_events.rst:134
+msgid "A :func:`detect_modal` function finished without an error."
+msgstr ":func:`detect_modal` 함수가 오류 없이 끝났을 때 발생합니다."
+
+#: ../../source/api_events.rst:141
+msgid "A :func:`detect_modal` function raised an exception."
+msgstr ":func:`detect_modal` 함수에서 예외가 났을 때 발생합니다."
+
+#: ../../source/api_events.rst:143
+msgid ""
+"The error is passed to :func:`discord.on_error` as well, with "
+"``detect_modal`` as the name of the event."
+msgstr ""
+"오류는 :func:`discord.on_error`\\ 에도 전달됩니다. 이때 이벤트 이름은 ``detect_modal``\\ "
+"입니다."
+
+#: ../../source/api_events.rst:149
+msgid "Messages"
+msgstr "메시지"
+
+#: ../../source/api_events.rst:154
+msgid ""
+"A message was sent. It is the same as :func:`discord.on_message`, but the"
+" message has the components of this package."
+msgstr ""
+"메시지가 올라왔을 때 발생합니다. :func:`discord.on_message`\\ 와 같지만, 메시지에 이 패키지의 컴포넌트가 "
+"들어 있습니다."
+
+#: ../../source/api_events.rst:156
+msgid "It needs the same intents as :func:`discord.on_message`."
+msgstr ":func:`discord.on_message`\\ 와 같은 인텐트가 필요합니다."
+
+#: ../../source/api_events.rst:158
+msgid "The message."
+msgstr "올라온 메시지입니다."
 
