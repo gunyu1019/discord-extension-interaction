@@ -1,33 +1,33 @@
 Introduction
 ============
 
-discord-extension-interaction adds slash commands, buttons, select menus and modals to a Discord bot written in Python.
-It is built on `discord.py <https://github.com/Rapptz/discord.py>`__, and everything discord.py offers stays available.
+discord-extension-interaction is a Python package that extends `discord.py <https://github.com/Rapptz/discord.py>`__ with slash commands, components and modals.
+All features of discord.py remain available.
 
 .. list-table::
    :header-rows: 1
    :widths: 30 70
 
    * - Feature
-     - What you can do
+     - Description
    * - Commands
-     - Slash commands with options, subcommands and autocomplete, and commands in the context menu of users and messages
+     - Slash commands with options, subcommands and autocomplete, user commands and message commands
    * - Components
-     - Buttons, select menus and the layouts of Components V2
+     - Buttons, select menus and Components V2 layouts
    * - Modals
-     - Windows that ask for text, choices or files
+     - Dialogs with text inputs, select menus and file uploads
    * - Synchronization
-     - Registering the commands of your code at Discord, and changing or deleting them when the code changes
+     - Registering, editing and deleting commands on Discord according to the code
 
 .. note::
 
-   The package replaces the command frameworks of discord.py.
-   It can not be used together with ``discord.ext.commands`` or ``discord.app_commands.CommandTree``.
+   This package replaces the command frameworks of discord.py.
+   It cannot be used together with ``discord.ext.commands`` or ``discord.app_commands.CommandTree``.
 
 Installation
 ------------
 
-**Python 3.10 or higher is required.** discord.py is installed along with the package.
+**Python 3.10 or higher is required.** discord.py is installed as a dependency.
 
 .. code-block:: bash
 
@@ -37,11 +37,11 @@ Installation
    # Windows
    py -3 -m pip install -U discord-extension-interaction
 
-Quick example
--------------
+Example
+-------
 
-This bot answers ``/ping`` with "Pong!".
-It reads its token from the environment variable ``DISCORD_TOKEN``.
+The following bot responds to ``/ping`` with "Pong!".
+The token is read from the environment variable ``DISCORD_TOKEN``.
 
 .. code-block:: python
 
@@ -64,19 +64,19 @@ It reads its token from the environment variable ``DISCORD_TOKEN``.
 
 .. warning::
 
-   With ``global_sync_command=True``, global commands that are registered at Discord but missing in your code are **deleted**.
-   Use a new application to try the examples, not the one of a bot that is already in use.
+   With ``global_sync_command=True``, global commands that are registered on Discord but not defined in the code are **deleted**.
+   Run the examples with a new application, not with a bot in production.
 
-There are more programs like this one in the `examples <https://github.com/gunyu1019/discord-extension-interaction/tree/main/examples>`__ on GitHub.
+For more examples, see the `examples <https://github.com/gunyu1019/discord-extension-interaction/tree/main/examples>`__ directory on GitHub.
 
-Where to start
---------------
+Documentation
+-------------
 
-* **This is your first Discord bot**: begin with :doc:`tutorial_setup`. The tutorial builds one bot, chapter by chapter. All it asks for is Python up to decorators.
-* **You have finished the tutorial**: the guides explain one feature each, in full. :doc:`guide_commands` is a good first one.
-* **You are looking for an argument or a return value**: see the API reference, beginning with :doc:`api_client`.
-* **Something does not work**: look for the symptom in :doc:`faq`.
-* **You are coming from 0.6.x or 0.7.0**: read the `migration guide <https://github.com/gunyu1019/discord-extension-interaction/blob/main/MIGRATION.md>`__.
+* **Tutorial** - Builds a bot step by step, starting with :doc:`tutorial_setup`. Requires basic knowledge of Python, including decorators.
+* **Guides** - Describe each feature in detail, starting with :doc:`guide_commands`.
+* **API Reference** - Lists the parameters, return values and exceptions of all classes and methods, starting with :doc:`api_client`.
+* **Troubleshooting** - Lists common errors and their solutions in :doc:`faq`.
+* **Migration** - Describes the changes from 0.6.x and 0.7.0 in the `migration guide <https://github.com/gunyu1019/discord-extension-interaction/blob/main/MIGRATION.md>`__.
 
 .. toctree::
    :maxdepth: 1
