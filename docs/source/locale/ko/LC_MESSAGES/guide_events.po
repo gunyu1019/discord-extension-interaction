@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 03:54+0900\n"
+"POT-Creation-Date: 2026-12-27 17:19+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -20,11 +20,756 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/guide_events.rst:2
+#: ../repo/docs/source/guide_events.rst:2
 msgid "Events"
 msgstr "이벤트"
 
-#: ../../source/guide_events.rst:4
-msgid "This page is not written yet."
-msgstr "아직 준비 중인 페이지입니다."
+#: ../repo/docs/source/guide_events.rst:6
+msgid ""
+"The client tells you about everything that happens in Discord and in your"
+" bot. This guide shows how to react to it, which events this package "
+"adds, and where errors go."
+msgstr ""
+"클라이언트는 디스코드와 봇에서 일어나는 일을 이벤트로 알려 줍니다. 이벤트를 받는 방법과 이 패키지가 추가한 이벤트, 오류가 "
+"전달되는 순서를 알아봅니다."
+
+#: ../repo/docs/source/guide_events.rst:10
+msgid "Listening to an event"
+msgstr "이벤트 받기"
+
+#: ../repo/docs/source/guide_events.rst:12
+#, python-brace-format
+msgid ""
+"@client.listener()\n"
+"async def on_command_complete(ctx: interaction.ApplicationContext):\n"
+"    print(f\"{ctx.author} used {ctx.content}\")"
+msgstr ""
+"@client.listener()\n"
+"async def on_command_complete(ctx: interaction.ApplicationContext):\n"
+"    print(f\"{ctx.author}님이 사용: {ctx.content}\")"
+
+#: ../repo/docs/source/guide_events.rst:18
+msgid ""
+"After every command there is a line in the terminal, such as ``mina used "
+"/weather Seoul``."
+msgstr "명령어를 사용할 때마다 터미널에 ``mina님이 사용: /weather 서울`` 같은 줄이 나옵니다."
+
+#: ../repo/docs/source/guide_events.rst:24
+msgid "Way"
+msgstr "방법"
+
+#: ../repo/docs/source/guide_events.rst:25
+msgid "Use it for"
+msgstr "알맞은 곳"
+
+#: ../repo/docs/source/guide_events.rst:26
+msgid ":meth:`@client.listener() <Client.listener>`"
+msgstr ":meth:`@client.listener() <Client.listener>`"
+
+#: ../repo/docs/source/guide_events.rst:27
+msgid "A function in the file that has the ``client``"
+msgstr "``client``\\ 가 있는 파일의 함수"
+
+#: ../repo/docs/source/guide_events.rst:28
+msgid ":func:`@interaction.listener() <listener>`"
+msgstr ":func:`@interaction.listener() <listener>`"
+
+#: ../repo/docs/source/guide_events.rst:29
+msgid "A method of a cog. It listens as long as the cog is added."
+msgstr "Cog의 메서드. Cog가 추가되어 있는 동안 이벤트를 받습니다."
+
+#: ../repo/docs/source/guide_events.rst:30
+msgid ":meth:`client.add_listener(function) <Client.add_listener>`"
+msgstr ":meth:`client.add_listener(함수) <Client.add_listener>`"
+
+#: ../repo/docs/source/guide_events.rst:31
+msgid ""
+"A function from another file, or one that listens only for a while. "
+":meth:`Client.remove_listener` ends it."
+msgstr ""
+"다른 파일의 함수나 잠시만 이벤트를 받을 함수. 그만 받으려면 :meth:`Client.remove_listener`\\ 를 "
+"부릅니다."
+
+#: ../repo/docs/source/guide_events.rst:33
+msgid ""
+"The name of the function is the name of the event. If you need another "
+"name, pass the event as ``name``, for example "
+"``@client.listener(name=\"on_command_complete\")``."
+msgstr ""
+"함수 이름이 곧 이벤트 이름입니다. 함수 이름을 다르게 짓고 싶다면 "
+"``@client.listener(name=\"on_command_complete\")``\\ 처럼 ``name``\\ 에 이벤트 "
+"이름을 넣으세요."
+
+#: ../repo/docs/source/guide_events.rst:34
+msgid ""
+"An event can have several listeners. They start in the order they were "
+"added, and do not wait for each other."
+msgstr "이벤트 하나에 리스너를 여러 개 둘 수 있습니다. 추가한 순서대로 시작하며, 서로 끝나기를 기다리지 않습니다."
+
+#: ../repo/docs/source/guide_events.rst:35
+msgid ""
+"The function has to be ``async`` and accept all arguments of the event. A"
+" misspelled event is not reported. The function is never called then."
+msgstr ""
+"``async`` 함수여야 하고, 이벤트의 인수를 모두 받아야 합니다. 이벤트 이름을 잘못 적어도 오류가 나지 않습니다. 함수가 "
+"실행되지 않을 뿐입니다."
+
+#: ../repo/docs/source/guide_events.rst:38
+msgid "Events of discord.py"
+msgstr "discord.py의 이벤트"
+
+#: ../repo/docs/source/guide_events.rst:40
+msgid ""
+"A listener receives the :ref:`events of discord.py <discord-api-events>` "
+"in the same way. Its documentation names the intent that an event needs."
+msgstr ""
+":ref:`discord.py의 이벤트 <discord-api-events>`\\ 도 같은 방법으로 받습니다. 이벤트마다 어떤 "
+"인텐트가 필요한지는 discord.py 문서에 적혀 있습니다."
+
+#: ../repo/docs/source/guide_events.rst:42
+#, python-brace-format
+msgid ""
+"intents = discord.Intents.default()\n"
+"intents.members = True\n"
+"client = interaction.Client(global_sync_command=True, intents=intents)\n"
+"\n"
+"\n"
+"@client.listener()\n"
+"async def on_member_join(member: discord.Member):\n"
+"    channel = member.guild.system_channel\n"
+"    if channel is not None:\n"
+"        await channel.send(f\"Welcome, {member.mention}!\")"
+msgstr ""
+"intents = discord.Intents.default()\n"
+"intents.members = True\n"
+"client = interaction.Client(global_sync_command=True, intents=intents)\n"
+"\n"
+"\n"
+"@client.listener()\n"
+"async def on_member_join(member: discord.Member):\n"
+"    channel = member.guild.system_channel\n"
+"    if channel is not None:\n"
+"        await channel.send(f\"{member.mention}님, 어서 오세요!\")"
+
+#: ../repo/docs/source/guide_events.rst:55
+msgid ""
+"``members``, ``presences`` and ``message_content`` are not in the default"
+" intents. Turn them on in the Developer Portal too, on the **Bot** page "
+"under **Privileged Gateway Intents**. Otherwise the bot does not start. "
+"Commands, components and modals need no intent."
+msgstr ""
+"``members``, ``presences``, ``message_content``\\ 는 기본 인텐트에 들어 있지 않습니다. "
+"코드뿐 아니라 Developer Portal의 **Bot** 페이지에 있는 **Privileged Gateway "
+"Intents**\\ 에서도 켜야 하며, 켜지 않으면 봇이 시작되지 않습니다. 명령어와 컴포넌트, 모달에는 인텐트가 필요 없습니다."
+
+#: ../repo/docs/source/guide_events.rst:61
+msgid ""
+"``@client.event`` of discord.py works as well, but an event has only one "
+"such function, and it replaces what the client does on its own. With a "
+"function named ``on_interaction_command``, no command runs any more. A "
+"method of that name in a subclass of :class:`Client` has the same effect."
+" Use a listener, which is called in addition."
+msgstr ""
+"discord.py의 ``@client.event``\\ 도 쓸 수 있지만, 이벤트마다 함수를 하나만 둘 수 있고 클라이언트의 원래"
+" 동작을 대체합니다. ``on_interaction_command``\\ 라는 함수에 붙이면 명령어가 더 이상 실행되지 않습니다. "
+":class:`Client`\\ 를 상속한 클래스에 같은 이름의 메서드를 만들어도 마찬가지입니다. 원래 동작은 그대로 두고 함수를 "
+"더하는 리스너를 쓰세요."
+
+#: ../repo/docs/source/guide_events.rst:66
+msgid "Listeners in a cog"
+msgstr "Cog의 리스너"
+
+#: ../repo/docs/source/guide_events.rst:68
+msgid "This cog counts how often each command is used."
+msgstr "명령어마다 몇 번 사용했는지 세는 Cog입니다."
+
+#: ../repo/docs/source/guide_events.rst:70
+#, python-brace-format
+msgid ""
+"from collections import Counter\n"
+"\n"
+"\n"
+"class Statistics:\n"
+"    def __init__(self):\n"
+"        self.uses = Counter()\n"
+"\n"
+"    @interaction.listener()\n"
+"    async def on_command_complete(self, ctx: "
+"interaction.ApplicationContext):\n"
+"        self.uses[ctx.name] += 1\n"
+"\n"
+"    @interaction.command(description=\"Show the most popular commands\")\n"
+"    async def popular(self, ctx: interaction.ApplicationContext):\n"
+"        lines = [f\"{name}: {count}\" for name, count in "
+"self.uses.most_common(5)]\n"
+"        await ctx.send(\"\\n\".join(lines) or \"Nobody has used a command"
+" yet.\")\n"
+"\n"
+"\n"
+"client.add_interaction_cog(Statistics())"
+msgstr ""
+"from collections import Counter\n"
+"\n"
+"\n"
+"class Statistics:\n"
+"    def __init__(self):\n"
+"        self.uses = Counter()\n"
+"\n"
+"    @interaction.listener()\n"
+"    async def on_command_complete(self, ctx: "
+"interaction.ApplicationContext):\n"
+"        self.uses[ctx.name] += 1\n"
+"\n"
+"    @interaction.command(description=\"인기 있는 명령어를 보여 줍니다\")\n"
+"    async def popular(self, ctx: interaction.ApplicationContext):\n"
+"        lines = [f\"{name}: {count}번\" for name, count in "
+"self.uses.most_common(5)]\n"
+"        await ctx.send(\"\\n\".join(lines) or \"아직 사용한 명령어가 없습니다.\")\n"
+"\n"
+"\n"
+"client.add_interaction_cog(Statistics())"
+
+#: ../repo/docs/source/guide_events.rst:91
+msgid ""
+"A method can have the decorator several times, each with another "
+"``name``, to listen to several events."
+msgstr "``name``\\ 을 바꿔 가며 데코레이터를 여러 번 붙이면 메서드 하나로 여러 이벤트를 받습니다."
+
+#: ../repo/docs/source/guide_events.rst:94
+msgid "Events of this package"
+msgstr "패키지가 추가한 이벤트"
+
+#: ../repo/docs/source/guide_events.rst:96
+msgid ":doc:`api_events` describes their arguments."
+msgstr "이벤트가 받는 인수는 :doc:`api_events`\\ 에 있습니다."
+
+#: ../repo/docs/source/guide_events.rst:102
+msgid "Topic"
+msgstr "분류"
+
+#: ../repo/docs/source/guide_events.rst:103
+#: ../repo/docs/source/guide_events.rst:220
+msgid "Event"
+msgstr "이벤트"
+
+#: ../repo/docs/source/guide_events.rst:104
+msgid "When it happens"
+msgstr "발생하는 때"
+
+#: ../repo/docs/source/guide_events.rst:105
+msgid "Command"
+msgstr "명령어"
+
+#: ../repo/docs/source/guide_events.rst:106
+msgid "``on_interaction_command``"
+msgstr "``on_interaction_command``"
+
+#: ../repo/docs/source/guide_events.rst:107
+msgid "Somebody used a command."
+msgstr "명령어를 사용함"
+
+#: ../repo/docs/source/guide_events.rst:109
+#: ../repo/docs/source/guide_events.rst:165
+msgid "``on_command_complete``"
+msgstr "``on_command_complete``"
+
+#: ../repo/docs/source/guide_events.rst:110
+msgid "The function of a command finished."
+msgstr "명령어의 함수가 끝남"
+
+#: ../repo/docs/source/guide_events.rst:112
+#: ../repo/docs/source/guide_events.rst:168
+#: ../repo/docs/source/guide_events.rst:223
+msgid "``on_interaction_command_error``"
+msgstr "``on_interaction_command_error``"
+
+#: ../repo/docs/source/guide_events.rst:113
+msgid "The function failed or was not allowed to run."
+msgstr "함수에서 오류가 나거나 실행이 거부됨"
+
+#: ../repo/docs/source/guide_events.rst:114
+msgid "Component"
+msgstr "컴포넌트"
+
+#: ../repo/docs/source/guide_events.rst:115
+msgid "``on_component_complete``"
+msgstr "``on_component_complete``"
+
+#: ../repo/docs/source/guide_events.rst:116
+msgid "A ``detect_component`` function finished."
+msgstr "``detect_component`` 함수가 끝남"
+
+#: ../repo/docs/source/guide_events.rst:118
+#: ../repo/docs/source/guide_events.rst:226
+msgid "``on_component_error``"
+msgstr "``on_component_error``"
+
+#: ../repo/docs/source/guide_events.rst:119
+msgid "A ``detect_component`` function failed."
+msgstr "``detect_component`` 함수에서 오류가 남"
+
+#: ../repo/docs/source/guide_events.rst:121
+#: ../repo/docs/source/guide_events.rst:229
+msgid "``on_component_permission_error``"
+msgstr "``on_component_permission_error``"
+
+#: ../repo/docs/source/guide_events.rst:122
+msgid ":meth:`Client.can_run` rejected a component."
+msgstr ":meth:`Client.can_run`\\ 이 컴포넌트를 거부함"
+
+#: ../repo/docs/source/guide_events.rst:124
+msgid "``on_components_cancelled``"
+msgstr "``on_components_cancelled``"
+
+#: ../repo/docs/source/guide_events.rst:125
+msgid "Nobody handled a component, see :doc:`guide_components`."
+msgstr "컴포넌트를 처리한 곳이 없음. :doc:`guide_components` 참고"
+
+#: ../repo/docs/source/guide_events.rst:127
+msgid "``on_components``"
+msgstr "``on_components``"
+
+#: ../repo/docs/source/guide_events.rst:128
+msgid "A component was used, whoever handled it."
+msgstr "컴포넌트를 사용함. 어디에서 처리했든 발생합니다."
+
+#: ../repo/docs/source/guide_events.rst:129
+msgid "Modal"
+msgstr "모달"
+
+#: ../repo/docs/source/guide_events.rst:130
+msgid "``on_modal_complete``"
+msgstr "``on_modal_complete``"
+
+#: ../repo/docs/source/guide_events.rst:131
+msgid "A ``detect_modal`` function finished."
+msgstr "``detect_modal`` 함수가 끝남"
+
+#: ../repo/docs/source/guide_events.rst:133
+#: ../repo/docs/source/guide_events.rst:232
+msgid "``on_modal_error``"
+msgstr "``on_modal_error``"
+
+#: ../repo/docs/source/guide_events.rst:134
+msgid "A ``detect_modal`` function failed."
+msgstr "``detect_modal`` 함수에서 오류가 남"
+
+#: ../repo/docs/source/guide_events.rst:136
+msgid "``on_modal``"
+msgstr "``on_modal``"
+
+#: ../repo/docs/source/guide_events.rst:137
+msgid "Nobody handled a modal, see :doc:`guide_modals`."
+msgstr "모달을 처리한 곳이 없음. :doc:`guide_modals` 참고"
+
+#: ../repo/docs/source/guide_events.rst:138
+msgid "Autocomplete"
+msgstr "자동완성"
+
+#: ../repo/docs/source/guide_events.rst:139
+msgid "``on_autocomplete``"
+msgstr "``on_autocomplete``"
+
+#: ../repo/docs/source/guide_events.rst:140
+msgid ""
+"The user types in an option without a function of its own, see "
+":doc:`guide_autocomplete`."
+msgstr "자동완성 함수가 따로 없는 옵션에 입력하는 중. :doc:`guide_autocomplete` 참고"
+
+#: ../repo/docs/source/guide_events.rst:142
+#: ../repo/docs/source/guide_events.rst:235
+msgid "``on_autocomplete_error``"
+msgstr "``on_autocomplete_error``"
+
+#: ../repo/docs/source/guide_events.rst:143
+msgid "The function of an option failed."
+msgstr "옵션의 자동완성 함수에서 오류가 남"
+
+#: ../repo/docs/source/guide_events.rst:144
+msgid "Synchronization"
+msgstr "동기화"
+
+#: ../repo/docs/source/guide_events.rst:145
+#: ../repo/docs/source/guide_events.rst:238
+msgid "``on_command_sync_error``"
+msgstr "``on_command_sync_error``"
+
+#: ../repo/docs/source/guide_events.rst:146
+msgid ""
+"Discord does not have a command as it is in your code, see "
+":doc:`guide_synchronization`."
+msgstr "명령어를 디스코드에 코드대로 반영하지 못함. :doc:`guide_synchronization` 참고"
+
+#: ../repo/docs/source/guide_events.rst:147
+msgid "Message"
+msgstr "메시지"
+
+#: ../repo/docs/source/guide_events.rst:148
+msgid "``on_interaction_message``"
+msgstr "``on_interaction_message``"
+
+#: ../repo/docs/source/guide_events.rst:149
+msgid "Somebody sent a message, see :doc:`guide_messages`."
+msgstr "누군가 메시지를 보냄. :doc:`guide_messages` 참고"
+
+#: ../repo/docs/source/guide_events.rst:152
+msgid "The order of events"
+msgstr "이벤트가 발생하는 순서"
+
+#: ../repo/docs/source/guide_events.rst:159
+msgid "A command"
+msgstr "명령어"
+
+#: ../repo/docs/source/guide_events.rst:160
+msgid "A component with a ``detect_component`` function"
+msgstr "``detect_component`` 함수가 있는 컴포넌트"
+
+#: ../repo/docs/source/guide_events.rst:161
+msgid "First"
+msgstr "처음"
+
+#: ../repo/docs/source/guide_events.rst:162
+msgid "The function and ``on_interaction_command`` run at the same time"
+msgstr "함수와 ``on_interaction_command``\\ 가 동시에 실행됨"
+
+#: ../repo/docs/source/guide_events.rst:163
+msgid "The function runs"
+msgstr "함수가 실행됨"
+
+#: ../repo/docs/source/guide_events.rst:164
+msgid "It worked"
+msgstr "성공했을 때"
+
+#: ../repo/docs/source/guide_events.rst:166
+msgid "``on_component_complete``, then ``on_components``"
+msgstr "``on_component_complete`` 다음에 ``on_components``"
+
+#: ../repo/docs/source/guide_events.rst:167
+msgid "It failed"
+msgstr "실패했을 때"
+
+#: ../repo/docs/source/guide_events.rst:169
+msgid "``on_component_error``, then ``on_components``"
+msgstr "``on_component_error`` 다음에 ``on_components``"
+
+#: ../repo/docs/source/guide_events.rst:171
+msgid ""
+"``on_interaction_command`` can not stop a command. "
+":doc:`guide_permissions` shows how to do that. The event is useful for "
+"commands that Discord still shows, but that are not in your code any "
+"more. Nothing else answers these."
+msgstr ""
+"``on_interaction_command``\\ 로는 명령어를 막을 수 없습니다. 막는 방법은 "
+":doc:`guide_permissions`\\ 에 있습니다. 이 이벤트는 코드에서는 지웠지만 디스코드에는 아직 남아 있는 명령어에"
+" 답할 때 쓸모가 있습니다. 이런 명령어에는 아무도 답하지 않기 때문입니다."
+
+#: ../repo/docs/source/guide_events.rst:174
+msgid ""
+"@client.listener()\n"
+"async def on_interaction_command(ctx: interaction.ApplicationContext):\n"
+"    if not ctx.is_context:\n"
+"        await ctx.send(\"This command does not exist any more.\", "
+"hidden=True)"
+msgstr ""
+"@client.listener()\n"
+"async def on_interaction_command(ctx: interaction.ApplicationContext):\n"
+"    if not ctx.is_context:\n"
+"        await ctx.send(\"더 이상 쓸 수 없는 명령어입니다.\", hidden=True)"
+
+#: ../repo/docs/source/guide_events.rst:181
+msgid ""
+"The event needs at least one command of the same kind in your code. A bot"
+" without any user command does not notice an old one."
+msgstr ""
+"코드에 같은 종류의 명령어가 하나라도 있어야 이 이벤트가 발생합니다. 사용자 명령어가 하나도 없는 봇은 예전 사용자 명령어를 "
+"알아차리지 못합니다."
+
+#: ../repo/docs/source/guide_events.rst:184
+msgid "What the context tells a listener"
+msgstr "리스너에서 쓸 만한 정보"
+
+#: ../repo/docs/source/guide_events.rst:186
+msgid ""
+"The context is the same object that the function of the command or "
+"component receives."
+msgstr "리스너가 받는 컨텍스트는 명령어나 컴포넌트의 함수가 받는 것과 같은 객체입니다."
+
+#: ../repo/docs/source/guide_events.rst:188
+msgid "``ctx.author``, ``ctx.guild``, ``ctx.channel``: who used it, and where"
+msgstr "``ctx.author``, ``ctx.guild``, ``ctx.channel``: 사용한 사람, 서버, 채널"
+
+#: ../repo/docs/source/guide_events.rst:189
+msgid "``ctx.responded``: whether there is an answer already"
+msgstr "``ctx.responded``: 이미 응답했는지 여부"
+
+#: ../repo/docs/source/guide_events.rst:190
+msgid "``ctx.deferred``: whether the user is waiting for a deferred answer"
+msgstr "``ctx.deferred``: 응답을 지연하고 아직 답하지 않았는지 여부"
+
+#: ../repo/docs/source/guide_events.rst:191
+msgid "``ctx.custom_id``: the component or the modal"
+msgstr "``ctx.custom_id``: 컴포넌트나 모달의 ``custom_id``"
+
+#: ../repo/docs/source/guide_events.rst:193
+msgid "Commands have some more:"
+msgstr "명령어에는 다음 정보도 있습니다."
+
+#: ../repo/docs/source/guide_events.rst:195
+msgid ""
+"``ctx.content``: the command with its subcommand and the values, such as "
+"``/note show rules``"
+msgstr "``ctx.content``: ``/note show 규칙``\\ 처럼 하위 명령어와 입력한 값까지 적은 문자열"
+
+#: ../repo/docs/source/guide_events.rst:196
+msgid "``ctx.name``: the name of the command, without the subcommand"
+msgstr "``ctx.name``: 명령어 이름. 하위 명령어의 이름은 들어 있지 않습니다."
+
+#: ../repo/docs/source/guide_events.rst:197
+msgid "``ctx.function``: the command or subcommand in your code, or ``None``"
+msgstr "``ctx.function``: 코드에 있는 명령어 또는 하위 명령어. 없으면 ``None``\\ 입니다."
+
+#: ../repo/docs/source/guide_events.rst:198
+msgid "``ctx.is_context``: whether your code has the command"
+msgstr "``ctx.is_context``: 코드에 있는 명령어인지 여부"
+
+#: ../repo/docs/source/guide_events.rst:201
+msgid "How errors travel"
+msgstr "오류가 전달되는 순서"
+
+#: ../repo/docs/source/guide_events.rst:203
+msgid ""
+"An exception in your function goes two ways: to the event for it, where "
+"you can tell the user, and to :func:`discord.on_error`, which logs it in "
+"the terminal. A listener does not change the logging, so you still see "
+"every error. Do not rely on which of the two comes first."
+msgstr ""
+"함수에서 난 예외는 두 곳으로 전달됩니다. 하나는 해당하는 이벤트로, 여기에서 사용자에게 알릴 수 있습니다. 다른 하나는 오류를 "
+"터미널에 기록하는 :func:`discord.on_error`\\ 입니다. 리스너를 추가해도 오류는 그대로 기록됩니다. 둘 중 어느"
+" 쪽이 먼저인지는 정해져 있지 않습니다."
+
+#: ../repo/docs/source/guide_events.rst:206
+msgid ""
+"@client.listener()\n"
+"async def on_interaction_command_error(\n"
+"    ctx: interaction.ApplicationContext, error: Exception\n"
+"):\n"
+"    text = \"The command stopped.\" if ctx.responded else \"The command "
+"did not work.\"\n"
+"    await ctx.send(text, hidden=not ctx.deferred)"
+msgstr ""
+"@client.listener()\n"
+"async def on_interaction_command_error(\n"
+"    ctx: interaction.ApplicationContext, error: Exception\n"
+"):\n"
+"    text = \"명령어가 중간에 멈췄습니다.\" if ctx.responded else \"명령어를 실행하지 못했습니다.\""
+"\n"
+"    await ctx.send(text, hidden=not ctx.deferred)"
+
+#: ../repo/docs/source/guide_events.rst:219
+msgid "What fails"
+msgstr "오류가 난 곳"
+
+#: ../repo/docs/source/guide_events.rst:221
+msgid "``on_error``"
+msgstr "``on_error``"
+
+#: ../repo/docs/source/guide_events.rst:222
+msgid "A command, also if :meth:`Client.can_run` rejects it"
+msgstr "명령어. :meth:`Client.can_run`\\ 이 거부했을 때도 포함"
+
+#: ../repo/docs/source/guide_events.rst:224
+#: ../repo/docs/source/guide_events.rst:227
+#: ../repo/docs/source/guide_events.rst:233
+#: ../repo/docs/source/guide_events.rst:242
+msgid "Yes"
+msgstr "전달됨"
+
+#: ../repo/docs/source/guide_events.rst:225
+msgid "A ``detect_component`` function"
+msgstr "``detect_component`` 함수"
+
+#: ../repo/docs/source/guide_events.rst:228
+msgid "A component that ``can_run`` rejects"
+msgstr "``can_run``\\ 이 거부한 컴포넌트"
+
+#: ../repo/docs/source/guide_events.rst:230
+msgid "No, and nothing is logged"
+msgstr "전달되지 않고 기록도 남지 않음"
+
+#: ../repo/docs/source/guide_events.rst:231
+msgid "A ``detect_modal`` function"
+msgstr "``detect_modal`` 함수"
+
+#: ../repo/docs/source/guide_events.rst:234
+msgid "The autocomplete of an option"
+msgstr "옵션의 자동완성"
+
+#: ../repo/docs/source/guide_events.rst:236
+msgid "No. It is logged if nothing listens to the event."
+msgstr "전달되지 않음. 이벤트를 받는 곳이 없으면 기록함"
+
+#: ../repo/docs/source/guide_events.rst:237
+msgid "The synchronization of a command"
+msgstr "명령어 동기화"
+
+#: ../repo/docs/source/guide_events.rst:239
+msgid "No, but it is always logged"
+msgstr "전달되지 않지만 항상 기록함"
+
+#: ../repo/docs/source/guide_events.rst:240
+msgid "A listener"
+msgstr "리스너"
+
+#: ../repo/docs/source/guide_events.rst:241
+msgid "None"
+msgstr "없음"
+
+#: ../repo/docs/source/guide_events.rst:244
+msgid ""
+"An error after ``wait_for_component()`` belongs to the function that was "
+"waiting. In a command, that is ``on_interaction_command_error``. If a "
+"listener fails, the other listeners and the command go on."
+msgstr ""
+"``wait_for_component()`` 다음에 난 오류는 기다리던 함수의 오류입니다. 명령어에서 기다렸다면 "
+"``on_interaction_command_error``\\ 가 발생합니다. 리스너 하나에서 오류가 나도 다른 리스너와 명령어는 "
+"계속 실행됩니다."
+
+#: ../repo/docs/source/guide_events.rst:248
+msgid "All errors in one channel"
+msgstr "모든 오류를 한 채널에 모으기"
+
+#: ../repo/docs/source/guide_events.rst:250
+msgid ""
+"``on_error`` is not an event but a method of the client, so a listener "
+"for it is never called. This is where you need ``@client.event``."
+msgstr ""
+"``on_error``\\ 는 이벤트가 아니라 클라이언트의 메서드이므로 리스너로는 받을 수 없습니다. 이때는 "
+"``@client.event``\\ 를 써야 합니다."
+
+#: ../repo/docs/source/guide_events.rst:252
+#, python-brace-format
+msgid ""
+"import sys\n"
+"import traceback\n"
+"\n"
+"LOG_CHANNEL_ID = 123456789012345678\n"
+"\n"
+"\n"
+"@client.event\n"
+"async def on_error(event: str, *args, **kwargs):\n"
+"    traceback.print_exc()  # This function replaces the logging.\n"
+"    channel = client.get_channel(LOG_CHANNEL_ID)\n"
+"    if channel is not None:\n"
+"        await channel.send(f\"{sys.exc_info()[0].__name__} in {event}\")"
+msgstr ""
+"import sys\n"
+"import traceback\n"
+"\n"
+"LOG_CHANNEL_ID = 123456789012345678\n"
+"\n"
+"\n"
+"@client.event\n"
+"async def on_error(event: str, *args, **kwargs):\n"
+"    traceback.print_exc()  # 이 함수가 기본 기록을 대체합니다.\n"
+"    channel = client.get_channel(LOG_CHANNEL_ID)\n"
+"    if channel is not None:\n"
+"        await channel.send(f\"{event}에서 {sys.exc_info()[0].__name__} 발생\")"
+
+#: ../repo/docs/source/guide_events.rst:268
+msgid "Waiting for one event"
+msgstr "이벤트 한 번 기다리기"
+
+#: ../repo/docs/source/guide_events.rst:270
+msgid ""
+":meth:`client.wait_for() <discord.Client.wait_for>` of discord.py waits "
+"in the middle of a function. The name of the event has no ``on_`` here."
+msgstr ""
+"discord.py의 :meth:`client.wait_for() <discord.Client.wait_for>`\\ 를 쓰면 함수"
+" 중간에서 이벤트를 기다립니다. 여기서는 이벤트 이름에 ``on_``\\ 을 붙이지 않습니다."
+
+#: ../repo/docs/source/guide_events.rst:272
+#, python-brace-format
+msgid ""
+"import asyncio\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Tell me when somebody joins a voice "
+"channel\")\n"
+"@interaction.permission.guild_only()\n"
+"async def notify_me(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(\"I will tell you.\", hidden=True)\n"
+"\n"
+"    def check(member, before, after):\n"
+"        return member.guild == ctx.guild and not before.channel and "
+"after.channel\n"
+"\n"
+"    try:\n"
+"        member, before, after = await client.wait_for(\n"
+"            \"voice_state_update\", check=check, timeout=600\n"
+"        )\n"
+"    except asyncio.TimeoutError:\n"
+"        await ctx.send(\"Nobody came.\", hidden=True)\n"
+"        return\n"
+"    await ctx.send(f\"{member.mention} is in {after.channel.mention}.\", "
+"hidden=True)\n"
+"\n"
+"\n"
+"client.add_interaction_command(notify_me)"
+msgstr ""
+"import asyncio\n"
+"\n"
+"\n"
+"@interaction.command(description=\"누가 음성 채널에 들어오면 알려 줍니다\")\n"
+"@interaction.permission.guild_only()\n"
+"async def notify_me(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(\"들어오면 알려 드릴게요.\", hidden=True)\n"
+"\n"
+"    def check(member, before, after):\n"
+"        return member.guild == ctx.guild and not before.channel and "
+"after.channel\n"
+"\n"
+"    try:\n"
+"        member, before, after = await client.wait_for(\n"
+"            \"voice_state_update\", check=check, timeout=600\n"
+"        )\n"
+"    except asyncio.TimeoutError:\n"
+"        await ctx.send(\"아무도 들어오지 않았습니다.\", hidden=True)\n"
+"        return\n"
+"    await ctx.send(f\"{member.mention}님이 {after.channel.mention}에 "
+"있습니다.\", hidden=True)\n"
+"\n"
+"\n"
+"client.add_interaction_command(notify_me)"
+
+#: ../repo/docs/source/guide_events.rst:297
+msgid ""
+"``check`` receives the arguments of the event. If there are several, the "
+"result is a tuple. For components and modals, use "
+":meth:`Client.wait_for_component` and :meth:`Client.wait_for_modal`. "
+"``wait_for(\"components\")`` only watches, and another function still has"
+" to answer."
+msgstr ""
+"``check``\\ 는 이벤트의 인수를 그대로 받습니다. 인수가 여러 개인 이벤트라면 결과는 튜플입니다. 컴포넌트와 모달을 기다릴"
+" 때는 :meth:`Client.wait_for_component`\\ 와 :meth:`Client.wait_for_modal`\\"
+" 을 쓰세요. ``wait_for(\"components\")``\\ 는 지켜보기만 하므로 응답은 다른 함수가 해야 합니다."
+
+#: ../repo/docs/source/guide_events.rst:301
+msgid "See also"
+msgstr "함께 보기"
+
+#: ../repo/docs/source/guide_events.rst:303
+msgid ":doc:`api_events`: all events with their arguments"
+msgstr ":doc:`api_events`: 모든 이벤트와 인수"
+
+#: ../repo/docs/source/guide_events.rst:304
+msgid ":doc:`tutorial_errors`: telling users about errors, step by step"
+msgstr ":doc:`tutorial_errors`: 사용자에게 오류를 알리는 방법을 차근차근 따라 하기"
+
+#: ../repo/docs/source/guide_events.rst:305
+msgid ":doc:`guide_permissions`: a condition for every command"
+msgstr ":doc:`guide_permissions`: 모든 명령어에 조건 두기"
+
+#: ../repo/docs/source/guide_events.rst:306
+msgid ":doc:`guide_extensions`: listeners in files that are loaded and unloaded"
+msgstr ":doc:`guide_extensions`: 불러오고 내리는 파일에 리스너 두기"
 
