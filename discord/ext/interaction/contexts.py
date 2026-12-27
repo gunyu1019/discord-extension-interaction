@@ -128,28 +128,32 @@ class Envelope:
 
 
 class InteractionContext(ResponseMixin):
-    """Represents an interaction context from Discord
+    """What every context has: who used something where, and the ways to respond.
+
+    A function never receives an object of this class itself, but one of the classes
+    below it.
 
     Attributes
     ----------
     client: discord.Client
-        The client that is handling this interaction.
+        The client that received the interaction.
     interaction: discord.Interaction
-        The original interaction built by discord.py.
+        The interaction as an object of discord.py.
     id: int
-        The interaction's ID.
+        The ID of the interaction.
     version: int
-        The interaction's version.
+        The version of the interaction, always ``1``.
     type: discord.InteractionType
-        The interaction's type
+        The type of the interaction.
     token: str
-        The interaction's token for response.
+        The token that responses are sent with. It is valid for 15 minutes.
     application: int
-        The interaction's application id
+        The ID of the application.
     guild_id: Optional[int]
-        The ID of the guild the interaction was sent from.
+        The ID of the guild the interaction was sent from. ``None`` outside a guild.
     channel_id: Optional[int]
-        The ID of the channel the interaction was sent from.
+        The ID of the channel the interaction was sent from. ``None`` only if Discord
+        sent no channel.
     author: Union[discord.Member, discord.User]
         Who sent the interaction. A :class:`discord.Member` in a guild that is in the
         client's cache, otherwise a :class:`discord.User`, also in a guild the bot
@@ -157,13 +161,14 @@ class InteractionContext(ResponseMixin):
     created_at: datetime.datetime
         When the interaction was created.
     locale: discord.Locale
-        Selected language of the invoking user
+        The language of the user.
     guild_locale: Optional[discord.Locale]
-        Selected language of the invoking guild. ``None`` outside a guild.
+        The preferred language of the guild. ``None`` outside a guild.
     deferred: bool
-        When ``defer`` called, deferred becomes ``True``
+        Whether a deferred response is waiting to be completed.
     responded: bool
-        Whether the Interaction responded through send, defer, update and defer_update
+        Whether the interaction has been responded to. ``False`` while a response is only
+        deferred.
 
     Notes
     -----
@@ -272,6 +277,10 @@ class InteractionContext(ResponseMixin):
 
     @property
     def voice_client(self) -> discord.VoiceClient | None:
+        """The voice connection of the bot in the guild.
+
+        ``None`` if there is none, or if :attr:`guild` is ``None``.
+        """
         if self.guild is None:
             return None
         return self.guild.voice_client
@@ -520,8 +529,10 @@ class BaseApplicationContext(ModalPossible):
 
         Returns
         -------
+        Any
             The object, or ``None`` if the interaction does not have it.
-            ``members`` is always ``None`` if :attr:`guild` is ``None``.
+            ``members`` is always ``None`` if :attr:`~InteractionContext.guild` is
+            ``None``.
         """
         if target_id is None:
             target_id = self.target_id
@@ -553,14 +564,19 @@ class BaseApplicationContext(ModalPossible):
 
 
 class SubcommandContext(BaseApplicationContext):
-    """Represents a Discord interaction subcommand response.
+    """A subcommand or a group that was used, as a part of its command.
+
+    It is in the ``options`` of the :class:`ApplicationContext` under the key
+    ``subcommand`` or ``subcommand_group``. The function of a subcommand receives the
+    :class:`ApplicationContext`, so you rarely need this class. It can respond like
+    :class:`ApplicationContext`, but there is only one initial response for both.
 
     Attributes
     ----------
     name: str
-        The name of the interaction.
+        The name of the subcommand or group.
     options: dict[str, Any]
-        All response options. See :class:`ApplicationContext` for the types.
+        The options the user filled in. See :class:`ApplicationContext` for the types.
     option_focused: list[str]
         The names of the options the user is typing in. Only filled for autocomplete.
     """
@@ -593,19 +609,29 @@ def _content_parts(options: dict[str, Any]) -> Iterator[str]:
 
 
 class ApplicationContext(BaseApplicationContext):
-    """Represents a Discord interaction response.
+    """The use of a command. The function of a slash command receives it as ``ctx``.
 
     Attributes
     ----------
     name: str
-        The name of the interaction.
+        The name of the command. For a subcommand, that of its command.
+    application_type: int
+        The type of the command, a value of :class:`ApplicationCommandType`.
+    command_id: str
+        The ID of the command.
+    target_id: Optional[str]
+        The ID of the user or message that a user or message command was used on.
+    function: Optional[Union[Command, SubCommand, MemberCommand, ContextMenuCommand]]
+        The command of the client that runs. ``None`` if the client does not have it.
+    parents: Optional[object]
+        The cog of the command, if it belongs to one.
     options: dict[str, Any]
         The options the user filled in, by the name Discord knows them by.
 
         * A user is a :class:`discord.Member`, or a :class:`discord.User` if the
-          user is not in the guild or :attr:`guild` is ``None``.
-        * A role is a :class:`discord.Role`. If :attr:`guild` is ``None``, the
-          ``guild`` of the role is a partial one.
+          user is not in the guild or :attr:`~InteractionContext.guild` is ``None``.
+        * A role is a :class:`discord.Role`. If :attr:`~InteractionContext.guild` is
+          ``None``, the ``guild`` of the role is a partial one.
         * A mentionable is one of the above.
         * A channel or thread is the cached one, otherwise a
           :class:`discord.app_commands.AppCommandChannel` or
@@ -640,6 +666,11 @@ class ApplicationContext(BaseApplicationContext):
 
     @property
     def content(self):
+        """The command as text, e.g. ``/tag show rules``.
+
+        It consists of the names of the command and its subcommand, and the values of the
+        options.
+        """
         if self.application_type == 1:
             return f"/{self.name} {' '.join(_content_parts(self.options))}"
         else:
@@ -647,30 +678,35 @@ class ApplicationContext(BaseApplicationContext):
 
     @property
     def is_context(self) -> bool:
+        """Whether the client has the command, so that a function runs for it."""
         return self.function is not None
 
 
 class UserCommandContext(ApplicationContext):
-    """Represents the use of a user command."""
+    """The use of a user command, made by :func:`user`."""
 
     @functools.cached_property
     def target(self) -> discord.Member | discord.User | None:
         """The user the command was used on.
 
-        A :class:`discord.Member` if the user is in the guild and :attr:`guild` is
-        not ``None``, otherwise a :class:`discord.User`.
+        A :class:`discord.Member` if the user is in the guild and
+        :attr:`~InteractionContext.guild` is not ``None``, otherwise a
+        :class:`discord.User`.
         """
         member = self.resolve_target("members")
         return self.resolve_target("users") if member is None else member
 
     @property
     def user(self) -> discord.Member | discord.User | None:
-        """The same object as :attr:`target`. :attr:`author` used the command."""
+        """The same object as :attr:`target`.
+
+        The user who used the command is :attr:`~InteractionContext.author`.
+        """
         return self.target
 
 
 class MessageCommandContext(ApplicationContext):
-    """Represents the use of a message command."""
+    """The use of a message command, made by :func:`message`."""
 
     @functools.cached_property
     def target(self) -> Message | None:
@@ -689,15 +725,15 @@ class ComponentsContext(ComponentResponseMixin, ModalPossible):
     Attributes
     ----------
     custom_id: str
-        The ID of component.
+        The ``custom_id`` of the component.
     component_type: int
-        The component type of component.
+        The number of the component type, ``TYPE`` of the component classes.
     values: list[str]
         What the user selected in a select menu, as Discord sent it: the strings of
         a :class:`.Selection`, the IDs for the other select menus. Empty for any
         other component. See :attr:`resolved_values` for the objects.
     message: Message
-        The original message of component.
+        The message the component belongs to.
     custom_id_match: Optional[re.Match]
         The match, if the handler or waiter was found by a pattern.
     """
@@ -724,10 +760,11 @@ class ComponentsContext(ComponentResponseMixin, ModalPossible):
 
         * :class:`.Selection`: the strings of :attr:`values`.
         * :class:`.UserSelection`: a :class:`discord.Member`, or a
-          :class:`discord.User` if the user is not in the guild or :attr:`guild`
-          is ``None``.
-        * :class:`.RoleSelection`: a :class:`discord.Role`. If :attr:`guild` is
-          ``None``, the ``guild`` of the role is a partial one.
+          :class:`discord.User` if the user is not in the guild or
+          :attr:`~InteractionContext.guild` is ``None``.
+        * :class:`.RoleSelection`: a :class:`discord.Role`. If
+          :attr:`~InteractionContext.guild` is ``None``, the ``guild`` of the role is a
+          partial one.
         * :class:`.MentionableSelection`: one of the two above.
         * :class:`.ChannelSelection`: the cached channel or thread, otherwise a
           :class:`discord.app_commands.AppCommandChannel` or
@@ -747,7 +784,12 @@ class ComponentsContext(ComponentResponseMixin, ModalPossible):
 
 
 class AutocompleteContext(AutocompleteResponseMixin, ApplicationContext):
-    """A responded context consisting of an auto complete."""
+    """A request for choices while the user types in an option.
+
+    :attr:`~ApplicationContext.option_focused` has the name of that option, and
+    :attr:`~ApplicationContext.options` what was entered so far. It can only be answered
+    with :meth:`autocomplete`, or by returning the choices from the handler.
+    """
 
 
 class ModalSubmitContext(ComponentResponseMixin, InteractionContext):
@@ -755,14 +797,15 @@ class ModalSubmitContext(ComponentResponseMixin, InteractionContext):
 
     A submission can not be answered with another modal.
 
-    If a component of a message opened the modal, :meth:`update` and
-    :meth:`defer_update` change that message, as for a :class:`ComponentsContext`.
+    If a component of a message opened the modal, :meth:`~ComponentsContext.update` and
+    :meth:`~ComponentsContext.defer_update` change that message, as for a
+    :class:`ComponentsContext`.
     Otherwise both raise :class:`RuntimeError`.
 
     Attributes
     ----------
     custom_id: str
-        The ID of modal.
+        The ``custom_id`` of the modal.
     components: list[Components]
         The inputs of the modal with what the user entered, without the
         :class:`.Label` or :class:`.ActionRow` around them. Text inputs,
@@ -795,7 +838,7 @@ class ModalSubmitContext(ComponentResponseMixin, InteractionContext):
         )
 
     def get_component(self, custom_id: str) -> Components | None:
-        """The input with the custom ID, or ``None`` if the modal had none."""
+        """The input with the ``custom_id``, or ``None`` if the modal had none."""
         return next(
             (x for x in self.components if getattr(x, "custom_id", None) == custom_id),
             None,

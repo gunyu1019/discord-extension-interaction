@@ -288,8 +288,10 @@ class ResponseMixin:
         asyncio.create_task(delete())
 
     async def defer(self, hidden: bool = False):
-        """Defers the interaction response.
-        If it takes a long time to respond, use defer to let the user wait.
+        """Tells the user to wait, for a response that takes longer than 3 seconds.
+
+        Discord shows that the bot is thinking until the response follows with
+        :meth:`send` or :meth:`edit`.
 
         Parameters
         ----------
@@ -358,26 +360,27 @@ class ResponseMixin:
         Parameters
         ----------
         content: Optional[str]
-            The content of the message to send
+            The text of the message.
         tts: bool
-            Indicates if the message should be sent using text-to-speech.
+            Whether the message is read out by text-to-speech.
         embed: Optional[discord.Embed]
-            The rich embed for the content to send. This cannot be mixed with ``embeds`` parameter.
+            The embed of the message. It cannot be mixed with ``embeds``.
         embeds: Optional[list[discord.Embed]]
-            A list of embeds to send with the content. Maximum of 10. This cannot be mixed with the ``embed`` parameter.
+            The embeds of the message; max 10. They cannot be mixed with ``embed``.
         file: Optional[discord.File]
-            The file to upload.
+            The file to upload. It cannot be mixed with ``files``.
         files: Optional[list[discord.File]]
-            A list of files to upload. Must be a maximum of 10.
+            The files to upload; max 10. They cannot be mixed with ``file``.
         hidden: bool
             Whether only the user can see the message. A deferred response keeps what
             was passed to :meth:`defer`.
         allowed_mentions: discord.AllowedMentions
-            Controls the mentions being processed in this message.
+            Who can be notified by the mentions in the message.
         suppress_embeds: bool
-            Whether to suppress embeds for the message. This sends the message without any embeds if set to True.
+            Whether to send the message without any embeds, also those of links.
         components: list[Components]
-            The component to send with the message
+            The components of the message. A button or select menu outside of an
+            :class:`ActionRow` gets a row of its own.
         poll: discord.Poll
             The poll to send with the message.
         silent: bool
@@ -397,6 +400,10 @@ class ResponseMixin:
         ------
         RuntimeError
             ``hidden`` was passed, but the deferred response is not hidden.
+        ComponentError
+            Discord would refuse the components. Nothing was sent.
+        TypeError
+            ``embed`` and ``embeds``, or ``file`` and ``files``, were mixed.
         """
         if suppress_embeds or hidden or silent:
             flags = discord.MessageFlags(
@@ -482,28 +489,28 @@ class ResponseMixin:
         poll: discord.Poll = MISSING,
         delete_after: float = None,
     ):
-        """Responds to this interaction by editing the original message or followed message.
+        """Edits the original response or a followup message.
+
+        Only what is passed changes. Editing the original response completes a
+        :meth:`defer`.
 
         Parameters
         ----------
-        message_id: str
-            The id of message to edit.
-            It can replace followed message and respond message.
-            Default message id is ``@original``
+        message_id: Union[int, str]
+            The ID of a followup message. The original response if not given.
         content: Optional[str]
-            The content of the message to edit.
-            The current content is kept if not passed, and ``None`` removes it.
+            The new text. ``None`` removes the text.
         embed: Optional[discord.Embed]
-            The rich embed for the content to edit. This cannot be mixed with ``embeds`` parameter.
+            The new embed. It cannot be mixed with ``embeds``.
         embeds: Optional[list[discord.Embed]]
-            A list of embeds to edit with the content. Maximum of 10. This cannot be mixed with the ``embed`` parameter.
-        attachments: Optional[list[discord.File]]
-            A list of attachments to keep in the message as well as new files to upload.
-            If ``[]`` is passed then all attachments are removed.
+            The new embeds; max 10. They cannot be mixed with ``embed``.
+        attachments: Optional[list[Union[discord.Attachment, discord.File]]]
+            The attachments to keep and the new files to upload. ``[]`` removes all
+            attachments.
         allowed_mentions: discord.AllowedMentions
-            Controls the mentions being processed in this message.
+            Who can be notified by the mentions in the message.
         components: list[Components]
-            The component to edit with the message
+            The new components. ``[]`` removes all components.
         poll: discord.Poll
             The poll to create. Discord only accepts it when this edits the original
             response of a deferred interaction.
@@ -550,9 +557,8 @@ class ResponseMixin:
 
         Parameters
         ----------
-        message_id: str
-            The id of message to get.
-            Default message id is ``@original``, which after
+        message_id: Union[int, str]
+            The ID of a followup message. The original response if not given, which after
             :meth:`defer_update <ComponentsContext.defer_update>` or
             :meth:`update <ComponentsContext.update>` is the component's message.
 
@@ -572,9 +578,8 @@ class ResponseMixin:
 
         Parameters
         ----------
-        message_id: str
-            The id of message to delete.
-            Default message id is ``@original``
+        message_id: Union[int, str]
+            The ID of a followup message. The original response if not given.
         """
         if message_id == "@original":
             await self._request_original(
@@ -588,22 +593,28 @@ class ModalResponseMixin:
     """Responding with a modal."""
 
     async def modal(self, custom_id: str, title: str, components: list[Components]):
-        """Respond to this interaction by sending a modal.
+        """Respond to this interaction by opening a modal.
+
+        It has to be the first response, so it can not follow a
+        :meth:`~InteractionContext.defer`. The submission is received by a
+        :func:`detect_modal` function or :meth:`Client.wait_for_modal`.
 
         Parameters
         ----------
         custom_id: str
-            The ID of modal that gets received during an interaction.
+            The ID that the submission is recognized by; max 100 characters.
         title: str
-            The title of the modal.
+            The title of the modal; max 45 characters.
         components: list[Components]
-            A list of component included in the modal.
-            Only input-text and action row are used.
+            1 to 5 components: a :class:`Label` around each input, and
+            :class:`TextDisplay` for texts.
 
         Raises
         ------
         RuntimeError
             The interaction has already been deferred or responded to.
+        ComponentError
+            Discord would refuse the modal. Nothing was sent.
         """
         data = {
             "custom_id": custom_id,
@@ -631,8 +642,10 @@ class ComponentResponseMixin:
             )
 
     async def defer_update(self, hidden: bool = False):
-        """Defers the interaction response to updates.
-        If it takes a long time to update, use defer_update to let the user wait.
+        """Postpones the response, for an update that takes longer than 3 seconds.
+
+        The message stays as it is until :meth:`update` changes it, and the user sees no
+        sign of waiting.
 
         Parameters
         ----------
@@ -697,28 +710,25 @@ class ComponentResponseMixin:
         Parameters
         ----------
         content: Optional[str]
-            The content of the message to update
+            The new text.
         tts: bool
-            Indicates if the message should be sent using text-to-speech.
+            Whether the message is read out by text-to-speech.
         embed: Optional[discord.Embed]
-            The rich embed for the content to update. This cannot be mixed with ``embeds`` parameter.
+            The new embed. It cannot be mixed with ``embeds``.
         embeds: Optional[list[discord.Embed]]
-            A list of embeds to update with the content.
-            Maximum of 10. This cannot be mixed with the ``embed`` parameter.
+            The new embeds; max 10. They cannot be mixed with ``embed``.
         file: Optional[discord.File]
             The file to upload. It replaces the attachments of the message.
         files: Optional[list[discord.File]]
-            A list of files to upload. Must be a maximum of 10.
-            They replace the attachments of the message.
+            The files to upload; max 10. They replace the attachments of the message.
         hidden: bool
             Has no effect, as the visibility of a message can not change.
         allowed_mentions: discord.AllowedMentions
-            Controls the mentions being processed in this message.
+            Who can be notified by the mentions in the message.
         suppress_embeds: bool
-            Whether to suppress embeds for the message. This updates the message without any embeds if set to True.
-            ``False`` brings suppressed embeds back.
+            Whether to hide all embeds of the message. ``False`` brings them back.
         components: Optional[list[Components]]
-            The component to update with the message
+            The new components.
         delete_after: Optional[float]
             If provided, the number of seconds to wait in the background before
             deleting the message. A failure to delete it is ignored.
@@ -726,9 +736,11 @@ class ComponentResponseMixin:
         Raises
         ------
         RuntimeError
-            The interaction is waiting for a reply after :meth:`defer`. Use
-            :meth:`defer_update` to update the message later. Also raised for a
-            modal that was not opened from a component.
+            The interaction is waiting for a reply after
+            :meth:`~InteractionContext.defer`. Use :meth:`defer_update` to update the
+            message later. Also raised for a modal that was not opened from a component.
+        ComponentError
+            Discord would refuse the components. Nothing was sent.
         """
         self._check_message()
         if suppress_embeds is not MISSING:
@@ -794,12 +806,12 @@ class AutocompleteResponseMixin:
         raise RuntimeError("An autocomplete request can not launch an Activity.")
 
     async def autocomplete(self, choices: list[CommandOptionChoice]):
-        """Respond to this interaction by sending an option.
+        """Respond with the choices that the user can pick from.
 
         Parameters
         ----------
         choices: list[CommandOptionChoice]
-            choice items that users can choose from in application command option
+            The choices; max 25. ``[]`` shows that there are none.
 
         Raises
         ------
