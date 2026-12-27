@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 03:54+0900\n"
+"POT-Creation-Date: 2026-12-27 17:05+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -20,11 +20,643 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/guide_commands.rst:2
+#: ../repo/docs/source/guide_commands.rst:2
 msgid "Commands"
 msgstr "명령어"
 
-#: ../../source/guide_commands.rst:4
-msgid "This page is not written yet."
-msgstr "아직 준비 중인 페이지입니다."
+#: ../repo/docs/source/guide_commands.rst:6
+msgid ""
+"This guide shows the three kinds of commands, how to put several actions "
+"under one name, and how to keep related commands together in a class."
+msgstr "명령어의 세 가지 종류를 살펴보고, 여러 동작을 한 이름으로 묶는 방법과 관련 있는 명령어를 클래스 하나에 모으는 방법을 알아봅니다."
+
+#: ../repo/docs/source/guide_commands.rst:8
+msgid ""
+"The examples of all guides leave out what every bot has: the imports of "
+"``discord`` and ``interaction``, the ``client`` and ``client.run()``. "
+"They are the same as in :doc:`tutorial_first_command`."
+msgstr ""
+"모든 가이드의 예제에서는 봇마다 똑같은 부분인 ``discord``\\ 와 ``interaction``\\ 의 ``import``,"
+" ``client``, ``client.run()``\\ 을 생략합니다. 이 부분은 "
+":doc:`tutorial_first_command`\\ 와 같습니다."
+
+#: ../repo/docs/source/guide_commands.rst:12
+msgid "Kinds of commands"
+msgstr "명령어의 종류"
+
+#: ../repo/docs/source/guide_commands.rst:18
+msgid "Kind"
+msgstr "종류"
+
+#: ../repo/docs/source/guide_commands.rst:19
+msgid "Where users find it"
+msgstr "사용자가 찾는 곳"
+
+#: ../repo/docs/source/guide_commands.rst:20
+msgid "How you define it"
+msgstr "정의하는 방법"
+
+#: ../repo/docs/source/guide_commands.rst:21
+msgid "Slash command"
+msgstr "슬래시 명령어"
+
+#: ../repo/docs/source/guide_commands.rst:22
+msgid "Typing ``/`` in a channel"
+msgstr "채널에서 ``/``\\ 를 입력"
+
+#: ../repo/docs/source/guide_commands.rst:23
+msgid ":func:`@interaction.command() <command>`"
+msgstr ":func:`@interaction.command() <command>`"
+
+#: ../repo/docs/source/guide_commands.rst:24
+msgid "User command"
+msgstr "사용자 명령어"
+
+#: ../repo/docs/source/guide_commands.rst:25
+msgid "Right-clicking a user, then **Apps**"
+msgstr "사용자를 마우스 오른쪽 버튼으로 누른 뒤 **앱**"
+
+#: ../repo/docs/source/guide_commands.rst:26
+msgid ":func:`@interaction.user() <user>`"
+msgstr ":func:`@interaction.user() <user>`"
+
+#: ../repo/docs/source/guide_commands.rst:27
+msgid "Message command"
+msgstr "메시지 명령어"
+
+#: ../repo/docs/source/guide_commands.rst:28
+msgid "Right-clicking a message, then **Apps**"
+msgstr "메시지를 마우스 오른쪽 버튼으로 누른 뒤 **앱**"
+
+#: ../repo/docs/source/guide_commands.rst:29
+msgid ":func:`@interaction.message() <message>`"
+msgstr ":func:`@interaction.message() <message>`"
+
+#: ../repo/docs/source/guide_commands.rst:31
+msgid ""
+"All three are functions with a context as the first argument, and all "
+"three are added with :meth:`Client.add_interaction_command`. What they "
+"answer, who may use them and where they are registered works in the same "
+"way."
+msgstr ""
+"셋 다 첫 인수로 컨텍스트를 받는 함수이고, :meth:`Client.add_interaction_command`\\ 로 "
+"추가합니다. 응답하는 방법, 사용할 수 있는 사람과 등록할 서버를 정하는 방법도 모두 같습니다."
+
+#: ../repo/docs/source/guide_commands.rst:35
+msgid "Slash commands"
+msgstr "슬래시 명령어"
+
+#: ../repo/docs/source/guide_commands.rst:37
+#, python-brace-format
+msgid ""
+"@interaction.command(name=\"rules\", description=\"Show a rule of this "
+"server\")\n"
+"async def show_rule(ctx: interaction.ApplicationContext, number: int = "
+"1):\n"
+"    await ctx.send(f\"Rule {number}: Be kind to each other.\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(show_rule)"
+msgstr ""
+"@interaction.command(name=\"rules\", description=\"서버 규칙을 보여 줍니다\")\n"
+"async def show_rule(ctx: interaction.ApplicationContext, number: int = "
+"1):\n"
+"    await ctx.send(f\"규칙 {number}: 서로 친절하게 대합니다.\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(show_rule)"
+
+#: ../repo/docs/source/guide_commands.rst:46
+msgid ""
+"``/rules`` answers \"Rule 1: Be kind to each other.\", and with "
+"``number`` set to 2 the text begins with \"Rule 2\"."
+msgstr ""
+"``/rules``\\ 를 사용하면 봇이 \"규칙 1: 서로 친절하게 대합니다.\"라고 응답합니다. ``number``\\ 에 2를"
+" 넣으면 \"규칙 2\"로 시작합니다."
+
+#: ../repo/docs/source/guide_commands.rst:48
+msgid ""
+"Without ``name``, the command has the name of the function. Every "
+"argument after ``ctx`` is an option, which :doc:`guide_options` explains."
+msgstr ""
+"``name``\\ 을 적지 않으면 함수 이름이 명령어 이름이 됩니다. ``ctx`` 뒤의 인수는 모두 옵션이며, "
+":doc:`guide_options`\\ 에서 자세히 설명합니다."
+
+#: ../repo/docs/source/guide_commands.rst:51
+msgid ""
+"The other arguments of the decorator belong to topics that have their own"
+" guide."
+msgstr "데코레이터의 나머지 인수는 각각 다른 가이드에서 다룹니다."
+
+#: ../repo/docs/source/guide_commands.rst:57
+msgid "Argument"
+msgstr "인수"
+
+#: ../repo/docs/source/guide_commands.rst:58
+msgid "Guide"
+msgstr "가이드"
+
+#: ../repo/docs/source/guide_commands.rst:59
+msgid "``options``"
+msgstr "``options``"
+
+#: ../repo/docs/source/guide_commands.rst:60
+msgid ":doc:`guide_options`"
+msgstr ":doc:`guide_options`"
+
+#: ../repo/docs/source/guide_commands.rst:61
+msgid "``name_localizations``, ``description_localizations``"
+msgstr "``name_localizations``, ``description_localizations``"
+
+#: ../repo/docs/source/guide_commands.rst:62
+msgid ":doc:`guide_localization`"
+msgstr ":doc:`guide_localization`"
+
+#: ../repo/docs/source/guide_commands.rst:63
+msgid ""
+"``nsfw``, ``default_member_permissions``, ``contexts``, "
+"``integration_types``"
+msgstr ""
+"``nsfw``, ``default_member_permissions``, ``contexts``, "
+"``integration_types``"
+
+#: ../repo/docs/source/guide_commands.rst:64
+msgid ":doc:`guide_permissions`"
+msgstr ":doc:`guide_permissions`"
+
+#: ../repo/docs/source/guide_commands.rst:65
+msgid "``scope``"
+msgstr "``scope``"
+
+#: ../repo/docs/source/guide_commands.rst:66
+msgid ":doc:`guide_guild_commands`"
+msgstr ":doc:`guide_guild_commands`"
+
+#: ../repo/docs/source/guide_commands.rst:67
+msgid "``sync_command``"
+msgstr "``sync_command``"
+
+#: ../repo/docs/source/guide_commands.rst:68
+msgid ":doc:`guide_synchronization`"
+msgstr ":doc:`guide_synchronization`"
+
+#: ../repo/docs/source/guide_commands.rst:71
+msgid "User and message commands"
+msgstr "사용자 명령어와 메시지 명령어"
+
+#: ../repo/docs/source/guide_commands.rst:73
+msgid ""
+"These commands belong to something that the user has selected, so they "
+"need no options. The function receives it as ``ctx.target``."
+msgstr "사용자나 메시지를 골라서 실행하는 명령어이므로 옵션이 없습니다. 고른 대상은 ``ctx.target``\\ 에 들어 있습니다."
+
+#: ../repo/docs/source/guide_commands.rst:76
+#, python-brace-format
+msgid ""
+"@interaction.user(name=\"Wave\")\n"
+"async def wave(ctx: interaction.UserCommandContext):\n"
+"    await ctx.send(f\"{ctx.author.mention} waves at "
+"{ctx.target.mention}.\")\n"
+"\n"
+"\n"
+"@interaction.message(name=\"Save message\")\n"
+"async def save_message(ctx: interaction.MessageCommandContext):\n"
+"    await ctx.send(f\"Saved: {ctx.target.jump_url}\", hidden=True)\n"
+"\n"
+"\n"
+"client.add_interaction_command(wave)\n"
+"client.add_interaction_command(save_message)"
+msgstr ""
+"@interaction.user(name=\"손 흔들기\")\n"
+"async def wave(ctx: interaction.UserCommandContext):\n"
+"    await ctx.send(f\"{ctx.author.mention}님이 {ctx.target.mention}님에게 손을 "
+"흔듭니다.\")\n"
+"\n"
+"\n"
+"@interaction.message(name=\"메시지 저장\")\n"
+"async def save_message(ctx: interaction.MessageCommandContext):\n"
+"    await ctx.send(f\"저장했습니다: {ctx.target.jump_url}\", hidden=True)\n"
+"\n"
+"\n"
+"client.add_interaction_command(wave)\n"
+"client.add_interaction_command(save_message)"
+
+#: ../repo/docs/source/guide_commands.rst:91
+msgid ""
+"A right-click on a user now shows **Wave** in the menu **Apps**, and a "
+"right-click on a message shows **Save message**."
+msgstr ""
+"이제 사용자를 마우스 오른쪽 버튼으로 누르면 **앱** 메뉴에 **손 흔들기**\\ 가, 메시지를 누르면 **메시지 저장**\\ 이"
+" 보입니다."
+
+#: ../repo/docs/source/guide_commands.rst:97
+msgid "Attribute"
+msgstr "속성"
+
+#: ../repo/docs/source/guide_commands.rst:98
+msgid ":class:`UserCommandContext`"
+msgstr ":class:`UserCommandContext`"
+
+#: ../repo/docs/source/guide_commands.rst:99
+msgid ":class:`MessageCommandContext`"
+msgstr ":class:`MessageCommandContext`"
+
+#: ../repo/docs/source/guide_commands.rst:100
+msgid "``ctx.author``"
+msgstr "``ctx.author``"
+
+#: ../repo/docs/source/guide_commands.rst:101
+#: ../repo/docs/source/guide_commands.rst:102
+msgid "Who used the command"
+msgstr "명령어를 사용한 사람"
+
+#: ../repo/docs/source/guide_commands.rst:103
+msgid "``ctx.target``"
+msgstr "``ctx.target``"
+
+#: ../repo/docs/source/guide_commands.rst:104
+msgid "The selected user, a :class:`discord.Member` or :class:`discord.User`"
+msgstr "고른 사용자. :class:`discord.Member` 또는 :class:`discord.User`"
+
+#: ../repo/docs/source/guide_commands.rst:105
+msgid "The selected message, a :class:`Message`"
+msgstr "고른 메시지. :class:`Message`"
+
+#: ../repo/docs/source/guide_commands.rst:106
+msgid "``ctx.user``"
+msgstr "``ctx.user``"
+
+#: ../repo/docs/source/guide_commands.rst:107
+#: ../repo/docs/source/guide_commands.rst:111
+msgid "The same as ``ctx.target``"
+msgstr "``ctx.target``\\ 과 같음"
+
+#: ../repo/docs/source/guide_commands.rst:108
+#: ../repo/docs/source/guide_commands.rst:110
+msgid "Not available"
+msgstr "없음"
+
+#: ../repo/docs/source/guide_commands.rst:109
+msgid "``ctx.message``"
+msgstr "``ctx.message``"
+
+#: ../repo/docs/source/guide_commands.rst:113
+msgid ""
+"The names may have spaces and capital letters, unlike those of slash "
+"commands."
+msgstr "슬래시 명령어와 달리 이름에 공백과 대문자를 쓸 수 있습니다."
+
+#: ../repo/docs/source/guide_commands.rst:114
+msgid "There is no ``description``, because Discord does not allow one."
+msgstr "디스코드가 설명을 허용하지 않으므로 ``description``\\ 이 없습니다."
+
+#: ../repo/docs/source/guide_commands.rst:115
+msgid ""
+"``ctx.target`` is a :class:`discord.User` if the selected user is not in "
+"the server, for example after leaving it."
+msgstr ""
+"서버를 나간 사용자처럼 고른 사용자가 서버에 없으면 ``ctx.target``\\ 은 :class:`discord.User`\\ "
+"입니다."
+
+#: ../repo/docs/source/guide_commands.rst:118
+msgid "Subcommands"
+msgstr "하위 명령어"
+
+#: ../repo/docs/source/guide_commands.rst:120
+msgid ""
+"A command can have several actions. Each action is a function of its own "
+"with its own options."
+msgstr "명령어 하나에 여러 동작을 넣을 수 있습니다. 동작마다 함수를 따로 만들고, 옵션도 따로 정합니다."
+
+#: ../repo/docs/source/guide_commands.rst:122
+#, python-brace-format
+msgid ""
+"@interaction.command(description=\"Short texts that the bot remembers\")\n"
+"async def note(ctx: interaction.ApplicationContext):\n"
+"    pass  # Never runs, because the command has subcommands.\n"
+"\n"
+"\n"
+"@note.subcommand(description=\"Show a note\")\n"
+"async def show(ctx: interaction.ApplicationContext, title: str):\n"
+"    await ctx.send(f\"Here is the note {title}.\")\n"
+"\n"
+"\n"
+"@note.subcommand(description=\"Write a new note\")\n"
+"async def write(ctx: interaction.ApplicationContext, title: str, text: "
+"str):\n"
+"    await ctx.send(f\"Saved {title}: {text}\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(note)"
+msgstr ""
+"@interaction.command(description=\"봇이 기억하는 짧은 글입니다\")\n"
+"async def note(ctx: interaction.ApplicationContext):\n"
+"    pass  # 하위 명령어가 있으므로 실행되지 않습니다.\n"
+"\n"
+"\n"
+"@note.subcommand(description=\"메모를 보여 줍니다\")\n"
+"async def show(ctx: interaction.ApplicationContext, title: str):\n"
+"    await ctx.send(f\"{title} 메모입니다.\")\n"
+"\n"
+"\n"
+"@note.subcommand(description=\"새 메모를 씁니다\")\n"
+"async def write(ctx: interaction.ApplicationContext, title: str, text: "
+"str):\n"
+"    await ctx.send(f\"{title} 저장: {text}\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(note)"
+
+#: ../repo/docs/source/guide_commands.rst:141
+msgid ""
+"Users now see ``/note show`` and ``/note write`` in the list. ``/note`` "
+"alone is not there any more. Only the command itself is added to the "
+"client. Its subcommands come along."
+msgstr ""
+"명령어 목록에 ``/note show``\\ 와 ``/note write``\\ 가 보입니다. ``/note``\\ 만 따로 사용할"
+" 수는 없습니다. 클라이언트에는 ``note``\\ 만 추가하면 하위 명령어도 함께 추가됩니다."
+
+#: ../repo/docs/source/guide_commands.rst:144
+msgid ""
+"If there are many of them, a group adds one more level. Subcommands and "
+"groups have to be above the line "
+"``client.add_interaction_command(note)``. The client does not know the "
+"options of those that are defined later."
+msgstr ""
+"하위 명령어가 많아지면 그룹으로 한 단계 더 나눌 수 있습니다. 하위 명령어와 그룹은 "
+"``client.add_interaction_command(note)`` 줄보다 위에 정의해야 합니다. 그 뒤에 정의하면 "
+"클라이언트가 옵션을 알지 못합니다."
+
+#: ../repo/docs/source/guide_commands.rst:147
+#, python-brace-format
+msgid ""
+"@note.subcommand_group(description=\"People who can read a note\")\n"
+"async def reader(ctx: interaction.ApplicationContext):\n"
+"    pass  # A group is not run either.\n"
+"\n"
+"\n"
+"@reader.subcommand(description=\"Let a member read a note\")\n"
+"async def add(ctx: interaction.ApplicationContext, title: str, member: "
+"discord.Member):\n"
+"    await ctx.send(f\"{member.mention} can read {title} now.\")\n"
+"\n"
+"\n"
+"@reader.subcommand(description=\"Show who can read a note\")\n"
+"async def show_all(ctx: interaction.ApplicationContext, title: str):\n"
+"    await ctx.send(f\"Nobody can read {title} yet.\")"
+msgstr ""
+"@note.subcommand_group(description=\"메모를 볼 수 있는 사람을 관리합니다\")\n"
+"async def reader(ctx: interaction.ApplicationContext):\n"
+"    pass  # 그룹도 실행되지 않습니다.\n"
+"\n"
+"\n"
+"@reader.subcommand(description=\"멤버가 메모를 볼 수 있게 합니다\")\n"
+"async def add(ctx: interaction.ApplicationContext, title: str, member: "
+"discord.Member):\n"
+"    await ctx.send(f\"이제 {member.mention}님이 {title} 메모를 볼 수 있습니다.\")\n"
+"\n"
+"\n"
+"@reader.subcommand(description=\"메모를 볼 수 있는 사람을 보여 줍니다\")\n"
+"async def show_all(ctx: interaction.ApplicationContext, title: str):\n"
+"    await ctx.send(f\"아직 {title} 메모를 볼 수 있는 사람이 없습니다.\")"
+
+#: ../repo/docs/source/guide_commands.rst:163
+msgid "These are ``/note reader add`` and ``/note reader show_all``."
+msgstr "``/note reader add``\\ 와 ``/note reader show_all``\\ 이 생깁니다."
+
+#: ../repo/docs/source/guide_commands.rst:169
+msgid "What it can have"
+msgstr "대상"
+
+#: ../repo/docs/source/guide_commands.rst:170
+msgid "Rule"
+msgstr "규칙"
+
+#: ../repo/docs/source/guide_commands.rst:171
+msgid "A command"
+msgstr "명령어"
+
+#: ../repo/docs/source/guide_commands.rst:172
+msgid ""
+"Up to 25 subcommands and groups together. It can not have options of its "
+"own then."
+msgstr "하위 명령어와 그룹을 합쳐 25개까지. 이때 명령어 자체에는 옵션을 둘 수 없습니다."
+
+#: ../repo/docs/source/guide_commands.rst:173
+msgid "A group"
+msgstr "그룹"
+
+#: ../repo/docs/source/guide_commands.rst:174
+msgid "Up to 25 subcommands, but no other group."
+msgstr "하위 명령어 25개까지. 다른 그룹은 넣을 수 없습니다."
+
+#: ../repo/docs/source/guide_commands.rst:175
+msgid "Permissions and ``scope``"
+msgstr "권한과 ``scope``"
+
+#: ../repo/docs/source/guide_commands.rst:176
+msgid ""
+"Only the command has them, and they apply to all of its subcommands. Use "
+"separate commands if the permissions differ."
+msgstr "최상위 명령어에만 지정하며 모든 하위 명령어에 똑같이 적용됩니다. 권한이 서로 다르면 명령어를 따로 만드세요."
+
+#: ../repo/docs/source/guide_commands.rst:179
+msgid "Commands in a class"
+msgstr "클래스로 묶기"
+
+#: ../repo/docs/source/guide_commands.rst:181
+msgid ""
+"A class that keeps commands together is called a *cog*. The commands can "
+"share data through ``self``."
+msgstr "명령어를 모아 둔 클래스를 *Cog*\\ 라고 부릅니다. 명령어끼리는 ``self``\\ 로 데이터를 나누어 쓸 수 있습니다."
+
+#: ../repo/docs/source/guide_commands.rst:183
+#, python-brace-format
+msgid ""
+"class Counter:\n"
+"    def __init__(self, bot: interaction.Client):\n"
+"        self.bot = bot\n"
+"        self.count = 0\n"
+"\n"
+"    @interaction.command(description=\"Count one further\")\n"
+"    async def count_up(self, ctx: interaction.ApplicationContext):\n"
+"        self.count += 1\n"
+"        await ctx.send(f\"The counter is at {self.count}.\")\n"
+"\n"
+"    @interaction.listener()\n"
+"    async def on_ready(self):\n"
+"        print(f\"{self.bot.user} is ready to count.\")\n"
+"\n"
+"\n"
+"client.add_interaction_cog(Counter(client))"
+msgstr ""
+"class Counter:\n"
+"    def __init__(self, bot: interaction.Client):\n"
+"        self.bot = bot\n"
+"        self.count = 0\n"
+"\n"
+"    @interaction.command(description=\"숫자를 하나 올립니다\")\n"
+"    async def count_up(self, ctx: interaction.ApplicationContext):\n"
+"        self.count += 1\n"
+"        await ctx.send(f\"지금까지 {self.count}번 셌습니다.\")\n"
+"\n"
+"    @interaction.listener()\n"
+"    async def on_ready(self):\n"
+"        print(f\"{self.bot.user} 준비 완료\")\n"
+"\n"
+"\n"
+"client.add_interaction_cog(Counter(client))"
+
+#: ../repo/docs/source/guide_commands.rst:202
+msgid ""
+":meth:`Client.add_interaction_cog` adds everything in the class: commands"
+" with their subcommands, :doc:`component <guide_components>` and "
+":doc:`modal <guide_modals>` functions, and :doc:`listeners "
+"<guide_events>`. You do not call ``add_interaction_command()`` for them."
+msgstr ""
+":meth:`Client.add_interaction_cog`\\ 는 클래스에 있는 명령어와 하위 명령어, :doc:`컴포넌트 "
+"<guide_components>`\\ 와 :doc:`모달 <guide_modals>` 함수, :doc:`리스너 "
+"<guide_events>`\\ 를 한 번에 추가합니다. ``add_interaction_command()``\\ 를 따로 부르지 "
+"않아도 됩니다."
+
+#: ../repo/docs/source/guide_commands.rst:205
+msgid ""
+"Pass an object, so ``Counter(client)`` and not ``Counter``. The class "
+"alone raises a ``TypeError``."
+msgstr ""
+"``Counter``\\ 가 아니라 ``Counter(client)``\\ 처럼 객체를 넘깁니다. 클래스를 그대로 넘기면 "
+"``TypeError``\\ 가 발생합니다."
+
+#: ../repo/docs/source/guide_commands.rst:206
+msgid ""
+"``client.cog[\"Counter\"]`` returns the object later. The key is the name"
+" of the class, or the ``name`` that you give to "
+"``add_interaction_cog()``."
+msgstr ""
+"나중에 ``client.cog[\"Counter\"]``\\ 로 그 객체를 꺼낼 수 있습니다. 키는 클래스 이름이며, "
+"``add_interaction_cog()``\\ 의 ``name`` 인수로 바꿀 수 있습니다."
+
+#: ../repo/docs/source/guide_commands.rst:207
+msgid ""
+"With an attribute ``scope`` in the class, the commands are only available"
+" in certain servers. See :doc:`guide_guild_commands`."
+msgstr ""
+"클래스에 ``scope`` 속성을 두면 정해진 서버에서만 명령어를 쓸 수 있습니다. "
+":doc:`guide_guild_commands`\\ 를 참고하세요."
+
+#: ../repo/docs/source/guide_commands.rst:209
+msgid ""
+"Usually every cog has its own file, which :doc:`guide_extensions` is "
+"about."
+msgstr "보통은 Cog마다 파일을 따로 만듭니다. 자세한 방법은 :doc:`guide_extensions`\\ 에 있습니다."
+
+#: ../repo/docs/source/guide_commands.rst:212
+msgid "Removing commands"
+msgstr "명령어 제거하기"
+
+#: ../repo/docs/source/guide_commands.rst:214
+msgid ""
+"client.delete_interaction(show_rule)\n"
+"client.remove_interaction_cog(\"Counter\")"
+msgstr ""
+"client.delete_interaction(show_rule)\n"
+"client.remove_interaction_cog(\"Counter\")"
+
+#: ../repo/docs/source/guide_commands.rst:219
+msgid ""
+"From then on, the client does not run these commands any more. If they "
+"are synchronized, they are deleted at Discord as well, with the "
+"permissions that administrators have set for them."
+msgstr ""
+"이때부터 봇이 이 명령어를 실행하지 않습니다. 동기화하는 명령어라면 디스코드에서도 삭제되며, 서버 관리자가 정해 둔 권한도 함께 "
+"사라집니다."
+
+#: ../repo/docs/source/guide_commands.rst:223
+msgid "Names and limits"
+msgstr "이름과 개수 제한"
+
+#: ../repo/docs/source/guide_commands.rst:229
+msgid "What"
+msgstr "항목"
+
+#: ../repo/docs/source/guide_commands.rst:230
+msgid "Limit"
+msgstr "제한"
+
+#: ../repo/docs/source/guide_commands.rst:231
+msgid "Name of a slash command, subcommand or group"
+msgstr "슬래시 명령어, 하위 명령어, 그룹의 이름"
+
+#: ../repo/docs/source/guide_commands.rst:232
+msgid ""
+"1 to 32 characters: lowercase letters of any language, digits, ``-`` and "
+"``_``"
+msgstr "1~32자. 한글을 포함한 모든 언어의 글자(영문은 소문자만), 숫자, ``-``, ``_``"
+
+#: ../repo/docs/source/guide_commands.rst:233
+msgid "Name of a user or message command"
+msgstr "사용자 명령어와 메시지 명령어의 이름"
+
+#: ../repo/docs/source/guide_commands.rst:234
+msgid "1 to 32 characters"
+msgstr "1~32자"
+
+#: ../repo/docs/source/guide_commands.rst:235
+msgid "Description"
+msgstr "설명"
+
+#: ../repo/docs/source/guide_commands.rst:236
+msgid "1 to 100 characters"
+msgstr "1~100자"
+
+#: ../repo/docs/source/guide_commands.rst:237
+msgid "Global commands of a bot"
+msgstr "봇 하나의 전역 명령어"
+
+#: ../repo/docs/source/guide_commands.rst:238
+msgid "100 slash commands, 15 user commands and 15 message commands"
+msgstr "슬래시 명령어 100개, 사용자 명령어 15개, 메시지 명령어 15개"
+
+#: ../repo/docs/source/guide_commands.rst:239
+msgid "Commands of one server"
+msgstr "서버 하나의 서버 명령어"
+
+#: ../repo/docs/source/guide_commands.rst:240
+msgid "The same number again, for each server"
+msgstr "전역 명령어와 별도로 서버마다 같은 개수"
+
+#: ../repo/docs/source/guide_commands.rst:241
+msgid "One command with everything in it"
+msgstr "명령어 하나의 전체 크기"
+
+#: ../repo/docs/source/guide_commands.rst:242
+msgid "8000 characters for all names, descriptions and values together"
+msgstr "이름, 설명, 값을 모두 합쳐 8,000자"
+
+#: ../repo/docs/source/guide_commands.rst:244
+msgid ""
+"Two commands of the same kind can not have the same name. Adding the "
+"second one raises a :exc:`CommandRegistrationError`. The other limits are"
+" checked when the commands are sent to Discord, and a command that breaks"
+" one is skipped with a :exc:`CommandLimitError`."
+msgstr ""
+"종류가 같은 명령어끼리는 이름이 겹칠 수 없으며, 두 번째 명령어를 추가할 때 "
+":exc:`CommandRegistrationError`\\ 가 발생합니다. 나머지 제한은 디스코드로 보낼 때 검사합니다. 제한을 "
+"넘은 명령어는 :exc:`CommandLimitError`\\ 와 함께 건너뜁니다."
+
+#: ../repo/docs/source/guide_commands.rst:248
+msgid "See also"
+msgstr "함께 보기"
+
+#: ../repo/docs/source/guide_commands.rst:250
+msgid ":doc:`api_commands`: all arguments of the decorators"
+msgstr ":doc:`api_commands`: 데코레이터의 모든 인수"
+
+#: ../repo/docs/source/guide_commands.rst:251
+msgid ":doc:`guide_options`: types, limits and choices of the options"
+msgstr ":doc:`guide_options`: 옵션의 유형, 범위, 선택지"
+
+#: ../repo/docs/source/guide_commands.rst:252
+msgid ":doc:`guide_responses`: everything a command can answer"
+msgstr ":doc:`guide_responses`: 명령어가 응답하는 모든 방법"
 
