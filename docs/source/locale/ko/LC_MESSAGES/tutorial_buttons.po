@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 03:54+0900\n"
+"POT-Creation-Date: 2026-12-27 13:28+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -20,11 +20,705 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/tutorial_buttons.rst:2
+#: ../repo/docs/source/tutorial_buttons.rst:2
 msgid "Using buttons"
 msgstr "버튼 사용하기"
 
-#: ../../source/tutorial_buttons.rst:4
-msgid "This page is not written yet."
-msgstr "아직 준비 중인 페이지입니다."
+#: ../repo/docs/source/tutorial_buttons.rst:6
+msgid ""
+"In this chapter you send a message with buttons, and the bot reacts when "
+"someone presses one. The command ``/light`` shows a light with the "
+"buttons **On** and **Off**. Pressing them changes the text of the "
+"message."
+msgstr ""
+"이번 장에서는 버튼이 있는 메시지를 보내고, 누군가 버튼을 누르면 봇이 반응하게 합니다. ``/light`` 명령어는 전등의 상태와"
+" 함께 **켜기**, **끄기** 버튼을 보여 줍니다. 버튼을 누르면 메시지의 내용이 바뀝니다."
+
+#: ../repo/docs/source/tutorial_buttons.rst:10
+msgid "The code"
+msgstr "코드"
+
+#: ../repo/docs/source/tutorial_buttons.rst:12
+msgid "Put the new command below ``coffee``."
+msgstr "새 명령어는 ``coffee`` 아래에 넣습니다."
+
+#: ../repo/docs/source/tutorial_buttons.rst:14
+msgid ""
+"@interaction.command(description=\"Control the light\")\n"
+"async def light(ctx: interaction.ApplicationContext):\n"
+"    buttons = interaction.ActionRow(\n"
+"        [\n"
+"            interaction.Button(discord.ButtonStyle.success, \"On\", "
+"custom_id=\"light_on\"),\n"
+"            interaction.Button(\n"
+"                discord.ButtonStyle.danger, \"Off\", "
+"custom_id=\"light_off\"\n"
+"            ),\n"
+"        ]\n"
+"    )\n"
+"    await ctx.send(\"The light is off.\", components=[buttons])"
+msgstr ""
+"@interaction.command(description=\"전등을 켜고 끕니다\")\n"
+"async def light(ctx: interaction.ApplicationContext):\n"
+"    buttons = interaction.ActionRow(\n"
+"        [\n"
+"            interaction.Button(discord.ButtonStyle.success, \"켜기\", "
+"custom_id=\"light_on\"),\n"
+"            interaction.Button(\n"
+"                discord.ButtonStyle.danger, \"끄기\", "
+"custom_id=\"light_off\"\n"
+"            ),\n"
+"        ]\n"
+"    )\n"
+"    await ctx.send(\"전등이 꺼져 있습니다.\", components=[buttons])"
+
+#: ../repo/docs/source/tutorial_buttons.rst:28
+msgid "Each button gets its own function. Put both of them below the command."
+msgstr "버튼마다 함수를 하나씩 만듭니다. 두 함수 모두 명령어 아래에 넣으세요."
+
+#: ../repo/docs/source/tutorial_buttons.rst:30
+msgid ""
+"@interaction.detect_component(custom_id=\"light_on\")\n"
+"async def light_on(ctx: interaction.ComponentsContext):\n"
+"    await ctx.update(\"The light is on.\")\n"
+"\n"
+"\n"
+"@interaction.detect_component(custom_id=\"light_off\")\n"
+"async def light_off(ctx: interaction.ComponentsContext):\n"
+"    await ctx.update(\"The light is off.\")"
+msgstr ""
+"@interaction.detect_component(custom_id=\"light_on\")\n"
+"async def light_on(ctx: interaction.ComponentsContext):\n"
+"    await ctx.update(\"전등이 켜져 있습니다.\")\n"
+"\n"
+"\n"
+"@interaction.detect_component(custom_id=\"light_off\")\n"
+"async def light_off(ctx: interaction.ComponentsContext):\n"
+"    await ctx.update(\"전등이 꺼져 있습니다.\")"
+
+#: ../repo/docs/source/tutorial_buttons.rst:41
+msgid "Add all three to the client, right above ``client.run()``."
+msgstr "세 함수를 모두 클라이언트에 추가합니다. 아래 코드는 ``client.run()`` 바로 위에 넣으세요."
+
+#: ../repo/docs/source/tutorial_buttons.rst:43
+msgid ""
+"client.add_interaction_command(light)\n"
+"client.add_detect_component(light_on)\n"
+"client.add_detect_component(light_off)"
+msgstr ""
+"client.add_interaction_command(light)\n"
+"client.add_detect_component(light_on)\n"
+"client.add_detect_component(light_off)"
+
+#: ../repo/docs/source/tutorial_buttons.rst:50
+msgid "Run it"
+msgstr "실행하기"
+
+#: ../repo/docs/source/tutorial_buttons.rst:52
+msgid ""
+"Restart the bot and use ``/light``. The bot sends \"The light is off.\" "
+"with a green button **On** and a red button **Off** below the text."
+msgstr ""
+"봇을 다시 실행하고 ``/light``\\ 를 사용해 보세요. 봇이 \"전등이 꺼져 있습니다.\"라는 메시지를 보냅니다. 그 "
+"아래에는 초록색 **켜기** 버튼과 빨간색 **끄기** 버튼이 있습니다."
+
+#: ../repo/docs/source/tutorial_buttons.rst:55
+msgid ""
+"Press **On**. The text of the same message changes to \"The light is "
+"on.\", and the buttons stay. Press **Off** to change it back."
+msgstr ""
+"**켜기**\\ 를 누르세요. 같은 메시지의 내용이 \"전등이 켜져 있습니다.\"로 바뀌고 버튼은 그대로 남습니다. **끄기**\\"
+" 를 누르면 원래대로 돌아옵니다."
+
+#: ../repo/docs/source/tutorial_buttons.rst:59
+msgid "How it works"
+msgstr "코드 살펴보기"
+
+#: ../repo/docs/source/tutorial_buttons.rst:62
+msgid "The buttons"
+msgstr "버튼"
+
+#: ../repo/docs/source/tutorial_buttons.rst:64
+msgid ""
+"interaction.Button(discord.ButtonStyle.success, \"On\", "
+"custom_id=\"light_on\")"
+msgstr ""
+"interaction.Button(discord.ButtonStyle.success, \"켜기\", "
+"custom_id=\"light_on\")"
+
+#: ../repo/docs/source/tutorial_buttons.rst:68
+msgid ""
+"Buttons are *components*. These are the parts of a message that users can"
+" press or choose from. The menus of the next chapter are components as "
+"well."
+msgstr ""
+"버튼은 *컴포넌트*\\ 입니다. 컴포넌트는 메시지에서 사용자가 누르거나 고를 수 있는 부분입니다. 다음 장에서 다룰 메뉴도 "
+"컴포넌트입니다."
+
+#: ../repo/docs/source/tutorial_buttons.rst:71
+msgid ""
+"A :class:`Button` has a style, a text and a ``custom_id``. The style sets"
+" the color and tells users what to expect."
+msgstr ""
+":class:`Button`\\ 에는 스타일과 글자, ``custom_id``\\ 를 정합니다. 버튼의 색은 스타일에 따라 "
+"달라지며, 사용자는 색을 보고 어떤 버튼인지 짐작할 수 있습니다."
+
+#: ../repo/docs/source/tutorial_buttons.rst:77
+msgid "Style"
+msgstr "스타일"
+
+#: ../repo/docs/source/tutorial_buttons.rst:78
+msgid "What it is for"
+msgstr "용도"
+
+#: ../repo/docs/source/tutorial_buttons.rst:79
+msgid "``discord.ButtonStyle.primary`` (blue)"
+msgstr "``discord.ButtonStyle.primary`` (파란색)"
+
+#: ../repo/docs/source/tutorial_buttons.rst:80
+msgid "The most important action of the message"
+msgstr "메시지에서 가장 중요한 동작"
+
+#: ../repo/docs/source/tutorial_buttons.rst:81
+msgid "``discord.ButtonStyle.secondary`` (gray)"
+msgstr "``discord.ButtonStyle.secondary`` (회색)"
+
+#: ../repo/docs/source/tutorial_buttons.rst:82
+msgid "Other actions"
+msgstr "그 밖의 동작"
+
+#: ../repo/docs/source/tutorial_buttons.rst:83
+msgid "``discord.ButtonStyle.success`` (green)"
+msgstr "``discord.ButtonStyle.success`` (초록색)"
+
+#: ../repo/docs/source/tutorial_buttons.rst:84
+msgid "Confirming or completing something"
+msgstr "확인하거나 완료하는 동작"
+
+#: ../repo/docs/source/tutorial_buttons.rst:85
+msgid "``discord.ButtonStyle.danger`` (red)"
+msgstr "``discord.ButtonStyle.danger`` (빨간색)"
+
+#: ../repo/docs/source/tutorial_buttons.rst:86
+msgid "Actions that can not be undone, such as deleting"
+msgstr "삭제처럼 되돌릴 수 없는 동작"
+
+#: ../repo/docs/source/tutorial_buttons.rst:87
+msgid "``discord.ButtonStyle.link``"
+msgstr "``discord.ButtonStyle.link``"
+
+#: ../repo/docs/source/tutorial_buttons.rst:88
+msgid "Opening a website"
+msgstr "웹사이트 열기"
+
+#: ../repo/docs/source/tutorial_buttons.rst:90
+msgid ""
+"A link button has a ``url`` instead of a ``custom_id``. The bot is not "
+"told when someone presses it."
+msgstr "링크 버튼에는 ``custom_id`` 대신 ``url``\\ 을 넣습니다. 누가 링크 버튼을 눌러도 봇에게는 전달되지 않습니다."
+
+#: ../repo/docs/source/tutorial_buttons.rst:92
+msgid ""
+"interaction.Button(discord.ButtonStyle.link, \"Website\", "
+"url=\"https://discord.com\")"
+msgstr ""
+"interaction.Button(discord.ButtonStyle.link, \"웹사이트\", "
+"url=\"https://discord.com\")"
+
+#: ../repo/docs/source/tutorial_buttons.rst:97
+#: ../repo/docs/source/tutorial_buttons.rst:135
+msgid "The ``custom_id``"
+msgstr "``custom_id``"
+
+#: ../repo/docs/source/tutorial_buttons.rst:99
+msgid ""
+"The ``custom_id`` is the name that you give to a button, so that the bot "
+"can tell your buttons apart. Users do not see it. They see the text "
+"\"On\", and the bot sees ``light_on``."
+msgstr ""
+"``custom_id``\\ 는 봇이 버튼을 구별할 수 있도록 버튼에 붙이는 이름입니다. 사용자에게는 보이지 않습니다. 사용자는 "
+"\"켜기\"라는 글자를 보고, 봇은 ``light_on``\\ 이라는 이름을 봅니다."
+
+#: ../repo/docs/source/tutorial_buttons.rst:102
+msgid "``/light`` sends the message. Each button in it has its ``custom_id``."
+msgstr "``/light``\\ 가 메시지를 보냅니다. 메시지의 버튼에는 저마다 ``custom_id``\\ 가 있습니다."
+
+#: ../repo/docs/source/tutorial_buttons.rst:103
+msgid "Someone presses **On**."
+msgstr "누군가 **켜기**\\ 를 누릅니다."
+
+#: ../repo/docs/source/tutorial_buttons.rst:104
+msgid ""
+"Discord tells the bot that the button with the ``custom_id`` ``light_on``"
+" was pressed."
+msgstr "디스코드가 봇에게 ``custom_id``\\ 가 ``light_on``\\ 인 버튼을 눌렀다고 알립니다."
+
+#: ../repo/docs/source/tutorial_buttons.rst:105
+msgid "The client calls the function that you made for ``light_on``."
+msgstr "클라이언트가 ``light_on``\\ 을 처리하도록 만든 함수를 부릅니다."
+
+#: ../repo/docs/source/tutorial_buttons.rst:107
+msgid ""
+"You can choose any text with 1 to 100 characters. Two buttons of the same"
+" message can not have the same ``custom_id``, but buttons of different "
+"messages can. That is why two functions are enough, however often someone"
+" uses ``/light``."
+msgstr ""
+"``custom_id``\\ 는 1~100자 안에서 자유롭게 정합니다. 한 메시지 안에서는 버튼마다 달라야 하지만, 다른 메시지의 "
+"버튼과는 같아도 됩니다. 그래서 ``/light``\\ 를 몇 번 사용하든 함수는 두 개면 충분합니다."
+
+#: ../repo/docs/source/tutorial_buttons.rst:112
+msgid "Rows"
+msgstr "버튼 나란히 놓기"
+
+#: ../repo/docs/source/tutorial_buttons.rst:114
+msgid ""
+"The argument ``components`` of ``ctx.send()`` is a list, and each entry "
+"gets its own line below the text. An :class:`ActionRow` is one entry that"
+" holds up to five buttons, so they are side by side. Without it, **On** "
+"and **Off** would be below each other."
+msgstr ""
+"``ctx.send()``\\ 의 ``components`` 인수에는 리스트를 넣습니다. 리스트의 항목은 메시지 내용 아래에 한 "
+"줄씩 놓입니다. :class:`ActionRow`\\ 는 항목 하나에 버튼을 다섯 개까지 담으므로 버튼이 옆으로 나란히 놓입니다. "
+"``ActionRow``\\ 가 없으면 **켜기**\\ 와 **끄기**\\ 가 위아래로 놓입니다."
+
+#: ../repo/docs/source/tutorial_buttons.rst:119
+msgid "The functions for the buttons"
+msgstr "버튼을 처리하는 함수"
+
+#: ../repo/docs/source/tutorial_buttons.rst:121
+msgid ""
+"They work like commands: a decorator says what the function is for, and a"
+" line at the end of the file adds it to the bot."
+msgstr "명령어와 같은 방식입니다. 데코레이터로 무엇을 처리하는 함수인지 정하고, 파일 끝부분에서 봇에 추가합니다."
+
+#: ../repo/docs/source/tutorial_buttons.rst:128
+msgid "Command"
+msgstr "명령어"
+
+#: ../repo/docs/source/tutorial_buttons.rst:129
+msgid "Button"
+msgstr "버튼"
+
+#: ../repo/docs/source/tutorial_buttons.rst:130
+msgid "Decorator"
+msgstr "데코레이터"
+
+#: ../repo/docs/source/tutorial_buttons.rst:131
+msgid ":func:`@interaction.command <command>`"
+msgstr ":func:`@interaction.command <command>`"
+
+#: ../repo/docs/source/tutorial_buttons.rst:132
+msgid ":func:`@interaction.detect_component <detect_component>`"
+msgstr ":func:`@interaction.detect_component <detect_component>`"
+
+#: ../repo/docs/source/tutorial_buttons.rst:133
+msgid "Found by"
+msgstr "함수를 찾는 기준"
+
+#: ../repo/docs/source/tutorial_buttons.rst:134
+msgid "The name of the command"
+msgstr "명령어 이름"
+
+#: ../repo/docs/source/tutorial_buttons.rst:136
+msgid "``ctx``"
+msgstr "``ctx``"
+
+#: ../repo/docs/source/tutorial_buttons.rst:137
+msgid ":class:`ApplicationContext`"
+msgstr ":class:`ApplicationContext`"
+
+#: ../repo/docs/source/tutorial_buttons.rst:138
+msgid ":class:`ComponentsContext`"
+msgstr ":class:`ComponentsContext`"
+
+#: ../repo/docs/source/tutorial_buttons.rst:139
+msgid "Added with"
+msgstr "추가하는 메서드"
+
+#: ../repo/docs/source/tutorial_buttons.rst:140
+msgid ":meth:`Client.add_interaction_command`"
+msgstr ":meth:`Client.add_interaction_command`"
+
+#: ../repo/docs/source/tutorial_buttons.rst:141
+msgid ":meth:`Client.add_detect_component`"
+msgstr ":meth:`Client.add_detect_component`"
+
+#: ../repo/docs/source/tutorial_buttons.rst:144
+msgid "Changing the message"
+msgstr "메시지 바꾸기"
+
+#: ../repo/docs/source/tutorial_buttons.rst:146
+msgid ""
+":meth:`ctx.update() <ComponentsContext.update>` changes the message that "
+"has the button. ``ctx.send()`` works here as well, but it sends a new "
+"message and leaves the old one as it is."
+msgstr ""
+":meth:`ctx.update() <ComponentsContext.update>`\\ 는 버튼이 있는 메시지를 바꿉니다. "
+"여기서도 ``ctx.send()``\\ 를 쓸 수 있지만, 그러면 원래 메시지는 그대로 두고 새 메시지를 보냅니다."
+
+#: ../repo/docs/source/tutorial_buttons.rst:149
+msgid ""
+"Only what you pass changes. The example passes a new text and no "
+"``components``, so the buttons stay."
+msgstr "인수로 넣은 것만 바뀝니다. 예제에서는 새 내용만 넣고 ``components``\\ 는 넣지 않았으므로 버튼이 그대로 남습니다."
+
+#: ../repo/docs/source/tutorial_buttons.rst:151
+msgid ""
+"The 3 seconds from :doc:`tutorial_responses` count here too. If you need "
+"longer, call :meth:`ctx.defer_update() <ComponentsContext.defer_update>` "
+"first."
+msgstr ""
+":doc:`tutorial_responses`\\ 에서 본 3초 제한은 여기에도 적용됩니다. 더 오래 걸린다면 "
+":meth:`ctx.defer_update() <ComponentsContext.defer_update>`\\ 를 먼저 부르세요."
+
+#: ../repo/docs/source/tutorial_buttons.rst:155
+msgid "Who can press the buttons"
+msgstr "버튼을 누를 수 있는 사람"
+
+#: ../repo/docs/source/tutorial_buttons.rst:157
+msgid ""
+"Everyone who sees the message can press its buttons, not only the person "
+"who used ``/light``. In the function of a button, ``ctx.author`` is "
+"whoever pressed it."
+msgstr ""
+"``/light``\\ 를 사용한 사람뿐 아니라 메시지를 보는 사람이라면 누구나 버튼을 누를 수 있습니다. 버튼을 처리하는 함수에서"
+" ``ctx.author``\\ 는 버튼을 누른 사람입니다."
+
+#: ../repo/docs/source/tutorial_buttons.rst:160
+msgid ""
+"If the buttons are only for the user of the command, send the message "
+"with ``hidden=True``. Nobody else sees it then."
+msgstr ""
+"명령어를 사용한 사람만 버튼을 누르게 하려면 메시지를 ``hidden=True``\\ 로 보내세요. 그러면 다른 사람에게는 메시지가"
+" 보이지 않습니다."
+
+#: ../repo/docs/source/tutorial_buttons.rst:163
+msgid "Buttons after a restart"
+msgstr "봇을 다시 실행한 뒤의 버튼"
+
+#: ../repo/docs/source/tutorial_buttons.rst:165
+msgid ""
+"Restart the bot and press a button of a message that was sent before. It "
+"still works."
+msgstr "봇을 다시 실행하고, 그 전에 보낸 메시지의 버튼을 눌러 보세요. 전과 똑같이 작동합니다."
+
+#: ../repo/docs/source/tutorial_buttons.rst:167
+msgid ""
+"The bot does not remember its messages. Discord sends the ``custom_id`` "
+"every time, and that is all the client needs to find the function. If you"
+" change a ``custom_id`` in your code, the buttons of older messages still"
+" have the old one, and nothing answers them any more."
+msgstr ""
+"봇은 보낸 메시지를 기억하지 않습니다. 버튼을 누를 때마다 디스코드가 ``custom_id``\\ 를 보내 주고, 클라이언트는 "
+"그것만으로 함수를 찾습니다. 코드에서 ``custom_id``\\ 를 바꾸면 예전 메시지의 버튼에는 이전 이름이 남아 있으므로, 그"
+" 버튼을 눌러도 봇이 더 이상 답하지 않습니다."
+
+#: ../repo/docs/source/tutorial_buttons.rst:171
+msgid "Complete code"
+msgstr "전체 코드"
+
+#: ../repo/docs/source/tutorial_buttons.rst:173
+msgid "bot.py"
+msgstr "bot.py"
+
+#: ../repo/docs/source/tutorial_buttons.rst:173
+#, python-brace-format
+msgid ""
+"import asyncio\n"
+"import os\n"
+"import random\n"
+"\n"
+"import discord\n"
+"from discord.ext import interaction\n"
+"\n"
+"intents = discord.Intents.default()\n"
+"client = interaction.Client(global_sync_command=True, intents=intents)\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Say hello to the bot\")\n"
+"async def hello(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(\"Hello!\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Show who used the command\")\n"
+"async def whoami(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(f\"You are {ctx.author.display_name}.\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Get a fortune that only you can see\")"
+"\n"
+"async def fortune(ctx: interaction.ApplicationContext):\n"
+"    result = random.choice([\"Great luck\", \"Good luck\", \"A quiet "
+"day\"])\n"
+"    await ctx.send(f\"Your fortune: {result}\", hidden=True)\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Let the bot choose your lunch\")\n"
+"async def lunch(ctx: interaction.ApplicationContext):\n"
+"    await ctx.defer()\n"
+"    await asyncio.sleep(5)  # Something that takes a while.\n"
+"    menu = random.choice([\"noodles\", \"curry\", \"a sandwich\"])\n"
+"    await ctx.send(f\"How about {menu}?\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Roll a die\")\n"
+"@interaction.option(\n"
+"    name=\"sides\", description=\"Number of sides\", min_value=2, "
+"max_value=100\n"
+")\n"
+"async def roll(ctx: interaction.ApplicationContext, sides: int = 6):\n"
+"    await ctx.send(f\"You rolled {random.randint(1, sides)}.\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Buy a member a coffee\")\n"
+"@interaction.option(name=\"member\", description=\"Who gets the coffee\")"
+"\n"
+"@interaction.option(\n"
+"    name=\"size\",\n"
+"    description=\"Size of the cup\",\n"
+"    choices=[\n"
+"        interaction.CommandOptionChoice(\"Small\", \"small\"),\n"
+"        interaction.CommandOptionChoice(\"Large\", \"large\"),\n"
+"    ],\n"
+")\n"
+"async def coffee(\n"
+"    ctx: interaction.ApplicationContext, member: discord.Member, size: "
+"str\n"
+"):\n"
+"    await ctx.send(f\"{member.mention}, here is a {size} coffee for "
+"you.\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Control the light\")\n"
+"async def light(ctx: interaction.ApplicationContext):\n"
+"    buttons = interaction.ActionRow(\n"
+"        [\n"
+"            interaction.Button(discord.ButtonStyle.success, \"On\", "
+"custom_id=\"light_on\"),\n"
+"            interaction.Button(\n"
+"                discord.ButtonStyle.danger, \"Off\", "
+"custom_id=\"light_off\"\n"
+"            ),\n"
+"        ]\n"
+"    )\n"
+"    await ctx.send(\"The light is off.\", components=[buttons])\n"
+"\n"
+"\n"
+"@interaction.detect_component(custom_id=\"light_on\")\n"
+"async def light_on(ctx: interaction.ComponentsContext):\n"
+"    await ctx.update(\"The light is on.\")\n"
+"\n"
+"\n"
+"@interaction.detect_component(custom_id=\"light_off\")\n"
+"async def light_off(ctx: interaction.ComponentsContext):\n"
+"    await ctx.update(\"The light is off.\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(hello)\n"
+"client.add_interaction_command(whoami)\n"
+"client.add_interaction_command(fortune)\n"
+"client.add_interaction_command(lunch)\n"
+"client.add_interaction_command(roll)\n"
+"client.add_interaction_command(coffee)\n"
+"client.add_interaction_command(light)\n"
+"client.add_detect_component(light_on)\n"
+"client.add_detect_component(light_off)\n"
+"client.run(os.environ[\"DISCORD_TOKEN\"])"
+msgstr ""
+"import asyncio\n"
+"import os\n"
+"import random\n"
+"\n"
+"import discord\n"
+"from discord.ext import interaction\n"
+"\n"
+"intents = discord.Intents.default()\n"
+"client = interaction.Client(global_sync_command=True, intents=intents)\n"
+"\n"
+"\n"
+"@interaction.command(description=\"봇에게 인사합니다\")\n"
+"async def hello(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(\"안녕하세요!\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"명령어를 사용한 사람을 보여 줍니다\")\n"
+"async def whoami(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(f\"{ctx.author.display_name}님이 사용했습니다.\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"본인에게만 보이는 운세를 뽑습니다\")\n"
+"async def fortune(ctx: interaction.ApplicationContext):\n"
+"    result = random.choice([\"큰 행운\", \"작은 행운\", \"평온한 하루\"])\n"
+"    await ctx.send(f\"오늘의 운세: {result}\", hidden=True)\n"
+"\n"
+"\n"
+"@interaction.command(description=\"봇이 점심 메뉴를 골라 줍니다\")\n"
+"async def lunch(ctx: interaction.ApplicationContext):\n"
+"    await ctx.defer()\n"
+"    await asyncio.sleep(5)  # 시간이 오래 걸리는 작업\n"
+"    menu = random.choice([\"국수\", \"카레\", \"샌드위치\"])\n"
+"    await ctx.send(f\"{menu} 어떠세요?\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"주사위를 굴립니다\")\n"
+"@interaction.option(\n"
+"    name=\"sides\", description=\"주사위 면의 수\", min_value=2, max_value=100\n"
+")\n"
+"async def roll(ctx: interaction.ApplicationContext, sides: int = 6):\n"
+"    await ctx.send(f\"주사위 결과: {random.randint(1, sides)}\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"멤버에게 커피를 사 줍니다\")\n"
+"@interaction.option(name=\"member\", description=\"커피를 받을 멤버\")\n"
+"@interaction.option(\n"
+"    name=\"size\",\n"
+"    description=\"컵 크기\",\n"
+"    choices=[\n"
+"        interaction.CommandOptionChoice(\"작은 컵\", \"작은\"),\n"
+"        interaction.CommandOptionChoice(\"큰 컵\", \"큰\"),\n"
+"    ],\n"
+")\n"
+"async def coffee(\n"
+"    ctx: interaction.ApplicationContext, member: discord.Member, size: "
+"str\n"
+"):\n"
+"    await ctx.send(f\"{member.mention}님, {size} 컵 커피가 나왔습니다.\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"전등을 켜고 끕니다\")\n"
+"async def light(ctx: interaction.ApplicationContext):\n"
+"    buttons = interaction.ActionRow(\n"
+"        [\n"
+"            interaction.Button(discord.ButtonStyle.success, \"켜기\", "
+"custom_id=\"light_on\"),\n"
+"            interaction.Button(\n"
+"                discord.ButtonStyle.danger, \"끄기\", "
+"custom_id=\"light_off\"\n"
+"            ),\n"
+"        ]\n"
+"    )\n"
+"    await ctx.send(\"전등이 꺼져 있습니다.\", components=[buttons])\n"
+"\n"
+"\n"
+"@interaction.detect_component(custom_id=\"light_on\")\n"
+"async def light_on(ctx: interaction.ComponentsContext):\n"
+"    await ctx.update(\"전등이 켜져 있습니다.\")\n"
+"\n"
+"\n"
+"@interaction.detect_component(custom_id=\"light_off\")\n"
+"async def light_off(ctx: interaction.ComponentsContext):\n"
+"    await ctx.update(\"전등이 꺼져 있습니다.\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(hello)\n"
+"client.add_interaction_command(whoami)\n"
+"client.add_interaction_command(fortune)\n"
+"client.add_interaction_command(lunch)\n"
+"client.add_interaction_command(roll)\n"
+"client.add_interaction_command(coffee)\n"
+"client.add_interaction_command(light)\n"
+"client.add_detect_component(light_on)\n"
+"client.add_detect_component(light_off)\n"
+"client.run(os.environ[\"DISCORD_TOKEN\"])"
+
+#: ../repo/docs/source/tutorial_buttons.rst:270
+msgid "Common mistakes"
+msgstr "자주 하는 실수"
+
+#: ../repo/docs/source/tutorial_buttons.rst:276
+msgid "What you see"
+msgstr "증상"
+
+#: ../repo/docs/source/tutorial_buttons.rst:277
+msgid "What to do"
+msgstr "해결 방법"
+
+#: ../repo/docs/source/tutorial_buttons.rst:278
+msgid ""
+"Discord shows that the interaction failed, and there is no error in the "
+"terminal"
+msgstr "디스코드에는 상호작용에 실패했다고 나오는데 터미널에는 오류가 없습니다"
+
+#: ../repo/docs/source/tutorial_buttons.rst:279
+msgid ""
+"No function was found for the button. Check that the code calls "
+"``client.add_detect_component()`` for it, and that the ``custom_id`` is "
+"written the same way in the button and in the decorator, including "
+"capital letters."
+msgstr ""
+"버튼을 처리할 함수를 찾지 못했습니다. 함수를 ``client.add_detect_component()``\\ 로 추가했는지, "
+"버튼과 데코레이터의 ``custom_id``\\ 가 대소문자까지 똑같은지 확인하세요."
+
+#: ../repo/docs/source/tutorial_buttons.rst:280
+msgid "``AttributeError: 'DetectComponent' object has no attribute 'scope'``"
+msgstr "``AttributeError: 'DetectComponent' object has no attribute 'scope'``"
+
+#: ../repo/docs/source/tutorial_buttons.rst:281
+msgid ""
+"The function of a button was added with "
+"``client.add_interaction_command()``. Use "
+"``client.add_detect_component()``."
+msgstr ""
+"버튼을 처리하는 함수를 ``client.add_interaction_command()``\\ 로 추가했습니다. "
+"``client.add_detect_component()``\\ 를 쓰세요."
+
+#: ../repo/docs/source/tutorial_buttons.rst:282
+msgid ""
+"``DuplicateComponentError: ... The custom_id 'light_on' is already used "
+"by ...``"
+msgstr ""
+"``DuplicateComponentError: ... The custom_id 'light_on' is already used "
+"by ...``"
+
+#: ../repo/docs/source/tutorial_buttons.rst:283
+msgid ""
+"Two buttons of the message have the same ``custom_id``. Change one of "
+"them."
+msgstr "한 메시지에 ``custom_id``\\ 가 같은 버튼이 두 개 있습니다. 하나를 다른 이름으로 바꾸세요."
+
+#: ../repo/docs/source/tutorial_buttons.rst:284
+msgid ""
+"``ComponentFieldError: ... Button needs a custom_id unless it has the "
+"link or premium style.``"
+msgstr ""
+"``ComponentFieldError: ... Button needs a custom_id unless it has the "
+"link or premium style.``"
+
+#: ../repo/docs/source/tutorial_buttons.rst:285
+msgid "Give the button a ``custom_id``."
+msgstr "버튼에 ``custom_id``\\ 를 넣으세요."
+
+#: ../repo/docs/source/tutorial_buttons.rst:286
+msgid "``ComponentLimitError: ... ActionRow has 6 components; the limit is 5.``"
+msgstr "``ComponentLimitError: ... ActionRow has 6 components; the limit is 5.``"
+
+#: ../repo/docs/source/tutorial_buttons.rst:287
+msgid ""
+"Put the other buttons into a second :class:`ActionRow`, and both rows "
+"into the list of ``components``."
+msgstr "나머지 버튼은 두 번째 :class:`ActionRow`\\ 에 담고, 두 줄을 모두 ``components`` 리스트에 넣으세요."
+
+#: ../repo/docs/source/tutorial_buttons.rst:288
+msgid "``TypeError: 'ActionRow' object is not iterable``"
+msgstr "``TypeError: 'ActionRow' object is not iterable``"
+
+#: ../repo/docs/source/tutorial_buttons.rst:289
+msgid ""
+"The square brackets are missing. Write ``components=[buttons]``, even for"
+" a single row."
+msgstr "대괄호가 빠졌습니다. 한 줄만 넣을 때도 ``components=[buttons]``\\ 처럼 적으세요."
+
+#: ../repo/docs/source/tutorial_buttons.rst:292
+msgid "Next chapter"
+msgstr "다음 장"
+
+#: ../repo/docs/source/tutorial_buttons.rst:294
+msgid ""
+"Two buttons are enough for a light. But what if users should choose one "
+"of all the members of your server? In :doc:`tutorial_select_menus` they "
+"choose from a menu."
+msgstr ""
+"전등은 버튼 두 개면 충분합니다. 하지만 서버의 모든 멤버 가운데 한 명을 고르게 하려면 어떻게 해야 할까요? "
+":doc:`tutorial_select_menus`\\ 에서 메뉴로 고르는 방법을 알아봅니다."
 
