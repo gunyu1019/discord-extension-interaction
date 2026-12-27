@@ -62,6 +62,12 @@ __getattr__ = utils.deprecated_class_getattr(
 
 
 class VersionInfo(NamedTuple):
+    """The version of this package, as :data:`version_info`.
+
+    Its parts are ``major``, ``minor``, ``micro``, ``release_level`` and ``serial``. The
+    last two are only of interest for a version before a release, such as a beta.
+    """
+
     major: int
     minor: int
     micro: int
@@ -69,6 +75,7 @@ class VersionInfo(NamedTuple):
     serial: int
 
     def to_string(self) -> str:
+        """The version as text, e.g. ``1.0.0``."""
         _version_info = f"{self.major}.{self.minor}.{self.micro}"
         if self.release_level is not None:
             _version_info += "-{}".format(self.release_level) + str(self.serial)
