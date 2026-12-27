@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 03:54+0900\n"
+"POT-Creation-Date: 2026-12-27 13:05+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -24,7 +24,171 @@ msgstr ""
 msgid "Enumerations"
 msgstr "열거형"
 
-#: ../../source/api_enums.rst:4
-msgid "This page is not written yet."
-msgstr "아직 준비 중인 페이지입니다."
+#: ../../source/api_enums.rst:7
+msgid "Commands"
+msgstr "명령어"
+
+#: discord.ext.interaction.enums.ApplicationCommandType:1 of
+msgid "The type of an application command."
+msgstr "애플리케이션 명령어의 유형입니다."
+
+#: discord.ext.interaction.ApplicationCommandType.CHAT_INPUT:1 of
+msgid "A slash command."
+msgstr "슬래시 명령어입니다."
+
+#: discord.ext.interaction.ApplicationCommandType.USER:1 of
+msgid "A command in the context menu of users."
+msgstr "사용자를 우클릭해서 쓰는 명령어입니다."
+
+#: discord.ext.interaction.ApplicationCommandType.MESSAGE:1 of
+msgid "A command in the context menu of messages."
+msgstr "메시지를 우클릭해서 쓰는 명령어입니다."
+
+#: discord.ext.interaction.ApplicationCommandType.PRIMARY_ENTRY_POINT:1 of
+msgid "The entry point command of an Activity."
+msgstr "Activity의 진입점 명령어입니다."
+
+#: discord.ext.interaction.enums.ApplicationContextType:1 of
+msgid "Where an application command can be used."
+msgstr "애플리케이션 명령어를 사용할 수 있는 곳입니다."
+
+#: discord.ext.interaction.ApplicationContextType.GUILD:1 of
+msgid "In guilds."
+msgstr "서버입니다."
+
+#: discord.ext.interaction.ApplicationContextType.BOT_DM:1 of
+msgid "In direct messages with the bot."
+msgstr "봇과의 DM입니다."
+
+#: discord.ext.interaction.ApplicationContextType.PRIVATE_CHANNEL:1 of
+msgid "In direct messages with others and in group direct messages."
+msgstr "다른 사람과의 DM과 그룹 DM입니다."
+
+#: discord.ext.interaction.enums.ApplicationIntegrationType:1 of
+msgid "How an application is installed."
+msgstr "애플리케이션을 설치한 방식입니다."
+
+#: discord.ext.interaction.ApplicationIntegrationType.GUILD_INSTALL:1 of
+msgid "The application was added to a guild."
+msgstr "서버에 추가한 애플리케이션입니다."
+
+#: discord.ext.interaction.ApplicationIntegrationType.USER_INSTALL:1 of
+msgid "A user added the application to their account."
+msgstr "사용자가 자신의 계정에 추가한 애플리케이션입니다."
+
+#: discord.ext.interaction.enums.ActivityHandler:1 of
+msgid "Who handles an entry point command."
+msgstr "진입점 명령어를 처리하는 쪽입니다."
+
+#: discord.ext.interaction.ActivityHandler.APP_HANDLER:1 of
+msgid "The bot handles the command."
+msgstr "봇이 명령어를 처리합니다."
+
+#: discord.ext.interaction.ActivityHandler.DISCORD_LAUNCH_ACTIVITY:1 of
+msgid "Discord launches the Activity; the bot receives nothing."
+msgstr "디스코드가 Activity를 실행하며, 봇은 아무것도 받지 않습니다."
+
+#: discord.ext.interaction.enums.CommandPermissionType:1 of
+msgid "What an application command permission applies to."
+msgstr "애플리케이션 명령어의 권한을 적용할 대상의 종류입니다."
+
+#: discord.ext.interaction.CommandPermissionType.ROLE:1 of
+msgid "A role."
+msgstr "역할입니다."
+
+#: discord.ext.interaction.CommandPermissionType.USER:1 of
+msgid "A user."
+msgstr "사용자입니다."
+
+#: discord.ext.interaction.CommandPermissionType.CHANNEL:1 of
+msgid "A channel."
+msgstr "채널입니다."
+
+#: ../../source/api_enums.rst:32
+msgid "Components"
+msgstr "컴포넌트"
+
+#: discord.ext.interaction.enums.MenuActionItemStyle:1 of
+msgid "The style of an overflow menu item."
+msgstr "오버플로 메뉴 항목의 스타일입니다."
+
+#: discord.ext.interaction.MenuActionItemStyle.default:1 of
+msgid "An ordinary action."
+msgstr "일반적인 동작입니다."
+
+#: discord.ext.interaction.MenuActionItemStyle.danger:1 of
+msgid "For actions that cannot be undone."
+msgstr "되돌릴 수 없는 동작에 씁니다."
+
+#: discord.ext.interaction.MenuActionItemStyle.link:1 of
+msgid "Opens a URL."
+msgstr "주소를 엽니다."
+
+#: discord.ext.interaction.enums.ThumbnailSize:1 of
+msgid "The display size of a thumbnail."
+msgstr "썸네일을 표시할 크기입니다."
+
+#: discord.ext.interaction.ThumbnailSize.large_responsive:1 of
+msgid "Large, but smaller if the message has little room."
+msgstr "크게 표시합니다. 메시지에 공간이 부족하면 작아집니다."
+
+#: discord.ext.interaction.ThumbnailSize.large:1 of
+msgid "Large."
+msgstr "크게 표시합니다."
+
+#: discord.ext.interaction.ThumbnailSize.medium_responsive:1 of
+msgid "Medium, but smaller if the message has little room."
+msgstr "중간 크기로 표시합니다. 메시지에 공간이 부족하면 작아집니다."
+
+#: discord.ext.interaction.ThumbnailSize.medium:1 of
+msgid "Medium."
+msgstr "중간 크기로 표시합니다."
+
+#: discord.ext.interaction.ThumbnailSize.small:1 of
+msgid "Small."
+msgstr "작게 표시합니다."
+
+#: ../../source/api_enums.rst:45
+msgid "Synchronization"
+msgstr "동기화"
+
+#: discord.ext.interaction.enums.SyncOperation:1 of
+msgid "What synchronization has to do with a command."
+msgstr "동기화할 때 명령어에 필요한 작업입니다."
+
+#: discord.ext.interaction.SyncOperation.create:1 of
+msgid "Discord does not have the command yet."
+msgstr "디스코드에 아직 없는 명령어입니다."
+
+#: discord.ext.interaction.SyncOperation.edit:1 of
+msgid "The command at Discord is different."
+msgstr "디스코드에 등록된 내용과 다른 명령어입니다."
+
+#: discord.ext.interaction.SyncOperation.delete:1 of
+msgid "The command is not in the code any more."
+msgstr "코드에 더 이상 없는 명령어입니다."
+
+#: discord.ext.interaction.SyncOperation.unchanged:1 of
+msgid "The code and Discord agree."
+msgstr "코드와 디스코드의 내용이 같습니다."
+
+#: discord.ext.interaction.enums.SyncStatus:1 of
+msgid "What happened to a command during synchronization."
+msgstr "동기화할 때 명령어에 일어난 일입니다."
+
+#: discord.ext.interaction.SyncStatus.applied:1 of
+msgid "The change was made."
+msgstr "변경했습니다."
+
+#: discord.ext.interaction.SyncStatus.skipped:1 of
+msgid "The policy forbids the change, or it is not needed any more."
+msgstr "정책이 허용하지 않거나 더 이상 필요하지 않아 건너뛰었습니다."
+
+#: discord.ext.interaction.SyncStatus.unchanged:1 of
+msgid "There was nothing to do."
+msgstr "바꿀 것이 없었습니다."
+
+#: discord.ext.interaction.SyncStatus.failed:1 of
+msgid "The change failed."
+msgstr "변경에 실패했습니다."
 
