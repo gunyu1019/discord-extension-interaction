@@ -3,23 +3,18 @@ Components V2
 
 .. currentmodule:: discord.ext.interaction
 
-This guide shows how to build a message only from components.
-Texts, images, files and buttons appear in the order that you choose, and parts of the message can be in a box or fold up.
+Creates a message from layout components, in which texts, images, files and buttons can be arranged in any order.
 
-When you need it
-----------------
+In a regular message, components are always displayed below the content and the embeds. Components V2 is suitable for the following cases.
 
-In a normal message, buttons and menus are always below the text and the embeds.
-An embed is enough for a box with a title, a few fields and one image.
+* Placing a button or an image next to a text
+* Alternating texts and images
+* Displaying long content in collapsible items
 
-Components V2 is the better choice in these cases:
+For a title, a few fields and one image, an embed is sufficient. See :doc:`guide_responses`.
 
-* A button or an image belongs next to a certain text.
-* Texts and images take turns.
-* Long parts should stay closed until someone opens them.
-
-A first layout
---------------
+Creating a layout
+-----------------
 
 .. code-block:: python
 
@@ -49,61 +44,59 @@ A first layout
    client.add_interaction_command(movie_night)
    client.add_detect_component(popcorn)
 
-``/movie_night`` sends a box with a golden bar at its edge.
-At the top is the large heading "Movie night" with the time below it, followed by a line.
-Below the line is the question about popcorn, with the button **I do** on its right side.
+``/movie_night`` sends a :class:`Container` with a golden accent bar. It contains a heading with the time, a separator, and a section with a text and the button **I do**.
 
 .. photo:: components-v2-layout
 
-   The box of ``/movie_night``
+   The layout sent by ``/movie_night``
 
-The list in ``components`` is the message from top to bottom, and a :class:`Container` has a list of its own.
-The button works as in every other message, see :doc:`guide_components`.
+The items of the ``components`` list are displayed from top to bottom. The components of a ``Container`` are also specified as a list.
+Buttons are handled in the same way as in regular messages. See :doc:`guide_components`.
 
-What is different from a normal message
----------------------------------------
+Differences from regular messages
+---------------------------------
 
-There is nothing to switch on. As soon as a message has one of the components in the next section, the package marks it as a Components V2 message.
-A message with only rows, buttons and select menus stays a normal one.
+If a message contains at least one component of the following section, the package automatically sends it as a Components V2 message.
+A message that contains only ``ActionRow``, buttons and select menus is sent as a regular message.
 
-* ``content``, ``embed``, ``embeds``, ``poll`` and stickers are not possible. They raise a :exc:`ComponentFieldError`. Write texts into a :class:`TextDisplay`.
-* This can not be undone. You can still edit the components, but ``content`` and embeds do not come back. Send a new message if you need them.
-* The other direction works: an edit can turn a normal message into a layout. If the message has a text or embeds, pass ``content=None`` and ``embed=None`` together with ``components``, or Discord refuses the edit.
-* Mentions in a ``TextDisplay`` notify people, like those in ``content``. ``allowed_mentions=discord.AllowedMentions.none()`` prevents that.
+* ``content``, ``embed``, ``embeds``, ``poll`` and stickers cannot be used and raise a :exc:`ComponentFieldError`. Use :class:`TextDisplay` for text.
+* A Components V2 message cannot be changed back to a regular message. The components can be edited, but ``content`` and embeds cannot be added.
+* A regular message can be changed to a Components V2 message by editing it. If the message has a content or embeds, pass ``content=None`` and ``embed=None`` together with ``components``. Otherwise Discord rejects the request.
+* Mentions in a ``TextDisplay`` trigger notifications in the same way as in ``content``. To disable them, specify ``allowed_mentions=discord.AllowedMentions.none()``.
 
-All components
---------------
+Types of components
+-------------------
 
 .. list-table::
    :header-rows: 1
    :widths: 28 72
 
    * - Component
-     - What users see
+     - Description
    * - :class:`TextDisplay`
-     - Text with markdown, such as headings, lists and mentions
+     - Text with Markdown support, such as headings, lists and mentions
    * - :class:`Section`
-     - One to three texts, with a button, an image or a menu on the right side
+     - One to three texts with a button, thumbnail or menu on the right side
    * - :class:`Thumbnail`
-     - A small square image, only inside of a ``Section``
+     - A small square image. Only available in a ``Section``.
    * - :class:`MediaGallery`
-     - Up to ten images and videos together. Each one is a :class:`MediaGalleryItem`.
+     - A gallery of up to 10 images and videos, each specified as a :class:`MediaGalleryItem`
    * - :class:`File`
-     - A card for a file that is sent with the message
+     - A file attached to the message
    * - :class:`Separator`
-     - A line with space around it. ``divider=False`` hides the line, and ``spacing=2`` makes the space larger.
+     - A horizontal line with spacing. ``divider=False`` hides the line, and ``spacing=2`` increases the spacing.
    * - :class:`Container`
-     - A box around other components. ``accent_color`` gives it a colored bar.
+     - A box that groups components. ``accent_color`` specifies the color of the accent bar.
    * - :class:`Collapsible`
-     - Entries that users can open and close. Each one is a :class:`CollapsibleItem`.
+     - Items that can be expanded and collapsed, each specified as a :class:`CollapsibleItem`
    * - :class:`OverflowMenu`
      - A button that opens a menu of actions
 
-``ActionRow``, buttons and select menus are the same as in a normal message.
-``spoiler=True`` hides a ``Container``, ``Thumbnail``, ``MediaGalleryItem`` or ``File`` behind a blur.
+``ActionRow``, buttons and select menus are used in the same way as in regular messages.
+``spoiler=True`` is available for ``Container``, ``Thumbnail``, ``MediaGalleryItem`` and ``File``, and blurs the content.
 
-Images
-------
+Adding images
+-------------
 
 .. code-block:: python
 
@@ -129,20 +122,20 @@ Images
 
    client.add_interaction_command(match)
 
-At the top are the names of both players and the small picture of the referee. Below are the pictures of the players.
+The example displays the avatar of the referee as a thumbnail and the avatars of both players in a gallery.
 
 .. photo:: components-v2-images
 
-   The small and the large pictures of ``/match``
+   The thumbnail and the gallery of ``/match``
 
-* ``description`` is the alternative text, for people who can not see the image. A ``MediaGalleryItem`` can have one too.
-* :class:`ThumbnailSize` has ``large``, ``medium`` and ``small``. The default is ``large_responsive``, which gets smaller if the message has little room. ``medium_responsive`` does the same.
-* A thumbnail can be an animated image, but not a video. Videos belong in a ``MediaGallery``.
+* ``description`` specifies the alternative text of the image. It is also available for ``MediaGalleryItem``.
+* The size is specified with :class:`ThumbnailSize`: ``large``, ``medium``, ``small``, ``large_responsive`` (default) and ``medium_responsive``. The responsive sizes are reduced if the available space is limited.
+* A thumbnail supports animated images, but not videos. Use ``MediaGallery`` for videos.
 
-Files
------
+Adding files
+------------
 
-A file that you send along has no web address yet. Refer to it with ``attachment://`` and its name.
+Files uploaded with the message are referenced as ``attachment://`` followed by the name of the file.
 
 .. code-block:: python
 
@@ -163,15 +156,15 @@ A file that you send along has no web address yet. Refer to it with ``attachment
 
    client.add_interaction_command(ranking)
 
-Below the ranking is a card with the file ``ranking.csv``.
+The file ``ranking.csv`` is displayed below the ranking.
 
-* ``Thumbnail`` and ``MediaGalleryItem`` take a web address or ``attachment://``, so you can upload images as well. ``File`` only takes ``attachment://``.
-* A file that no component refers to is uploaded, but users do not see it.
-* The name has to be the same as in :class:`discord.File`. Otherwise a :exc:`MissingAttachmentError` lists the files of the message.
-* To hide a file or image, use ``spoiler=True`` of the component. The argument of ``discord.File`` changes the name of the file.
+* ``Thumbnail`` and ``MediaGalleryItem`` support URLs and ``attachment://``. ``File`` supports only ``attachment://``.
+* A file that is not referenced by a component is uploaded, but not displayed.
+* The name must match the name of the :class:`discord.File`. Otherwise a :exc:`MissingAttachmentError` with the names of the attached files is raised.
+* To hide a file or image, use ``spoiler=True`` of the component. The ``spoiler`` argument of ``discord.File`` changes the name of the file.
 
-Parts that open and close
--------------------------
+Adding collapsible items
+------------------------
 
 .. code-block:: python
 
@@ -192,19 +185,19 @@ Parts that open and close
 
    client.add_interaction_command(questions)
 
-Both questions are visible. The first answer is already open because of ``expanded=True``, and the second one opens with a click.
+The first item is expanded by default (``expanded=True``). The second item is expanded when it is clicked.
 
 .. photo:: components-v2-collapsible
 
-   One open and one closed entry
+   An expanded and a collapsed item
 
-Every user opens and closes the entries for themselves, and the bot is not told about it.
-``label`` and ``description`` are plain text without markdown.
+The state applies only to the user who clicked the item, and no event is sent to the bot.
+``label`` and ``description`` do not support Markdown.
 
-A menu of actions
------------------
+Adding an overflow menu
+-----------------------
 
-An :class:`OverflowMenu` keeps rarely used actions out of the way.
+An :class:`OverflowMenu` groups less frequently used actions in a menu.
 
 .. code-block:: python
 
@@ -236,21 +229,21 @@ An :class:`OverflowMenu` keeps rarely used actions out of the way.
    client.add_interaction_command(ticket)
    client.add_detect_component(ticket_close)
 
-Next to the ticket is a button that opens a menu. It has **Close the ticket** below the heading "Moderators", and the link **Help** in a second group.
-Closing the ticket replaces the message with "This ticket is closed."
+The menu contains **Close the ticket** in the group "Moderators", and the link **Help** in a second group.
+When **Close the ticket** is selected, the message is replaced with "This ticket is closed."
 
 .. photo:: components-v2-menu
 
-   The open menu of the ticket
+   The overflow menu of the ticket
 
-* An item works like a button and is received with its ``custom_id``. ``component_type`` is optional. With it, the function only receives items of a menu.
-* An item with a ``url`` is a link and can not have a ``custom_id``. The bot is not told when someone clicks it.
-* The ``label`` of a group is optional. An item can also have a ``description`` and an ``emoji``.
+* Items are handled by their ``custom_id``, in the same way as buttons. If ``component_type`` is specified, the handler receives only menu items.
+* An item with a ``url`` is a link and cannot have a ``custom_id``. No event is sent to the bot.
+* The ``label`` of a group is optional. Items also support ``description`` and ``emoji``.
 
 Updating a layout
 -----------------
 
-``components`` always replaces the whole layout. It helps to have a function that builds it.
+``components`` replaces the entire layout. Defining a function that creates the layout is recommended.
 
 .. code-block:: python
 
@@ -284,46 +277,46 @@ Updating a layout
    client.add_interaction_command(card_game)
    client.add_detect_component(join)
 
-The box first says "Nobody yet". When someone presses **Join**, :meth:`ctx.update() <ComponentsContext.update>` replaces it with a box that has the new name.
+When **Join** is clicked, :meth:`ctx.update() <ComponentsContext.update>` replaces the layout with a new one that contains the name of the user.
 
-What can be where
------------------
+Placement rules
+---------------
 
 .. list-table::
    :header-rows: 1
    :widths: 30 70
 
-   * - Place
-     - What it can have
-   * - The message
-     - ``ActionRow``, ``TextDisplay``, ``Section``, ``MediaGallery``, ``File``, ``Separator``, ``Container`` and ``Collapsible``. Buttons, menus and ``OverflowMenu`` get a row of their own.
+   * - Parent
+     - Allowed components
+   * - Message
+     - ``ActionRow``, ``TextDisplay``, ``Section``, ``MediaGallery``, ``File``, ``Separator``, ``Container`` and ``Collapsible``. Buttons, select menus and ``OverflowMenu`` are placed in an ``ActionRow`` automatically.
    * - ``Container``
-     - The same, but no ``Container``. Buttons and menus need an ``ActionRow`` here.
+     - Same as a message, except ``Container``. Buttons and select menus must be placed in an ``ActionRow``.
    * - ``CollapsibleItem``
-     - At least one component. The same as in a ``Container``, but no ``Collapsible``.
+     - At least one component. Same as a ``Container``, except ``Collapsible``.
    * - ``Section``
-     - 1 to 3 ``TextDisplay``. The ``accessory`` is required and is a button, a ``Thumbnail`` or an ``OverflowMenu``.
+     - 1 to 3 ``TextDisplay``. ``accessory`` is required: a button, ``Thumbnail`` or ``OverflowMenu``.
    * - ``ActionRow``
-     - Up to 5 buttons and ``OverflowMenu`` together, or 1 select menu
+     - Up to 5 buttons and ``OverflowMenu`` in total, or 1 select menu
    * - ``MediaGallery``
      - 1 to 10 ``MediaGalleryItem``
    * - ``Collapsible``
      - 1 to 10 ``CollapsibleItem``
    * - ``OverflowMenu``
-     - 1 to 8 ``OverflowMenuGroup``, with at most 8 ``MenuActionItem`` in all of them together
+     - 1 to 8 ``OverflowMenuGroup`` with up to 8 ``MenuActionItem`` in total
 
-Two limits apply to the whole message:
+The following limits apply to the entire message.
 
-* **40 components.** Those inside of other components count as well. ``/movie_night`` has six: the container, the heading, the line, the section, its text and its button.
-* **4000 characters** in all ``TextDisplay`` together.
+* **Components**: Up to 40, including nested components. The layout of ``/movie_night`` has 6: the container, the heading, the separator, the section, its text and its button.
+* **Text**: Up to 4000 characters in all ``TextDisplay``.
 
-A button that gets a row of its own counts as two components, because the row is one.
-``MediaGalleryItem``, ``CollapsibleItem`` and ``OverflowMenuGroup`` are only parts of a component and do not count.
+An ``ActionRow`` that is added automatically is counted as well, so a button outside of an ``ActionRow`` counts as 2.
+``MediaGalleryItem``, ``CollapsibleItem`` and ``OverflowMenuGroup`` are not counted.
 
-Errors before sending
----------------------
+Handling validation errors
+--------------------------
 
-The package checks the components before it sends anything, and raises an exception that says what is wrong and where.
+The package validates the components before sending, and raises an exception with the position and the cause.
 
 .. list-table::
    :header-rows: 1
@@ -332,17 +325,17 @@ The package checks the components before it sends anything, and raises an except
    * - Exception
      - Example
    * - :exc:`ComponentPlacementError`
-     - A ``Container`` in a ``Container``, or a button in it without an ``ActionRow``
+     - A ``Container`` in a ``Container``, or a button in a ``Container`` without an ``ActionRow``
    * - :exc:`ComponentLimitError`
-     - 41 components, or a ``Section`` with four texts
+     - 41 components, or a ``Section`` with 4 texts
    * - :exc:`ComponentFieldError`
-     - ``content`` together with a ``TextDisplay``, or an item with ``url`` and ``custom_id``
+     - ``content`` together with a ``TextDisplay``, or a menu item with both ``url`` and ``custom_id``
    * - :exc:`DuplicateComponentError`
      - Two buttons with the same ``custom_id``
    * - :exc:`MissingAttachmentError`
-     - ``attachment://map.png`` without a file of that name
+     - ``attachment://map.png`` without an attached file of this name
 
-All of them are a :exc:`ComponentError`. Catch it if a layout contains what users have written.
+All of them are subclasses of :exc:`ComponentError`. Handle this exception if the layout contains text entered by users.
 
 .. code-block:: python
 
@@ -358,22 +351,24 @@ All of them are a :exc:`ComponentError`. Catch it if a layout contains what user
 
    client.add_interaction_command(story)
 
-For a text with 5000 characters, the user reads "Your story is too long." Nothing was sent before the error, so ``ctx.send()`` can still answer.
-The terminal shows ``components[0].components[0]: All TextDisplays have 5000 characters together; the limit is 4000.``
+For a text of 5000 characters, the bot responds with "Your story is too long." No message was sent before the exception, so ``ctx.send()`` is still available.
+The following message is logged: ``components[0].components[0]: All TextDisplays have 5000 characters together; the limit is 4000.``
 
-``components[0].components[0]`` is the first component inside of the first component. ``error.path`` is this place alone, ``error.component`` is the object there, and ``error.message`` is the text without the place.
+* ``error.path`` - The position of the component. ``components[0].components[0]`` is the first component in the first component.
+* ``error.component`` - The component object
+* ``error.message`` - The message without the position
 
-Components that the package does not know
------------------------------------------
+Unsupported components
+----------------------
 
-Discord adds new kinds of components from time to time. In a received message, such a component is an :class:`UnknownComponent` with its JSON in ``data``.
-It is sent back unchanged, so that it does not get lost when you update the message.
-You can also create one from the JSON in Discord's documentation. The package does not check what is in it.
+Components of a received message that are not supported by the package are represented as :class:`UnknownComponent`, with the JSON in ``data``.
+They are sent back unchanged, so they are kept when the message is edited.
+An ``UnknownComponent`` can also be created from the JSON of the Discord documentation. Its content is not validated.
 
 See also
 --------
 
-* :doc:`api_components`: all components with their arguments
-* :doc:`guide_components`: receiving buttons and select menus
-* :doc:`guide_responses`: sending and editing messages in general
-* :doc:`guide_messages`: layouts in normal channel messages
+* :doc:`api_components` - Arguments of all components
+* :doc:`guide_components` - Handling buttons and select menus
+* :doc:`guide_responses` - Sending and editing messages
+* :doc:`guide_messages` - Sending layouts to a channel
