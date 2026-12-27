@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 03:54+0900\n"
+"POT-Creation-Date: 2026-12-27 17:16+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -20,11 +20,367 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/guide_activity.rst:2
+#: ../repo/docs/source/guide_activity.rst:2
 msgid "Activities"
 msgstr "Activity"
 
-#: ../../source/guide_activity.rst:4
-msgid "This page is not written yet."
-msgstr "아직 준비 중인 페이지입니다."
+#: ../repo/docs/source/guide_activity.rst:6
+msgid ""
+"An Activity is a web app that runs inside Discord, for example a game "
+"that friends play together. Users open it from the App Launcher with a "
+"special command, the *entry point command*."
+msgstr ""
+"Activity는 친구들과 함께 하는 게임처럼 디스코드 안에서 실행되는 웹 앱입니다. 사용자는 앱 런처(App Launcher)에서"
+" *진입점 명령어*\\ 라는 특별한 명령어로 Activity를 엽니다."
+
+#: ../repo/docs/source/guide_activity.rst:9
+msgid ""
+"This guide shows how to define that command, and how to open the Activity"
+" from other commands and from buttons. The web app itself is not made "
+"with this package. Discord explains it in `Building an Activity "
+"<https://docs.discord.com/developers/activities/building-an-activity>`__."
+msgstr ""
+"이 명령어를 정의하는 방법과, 다른 명령어나 버튼에서 Activity를 여는 방법을 알아봅니다. 웹 앱 자체는 이 패키지로 만들지 "
+"않습니다. 만드는 방법은 디스코드의 `Building an Activity "
+"<https://docs.discord.com/developers/activities/building-an-activity>`__ "
+"문서를 참고하세요."
+
+#: ../repo/docs/source/guide_activity.rst:14
+msgid "This part of the package has not been tried with a real Activity yet."
+msgstr "이 기능은 아직 실제 Activity로 시험해 보지 않았습니다."
+
+#: ../repo/docs/source/guide_activity.rst:17
+msgid "Before you start"
+msgstr "시작하기 전에"
+
+#: ../repo/docs/source/guide_activity.rst:19
+msgid ""
+"Open your application in the `Developer Portal "
+"<https://discord.com/developers/applications>`__, choose **Settings** "
+"below **Activities** and turn on **Enable Activities**."
+msgstr ""
+"`Developer Portal <https://discord.com/developers/applications>`__\\ 에서 "
+"애플리케이션을 열고, **Activities** 아래의 **Settings**\\ 에서 **Enable Activities**\\ "
+"를 켭니다."
+
+#: ../repo/docs/source/guide_activity.rst:21
+msgid ""
+"Discord then creates an entry point command with the name \"Launch\", "
+"which opens the Activity without your bot. If that is all you need, your "
+"code does not have to mention it."
+msgstr ""
+"그러면 디스코드가 \"Launch\"라는 진입점 명령어를 만듭니다. 이 명령어는 봇을 거치지 않고 Activity를 엽니다. "
+"이것으로 충분하다면 코드에 아무것도 적지 않아도 됩니다."
+
+#: ../repo/docs/source/guide_activity.rst:25
+msgid "Defining the entry point command"
+msgstr "진입점 명령어 정의하기"
+
+#: ../repo/docs/source/guide_activity.rst:27
+msgid "With a command of your own, you choose the name and the description."
+msgstr "진입점 명령어를 직접 정의하면 이름과 설명을 정할 수 있습니다."
+
+#: ../repo/docs/source/guide_activity.rst:29
+msgid ""
+"play = interaction.ActivityCommand(\n"
+"    \"play\",\n"
+"    \"Play the quiz of the week\",\n"
+"    handler=interaction.ActivityHandler.DISCORD_LAUNCH_ACTIVITY,\n"
+")\n"
+"\n"
+"client.add_activity_command(play)"
+msgstr ""
+"play = interaction.ActivityCommand(\n"
+"    \"play\",\n"
+"    \"이번 주 퀴즈를 풉니다\",\n"
+"    handler=interaction.ActivityHandler.DISCORD_LAUNCH_ACTIVITY,\n"
+")\n"
+"\n"
+"client.add_activity_command(play)"
+
+#: ../repo/docs/source/guide_activity.rst:39
+msgid ""
+"When the commands are synchronized, \"Launch\" becomes ``play``. Discord "
+"still opens the Activity itself, so there is no function."
+msgstr ""
+"명령어를 동기화하면 \"Launch\"가 ``play``\\ 로 바뀝니다. Activity는 여전히 디스코드가 열기 때문에 함수는 "
+"없습니다."
+
+#: ../repo/docs/source/guide_activity.rst:41
+msgid ""
+":class:`ActivityCommand` is an object and not a decorator, and it has its"
+" own method, :meth:`Client.add_activity_command`."
+msgstr ""
+":class:`ActivityCommand`\\ 는 데코레이터가 아니라 객체이며, 전용 메서드인 "
+":meth:`Client.add_activity_command`\\ 로 추가합니다."
+
+#: ../repo/docs/source/guide_activity.rst:42
+msgid ""
+"It has no options. Translations and the places where it can be used are "
+"arguments, such as ``name_localizations`` and ``contexts``. See "
+":doc:`guide_localization` and :doc:`guide_permissions`."
+msgstr ""
+"옵션은 없습니다. 번역이나 사용할 수 있는 곳은 ``name_localizations``, ``contexts`` 같은 인수로 "
+"정합니다. :doc:`guide_localization`\\ 와 :doc:`guide_permissions`\\ 을 참고하세요."
+
+#: ../repo/docs/source/guide_activity.rst:45
+msgid "Choosing who opens the Activity"
+msgstr "Activity를 여는 쪽 정하기"
+
+#: ../repo/docs/source/guide_activity.rst:47
+msgid "The argument ``handler`` is an :class:`ActivityHandler`."
+msgstr "``handler`` 인수에 :class:`ActivityHandler`\\ 의 값을 넣습니다."
+
+#: ../repo/docs/source/guide_activity.rst:49
+msgid ""
+"``DISCORD_LAUNCH_ACTIVITY``: Discord opens the Activity and sends a "
+"message to the channel. Your bot is not told. Choose it if the command "
+"always opens the Activity."
+msgstr ""
+"``DISCORD_LAUNCH_ACTIVITY``: 디스코드가 Activity를 열고 채널에 메시지를 보냅니다. 봇에게는 아무것도 "
+"전달되지 않습니다. 명령어가 언제나 Activity를 열기만 하면 될 때 고르세요."
+
+#: ../repo/docs/source/guide_activity.rst:50
+msgid ""
+"``APP_HANDLER``: your function runs and has to answer. Choose it if "
+"something has to happen first, or if you want to send a message of your "
+"own. This is the default."
+msgstr ""
+"``APP_HANDLER``: 직접 만든 함수가 실행되며, 그 함수가 응답해야 합니다. Activity를 열기 전에 할 일이 있거나"
+" 메시지를 직접 보내고 싶을 때 고르세요. 기본값입니다."
+
+#: ../repo/docs/source/guide_activity.rst:52
+msgid ""
+"With ``APP_HANDLER``, pass a function as the second argument. It is "
+"written without ``@interaction.command``, and ``ctx`` is its only "
+"argument."
+msgstr ""
+"``APP_HANDLER``\\ 를 쓸 때는 두 번째 인수로 함수를 넘깁니다. 이 함수에는 "
+"``@interaction.command``\\ 를 붙이지 않으며, 인수는 ``ctx`` 하나입니다."
+
+#: ../repo/docs/source/guide_activity.rst:54
+#, python-brace-format
+msgid ""
+"import datetime\n"
+"\n"
+"\n"
+"async def open_quiz(ctx: interaction.ApplicationContext):\n"
+"    if datetime.date.today().weekday() != 4:\n"
+"        await ctx.send(\"The quiz is only open on Fridays.\", "
+"hidden=True)\n"
+"        return\n"
+"    await ctx.launch_activity()\n"
+"    await ctx.send(f\"{ctx.author.mention} has joined the quiz.\")\n"
+"\n"
+"\n"
+"quiz = interaction.ActivityCommand(\n"
+"    \"quiz\", \"Play the quiz of the week\", "
+"handler=interaction.ActivityHandler.APP_HANDLER\n"
+")\n"
+"client.add_activity_command(quiz, open_quiz)"
+msgstr ""
+"import datetime\n"
+"\n"
+"\n"
+"async def open_quiz(ctx: interaction.ApplicationContext):\n"
+"    if datetime.date.today().weekday() != 4:\n"
+"        await ctx.send(\"퀴즈는 금요일에만 열립니다.\", hidden=True)\n"
+"        return\n"
+"    await ctx.launch_activity()\n"
+"    await ctx.send(f\"{ctx.author.mention}님이 퀴즈에 참여했습니다.\")\n"
+"\n"
+"\n"
+"quiz = interaction.ActivityCommand(\n"
+"    \"quiz\", \"이번 주 퀴즈를 풉니다\", "
+"handler=interaction.ActivityHandler.APP_HANDLER\n"
+")\n"
+"client.add_activity_command(quiz, open_quiz)"
+
+#: ../repo/docs/source/guide_activity.rst:72
+msgid ""
+"Permissions such as ``@interaction.permission.guild_only()`` are written "
+"above the function."
+msgstr "``@interaction.permission.guild_only()`` 같은 권한 데코레이터는 함수 위에 적습니다."
+
+#: ../repo/docs/source/guide_activity.rst:75
+msgid "Opening the Activity from a command or a button"
+msgstr "명령어나 버튼으로 Activity 열기"
+
+#: ../repo/docs/source/guide_activity.rst:77
+msgid ""
+":meth:`ctx.launch_activity() <InteractionContext.launch_activity>` works "
+"in every command, and in the functions for buttons, menus and modals."
+msgstr ""
+":meth:`ctx.launch_activity() <InteractionContext.launch_activity>`\\ 는 모든"
+" 명령어에서 쓸 수 있습니다. 버튼, 메뉴, 모달을 처리하는 함수에서도 쓸 수 있습니다."
+
+#: ../repo/docs/source/guide_activity.rst:79
+msgid ""
+"@interaction.command(description=\"Invite the channel to the quiz\")\n"
+"async def invite(ctx: interaction.ApplicationContext):\n"
+"    button = interaction.Button(\n"
+"        discord.ButtonStyle.success, \"Play\", custom_id=\"open_quiz\"\n"
+"    )\n"
+"    await ctx.send(\"Who wants to play?\", components=[button])\n"
+"\n"
+"\n"
+"@interaction.detect_component(custom_id=\"open_quiz\")\n"
+"async def join_quiz(ctx: interaction.ComponentsContext):\n"
+"    await ctx.launch_activity()\n"
+"\n"
+"\n"
+"client.add_interaction_command(invite)\n"
+"client.add_detect_component(join_quiz)"
+msgstr ""
+"@interaction.command(description=\"채널에 있는 사람들을 퀴즈에 초대합니다\")\n"
+"async def invite(ctx: interaction.ApplicationContext):\n"
+"    button = interaction.Button(\n"
+"        discord.ButtonStyle.success, \"퀴즈 풀기\", custom_id=\"open_quiz\"\n"
+"    )\n"
+"    await ctx.send(\"같이 퀴즈 풀 사람 있나요?\", components=[button])\n"
+"\n"
+"\n"
+"@interaction.detect_component(custom_id=\"open_quiz\")\n"
+"async def join_quiz(ctx: interaction.ComponentsContext):\n"
+"    await ctx.launch_activity()\n"
+"\n"
+"\n"
+"client.add_interaction_command(invite)\n"
+"client.add_detect_component(join_quiz)"
+
+#: ../repo/docs/source/guide_activity.rst:97
+msgid ""
+"``/invite`` sends the button, and the Activity opens for whoever presses "
+"it."
+msgstr "``/invite``\\ 를 사용하면 봇이 버튼을 보내고, 버튼을 누른 사람에게 Activity가 열립니다."
+
+#: ../repo/docs/source/guide_activity.rst:99
+msgid ""
+"``launch_activity()`` has to be the first answer. After ``ctx.send()`` or"
+" ``ctx.defer()`` it raises a ``RuntimeError``."
+msgstr ""
+"``launch_activity()``\\ 는 첫 응답이어야 합니다. ``ctx.send()``\\ 나 ``ctx.defer()``"
+" 뒤에 부르면 ``RuntimeError``\\ 가 발생합니다."
+
+#: ../repo/docs/source/guide_activity.rst:100
+msgid ""
+"After it, ``ctx.send()`` sends a :doc:`follow-up message "
+"<guide_responses>`."
+msgstr "그 뒤에 ``ctx.send()``\\ 를 부르면 :doc:`후속 메시지 <guide_responses>`\\ 를 보냅니다."
+
+#: ../repo/docs/source/guide_activity.rst:101
+msgid ""
+"It returns a :class:`discord.InteractionCallbackResponse`. Its "
+"``activity_id`` is the ID of the running instance."
+msgstr ""
+":class:`discord.InteractionCallbackResponse`\\ 를 반환합니다. 이 객체의 "
+"``activity_id``\\ 는 실행된 Activity 인스턴스의 ID입니다."
+
+#: ../repo/docs/source/guide_activity.rst:104
+msgid "What synchronization does"
+msgstr "동기화할 때 일어나는 일"
+
+#: ../repo/docs/source/guide_activity.rst:106
+msgid ""
+"An application has only one entry point command. If Discord has one "
+"already, it is edited to match your code, whatever its name is. Otherwise"
+" yours is registered."
+msgstr ""
+"진입점 명령어는 애플리케이션마다 하나뿐입니다. 디스코드에 이미 있으면 이름이 달라도 그 명령어를 코드에 맞게 수정하고, 없으면 새로"
+" 등록합니다."
+
+#: ../repo/docs/source/guide_activity.rst:108
+msgid ""
+"It is **never deleted**, also if your code has none. "
+":meth:`Client.overwrite_commands` and :meth:`Client.delete_interaction` "
+"keep it at Discord as well. Only :meth:`Client.delete_command` deletes "
+"it."
+msgstr ""
+"코드에 진입점 명령어가 없어도 디스코드에 있는 것을 **삭제하지 않습니다**. "
+":meth:`Client.overwrite_commands`\\ 와 :meth:`Client.delete_interaction`\\"
+" 을 써도 디스코드에는 그대로 남습니다. 삭제하는 메서드는 :meth:`Client.delete_command`\\ 뿐입니다."
+
+#: ../repo/docs/source/guide_activity.rst:111
+msgid ""
+"Do not remove a command with ``APP_HANDLER`` from your code without a "
+"replacement. It stays at Discord, but nobody answers it any more. Change "
+"it to ``DISCORD_LAUNCH_ACTIVITY`` instead."
+msgstr ""
+"``APP_HANDLER``\\ 를 쓰던 명령어를 코드에서 지우기만 하면 안 됩니다. 디스코드에는 명령어가 남아 있는데 응답할 "
+"함수가 없어집니다. 지우는 대신 ``DISCORD_LAUNCH_ACTIVITY``\\ 로 바꾸세요."
+
+#: ../repo/docs/source/guide_activity.rst:114
+msgid "Limits and errors"
+msgstr "제한과 오류"
+
+#: ../repo/docs/source/guide_activity.rst:116
+msgid ""
+"The entry point command is always global. A server can not have one of "
+"its own."
+msgstr "진입점 명령어는 항상 전역 명령어입니다. 서버마다 따로 만들 수 없습니다."
+
+#: ../repo/docs/source/guide_activity.rst:122
+msgid "Mistake"
+msgstr "실수"
+
+#: ../repo/docs/source/guide_activity.rst:123
+msgid "Error"
+msgstr "오류"
+
+#: ../repo/docs/source/guide_activity.rst:124
+msgid "Adding a second entry point command"
+msgstr "진입점 명령어를 하나 더 추가함"
+
+#: ../repo/docs/source/guide_activity.rst:125
+msgid ":exc:`CommandRegistrationError`"
+msgstr ":exc:`CommandRegistrationError`"
+
+#: ../repo/docs/source/guide_activity.rst:126
+msgid ""
+"``APP_HANDLER`` without an ``async`` function, or "
+"``DISCORD_LAUNCH_ACTIVITY`` with a function"
+msgstr ""
+"``APP_HANDLER``\\ 에 ``async`` 함수를 넘기지 않거나, ``DISCORD_LAUNCH_ACTIVITY``\\ "
+"에 함수를 넘김"
+
+#: ../repo/docs/source/guide_activity.rst:127
+#: ../repo/docs/source/guide_activity.rst:129
+msgid "``TypeError``"
+msgstr "``TypeError``"
+
+#: ../repo/docs/source/guide_activity.rst:128
+msgid ""
+"Adding it with ``add_interaction_command()`` or "
+"``add_interaction_guild_command()``"
+msgstr ""
+"``add_interaction_command()``\\ 나 ``add_interaction_guild_command()``\\ 로"
+" 추가함"
+
+#: ../repo/docs/source/guide_activity.rst:130
+msgid ""
+"``launch_activity()`` when there is an answer already, or in an "
+"autocomplete function"
+msgstr "이미 응답한 뒤에, 또는 자동완성 함수에서 ``launch_activity()``\\ 를 부름"
+
+#: ../repo/docs/source/guide_activity.rst:131
+msgid "``RuntimeError``"
+msgstr "``RuntimeError``"
+
+#: ../repo/docs/source/guide_activity.rst:134
+msgid "See also"
+msgstr "함께 보기"
+
+#: ../repo/docs/source/guide_activity.rst:136
+msgid ""
+":meth:`Client.add_activity_command` and :class:`ActivityCommand`: all "
+"arguments"
+msgstr ":meth:`Client.add_activity_command`\\ 와 :class:`ActivityCommand`: 모든 인수"
+
+#: ../repo/docs/source/guide_activity.rst:137
+msgid ":doc:`guide_synchronization`: when commands are sent to Discord"
+msgstr ":doc:`guide_synchronization`: 명령어를 디스코드로 보내는 시점"
+
+#: ../repo/docs/source/guide_activity.rst:138
+msgid ":doc:`guide_components`: more about buttons"
+msgstr ":doc:`guide_components`: 버튼을 더 자세히"
 
