@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 03:54+0900\n"
+"POT-Creation-Date: 2026-12-27 13:05+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -24,7 +24,270 @@ msgstr ""
 msgid "Messages"
 msgstr "메시지"
 
-#: ../../source/api_messages.rst:4
-msgid "This page is not written yet."
-msgstr "아직 준비 중인 페이지입니다."
+#: ../../source/api_messages.rst:6
+msgid ""
+"These classes are for messages that do not respond to an interaction. To "
+"respond, use the methods of :class:`InteractionContext`."
+msgstr ""
+"인터랙션에 대한 응답이 아닌 일반 메시지를 다루는 클래스입니다. 응답할 때는 :class:`InteractionContext`\\ "
+"의 메서드를 쓰세요."
+
+#: ../../source/api_messages.rst:10
+msgid "Message"
+msgstr "Message"
+
+#: discord.ext.interaction.message.Message:1 of
+msgid "A :class:`discord.Message` with the components of this package."
+msgstr "이 패키지의 컴포넌트가 들어 있는 :class:`discord.Message`\\ 입니다."
+
+#: discord.ext.interaction.message.Message:5 of
+msgid ""
+"The components of the message. Referenced messages and forwarded "
+"snapshots (``message_snapshots``) hold them too."
+msgstr "메시지의 컴포넌트입니다. 답장한 원본 메시지와 전달된 메시지(``message_snapshots``)에도 들어 있습니다."
+
+#: discord.ext.interaction.message.Message of
+msgid "type"
+msgstr "유형"
+
+#: discord.ext.interaction.message.Message:8 of
+msgid "list[Components]"
+msgstr "list[Components]"
+
+#: discord.ext.interaction.message.Message.from_message:1 of
+msgid "Wraps a message that discord.py has already parsed."
+msgstr "discord.py가 만든 메시지를 이 클래스로 바꿉니다."
+
+#: discord.ext.interaction.message.Message.from_message:3 of
+msgid ""
+"``message`` is not modified. The result is a snapshot: it is not put in "
+"discord.py's message cache, so later gateway updates do not reach it."
+msgstr ""
+"``message``\\ 는 바뀌지 않습니다. 결과는 그 시점의 사본이며 discord.py의 메시지 캐시에 들어가지 않으므로, "
+"이후의 변경은 반영되지 않습니다."
+
+#: ../../source/api_messages.rst
+msgid "Parameters"
+msgstr "매개변수"
+
+#: discord.ext.interaction.message.Message.from_message:6 of
+msgid "The message to wrap, e.g. one received by ``on_message``."
+msgstr "바꿀 메시지입니다. 예를 들어 ``on_message``\\ 로 받은 메시지입니다."
+
+#: discord.ext.interaction.message.Message.from_message:8 of
+msgid ""
+"The payload that ``message`` was parsed from, if it is known. The "
+"components are read from it, as discord.py drops the types it does not "
+"know. It is not modified."
+msgstr ""
+"``message``\\ 의 원본 데이터를 알고 있다면 전달합니다. discord.py는 알지 못하는 유형의 컴포넌트를 버리므로, "
+"원본 데이터가 있으면 거기에서 컴포넌트를 읽습니다. 데이터는 바뀌지 않습니다."
+
+#: ../../source/api_messages.rst
+msgid "Returns"
+msgstr "반환"
+
+#: discord.ext.interaction.message.Message.from_message:13 of
+msgid "``message`` itself if it is already an instance of this class."
+msgstr "이 클래스로 바꾼 메시지입니다. ``message``\\ 가 이미 이 클래스의 객체라면 그대로 반환합니다."
+
+#: ../../source/api_messages.rst
+msgid "Return type"
+msgstr "반환 형식"
+
+#: discord.ext.interaction.message.Message.send:1 of
+msgid "Sends another message to the channel of this message."
+msgstr "이 메시지가 있는 채널에 새 메시지를 보냅니다."
+
+#: discord.ext.interaction.message.Message.send:3 of
+msgid ""
+"The arguments are those of :meth:`MessageTransferable.send`. Use "
+":meth:`reply` to answer the message."
+msgstr ""
+"인수는 :meth:`MessageTransferable.send`\\ 와 같습니다. 이 메시지에 답장하려면 "
+":meth:`reply`\\ 를 쓰세요."
+
+#: discord.ext.interaction.message.Message.send:6
+#: discord.ext.interaction.message.MessageTransferable.send:6 of
+msgid "The message that was sent."
+msgstr "보낸 메시지입니다."
+
+#: discord.ext.interaction.message.Message.edit:1
+#: discord.ext.interaction.message.MessageEditable.edit:1 of
+msgid "Edits the message. Only what is passed changes."
+msgstr "메시지를 수정합니다. 전달한 내용만 바뀝니다."
+
+#: discord.ext.interaction.message.Message.edit:3 of
+msgid "The arguments are those of :meth:`MessageEditable.edit`."
+msgstr "인수는 :meth:`MessageEditable.edit`\\ 와 같습니다."
+
+#: discord.ext.interaction.message.Message.edit:5 of
+msgid "The edited message. This object does not change."
+msgstr "수정한 메시지입니다. 원래 객체는 바뀌지 않습니다."
+
+#: discord.ext.interaction.message.Message.reply:1 of
+msgid "Replies to this message."
+msgstr "이 메시지에 답장합니다."
+
+#: discord.ext.interaction.message.Message.reply:3 of
+msgid ""
+"With ``components``, the reply is sent with :meth:`send` and accepts its "
+"arguments. Otherwise this is :meth:`discord.Message.reply`, which accepts"
+" ``view``."
+msgstr ""
+"``components``\\ 를 전달하면 :meth:`send`\\ 로 답장하며 그 인수를 쓸 수 있습니다. 전달하지 않으면 "
+":meth:`discord.Message.reply`\\ 와 같으며 ``view``\\ 를 쓸 수 있습니다."
+
+#: ../../source/api_messages.rst
+msgid "Raises"
+msgstr "예외"
+
+#: discord.ext.interaction.message.Message.reply:7 of
+msgid "Both ``components`` and ``view`` were passed."
+msgstr "``components``\\ 와 ``view``\\ 를 함께 전달했습니다."
+
+#: ../../source/api_messages.rst:17
+msgid "Sending and editing"
+msgstr "보내기와 수정하기"
+
+#: discord.ext.interaction.message.MessageTransferable:1 of
+msgid "Sends messages with the components of this package to a channel."
+msgstr "이 패키지의 컴포넌트가 들어 있는 메시지를 채널에 보냅니다."
+
+#: discord.ext.interaction.message.MessageTransferable:3 of
+msgid ""
+"It is for messages that do not respond to an interaction. ``send()`` of "
+"discord.py's channels does not accept these components."
+msgstr ""
+"인터랙션에 대한 응답이 아닌 메시지를 보낼 때 씁니다. discord.py 채널의 ``send()``\\ 는 이 패키지의 컴포넌트를"
+" 받지 않습니다."
+
+#: discord.ext.interaction.message.MessageTransferable:6 of
+msgid "The connection state of the client, ``client._connection``."
+msgstr "클라이언트의 연결 상태입니다. ``client._connection``\\ 을 전달합니다."
+
+#: discord.ext.interaction.message.MessageTransferable:7 of
+msgid "The channel to send to."
+msgstr "메시지를 보낼 채널입니다."
+
+#: discord.ext.interaction.message.MessageEditable:12
+#: discord.ext.interaction.message.MessageTransferable:11 of
+msgid "Examples"
+msgstr "예제"
+
+#: discord.ext.interaction.message.MessageTransferable:12 of
+msgid ""
+"async def send_panel(channel: discord.TextChannel):\n"
+"    sender = interaction.MessageTransferable(client._connection, channel)"
+"\n"
+"    button = interaction.Button(1, \"OK\", custom_id=\"ok\")\n"
+"    await sender.send(\"Panel\", components=[button])"
+msgstr ""
+"async def send_panel(channel: discord.TextChannel):\n"
+"    sender = interaction.MessageTransferable(client._connection, channel)"
+"\n"
+"    button = interaction.Button(1, \"확인\", custom_id=\"ok\")\n"
+"    await sender.send(\"패널\", components=[button])"
+
+#: discord.ext.interaction.message.MessageTransferable.send:1 of
+msgid "Sends a message to the channel."
+msgstr "채널에 메시지를 보냅니다."
+
+#: discord.ext.interaction.message.MessageTransferable.send:3 of
+msgid ""
+"The arguments are those of :meth:`discord.abc.Messageable.send`, with "
+"``components`` of this package instead of ``view``."
+msgstr ""
+"인수는 :meth:`discord.abc.Messageable.send`\\ 와 같습니다. 다만 ``view`` 대신 이 패키지의 "
+"``components``\\ 를 씁니다."
+
+#: discord.ext.interaction.message.MessageEditable.edit:27
+#: discord.ext.interaction.message.MessageTransferable.send:9 of
+msgid "Discord would refuse the components. Nothing was sent."
+msgstr "디스코드가 거부할 컴포넌트입니다. 아무것도 보내지 않았습니다."
+
+#: discord.ext.interaction.message.MessageTransferable.send:10 of
+msgid "``reference`` is not a message or a message reference."
+msgstr "``reference``\\ 가 메시지도 메시지 참조도 아닙니다."
+
+#: discord.ext.interaction.message.MessageEditable.edit:29
+#: discord.ext.interaction.message.MessageTransferable.send:11 of
+msgid "More than 3 stickers or 10 embeds were passed."
+msgstr "스티커가 3개를 넘거나 임베드가 10개를 넘습니다."
+
+#: discord.ext.interaction.message.MessageEditable:1 of
+msgid "Edits a message of the bot, of which only the ID is needed."
+msgstr "봇이 보낸 메시지를 수정합니다. 메시지의 ID만 알면 됩니다."
+
+#: discord.ext.interaction.message.MessageEditable:3 of
+msgid ""
+"It is for messages that do not respond to an interaction, for example a "
+"panel that the bot has sent before a restart."
+msgstr "인터랙션에 대한 응답이 아닌 메시지를 수정할 때 씁니다. 예를 들어 봇을 다시 시작하기 전에 보낸 패널을 수정할 수 있습니다."
+
+#: discord.ext.interaction.message.MessageEditable:6 of
+msgid "The channel of the message."
+msgstr "메시지가 있는 채널입니다."
+
+#: discord.ext.interaction.message.MessageEditable:8 of
+msgid "The ID of the message."
+msgstr "메시지의 ID입니다."
+
+#: discord.ext.interaction.message.MessageEditable:13 of
+msgid ""
+"message = interaction.MessageEditable(channel, 123456789012345678)\n"
+"await message.edit(\"The panel is closed.\", components=[])"
+msgstr ""
+"message = interaction.MessageEditable(channel, 123456789012345678)\n"
+"await message.edit(\"패널을 닫았습니다.\", components=[])"
+
+#: discord.ext.interaction.message.MessageEditable.edit:3 of
+msgid "The new text. ``None`` removes the text."
+msgstr "새 글입니다. ``None``\\ 이면 글을 지웁니다."
+
+#: discord.ext.interaction.message.MessageEditable.edit:5 of
+msgid "The new embed. It cannot be mixed with ``embeds``."
+msgstr "새 임베드입니다. ``embeds``\\ 와 함께 쓸 수 없습니다."
+
+#: discord.ext.interaction.message.MessageEditable.edit:7 of
+msgid "The new embeds; max 10. They cannot be mixed with ``embed``."
+msgstr "새 임베드 목록입니다. 최대 10개입니다. ``embed``\\ 와 함께 쓸 수 없습니다."
+
+#: discord.ext.interaction.message.MessageEditable.edit:9 of
+msgid "The only attachment that the message has afterwards."
+msgstr "수정한 뒤 메시지에 남을 첨부 파일 하나입니다."
+
+#: discord.ext.interaction.message.MessageEditable.edit:11 of
+msgid ""
+"The attachments to keep and the new files to upload. ``[]`` removes all "
+"attachments. They cannot be mixed with ``attachment``."
+msgstr ""
+"남겨 둘 첨부 파일과 새로 올릴 파일입니다. ``[]``\\ 이면 첨부 파일을 모두 지웁니다. ``attachment``\\ 와 "
+"함께 쓸 수 없습니다."
+
+#: discord.ext.interaction.message.MessageEditable.edit:14 of
+msgid "Who can be notified by the mentions in the message."
+msgstr "메시지의 멘션으로 알림을 받을 수 있는 대상입니다."
+
+#: discord.ext.interaction.message.MessageEditable.edit:16 of
+msgid "The new components. ``[]`` removes all components."
+msgstr "새 컴포넌트입니다. ``[]``\\ 이면 컴포넌트를 모두 지웁니다."
+
+#: discord.ext.interaction.message.MessageEditable.edit:18 of
+msgid "The new stickers; max 3."
+msgstr "새 스티커입니다. 최대 3개입니다."
+
+#: discord.ext.interaction.message.MessageEditable.edit:20 of
+msgid ""
+"If provided, the number of seconds to wait in the background before "
+"deleting the message."
+msgstr "지정하면 이 시간(초)이 지난 뒤 메시지를 삭제합니다. 기다리는 동안 다른 작업을 막지 않습니다."
+
+#: discord.ext.interaction.message.MessageEditable.edit:24 of
+msgid "The edited message."
+msgstr "수정한 메시지입니다."
+
+#: discord.ext.interaction.message.MessageEditable.edit:28 of
+msgid "``attachment`` and ``attachments`` were mixed."
+msgstr "``attachment``\\ 와 ``attachments``\\ 를 함께 썼습니다."
 
