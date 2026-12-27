@@ -3,13 +3,12 @@ Permissions
 
 .. currentmodule:: discord.ext.interaction
 
-This guide shows how to decide who can see a command, where it can be used, and how the bot has to be installed for it.
-It also shows what your code has to check itself, for example for buttons.
+Describes how to restrict the users, places and installation types for which a command is available, and how to check conditions in the code.
 
-Who can use a command
----------------------
+Restricting users
+-----------------
 
-With :func:`@interaction.permission.has_permission <permission.has_permission>`, Discord only shows a command to members who have certain permissions.
+:func:`@interaction.permission.has_permission <permission.has_permission>` displays a command only to members with the specified permissions.
 
 .. code-block:: python
 
@@ -23,38 +22,37 @@ With :func:`@interaction.permission.has_permission <permission.has_permission>`,
 
    client.add_interaction_command(slowmode)
 
-``/slowmode`` is only in the list of members who have both permissions.
-Discord checks this, not your bot, so the function needs no code for it.
+``/slowmode`` is displayed only to members who have both permissions.
+Discord performs the check, so no additional code is required in the function.
 
-* With several permissions, a member needs all of them. The names are those of :class:`discord.Permissions`.
-* The owner and the administrators of a server can use every command.
-* ``has_permission(administrator=True)`` is for commands that only they should use. Otherwise ask for the permission that fits the action, such as ``ban_members`` for a ban, so that moderators can use the command too.
-* The permissions apply to the whole command. On a subcommand, a group or the function of a button, the decorators raise a ``TypeError``. Make a separate command if the permissions differ.
-* The decorators work for slash, user and message commands, also in a cog. It does not matter if they are above or below ``@interaction.command``.
+* If multiple permissions are specified, all of them are required. For the names, see :class:`discord.Permissions`.
+* The owner and the administrators of a server can use all commands.
+* Use ``has_permission(administrator=True)`` only for commands that are restricted to administrators. In other cases, specify the permission required for the operation, such as ``ban_members``, so that moderators can also use the command.
+* Permissions apply to the entire command. Using the decorators on a subcommand, a group or a component handler raises a ``TypeError``. For different permissions, create separate commands.
+* The decorators are available for slash, user and message commands, including commands in a cog, and can be placed above or below ``@interaction.command``.
 
-What administrators can change
-------------------------------
+Settings of the server administrator
+------------------------------------
 
-``has_permission()`` is the default for every server. The administrators of a server can decide differently for theirs.
+``has_permission()`` specifies the default for all servers. Administrators can change the setting for their own server.
 
-1. Open the server settings, choose **Integrations**, and then **Manage** next to the bot.
-2. Allow or forbid the use for roles, members and channels, for the whole bot or for a single command.
+1. Select **Integrations** in the server settings, and click **Manage** next to the bot.
+2. Allow or deny the use for roles, members and channels, either for the entire bot or for each command.
 
 .. photo:: permissions-integrations
 
-   The settings of one command under **Integrations**
+   The settings of a command under **Integrations**
 
-A role that is allowed for a single command can use it even without the permission in ``has_permission()``.
-If it is only allowed for the whole bot, its members still need the permission.
-Discord deletes the settings of a command when the command is deleted or gets another name.
+* A role that is allowed for a specific command can use it without the permissions of ``has_permission()``. If the role is allowed only for the entire bot, the permissions are still required.
+* If a command is deleted or renamed, its settings are deleted from Discord.
 
-So do not treat ``has_permission()`` as a lock. If something must never happen without a permission, check it :ref:`in the function <permissions-in-function>` as well.
-A web dashboard can change the same settings with the :doc:`guide_permission_api`.
+``has_permission()`` therefore does not guarantee that the user has the permission. For operations that strictly require a permission, also check it :ref:`in the function <permissions-in-function>`.
+To change these settings from a web dashboard, see :doc:`guide_permission_api`.
 
-Where a command can be used
----------------------------
+Restricting places
+------------------
 
-Discord knows three kinds of places. Without a decorator, a command is available in all of them.
+Discord distinguishes three places in which a command can be used. By default, a command is available in all of them.
 
 .. list-table::
    :header-rows: 1
@@ -63,13 +61,13 @@ Discord knows three kinds of places. Without a decorator, a command is available
    * - Argument
      - Place
    * - ``guild``
-     - The channels of a server
+     - Channels of a server
    * - ``dm``
-     - Direct messages with your bot
+     - Direct messages with the bot
    * - ``private``
-     - Direct messages with other people, and group messages. This only has an effect if :ref:`users can install the bot <permissions-install>`.
+     - Direct messages with other users and group DMs. Applies only if :ref:`user installation <permissions-install>` is enabled.
 
-Turn off the places where the command makes no sense with :func:`@interaction.permission.context <permission.context>`. What you leave out stays ``True``.
+Specify ``False`` in :func:`@interaction.permission.context <permission.context>` for places in which the command should not be available. Omitted arguments are ``True``.
 
 .. code-block:: python
 
@@ -81,51 +79,51 @@ Turn off the places where the command makes no sense with :func:`@interaction.pe
 
    client.add_interaction_command(my_data)
 
-``/my_data`` is only in the list of the direct messages with the bot. These are the common combinations:
+``/my_data`` is available only in DMs with the bot. Common combinations are as follows.
 
 .. list-table::
    :header-rows: 1
    :widths: 40 60
 
-   * - Where
+   * - Available in
      - Decorator
-   * - Only in servers
-     - ``guild_only()``, which is the same as ``context(dm=False, private=False)``
-   * - Only in direct messages with the bot
+   * - Servers only
+     - ``guild_only()``, equivalent to ``context(dm=False, private=False)``
+   * - DMs with the bot only
      - ``context(guild=False, private=False)``
-   * - In servers and in direct messages with the bot
+   * - Servers and DMs with the bot
      - ``context(private=False)``
-   * - Everywhere
+   * - All places
      - None, or ``context()``
 
-* There are no server permissions in direct messages. That is why ``has_permission()`` nearly always belongs together with ``guild_only()``.
-* If all three arguments are ``False``, ``context()`` raises a ``ValueError``.
-* A command for :doc:`certain servers <guide_guild_commands>` is only available there. It can have ``guild_only()``, but every other place raises a ``TypeError``, and so does ``install()``.
-* Discord keeps the last places if you delete the decorator from your code. Write ``context()`` to allow the command everywhere again.
+* Server permissions do not exist in DMs, so ``has_permission()`` is usually combined with ``guild_only()``.
+* If all three arguments are ``False``, a ``ValueError`` is raised.
+* :doc:`Guild commands <guide_guild_commands>` are available only in servers. ``guild_only()`` is allowed, but allowing other places or using ``install()`` raises a ``TypeError``.
+* If the decorator is removed from the code, Discord keeps the previous setting. To allow all places again, specify ``context()``.
 
 .. _permissions-install:
 
-Installed by a server or by a user
-----------------------------------
+Restricting the installation type
+---------------------------------
 
-A bot is usually added to a server. But users can also add it to their own account, and then have its commands everywhere.
+A bot can be installed to a server (guild installation) or to the account of a user (user installation).
 
 .. list-table::
    :header-rows: 1
    :widths: 16 34 50
 
    * - Argument
-     - Who installs the bot
-     - Where the commands are
+     - Installed by
+     - Commands available to
    * - ``guild``
-     - Someone who manages a server, for the server
-     - For all members in this server, and in direct messages with the bot
+     - A user with the permission to manage the server
+     - All members of the server, in the server and in DMs with the bot
    * - ``user``
-     - Any user, for themselves
-     - Only for this user, but in all of their servers and direct messages
+     - Any user
+     - Only the user, in all servers and DMs of the user
 
-New applications can only be added to servers. Turn on **User Install** on the page **Installation** of the `Developer Portal <https://discord.com/developers/applications>`__.
-Then choose with :func:`@interaction.permission.install <permission.install>` which commands belong to which installation.
+By default, applications support only guild installation. Enable **User Install** on the **Installation** page of the `Developer Portal <https://discord.com/developers/applications>`__,
+and specify the installation types for each command with :func:`@interaction.permission.install <permission.install>`.
 
 .. photo:: permissions-user-install
 
@@ -142,30 +140,30 @@ Then choose with :func:`@interaction.permission.install <permission.install>` wh
 
    client.add_interaction_command(fahrenheit)
 
-Users who have added the bot can now use ``/fahrenheit`` in every conversation, also with friends who do not know the bot.
-``install()`` says for whom the command is there, and ``context()`` in which places. Both have to fit.
+Users who have installed the bot can use ``/fahrenheit`` in all servers and DMs, including DMs with other users.
+``install()`` specifies the installation type and ``context()`` the place. The command is displayed only if both conditions are met.
 
-In a server that has not added the bot itself, some things are different:
+If a command is used in a server that has not installed the bot, the following restrictions apply.
 
-* ``ctx.guild`` is ``None``, and only ``ctx.guild_id`` is set. ``ctx.author`` is a :class:`discord.User` without roles.
-* The bot can answer with the methods of the context, but it can not do anything else there, such as deleting messages.
-* Others only see the answer if the user may write in the channel.
-* After the first answer, the bot can send at most five more messages. ``ctx.followup_remaining`` is the number that is left, see :doc:`guide_responses`.
+* ``ctx.guild`` is ``None``, and only ``ctx.guild_id`` is available. ``ctx.author`` is a :class:`discord.User` without roles.
+* The bot can respond with the methods of the context, but cannot perform other operations in the server, such as deleting messages.
+* The response is visible to others only if the user can send messages in the channel.
+* Up to five additional messages can be sent after the first response. The remaining number is available as ``ctx.followup_remaining``. See :doc:`guide_responses`.
 
-Without ``install()``, new commands follow the page **Installation**.
-Commands that Discord already knows keep their old value when you change something there, so write ``install()`` for them.
+If ``install()`` is omitted, new commands use the settings of the **Installation** page.
+Commands that are already registered keep their previous setting when the page is changed, so specify ``install()`` for them.
 
 Age-restricted commands
 -----------------------
 
-Add :func:`@interaction.permission.nsfw <permission.nsfw>` to a command with content for adults.
-Only users who are at least 18 years old can use it then, and in a server only in channels that are age-restricted.
-In direct messages with the bot, they have to allow such commands in their settings first.
+Use :func:`@interaction.permission.nsfw <permission.nsfw>` for commands with adult content.
+Such commands can only be used by users aged 18 or older, and in servers only in age-restricted channels.
+In DMs with the bot, the user must first allow age-restricted commands in the user settings.
 
-A bot in Discord's App Directory can not have age-restricted commands.
+Bots in the App Directory of Discord cannot provide age-restricted commands.
 
-Which settings for which command
---------------------------------
+Recommended settings
+--------------------
 
 .. list-table::
    :header-rows: 1
@@ -173,42 +171,42 @@ Which settings for which command
 
    * - Command
      - Decorators
-   * - Managing a server: bans, deleting messages, settings
+   * - Server management (bans, deleting messages, settings)
      - ``guild_only()`` and ``has_permission(...)``
-   * - Information for everyone: help, rules
+   * - General information (help, rules)
      - ``context(private=False)``
-   * - Personal tools: converting, translating, notes
+   * - Personal tools (conversion, translation, notes)
      - ``install(guild=False)`` and ``context()``
-   * - Content for adults
-     - ``nsfw()``, and ``guild_only()`` if it belongs in servers
+   * - Adult content
+     - ``nsfw()``, combined with ``guild_only()`` for servers only
 
-If users can install your bot too, add ``install(user=False)`` to the commands that manage a server. Without the bot in the server, they can not work.
+If user installation is enabled, add ``install(user=False)`` to server management commands. They do not work in servers in which the bot is not installed.
 
-The decorators of :func:`command`, :func:`user` and :func:`message` take the same settings as arguments: ``default_member_permissions``, ``contexts``, ``integration_types`` and ``nsfw``.
+The same settings can be specified with the arguments ``default_member_permissions``, ``contexts``, ``integration_types`` and ``nsfw`` of :func:`command`, :func:`user` and :func:`message`.
 
 .. _permissions-in-function:
 
-Checks in the function
-----------------------
+Checking conditions in the function
+-----------------------------------
 
-Discord does not know what your function does, so you check these things yourself.
+The following conditions are not checked by Discord and must be checked in the code.
 
 .. list-table::
    :header-rows: 1
    :widths: 45 55
 
-   * - Question
+   * - Condition
      - Code
-   * - Does the bot have the permission in this channel?
+   * - The bot has the permission in the channel
      - ``ctx.app_permissions.manage_messages``
-   * - Does the user have the permission in this channel?
+   * - The user has the permission in the channel
      - ``ctx.permissions.manage_messages``
-   * - Does the user have a role?
+   * - The user has a role
      - ``ctx.author.get_role(role_id) is not None``
-   * - Is the user the owner of the bot?
+   * - The user is the owner of the bot
      - ``await client.is_owner(ctx.author)``
 
-Check the permission of the bot before every action that needs one, as in :doc:`tutorial_permissions`. ``has_permission()`` only concerns the user.
+``has_permission()`` applies only to the user. Check the permissions of the bot before each operation that requires them, as in :doc:`tutorial_permissions`.
 
 .. code-block:: python
 
@@ -226,13 +224,13 @@ Check the permission of the bot before every action that needs one, as in :doc:`
 
    client.add_interaction_command(next_question)
 
-:meth:`Client.is_owner` asks Discord once who owns the bot. If it belongs to a team, these are the members with the role Admin or Developer.
-Everyone sees a command with such a check in the list. Commands that only you use are better registered in your own server, see :doc:`guide_guild_commands`.
+:meth:`Client.is_owner` requests the owner of the bot from Discord once. If the bot belongs to a team, members with the role Admin or Developer are owners.
+A command that is checked in the function is still displayed to all users. For commands that are used only by the owner, registering them in a specific server is recommended. See :doc:`guide_guild_commands`.
 
-Buttons and select menus
-------------------------
+Restricting components
+----------------------
 
-Discord has no permissions for components. Whoever sees a button can press it, even if only moderators can use the command that sent it.
+Discord has no permission settings for components. Every user who can see the message can use its components, even if the command that sent it is restricted.
 
 .. code-block:: python
 
@@ -246,17 +244,17 @@ Discord has no permissions for components. Whoever sees a button can press it, e
 
    client.add_detect_component(close_signup)
 
-``ctx.permissions`` belongs to the person who pressed the button, not to the one who used the command.
+``ctx.permissions`` contains the permissions of the user who used the component, not of the user of the command.
 
-* If only the person who used the command may press the button, compare ``ctx.author`` with ``ctx.message.interaction_metadata.user``.
-* Nobody else can press the buttons of a message that you sent with ``hidden=True``.
-* The functions of modals have ``ctx.permissions`` too. It is better to check before you open the modal, so that nobody fills it out in vain.
+* To restrict a component to the user of the command, compare ``ctx.author`` with ``ctx.message.interaction_metadata.user``.
+* Components of a message sent with ``hidden=True`` cannot be used by other users.
+* ``ctx.permissions`` is also available in modal handlers. Checking the permission before opening the modal is recommended.
 
-One condition for everything
-----------------------------
+Applying a condition to the entire bot
+--------------------------------------
 
-For a condition that applies to the whole bot, make a subclass of :class:`Client` and override :meth:`Client.can_run`.
-The bot asks this method before every command and every component.
+To apply a condition to all commands and components, override :meth:`Client.can_run` in a subclass of :class:`Client`.
+The method is called before each command and component is processed.
 
 .. code-block:: python
 
@@ -282,18 +280,18 @@ The bot asks this method before every command and every component.
    async def on_component_permission_error(ctx, error):
        await ctx.send(str(error), hidden=True)
 
-A blocked user gets the text of the :exc:`CheckFailure` as an answer. Without the two listeners, the user only sees an error from Discord.
+In the example, blocked users receive the message of the :exc:`CheckFailure`. Without the two listeners, only the default error of Discord is displayed.
 
-* If ``can_run()`` returns ``False`` or raises :exc:`CheckFailure`, the function does not run. The event ``on_interaction_command_error`` follows for a command, and ``on_component_permission_error`` for a component.
-* After another exception, it is ``on_interaction_command_error`` or ``on_component_error``.
-* Do not forget ``return True`` at the end. Without it, the bot rejects everything.
-* ``ctx`` is the context of the command or of the component. A component for :meth:`Client.wait_for_component` is checked too.
-* Autocomplete and modals are not checked. The command or button that opens a modal has been checked already.
-* A rejected command also appears as an error in the log, a rejected component does not. See :doc:`guide_events`.
+* If ``can_run()`` returns ``False`` or raises a :exc:`CheckFailure`, the function is not called, and ``on_interaction_command_error`` (commands) or ``on_component_permission_error`` (components) occurs.
+* If another exception is raised, ``on_interaction_command_error`` or ``on_component_error`` occurs.
+* The method must return ``True`` to allow the execution. If ``return True`` is omitted, all commands and components are rejected.
+* ``ctx`` is the context of the command or component. Components awaited with :meth:`Client.wait_for_component` are also checked.
+* Autocomplete and modals are not checked. The command or component that opens a modal has already been checked.
+* A rejected command is logged as an error, a rejected component is not. See :doc:`guide_events`.
 
 See also
 --------
 
-* :doc:`api_permissions`: all decorators with their arguments
-* :doc:`guide_guild_commands`: commands that only certain servers have
-* :doc:`guide_events`: listeners, and where errors arrive
+* :doc:`api_permissions` - Arguments of the decorators
+* :doc:`guide_guild_commands` - Commands for specific servers
+* :doc:`guide_events` - Listeners and error events
