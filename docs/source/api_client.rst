@@ -117,3 +117,14 @@ AutoShardedClient
 -----------------
 
 .. autoclass:: AutoShardedClient
+
+Version
+-------
+
+.. py:data:: version_info
+   :type: VersionInfo
+
+   The version of the package that is installed. ``interaction.__version__`` is the same as text.
+
+.. autoclass:: VersionInfo()
+   :members: to_string
