@@ -48,9 +48,9 @@ __all__ = [
 
 
 class InvalidArgument(discord.DiscordException):
-    """
-    Occurs when the Argument value is incorrect.
-    Typically, a single item and a variety of items are in the same declaration.
+    """An argument for one item was mixed with the one for several.
+
+    For example ``channel_type`` and ``channel_types`` of :func:`option`.
     """
 
     def __init__(self):
@@ -62,10 +62,8 @@ class InvalidArgument(discord.DiscordException):
 class ExtensionError(discord.DiscordException):
     """The base exception for errors of extensions.
 
-    Parameters
+    Attributes
     ----------
-    message: str
-        What is wrong.
     name: str
         The name of the extension.
     """
@@ -80,7 +78,7 @@ class ExtensionError(discord.DiscordException):
 class ExtensionFailed(ExtensionError):
     """The module of an extension, or its ``setup`` function, raised an error.
 
-    Parameters
+    Attributes
     ----------
     name: str
         The name of the extension.
@@ -126,7 +124,7 @@ class ExtensionNotLoaded(ExtensionError):
 
 
 class AlreadyDeferred(Exception):
-    """Occurs when a defer is called while a defer is already called."""
+    """An interaction was deferred a second time."""
 
 
 class CheckFailure(discord.DiscordException):
@@ -140,7 +138,7 @@ class CheckFailure(discord.DiscordException):
 class CommandRegistrationError(discord.ClientException):
     """A command can't be added, because another command has the same name.
 
-    Parameters
+    Attributes
     ----------
     name: str
         The name of the command.
@@ -160,7 +158,7 @@ class ComponentError(discord.DiscordException, ValueError):
 
     It is also a :exc:`ValueError`.
 
-    Parameters
+    Attributes
     ----------
     message: str
         What is wrong.
