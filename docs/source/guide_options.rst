@@ -3,12 +3,12 @@ Options
 
 .. currentmodule:: discord.ext.interaction
 
-This guide shows which values a command can ask for, how to limit them, and how to describe them to the user.
+Describes the types of command options and how to configure their constraints and descriptions.
 
 Required and optional options
 -----------------------------
 
-An option is optional if its parameter has a default value or the type hint ``Optional``. Otherwise it is required.
+An option is optional if the parameter has a default value or the type hint ``Optional``. Otherwise it is required.
 
 .. code-block:: python
 
@@ -30,61 +30,62 @@ An option is optional if its parameter has a default value or the type hint ``Op
 
    client.add_interaction_command(party)
 
-If Alex only fills in ``game``, the bot answers "Alex plays Chess and needs 4 players."
+If the user enters only ``game``, the bot responds with "Alex plays Chess and needs 4 players."
 
-* An option that is left out has its default value, here ``4``. With ``Optional`` and no default value, it is ``None``.
-* Discord does not show the default value. Write it in the description if the user should know it.
-* Discord wants the required options first. The package puts them in this order when it registers the command, so the order of your parameters does not matter.
+* An omitted option has the default value of the parameter. With ``Optional`` and without a default value, it is ``None``.
+* Discord does not display the default value. Include it in the description of the option if necessary.
+* Discord requires that required options come first. The package sorts the options when the command is registered, so the parameters can be defined in any order.
 
 Types
 -----
 
-The type hint decides what the user can enter.
+The type of an option is determined by the type hint.
 
 .. list-table::
    :header-rows: 1
    :widths: 40 26 34
 
    * - Type hint
-     - What the user enters
-     - What the function receives
+     - Input
+     - Value passed to the function
    * - ``str``
-     - A text
-     - The text
+     - Text
+     - ``str``
    * - ``int``
-     - A whole number
-     - The number
+     - Integer
+     - ``int``
    * - ``float``
-     - A number, also with decimals
-     - A ``float``, so ``3.0`` for 3
+     - Number, including decimals
+     - ``float``. ``3.0`` for the input 3
    * - ``bool``
      - True or False
-     - ``True`` or ``False``
+     - ``bool``
    * - ``discord.Member`` or ``discord.User``
-     - A user
-     - A :class:`discord.Member` or :class:`discord.User`, see below
+     - User
+     - :class:`discord.Member` or :class:`discord.User`. See :ref:`options-users`.
    * - ``discord.Role``
-     - A role
-     - A :class:`discord.Role`
+     - Role
+     - :class:`discord.Role`
    * - ``interaction.Mentionable``
-     - A user or a role
-     - One of the three above
-   * - ``discord.TextChannel`` and others
-     - A channel or thread
-     - The channel, see below
+     - User or role
+     - :class:`discord.Member`, :class:`discord.User` or :class:`discord.Role`
+   * - ``discord.TextChannel`` and other channel types
+     - Channel or thread
+     - The channel object. See :ref:`options-channels`.
    * - ``discord.Attachment``
-     - A file
-     - A :class:`discord.Attachment`
+     - File
+     - :class:`discord.Attachment`
 
-* ``int`` and ``float`` end at ``2**53``, a number with 16 digits. The IDs of Discord are longer, so take them as ``str`` and use ``int()`` in the function.
-* There is no type for dates, emojis or messages. Take a ``str`` and check it in the function. For messages, there are also :doc:`message commands <guide_commands>`.
+* ``int`` and ``float`` support values up to ``2**53`` (16 digits). Discord IDs exceed this limit, so receive them as ``str`` and convert them with ``int()``.
+* Dates, emojis and messages have no option type. Receive them as ``str`` and validate them in the function. For messages, :doc:`message commands <guide_commands>` can also be used.
 
-Members and roles
------------------
+.. _options-users:
 
-With the type hint ``discord.Member``, the function can still receive a :class:`discord.User`.
-This happens if the user is not in the server, or if the command is used in a DM or in a server without the bot.
-A ``User`` has no roles, no nickname and no ``joined_at``, so check it before you use them.
+Users and roles
+---------------
+
+Even with the type hint ``discord.Member``, a :class:`discord.User` is passed if the user is not in the server, or if the command is used in a DM or in a server without the bot.
+A ``User`` has no roles, nickname or ``joined_at``, so check the type before using these attributes.
 
 .. code-block:: python
 
@@ -99,20 +100,22 @@ A ``User`` has no roles, no nickname and no ``joined_at``, so check it before yo
 
    client.add_interaction_command(since)
 
-With :class:`interaction.Mentionable <Mentionable>`, the user chooses from users and roles together.
-``isinstance(target, discord.Role)`` tells you which one it is.
+With :class:`interaction.Mentionable <Mentionable>`, users and roles can both be selected.
+Use ``isinstance(target, discord.Role)`` to determine the type of the selected object.
+
+.. _options-channels:
 
 Channels
 --------
 
-The class of the channel decides which channels Discord offers.
+The class of the channel determines which channels can be selected.
 
 .. list-table::
    :header-rows: 1
    :widths: 45 55
 
    * - Type hint
-     - Channels in the list
+     - Selectable channels
    * - ``discord.TextChannel``
      - Text and announcement channels
    * - ``discord.VoiceChannel``
@@ -124,11 +127,11 @@ The class of the channel decides which channels Discord offers.
    * - ``discord.CategoryChannel``
      - Categories
    * - ``discord.Thread``
-     - Public and private threads, also those of announcement channels
+     - Public and private threads, including threads of announcement channels
    * - ``discord.abc.GuildChannel``
-     - All of them
+     - All channels
    * - ``Union[discord.TextChannel, discord.Thread]``
-     - Those of both types
+     - Channels of both types
 
 .. code-block:: python
 
@@ -150,8 +153,8 @@ The class of the channel decides which channels Discord offers.
 
    client.add_interaction_command(say)
 
-* A channel that the bot does not know, such as an archived thread, is an :class:`~discord.app_commands.AppCommandChannel` or :class:`~discord.app_commands.AppCommandThread`. It has a ``name`` and a ``mention``, but no ``send()``. ``fetch()`` returns the real channel if the bot may see it.
-* If a class allows too much, use ``channel_types`` of :func:`@interaction.option <option>`. ``channel_types=[discord.ChannelType.news]`` only allows announcement channels. It replaces what the type hint says.
+* Channels that are not in the cache of the bot, such as archived threads, are passed as :class:`~discord.app_commands.AppCommandChannel` or :class:`~discord.app_commands.AppCommandThread`. These objects have ``name`` and ``mention``, but no ``send()``. If the bot has access to the channel, ``fetch()`` returns the full channel object.
+* To restrict the channels further, specify ``channel_types`` in :func:`@interaction.option <option>`. For example, ``channel_types=[discord.ChannelType.news]`` allows only announcement channels. This setting takes precedence over the type hint.
 
 Files
 -----
@@ -167,16 +170,16 @@ Files
 
    client.add_interaction_command(contest)
 
-The user can only choose a picture, and the bot posts it in the channel.
+The example allows only images and posts the selected image in the channel.
 
-* ``file_types`` has up to 10 items: ``"image"``, ``"video"``, ``"audio"`` or an extension such as ``".pdf"``. Without it, every file is allowed.
-* Discord only looks at the name of the file. The content can be something else, so check it if your code opens the file.
-* The link ``photo.url`` expires. To keep the file, send it in a message as above, or save it with ``await photo.save("photo.png")``.
+* ``file_types`` takes up to 10 items: ``"image"``, ``"video"``, ``"audio"`` or an extension such as ``".pdf"``. If omitted, all files are allowed.
+* Discord checks only the name of the file. If the code opens the file, validate its content separately.
+* ``photo.url`` expires after some time. To keep the file, send it in a message as in the example, or save it with ``await photo.save("photo.png")``.
 
-Choices
--------
+Setting choices
+---------------
 
-With choices, the user picks a value from a list and can not enter anything else.
+Choices restrict the values of an option to a list.
 
 .. code-block:: python
 
@@ -203,15 +206,24 @@ With choices, the user picks a value from a list and can not enter anything else
 
    client.add_interaction_command(remind)
 
-If the user picks "One hour", ``time`` is ``60``.
+If the user selects "One hour", ``time`` is ``60``.
 
-* Use :class:`CommandOptionChoice` if the list shows something else than the value, or if the names are :doc:`translated <guide_localization>`.
-* Use ``Literal`` if both are the same. Its values are all ``str``, all ``int`` or all ``float``.
-* The values have to fit the type hint. ``time`` is an ``int``, so they are numbers.
-* An option has up to 25 choices. For more, or for a list that changes, let the bot suggest values while the user types. See :doc:`guide_autocomplete`.
+.. list-table::
+   :header-rows: 1
+   :widths: 35 65
 
-Ranges and lengths
-------------------
+   * - Method
+     - Purpose
+   * - :class:`CommandOptionChoice`
+     - The displayed name differs from the value, or the name is :doc:`localized <guide_localization>`
+   * - ``Literal``
+     - The displayed name is identical to the value. All values must have the same type: ``str``, ``int`` or ``float``
+
+* The type of the values must match the type hint. ``time`` is an ``int``, so the values are integers.
+* An option can have up to 25 choices. For more values or for dynamic values, use :doc:`autocomplete <guide_autocomplete>`.
+
+Setting ranges and lengths
+--------------------------
 
 .. code-block:: python
 
@@ -226,30 +238,42 @@ Ranges and lengths
 
    client.add_interaction_command(rate)
 
-Discord does not send the command until both values fit.
+.. list-table::
+   :header-rows: 1
+   :widths: 40 25 35
 
-``min_value`` and ``max_value`` are for ``int`` and ``float``, ``min_length`` and ``max_length`` for ``str``.
-You can use one without the other.
+   * - Argument
+     - Type
+     - Constraint
+   * - ``min_value``, ``max_value``
+     - ``int``, ``float``
+     - Value of the number
+   * - ``min_length``, ``max_length``
+     - ``str``
+     - Number of characters
 
-Three ways to describe an option
---------------------------------
+Discord does not send the command until all values meet the constraints. The minimum and the maximum can be specified separately.
 
-Without a description, Discord shows "No description." The description and all other settings can be in three places.
+Defining the option
+-------------------
+
+The description and the other settings of an option can be specified in three ways. All of them support the same settings.
+If the description is omitted, Discord displays "No description."
 
 .. list-table::
    :header-rows: 1
    :widths: 45 55
 
-   * - Place
-     - When to use it
+   * - Method
+     - Purpose
    * - :func:`@interaction.option(...) <option>`
-     - Normally, as in the examples above
+     - General use, as in the examples above
    * - ``Annotated[str, interaction.CommandOption(...)]``
-     - If several parameters or commands need the same option, or if its name differs from the parameter
+     - An option is shared by multiple parameters or commands, or its name differs from the parameter
    * - ``@interaction.command(options=[...])``
-     - If you already have a list of :class:`CommandOption` objects
+     - A list of :class:`CommandOption` objects already exists
 
-All three know the same settings. This is an option in ``Annotated`` that is used twice.
+The following example uses an option defined with ``Annotated`` for two parameters.
 
 .. code-block:: python
 
@@ -269,12 +293,12 @@ All three know the same settings. This is an option in ``Annotated`` that is use
 
    client.add_interaction_command(compare)
 
-Both options have the same description and length. Their names are those of the parameters.
+Both options have the same description and length. The names are taken from the parameters.
 
-Names that differ from the parameter
-------------------------------------
+Using a different option name
+-----------------------------
 
-The user can see a name that Python does not allow for a parameter, such as ``from``.
+The name of an option can be a word that cannot be used as a parameter in Python, such as ``from``.
 
 .. code-block:: python
 
@@ -296,43 +320,57 @@ The user can see a name that Python does not allow for a parameter, such as ``fr
 
    client.add_interaction_command(move)
 
-1. An option with the name of a parameter belongs to this parameter. Here it is ``reason``.
-2. The other options belong to the parameters that are left, in the order in which they are written. So ``from`` is ``source``, and ``to`` is ``target``.
+Options are assigned to the parameters in the following order.
+
+1. Options whose name matches a parameter are assigned to this parameter (``reason``).
+2. The remaining options are assigned to the remaining parameters in the order of definition (``from`` to ``source``, ``to`` to ``target``).
 
 .. warning::
 
-   Because of the second rule, a misspelled ``name`` is not an error. The option has the wrong name then, or belongs to the wrong parameter.
-   An option in ``Annotated`` always belongs to its parameter: ``source: Annotated[discord.VoiceChannel, interaction.CommandOption(name="from")]``.
+   Because of the second rule, a typo in ``name`` does not raise an error, and the option is registered with the wrong name or assigned to the wrong parameter.
+   An option in ``Annotated`` is always assigned to its own parameter: ``source: Annotated[discord.VoiceChannel, interaction.CommandOption(name="from")]``.
 
-Limits and errors
------------------
+Limits
+------
 
 .. list-table::
    :header-rows: 1
    :widths: 45 55
 
-   * - What
+   * - Item
      - Limit
-   * - Options of a command or subcommand
+   * - Options per command or subcommand
      - 25
    * - Name of an option
-     - 1 to 32 characters, with the same rules as the name of a :doc:`slash command <guide_commands>`
+     - 1 to 32 characters. Same characters as the name of a :doc:`slash command <guide_commands>`
    * - Description of an option
      - 1 to 100 characters
-   * - Choices of an option
-     - 25, with names of 1 to 100 characters and texts of up to 100 characters as values
+   * - Choices per option
+     - Up to 25. Names of 1 to 100 characters, string values of up to 100 characters
    * - ``min_length`` and ``max_length``
      - Up to 6000
 
-A mistake is reported in one of three steps.
+Errors
+------
 
-* ``@interaction.option()`` raises a ``TypeError`` for ``choices`` together with ``autocomplete``, and a ``ValueError`` for a length over 6000 or an unknown file type.
-* ``client.add_interaction_command()`` raises a ``TypeError`` if a setting does not fit the type, such as ``min_value`` for a ``str``. It also does so for more options than parameters, and for two options with the same name.
-* The rest is found when the command is registered: a ``TypeError`` for a type hint that is missing or not supported, a :exc:`CommandLimitError` for the limits above. The bot keeps running without this command, and the terminal shows ``Failed to create command`` and the reason.
+Invalid settings are detected at one of the following stages.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - Stage
+     - Error
+   * - ``@interaction.option()``
+     - ``TypeError`` if ``choices`` and ``autocomplete`` are used together. ``ValueError`` if a length exceeds 6000 or a file type is unknown.
+   * - ``client.add_interaction_command()``
+     - ``TypeError`` if a setting does not match the type (such as ``min_value`` for ``str``), if there are more options than parameters, or if two options have the same name.
+   * - Synchronization
+     - ``TypeError`` if a type hint is missing or not supported. :exc:`CommandLimitError` if a limit is exceeded. ``Failed to create command`` and the cause are logged, and the bot runs without the command.
 
 See also
 --------
 
-* :doc:`api_commands`: all arguments of ``option`` and ``CommandOption``
-* :doc:`guide_autocomplete`: suggest values while the user types
-* :doc:`tutorial_options`: common mistakes with their messages
+* :doc:`api_commands` - Arguments of ``option`` and ``CommandOption``
+* :doc:`guide_autocomplete` - Suggesting values during the input
+* :doc:`tutorial_options` - Common errors and their messages
