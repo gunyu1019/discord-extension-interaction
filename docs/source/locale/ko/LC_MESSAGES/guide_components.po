@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 19:05+0900\n"
+"POT-Creation-Date: 2026-12-27 20:47+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -26,15 +26,13 @@ msgstr "컴포넌트"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:6
 msgid ""
-"This guide shows which buttons and select menus a message can have, how "
-"to receive them, and who gets a component if several functions want it."
-msgstr ""
-"메시지에 넣을 수 있는 버튼과 선택 메뉴를 살펴보고, 사용자가 누르거나 고른 것을 받는 방법을 알아봅니다. 여러 함수가 같은 "
-"컴포넌트를 받으려 할 때 어디에서 처리하는지도 설명합니다."
+"Describes the buttons and select menus of a message, how to handle them, "
+"and the order in which handlers are selected."
+msgstr "메시지에 추가할 수 있는 버튼과 선택 메뉴, 이벤트를 처리하는 방법과 핸들러가 선택되는 순서를 설명합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:9
-msgid "Buttons"
-msgstr "버튼"
+msgid "Creating buttons"
+msgstr "버튼 생성하기"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:11
 msgid ""
@@ -72,27 +70,28 @@ msgstr ""
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:27
 msgid ""
-"The two buttons are side by side below the text. **Rules** opens a page. "
-"The function for **Ask the team** is at the end of this guide."
+"Two buttons are displayed in one row below the content. **Rules** opens a"
+" web page. The handler for **Ask the team** is defined in the last "
+"example of this page."
 msgstr ""
-"메시지 내용 아래에 버튼 두 개가 나란히 놓입니다. **규칙**\\ 을 누르면 웹 페이지가 열립니다. **운영진에게 묻기**\\ 를"
-" 처리하는 함수는 이 가이드의 마지막 예제에 있습니다."
+"메시지 내용 아래에 두 개의 버튼이 한 줄로 표시됩니다. **규칙**\\ 을 클릭하면 웹 페이지가 열립니다. **운영진에게 "
+"묻기**\\ 의 핸들러는 이 문서의 마지막 예제에서 정의합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:32
 msgid "Two buttons in one row"
-msgstr "한 줄에 놓인 버튼 두 개"
+msgstr "한 줄에 배치된 두 개의 버튼"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:38
 msgid "Style"
 msgstr "스타일"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:39
-msgid "What it needs"
-msgstr "필요한 인수"
+msgid "Required argument"
+msgstr "필수 인수"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:40
-msgid "What happens when it is pressed"
-msgstr "누르면 일어나는 일"
+msgid "On click"
+msgstr "클릭 시 동작"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:41
 msgid "``primary``, ``secondary``, ``success``, ``danger``"
@@ -105,7 +104,7 @@ msgstr "``custom_id``"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:43
 msgid "The bot receives a :class:`ComponentsContext`."
-msgstr "봇이 :class:`ComponentsContext`\\ 를 받습니다."
+msgstr "봇에 :class:`ComponentsContext`\\ 가 전달됩니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:44
 msgid "``link``"
@@ -116,8 +115,8 @@ msgid "``url``"
 msgstr "``url``"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:46
-msgid "Discord opens the page. The bot is not told."
-msgstr "디스코드가 웹 페이지를 엽니다. 봇에게는 전달되지 않습니다."
+msgid "Opens the URL. No event is sent to the bot."
+msgstr "URL을 엽니다. 봇에 이벤트가 전달되지 않습니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:47
 msgid "``premium``"
@@ -128,58 +127,61 @@ msgid "``sku_id``"
 msgstr "``sku_id``"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:49
-msgid "Discord offers something that your application sells. The bot is not told."
-msgstr "디스코드가 애플리케이션의 상품을 구매하도록 안내합니다. 봇에게는 전달되지 않습니다."
+msgid ""
+"Displays the purchase dialog of a product of the application. No event is"
+" sent to the bot."
+msgstr "애플리케이션 상품의 구매 창을 표시합니다. 봇에 이벤트가 전달되지 않습니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:51
 msgid ""
-"``emoji`` takes an emoji as text, ``\"<:name:id>\"`` for one of a server,"
-" or an emoji object of discord.py."
+"``emoji`` takes a unicode emoji, ``\"<:name:id>\"`` for a custom emoji, "
+"or an emoji object of discord.py."
 msgstr ""
-"``emoji``\\ 에는 이모지를 글자 그대로 넣습니다. 서버 이모지는 ``\"<:이름:ID>\"``\\ 로 적거나 "
-"discord.py의 이모지 객체를 넣습니다."
+"``emoji``\\ 에는 유니코드 이모지, ``\"<:이름:ID>\"`` 형식의 서버 이모지, discord.py의 이모지 객체를"
+" 지정합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:52
 msgid ""
-"With ``disabled=True``, a button is grayed out and nobody can press it. "
-"Select menus have this argument too."
-msgstr "``disabled=True``\\ 를 넣으면 버튼이 흐려지고 아무도 누를 수 없습니다. 선택 메뉴에도 쓸 수 있는 인수입니다."
+"``disabled=True`` disables the button. The argument is also available for"
+" select menus."
+msgstr "``disabled=True``\\ 로 설정하면 버튼이 비활성화됩니다. 선택 메뉴에도 사용할 수 있습니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:53
 msgid ""
-"``interaction.Button(sku_id=...)`` is enough for a purchase button. "
-"Discord adds the name and the price, so a label or an emoji is an error."
+"A premium button takes only ``sku_id``: "
+"``interaction.Button(sku_id=...)``. Discord displays the name and the "
+"price. Specifying a label or an emoji raises an error."
 msgstr ""
-"구매 버튼은 ``interaction.Button(sku_id=...)``\\ 만으로 만듭니다. 상품 이름과 가격은 디스코드가 "
-"표시하므로, 글자나 이모지를 함께 넣으면 오류가 발생합니다."
+"프리미엄 버튼은 ``interaction.Button(sku_id=...)``\\ 과 같이 ``sku_id``\\ 만 지정합니다. "
+"상품 이름과 가격은 디스코드에서 표시하며, 라벨이나 이모지를 지정하면 오류가 발생합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:56
-msgid "Select menus"
-msgstr "선택 메뉴"
+msgid "Creating select menus"
+msgstr "선택 메뉴 생성하기"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:62
-msgid "Menu"
-msgstr "메뉴"
+msgid "Class"
+msgstr "클래스"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:63
-msgid "Users choose from"
-msgstr "고를 수 있는 것"
+msgid "Items"
+msgstr "선택 항목"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:64
-msgid "What ``ctx.resolved_values`` has"
-msgstr "``ctx.resolved_values``\\ 에 담기는 것"
+msgid "Items of ``ctx.resolved_values``"
+msgstr "``ctx.resolved_values``\\ 의 항목"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:65
 msgid ":class:`Selection`"
 msgstr ":class:`Selection`"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:66
-msgid "Your own options"
-msgstr "직접 적은 선택지"
+msgid "Options defined in the code"
+msgstr "코드에서 정의한 선택지"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:67
-msgid "The same strings as ``ctx.values``"
-msgstr "``ctx.values``\\ 와 같은 문자열"
+msgid "``str``, same as ``ctx.values``"
+msgstr "``str``. ``ctx.values``\\ 와 동일"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:68
 msgid ":class:`UserSelection`"
@@ -191,8 +193,8 @@ msgstr "사용자"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:70
 msgid ""
-":class:`discord.Member`, or :class:`discord.User` for somebody who is not"
-" in the server"
+":class:`discord.Member`, or :class:`discord.User` for users outside of "
+"the server"
 msgstr ":class:`discord.Member`. 서버에 없는 사용자는 :class:`discord.User`"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:71
@@ -216,8 +218,8 @@ msgid "Users and roles"
 msgstr "사용자와 역할"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:76
-msgid "Members, users and roles"
-msgstr "멤버, 사용자, 역할"
+msgid ":class:`discord.Member`, :class:`discord.User` or :class:`discord.Role`"
+msgstr ":class:`discord.Member`, :class:`discord.User` 또는 :class:`discord.Role`"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:77
 msgid ":class:`ChannelSelection`"
@@ -225,19 +227,19 @@ msgstr ":class:`ChannelSelection`"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:78
 msgid ""
-"Channels, only certain kinds with "
+"Channels. The types can be restricted, such as "
 "``channel_types=[discord.ChannelType.text]``"
-msgstr "채널. ``channel_types=[discord.ChannelType.text]``\\ 처럼 종류를 제한할 수 있음"
+msgstr "채널. ``channel_types=[discord.ChannelType.text]``\\ 와 같이 종류를 제한할 수 있습니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:79
-msgid "The channel, such as a :class:`discord.TextChannel`"
-msgstr ":class:`discord.TextChannel` 같은 채널"
+msgid "Channel objects such as :class:`discord.TextChannel`"
+msgstr ":class:`discord.TextChannel` 등의 채널 객체"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:81
 msgid ""
-"A menu can open with entries that are already selected, and allow more "
-"than one."
-msgstr "메뉴를 열었을 때 이미 골라져 있는 항목을 정할 수 있고, 여러 개를 고르게 할 수도 있습니다."
+"The following example specifies preselected items and the number of items"
+" that can be selected."
+msgstr "미리 선택된 항목과 선택할 수 있는 개수를 지정하는 예제입니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:83
 msgid ""
@@ -268,67 +270,68 @@ msgstr ""
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:97
 msgid ""
-"``roles`` opens with two roles, and users can select none, or up to five."
-" ``rhythm`` opens with **Every week**."
+"In the menu ``roles``, two roles are preselected and up to five can be "
+"selected. In the menu ``rhythm``, **Every week** is preselected."
 msgstr ""
-"``roles`` 메뉴는 역할 두 개가 골라진 상태로 열리며, 다섯 개까지 고르거나 모두 뺄 수 있습니다. ``rhythm`` "
-"메뉴에는 **매주**\\ 가 골라져 있습니다."
+"``roles`` 메뉴에는 두 개의 역할이 미리 선택되어 있으며 최대 5개까지 선택할 수 있습니다. ``rhythm`` 메뉴에는 "
+"**매주**\\ 가 미리 선택되어 있습니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:101
-msgid "Both menus with the entries that are already selected"
-msgstr "미리 골라진 항목이 있는 두 메뉴"
+msgid "Select menus with preselected items"
+msgstr "항목이 미리 선택된 선택 메뉴"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:103
 msgid ""
-"``default`` takes objects such as roles, or their IDs, alone or in a "
-"list. Only a :class:`Selection` uses ``default=True`` in its "
+"``default`` takes an object such as a role, an ID, or a list of them. For"
+" a :class:`Selection`, specify ``default=True`` in the "
 ":class:`SelectOption`."
 msgstr ""
-"``default``\\ 에는 역할 같은 객체나 ID를 하나 또는 리스트로 넣습니다. :class:`Selection`\\ 만 "
-"다르며, 기본으로 고를 :class:`SelectOption`\\ 에 ``default=True``\\ 를 적습니다."
+"``default``\\ 에는 역할 등의 객체나 ID 또는 그 리스트를 지정합니다. :class:`Selection`\\ 은 "
+":class:`SelectOption`\\ 에 ``default=True``\\ 를 지정합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:104
 msgid ""
-"An ID does not tell a :class:`MentionableSelection` whether it is a user "
-"or a role. Pass a :class:`SelectDefaultValue`, for example "
+"For a :class:`MentionableSelection`, the type cannot be determined from "
+"an ID alone. Use :class:`SelectDefaultValue`, such as "
 "``SelectDefaultValue(role_id, \"role\")``."
 msgstr ""
-":class:`MentionableSelection`\\ 은 ID만으로 사용자인지 역할인지 알 수 없습니다. "
-"``SelectDefaultValue(role_id, \"role\")``\\ 처럼 "
-":class:`SelectDefaultValue`\\ 를 넣으세요."
+":class:`MentionableSelection`\\ 은 ID만으로 사용자와 역할을 구분할 수 없으므로 "
+"``SelectDefaultValue(role_id, \"role\")``\\ 과 같이 "
+":class:`SelectDefaultValue`\\ 를 사용합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:105
 msgid ""
-"Without ``min_values`` and ``max_values``, users choose exactly one "
-"entry. The number of defaults has to be in this range too, or creating "
-"the menu raises a ``ValueError``."
+"The default of ``min_values`` and ``max_values`` is 1. The number of "
+"preselected items must be within this range, otherwise a ``ValueError`` "
+"is raised."
 msgstr ""
-"``min_values``\\ 와 ``max_values``\\ 를 적지 않으면 정확히 하나만 고를 수 있습니다. 기본값의 개수도 "
-"이 범위 안에 있어야 하며, 벗어나면 메뉴를 만들 때 ``ValueError``\\ 가 발생합니다."
+"``min_values``\\ 와 ``max_values``\\ 의 기본값은 1입니다. 미리 선택된 항목의 개수는 이 범위 안에 "
+"있어야 하며, 벗어나면 ``ValueError``\\ 가 발생합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:106
 msgid ""
-"With ``min_values=0``, users can remove every entry. ``ctx.values`` is "
-"empty then, so ``ctx.values[0]`` fails."
+"With ``min_values=0``, the user can clear the selection. ``ctx.values`` "
+"can then be an empty list, so check its length before accessing "
+"``ctx.values[0]``."
 msgstr ""
-"``min_values=0``\\ 이면 사용자가 고른 것을 모두 뺄 수 있습니다. 이때 ``ctx.values``\\ 는 빈 "
-"리스트이므로 ``ctx.values[0]``\\ 에서 오류가 발생합니다."
+"``min_values=0``\\ 으로 설정하면 선택을 모두 해제할 수 있습니다. 이 경우 ``ctx.values``\\ 가 빈 "
+"리스트일 수 있으므로 ``ctx.values[0]``\\ 에 접근하기 전에 확인해야 합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:109
 msgid "Rows and limits"
-msgstr "줄 배치와 제한"
+msgstr "배치와 제한 사항"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:111
 msgid ""
-"Buttons that belong side by side go into one :class:`ActionRow`. Every "
-"button without one gets a row of its own. A select menu always fills a "
-"row, so it needs no ``ActionRow``."
+"An :class:`ActionRow` arranges buttons in one row. Buttons without an "
+"``ActionRow`` are placed in separate rows. A select menu always takes up "
+"a whole row, so an ``ActionRow`` is not required."
 msgstr ""
-"나란히 놓을 버튼은 :class:`ActionRow` 하나에 담습니다. 담지 않은 버튼은 하나마다 한 줄을 차지합니다. 선택 메뉴는"
-" 항상 한 줄을 모두 쓰므로 ``ActionRow``\\ 가 필요 없습니다."
+":class:`ActionRow`\\ 는 여러 버튼을 한 줄에 배치합니다. ``ActionRow``\\ 에 포함하지 않은 버튼은 "
+"각각 한 줄에 배치됩니다. 선택 메뉴는 항상 한 줄을 차지하므로 ``ActionRow``\\ 가 필요하지 않습니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:118
-msgid "What"
+msgid "Item"
 msgstr "항목"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:119
@@ -340,42 +343,42 @@ msgid "Rows"
 msgstr "줄"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:121
-msgid "5 in a message, each with up to 5 buttons or 1 select menu"
-msgstr "메시지 하나에 5줄. 한 줄에는 버튼 5개까지 또는 선택 메뉴 1개"
+msgid "5 per message, each with up to 5 buttons or 1 select menu"
+msgstr "메시지당 5줄. 한 줄에 버튼 최대 5개 또는 선택 메뉴 1개"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:123
-msgid "1 to 100 characters, different for every component of the message"
-msgstr "1~100자. 한 메시지 안에서 서로 달라야 함"
+msgid "1 to 100 characters, unique within the message"
+msgstr "1~100자. 한 메시지 안에서 중복 불가"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:124
-msgid "Texts"
-msgstr "글자 수"
+msgid "Text"
+msgstr "텍스트"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:125
-msgid "80 characters on a button, 150 in a ``placeholder``"
-msgstr "버튼은 80자, ``placeholder``\\ 는 150자까지"
+msgid "80 characters for the label of a button, 150 for ``placeholder``"
+msgstr "버튼 라벨 최대 80자, ``placeholder`` 최대 150자"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:126
 msgid "Options of a :class:`Selection`"
 msgstr ":class:`Selection`\\ 의 선택지"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:127
-msgid "25, with 100 characters each for the label, the value and the description"
-msgstr "25개까지. 이름, 값, 설명은 각각 100자까지"
+msgid "Up to 25. Up to 100 characters each for the label, value and description"
+msgstr "최대 25개. 라벨, 값, 설명은 각각 최대 100자"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:129
 msgid ""
-"``ctx.send()`` checks this first and raises a :exc:`ComponentError` that "
-"says which component is wrong. :doc:`guide_components_v2` lifts the limit"
-" of 5 rows and allows texts between the buttons."
+"``ctx.send()`` validates the components before sending and raises a "
+":exc:`ComponentError` if a limit is exceeded. For more than 5 rows, or "
+"for text between components, see :doc:`guide_components_v2`."
 msgstr ""
-"``ctx.send()``\\ 는 메시지를 보내기 전에 제한을 확인하고, 넘은 것이 있으면 어느 컴포넌트가 문제인지 알려 주는 "
-":exc:`ComponentError`\\ 를 일으킵니다. 5줄보다 많이 넣거나 버튼 사이에 글을 넣으려면 "
-":doc:`guide_components_v2`\\ 를 참고하세요."
+"``ctx.send()``\\ 는 전송하기 전에 컴포넌트를 검증하며, 제한을 초과하면 :exc:`ComponentError`\\ 가"
+" 발생합니다. 5줄을 초과하거나 컴포넌트 사이에 텍스트를 배치하려면 :doc:`guide_components_v2`\\ 를 "
+"참고합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:133
-msgid "Two ways to receive a component"
-msgstr "컴포넌트를 받는 두 가지 방법"
+msgid "Handling components"
+msgstr "컴포넌트 처리 방식"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:140
 msgid ":func:`detect_component`"
@@ -386,95 +389,96 @@ msgid ":meth:`Client.wait_for_component`"
 msgstr ":meth:`Client.wait_for_component`"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:142
-msgid "How it works"
-msgstr "방식"
+msgid "Behavior"
+msgstr "동작"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:143
 msgid ""
-"A function of its own that answers every time, added with "
-":meth:`Client.add_detect_component`"
-msgstr "따로 만든 함수가 매번 처리함. :meth:`Client.add_detect_component`\\ 로 추가"
+"A handler registered with :meth:`Client.add_detect_component` is called "
+"each time"
+msgstr ":meth:`Client.add_detect_component`\\ 로 등록한 핸들러를 매번 호출"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:144
-msgid "A line in a function, which continues after the first answer"
-msgstr "함수 중간에서 기다리다가 한 번 받으면 이어서 실행함"
+msgid "The function waits, and continues after the component is used once"
+msgstr "함수에서 대기하다가 컴포넌트를 한 번 사용하면 이어서 실행"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:145
 msgid "After a restart"
-msgstr "봇을 다시 실행한 뒤"
+msgstr "봇 재실행 후"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:146
-msgid "Still answers old messages"
-msgstr "예전 메시지에도 계속 답함"
+msgid "Messages sent before remain usable"
+msgstr "이전 메시지에서도 동작"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:147
-msgid "Nobody waits any more"
-msgstr "더 이상 기다리지 않음"
+msgid "Messages sent before no longer respond"
+msgstr "이전 메시지에서는 동작하지 않음"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:148
-msgid "What it knows"
-msgstr "쓸 수 있는 정보"
+msgid "Accessible data"
+msgstr "접근 가능한 데이터"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:149
-msgid "The context, and what you have stored"
-msgstr "컨텍스트와 따로 저장해 둔 데이터"
+msgid "The context and separately stored data"
+msgstr "컨텍스트와 별도로 저장한 데이터"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:150
 msgid "All variables of the function"
 msgstr "함수의 모든 변수"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:151
-msgid "Use it for"
-msgstr "알맞은 곳"
+msgid "Suitable for"
+msgstr "용도"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:152
-msgid "Messages that stay: panels, role menus, sign-ups"
-msgstr "안내판, 역할 선택, 참가 신청처럼 계속 남는 메시지"
+msgid "Permanent messages such as panels, role menus and sign-ups"
+msgstr "안내판, 역할 선택, 참가 신청 등 계속 표시되는 메시지"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:153
-msgid "A question to one user who answers within a few minutes"
-msgstr "한 사람에게 묻고 몇 분 안에 답을 받는 질문"
+msgid "One-time questions to a user"
+msgstr "특정 사용자에 대한 일회성 질문"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:155
-msgid "Both give you a :class:`ComponentsContext`, here called ``ctx``."
-msgstr "두 방법 모두 :class:`ComponentsContext`\\ 를 받습니다. 여기서는 ``ctx``\\ 라고 부르겠습니다."
+msgid ""
+"In both cases, the context is a :class:`ComponentsContext` with the "
+"following attributes."
+msgstr "두 방식 모두 :class:`ComponentsContext`\\ 를 사용하며, 주요 속성은 다음과 같습니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:157
 msgid ""
-"``ctx.author``: who used the component, which can be somebody else than "
-"the user of the command"
-msgstr "``ctx.author``: 컴포넌트를 사용한 사람. 명령어를 사용한 사람과 다를 수 있습니다."
+"``ctx.author`` - The user who used the component. Can differ from the "
+"user of the command."
+msgstr "``ctx.author`` - 컴포넌트를 사용한 사용자. 명령어를 사용한 사용자와 다를 수 있습니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:158
-msgid "``ctx.custom_id``: the ``custom_id`` of the component"
-msgstr "``ctx.custom_id``: 컴포넌트의 ``custom_id``"
+msgid "``ctx.custom_id`` - The ``custom_id`` of the component"
+msgstr "``ctx.custom_id`` - 컴포넌트의 ``custom_id``"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:159
 msgid ""
-"``ctx.values``: a list of strings, either your own values or the IDs of "
-"the chosen users, roles and channels. It is empty for a button."
-msgstr ""
-"``ctx.values``: 고른 값의 문자열 리스트. 직접 적은 값이거나 사용자, 역할, 채널의 ID입니다. 버튼에서는 비어 "
-"있습니다."
+"``ctx.values`` - A list of strings with the selected values, or the IDs "
+"of the selected users, roles or channels. Empty for buttons."
+msgstr "``ctx.values`` - 선택한 값의 문자열 리스트. 사용자, 역할, 채널은 ID가 포함되며 버튼은 빈 리스트입니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:160
-msgid "``ctx.resolved_values``: the same as objects, in the same order"
-msgstr "``ctx.resolved_values``: 고른 값을 같은 순서의 객체로 담은 리스트"
+msgid "``ctx.resolved_values`` - The selected items as objects, in the same order"
+msgstr "``ctx.resolved_values`` - 선택한 항목의 객체 리스트. 순서는 ``ctx.values``\\ 와 같습니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:161
-msgid "``ctx.message``: the :class:`Message` with the component"
-msgstr "``ctx.message``: 컴포넌트가 있는 메시지. :class:`Message` 객체입니다."
+msgid "``ctx.message`` - The :class:`Message` that contains the component"
+msgstr "``ctx.message`` - 컴포넌트가 있는 :class:`Message`"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:164
-msgid "Values in the ``custom_id``"
-msgstr "``custom_id``\\ 에 값 담기"
+msgid "Storing values in the custom_id"
+msgstr "custom_id에 값 포함하기"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:166
 msgid ""
-"A ``custom_id`` can carry a value, such as the number of an event. One "
-"function with a regular expression then handles the buttons of all "
-"events."
-msgstr "``custom_id``\\ 에는 행사 번호 같은 값을 담을 수 있습니다. 정규식을 쓰면 함수 하나로 모든 행사의 버튼을 처리합니다."
+"A ``custom_id`` can contain a value, such as the ID of an event. With a "
+"regular expression, one handler can process the buttons of all events."
+msgstr ""
+"``custom_id``\\ 에는 이벤트 ID와 같은 값을 포함할 수 있습니다. 정규식을 사용하면 하나의 핸들러로 모든 이벤트의 "
+"버튼을 처리할 수 있습니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:169
 #, python-brace-format
@@ -539,33 +543,34 @@ msgstr ""
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:198
 msgid ""
-"The pattern has to match the whole ``custom_id``. ``ctx.custom_id_match``"
-" is the match object, and its groups are always text. Only 100 characters"
-" fit, so store longer data yourself and put its number into the "
-"``custom_id``."
+"The pattern must match the entire ``custom_id``. The match object is "
+"available as ``ctx.custom_id_match``, and its groups are strings. The "
+"``custom_id`` is limited to 100 characters, so store larger data "
+"separately and include only its ID."
 msgstr ""
-"정규식은 ``custom_id`` 전체와 일치해야 합니다. 일치한 결과는 ``ctx.custom_id_match``\\ 에 있으며,"
-" 그룹의 값은 항상 문자열입니다. ``custom_id``\\ 는 100자까지이므로 긴 데이터는 따로 저장하고 번호만 담으세요."
+"정규식은 ``custom_id`` 전체와 일치해야 합니다. 일치 결과는 ``ctx.custom_id_match``\\ 로 가져오며,"
+" 그룹의 값은 문자열입니다. ``custom_id``\\ 는 최대 100자이므로 긴 데이터는 별도로 저장하고 ID만 포함합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:203
 msgid ""
-"The buttons of old messages keep their old values. Check that the value "
-"still exists, as ``join`` does. Users do not see the ``custom_id``, but "
-"other bots can read it in the message. Do not put secrets into it."
+"The buttons of older messages keep their previous values. Check that the "
+"value still exists, as in ``join``. The ``custom_id`` is not displayed to"
+" users, but can be read by other bots. Do not include confidential "
+"information."
 msgstr ""
-"예전 메시지의 버튼에는 예전 값이 그대로 남아 있습니다. ``join``\\ 처럼 아직 있는 값인지 확인하세요. "
-"``custom_id``\\ 는 사용자에게 보이지 않지만 다른 봇이 메시지에서 읽을 수 있으므로, 비밀 정보를 담으면 안 됩니다."
+"이전에 전송한 메시지의 버튼에는 이전 값이 유지됩니다. 예제의 ``join``\\ 과 같이 유효한 값인지 확인해야 합니다. "
+"``custom_id``\\ 는 사용자에게 표시되지 않지만 다른 봇에서 읽을 수 있으므로 비밀 정보를 포함하지 않습니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:207
-msgid "Waiting for one of several components"
-msgstr "여러 컴포넌트 중 하나 기다리기"
+msgid "Waiting for multiple components"
+msgstr "여러 컴포넌트 기다리기"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:209
 msgid ""
-":meth:`Client.wait_for_component` accepts a list and returns the context "
-"of the first component that is used."
+"If a list is passed to :meth:`Client.wait_for_component`, the context of "
+"the first used component is returned."
 msgstr ""
-":meth:`Client.wait_for_component`\\ 에 리스트를 넣으면 그중 가장 먼저 사용한 컴포넌트의 컨텍스트를 "
+":meth:`Client.wait_for_component`\\ 에 리스트를 전달하면 가장 먼저 사용된 컴포넌트의 컨텍스트를 "
 "반환합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:211
@@ -637,48 +642,52 @@ msgstr ""
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:242
 msgid ""
-"The ``custom_id`` can also be a pattern, alone or in the list. The result"
-" has ``custom_id_match`` then."
+"The ``custom_id`` can also be a regular expression, including in a list. "
+"The result is available as ``custom_id_match``."
 msgstr ""
-"``custom_id`` 자리에는 정규식도 넣을 수 있고, 리스트에 섞어도 됩니다. 이때는 결과에 "
-"``custom_id_match``\\ 가 있습니다."
+"``custom_id`` 대신 정규식을 전달할 수 있으며 리스트에 함께 포함할 수도 있습니다. 일치 결과는 "
+"``custom_id_match``\\ 로 가져옵니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:243
 msgid ""
-"Without ``check``, the function takes the press of anybody, also in other"
-" messages with the same ``custom_id``."
-msgstr "``check``\\ 가 없으면 누가 눌러도 받습니다. ``custom_id``\\ 가 같은 다른 메시지의 버튼도 마찬가지입니다."
+"Without ``check``, components used by any user are accepted, including "
+"those in other messages with the same ``custom_id``."
+msgstr ""
+"``check``\\ 를 지정하지 않으면 모든 사용자의 입력을 받으며, ``custom_id``\\ 가 같은 다른 메시지의 "
+"컴포넌트도 포함됩니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:244
-msgid "Without ``timeout``, it waits until the bot stops."
-msgstr "``timeout``\\ 이 없으면 봇이 멈출 때까지 기다립니다."
+msgid "Without ``timeout``, the function waits until the bot is stopped."
+msgstr "``timeout``\\ 을 지정하지 않으면 봇이 종료될 때까지 대기합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:246
 msgid ""
-":meth:`Client.wait_for_global_component` waits for every ``custom_id``, "
-"in all servers of the bot. Give it a ``check`` such as ``lambda pressed: "
-"pressed.message.id == message.id``."
+":meth:`Client.wait_for_global_component` waits for components with any "
+"``custom_id`` in all servers. Always specify a ``check``, such as "
+"``lambda pressed: pressed.message.id == message.id``."
 msgstr ""
-":meth:`Client.wait_for_global_component`\\ 는 ``custom_id``\\ 와 관계없이 봇이 있는"
-" 모든 서버의 컴포넌트를 기다립니다. ``lambda pressed: pressed.message.id == message.id``"
-" 같은 ``check``\\ 를 꼭 함께 넣으세요."
+":meth:`Client.wait_for_global_component`\\ 는 ``custom_id``\\ 와 관계없이 모든 "
+"서버의 컴포넌트를 기다립니다. ``lambda pressed: pressed.message.id == message.id``\\ 와"
+" 같이 ``check``\\ 를 반드시 지정해야 합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:250
-msgid "Who gets a component"
-msgstr "처리하는 순서"
+msgid "Handler selection order"
+msgstr "핸들러 선택 순서"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:252
 msgid ""
-"Every press is handled in one place. The client asks from top to bottom, "
-"and stops where somebody takes it."
-msgstr "컴포넌트를 한 번 사용하면 한곳에서만 처리합니다. 클라이언트는 아래 표를 위에서부터 확인하고, 받는 곳을 찾으면 멈춥니다."
+"Each use of a component is handled in one place. The client checks the "
+"following handlers from top to bottom and stops at the first match."
+msgstr ""
+"컴포넌트 이벤트는 한 곳에서만 처리됩니다. 클라이언트는 다음 표의 순서대로 핸들러를 확인하고, 일치하는 핸들러를 찾으면 이후의 "
+"핸들러는 확인하지 않습니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:258
-msgid "Who is asked"
-msgstr "확인하는 곳"
+msgid "Handler"
+msgstr "핸들러"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:259
-msgid "Goes on to the next if"
+msgid "Skipped if"
 msgstr "다음으로 넘어가는 조건"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:260
@@ -686,8 +695,8 @@ msgid "``wait_for_component()``"
 msgstr "``wait_for_component()``"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:261
-msgid "the ``custom_id`` differs or ``check`` returns ``False``"
-msgstr "``custom_id``\\ 가 다르거나 ``check``\\ 가 ``False``\\ 를 반환함"
+msgid "The ``custom_id`` does not match, or ``check`` returns ``False``"
+msgstr "``custom_id``\\ 가 일치하지 않거나 ``check``\\ 가 ``False``\\ 를 반환"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:262
 msgid "``wait_for_global_component()``"
@@ -695,20 +704,20 @@ msgstr "``wait_for_global_component()``"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:263
 msgid "``check`` returns ``False``"
-msgstr "``check``\\ 가 ``False``\\ 를 반환함"
+msgstr "``check``\\ 가 ``False``\\ 를 반환"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:264
-msgid "All ``detect_component`` functions with exactly this ``custom_id``"
-msgstr "``custom_id``\\ 가 정확히 같은 ``detect_component`` 함수 모두"
+msgid "All ``detect_component`` handlers with an identical ``custom_id``"
+msgstr "``custom_id``\\ 가 동일한 모든 ``detect_component`` 핸들러"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:265
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:267
-msgid "there is none"
-msgstr "해당하는 함수가 없음"
+msgid "No handler exists"
+msgstr "해당하는 핸들러가 없음"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:266
-msgid "The first added ``detect_component`` function with a pattern that matches"
-msgstr "정규식이 일치하는 ``detect_component`` 함수 중 가장 먼저 추가한 것"
+msgid "The first registered ``detect_component`` handler with a matching pattern"
+msgstr "정규식이 일치하는 ``detect_component`` 핸들러 중 먼저 등록된 핸들러"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:268
 msgid "The event ``on_components_cancelled``"
@@ -716,9 +725,9 @@ msgstr "``on_components_cancelled`` 이벤트"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:271
 msgid ""
-"``/invite`` only takes the buttons from its host. This function answers "
-"everybody else."
-msgstr "``/invite``\\ 는 게임을 연 사람이 누른 버튼만 받습니다. 다른 사람에게는 아래 함수가 답합니다."
+"In the previous example, ``/invite`` accepts only the buttons clicked by "
+"the user of the command. The following handler responds to other users."
+msgstr "앞 예제의 ``/invite``\\ 는 명령어를 사용한 사용자의 입력만 받습니다. 다음은 그 외 사용자에게 응답하는 핸들러입니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:273
 msgid ""
@@ -746,44 +755,44 @@ msgstr ""
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:285
 msgid ""
-"If Mina uses ``/invite`` and presses **Start**, ``invite`` takes it, and "
-"``not_the_host`` is not asked. If Jun presses **Start**, ``check`` "
-"returns ``False``, so ``not_the_host`` answers."
+"If the user of ``/invite`` clicks **Start**, it is handled by ``invite``,"
+" and ``not_the_host`` is not called. If another user clicks **Start**, "
+"``check`` returns ``False`` and ``not_the_host`` is called."
 msgstr ""
-"민아가 ``/invite``\\ 를 사용하고 **시작**\\ 을 누르면 ``invite``\\ 가 받고, "
-"``not_the_host``\\ 는 실행되지 않습니다. 준이 **시작**\\ 을 누르면 ``check``\\ 가 "
-"``False``\\ 를 반환하므로 ``not_the_host``\\ 가 답합니다."
+"``/invite``\\ 를 사용한 사용자가 **시작**\\ 을 클릭하면 ``invite``\\ 에서 처리되고 "
+"``not_the_host``\\ 는 호출되지 않습니다. 다른 사용자가 클릭하면 ``check``\\ 가 ``False``\\ 를 "
+"반환하므로 ``not_the_host``\\ 가 호출됩니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:288
 msgid ""
-"If several functions wait for the same component, the one that has waited"
-" longest is asked first."
-msgstr "여러 함수가 같은 컴포넌트를 기다리고 있으면 가장 오래 기다린 함수부터 확인합니다."
+"If multiple functions wait for the same component, they are checked in "
+"the order in which they started waiting."
+msgstr "여러 함수가 같은 컴포넌트를 기다리는 경우 먼저 대기를 시작한 함수부터 확인합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:289
 msgid ""
-"If ``check`` raises an exception, the waiting function receives it, and "
-"the next one is asked."
-msgstr "``check``\\ 에서 예외가 나면 기다리던 함수로 전달되고, 컴포넌트는 다음 순서로 넘어갑니다."
+"If ``check`` raises an exception, it is raised in the waiting function, "
+"and the next handler is checked."
+msgstr "``check``\\ 에서 예외가 발생하면 대기 중인 함수로 전달되고 다음 핸들러를 확인합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:290
 msgid ""
-"If several functions have exactly the same ``custom_id``, they all run, "
-"in the order they were added. The first ``ctx.send()`` is the response, "
-"and every other one sends another message."
+"If multiple handlers have an identical ``custom_id``, all of them are "
+"called in the order of registration. The first ``ctx.send()`` is the "
+"response, the others are sent as follow-ups."
 msgstr ""
-"``custom_id``\\ 가 정확히 같은 함수가 여러 개면 추가한 순서대로 모두 실행됩니다. 첫 ``ctx.send()``\\ "
-"가 응답이 되고, 그다음부터는 메시지를 하나씩 더 보냅니다."
+"``custom_id``\\ 가 동일한 핸들러가 여러 개이면 등록한 순서대로 모두 호출됩니다. 첫 번째 "
+"``ctx.send()``\\ 가 첫 응답이 되고, 이후에는 후속 메시지로 전송됩니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:293
-msgid "Expired components"
-msgstr "만료된 컴포넌트"
+msgid "Handling expired components"
+msgstr "만료된 컴포넌트 처리하기"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:295
 msgid ""
-"If nobody takes a component, Discord tells the user that the interaction "
-"failed. A listener can answer instead."
-msgstr "컴포넌트를 받는 곳이 없으면 디스코드가 사용자에게 상호작용에 실패했다고 알립니다. 리스너를 두면 대신 안내할 수 있습니다."
+"If no handler matches, Discord displays that the interaction failed. "
+"Respond to such components with a listener."
+msgstr "일치하는 핸들러가 없으면 디스코드에 상호작용 실패가 표시됩니다. 리스너를 등록하면 이러한 컴포넌트에 응답할 수 있습니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:297
 msgid ""
@@ -797,58 +806,57 @@ msgstr ""
 "    await ctx.send(\"더 이상 쓸 수 없습니다. 명령어를 다시 사용해 주세요.\", hidden=True)"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:303
-msgid "This is how you avoid it:"
-msgstr "이런 일을 줄이려면 다음과 같이 하세요."
+msgid "The following measures reduce the number of expired components."
+msgstr "만료된 컴포넌트를 줄이려면 다음과 같이 구현합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:305
 msgid ""
-"Use ``detect_component`` for messages that stay. A waiting function is "
-"gone after a restart."
-msgstr "계속 남는 메시지에는 ``detect_component``\\ 를 씁니다. 기다리던 함수는 봇을 다시 실행하면 사라집니다."
+"Use ``detect_component`` for permanent messages. Waiting functions end "
+"when the bot is restarted."
+msgstr "계속 표시되는 메시지에는 ``detect_component``\\ 를 사용합니다. 대기 중인 함수는 봇을 다시 실행하면 종료됩니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:306
 msgid ""
-"Remove or disable the components after a ``TimeoutError``, as ``/invite``"
-" does."
-msgstr "``/invite``\\ 처럼 ``TimeoutError``\\ 가 발생하면 컴포넌트를 없애거나 비활성화합니다."
+"Remove or disable the components after a ``TimeoutError``, as in "
+"``/invite``."
+msgstr "``/invite``\\ 와 같이 ``TimeoutError``\\ 가 발생하면 컴포넌트를 제거하거나 비활성화합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:307
 msgid ""
-"If ``check`` refuses some users, add a function that answers them, such "
-"as ``not_the_host``."
-msgstr "``check``\\ 에서 거르는 사용자가 있다면 ``not_the_host``\\ 처럼 그 사용자에게 답할 함수를 추가합니다."
+"If ``check`` rejects users, register a handler that responds to them, "
+"such as ``not_the_host``."
+msgstr "``check``\\ 에서 사용자를 제한하는 경우 ``not_the_host``\\ 와 같이 응답할 핸들러를 등록합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:308
 msgid ""
-"If you change a ``custom_id`` in your code, keep a function for the old "
-"one."
-msgstr "코드에서 ``custom_id``\\ 를 바꿀 때는 예전 ``custom_id``\\ 를 처리하는 함수를 남겨 둡니다."
+"If the ``custom_id`` is changed in the code, keep a handler for the "
+"previous value."
+msgstr "코드에서 ``custom_id``\\ 를 변경하는 경우 이전 값을 처리하는 핸들러를 유지합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:310
 msgid ""
-"The event does not happen for buttons of a :class:`discord.ui.View`, "
-"which the client recognizes. If you answer other components in your own "
-"way, add them to the list ``client.ignore_component_custom_id``, as text "
-"or as a pattern. An error in your function causes another event, see "
-":doc:`guide_events`."
+"The event does not occur for the components of a "
+":class:`discord.ui.View`. If other components are handled outside of this"
+" package, add their ``custom_id`` or a pattern to the list "
+"``client.ignore_component_custom_id``. For exceptions raised in a "
+"handler, see :doc:`guide_events`."
 msgstr ""
-":class:`discord.ui.View`\\ 의 버튼은 클라이언트가 알아보므로 이 이벤트가 발생하지 않습니다. 그 밖에 직접 "
-"다른 방법으로 답하는 컴포넌트가 있다면 ``client.ignore_component_custom_id`` 리스트에 문자열이나 "
-"정규식으로 추가하세요. 함수에서 오류가 났을 때는 다른 이벤트가 발생하며, :doc:`guide_events`\\ 에서 설명합니다."
+":class:`discord.ui.View`\\ 의 컴포넌트에서는 이벤트가 발생하지 않습니다. 이 패키지 외의 방법으로 처리하는 "
+"컴포넌트가 있으면 ``client.ignore_component_custom_id`` 리스트에 ``custom_id`` 또는 "
+"정규식을 추가합니다. 핸들러에서 발생한 예외는 :doc:`guide_events`\\ 를 참고합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:315
-msgid "Disabling buttons after use"
-msgstr "사용한 버튼 비활성화하기"
+msgid "Disabling components"
+msgstr "컴포넌트 비활성화하기"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:317
 msgid ""
 "``components=[]`` removes all components. To keep them visible, disable "
-"them and send them again. ``/invite`` still has its buttons in variables."
-" A ``detect_component`` function finds them in ``ctx.message``."
+"them and update the message. In a ``detect_component`` handler, get the "
+"components from ``ctx.message``."
 msgstr ""
-"``components=[]``\\ 를 넣으면 컴포넌트가 모두 사라집니다. 보이게 남겨 두려면 비활성화해서 다시 보냅니다. "
-"``/invite``\\ 에는 버튼을 담은 변수가 남아 있지만, ``detect_component`` 함수에서는 "
-"``ctx.message``\\ 에서 버튼을 찾습니다."
+"``components=[]``\\ 를 전달하면 모든 컴포넌트가 제거됩니다. 컴포넌트를 표시한 상태로 유지하려면 비활성화한 뒤 "
+"메시지를 수정합니다. ``detect_component`` 핸들러에서는 ``ctx.message``\\ 에서 컴포넌트를 가져옵니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:320
 msgid ""
@@ -877,37 +885,36 @@ msgstr ""
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:333
 msgid ""
-"Two people can still press at almost the same time, before the message "
-"has changed. If only one may win, remember in your code who was first."
-msgstr ""
-"메시지가 바뀌기 전에 두 사람이 거의 동시에 누를 수도 있습니다. 한 사람만 받아야 한다면 누가 먼저 눌렀는지 코드에서 기억해 "
-"두세요."
+"Multiple users can click a button before the message is updated. If only "
+"one user is allowed, store the state in the code."
+msgstr "메시지가 수정되기 전에 여러 사용자가 동시에 클릭할 수 있습니다. 한 명만 허용하는 경우 코드에서 상태를 별도로 관리해야 합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:335
 msgid ""
-"``client.remove_detect_component(\"ask_team\")`` removes the function. It"
-" takes the ``custom_id`` or pattern that the function was made with."
+"To remove a handler, call "
+"``client.remove_detect_component(\"ask_team\")`` with the ``custom_id`` "
+"or pattern of the handler."
 msgstr ""
-"함수를 제거할 때는 ``client.remove_detect_component(\"ask_team\")``\\ 을 부릅니다. 함수를"
-" 만들 때 쓴 ``custom_id``\\ 나 정규식을 넣으면 됩니다."
+"핸들러를 제거하려면 ``client.remove_detect_component(\"ask_team\")``\\ 과 같이 핸들러의 "
+"``custom_id`` 또는 정규식을 전달합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:338
 msgid "See also"
-msgstr "함께 보기"
+msgstr "관련 문서"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:340
-msgid ":doc:`api_components`: all arguments of the buttons and menus"
-msgstr ":doc:`api_components`: 버튼과 메뉴의 모든 인수"
+msgid ":doc:`api_components` - Arguments of buttons and select menus"
+msgstr ":doc:`api_components` - 버튼과 선택 메뉴의 인수"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:341
-msgid ":doc:`guide_components_v2`: texts, images and layouts around the buttons"
-msgstr ":doc:`guide_components_v2`: 버튼과 함께 넣는 글, 이미지, 레이아웃"
+msgid ":doc:`guide_components_v2` - Layouts with text, images and components"
+msgstr ":doc:`guide_components_v2` - 텍스트, 이미지, 컴포넌트를 조합한 레이아웃"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:342
-msgid ":doc:`guide_permissions`: who may use a component"
-msgstr ":doc:`guide_permissions`: 컴포넌트를 사용할 수 있는 사람 정하기"
+msgid ":doc:`guide_permissions` - Restricting the use of components"
+msgstr ":doc:`guide_permissions` - 컴포넌트 사용 제한"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:343
-msgid ":doc:`guide_responses`: changing the message or sending a new one"
-msgstr ":doc:`guide_responses`: 메시지를 바꾸거나 새로 보내기"
+msgid ":doc:`guide_responses` - Editing messages and sending new ones"
+msgstr ":doc:`guide_responses` - 메시지 수정과 전송"
 
