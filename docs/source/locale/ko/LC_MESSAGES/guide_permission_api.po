@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 03:54+0900\n"
+"POT-Creation-Date: 2026-12-27 17:18+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -20,11 +20,415 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/guide_permission_api.rst:2
+#: ../repo/docs/source/guide_permission_api.rst:2
 msgid "Command permissions API"
 msgstr "명령어 권한 API"
 
-#: ../../source/guide_permission_api.rst:4
-msgid "This page is not written yet."
-msgstr "아직 준비 중인 페이지입니다."
+#: ../repo/docs/source/guide_permission_api.rst:6
+msgid ""
+"With this API, your code changes what administrators otherwise set by "
+"hand in the server settings under **Integrations**: who can use a command"
+" in their server, and in which channels. It is meant for a web dashboard "
+"where the administrators of a server log in with Discord."
+msgstr ""
+"서버 관리자는 서버 설정의 **연동**\\ 에서 명령어를 쓸 수 있는 사람과 채널을 정합니다. 이 API를 사용하면 같은 설정을 "
+"코드로 바꿀 수 있습니다. 서버 관리자가 디스코드 계정으로 로그인하는 웹 대시보드를 만들 때 사용합니다."
+
+#: ../repo/docs/source/guide_permission_api.rst:11
+msgid "This API has not been tried on the real Discord yet."
+msgstr "이 API는 아직 실제 디스코드에서 시험하지 않았습니다."
+
+#: ../repo/docs/source/guide_permission_api.rst:14
+msgid "Do you need it?"
+msgstr "이 API가 필요한 경우"
+
+#: ../repo/docs/source/guide_permission_api.rst:16
+msgid ""
+"For most bots, ``has_permission()`` is enough, because administrators can"
+" change the rest in Discord."
+msgstr ""
+"대부분의 봇에는 ``has_permission()``\\ 만으로 충분합니다. 나머지는 서버 관리자가 디스코드에서 직접 바꿀 수 있기"
+" 때문입니다."
+
+#: ../repo/docs/source/guide_permission_api.rst:18
+msgid ""
+"``has_permission()`` names the permissions that a member needs. It is "
+"part of the code and applies to all servers, see the guide "
+":doc:`guide_permissions`. This API allows or forbids a command for "
+"certain roles, members and channels of one server. It can do that at any "
+"time, but only in the name of someone who manages the server."
+msgstr ""
+"``has_permission()``\\ 에는 명령어를 쓰는 데 필요한 권한을 적습니다. 봇의 코드에 들어 있고 모든 서버에 "
+"적용됩니다. 자세한 내용은 :doc:`guide_permissions` 가이드에 있습니다. 이 API는 서버 하나에서 특정 역할, "
+"멤버, 채널에 명령어를 허용하거나 막습니다. 언제든지 바꿀 수 있지만, 그 서버를 관리하는 사람의 이름으로만 할 수 있습니다."
+
+#: ../repo/docs/source/guide_permission_api.rst:22
+msgid "What you need"
+msgstr "준비할 것"
+
+#: ../repo/docs/source/guide_permission_api.rst:24
+msgid ""
+"**An access token of a user** with the scope "
+"``applications.commands.permissions.update``. The token of the bot does "
+"not work."
+msgstr ""
+"**사용자의 액세스 토큰.** ``applications.commands.permissions.update`` 범위(scope)를 "
+"허용한 토큰이어야 합니다. 봇 토큰은 쓸 수 없습니다."
+
+#: ../repo/docs/source/guide_permission_api.rst:25
+msgid ""
+"**The rights of this user.** They need the permissions Manage Server and "
+"Manage Roles in the server. They also have to be able to use the command,"
+" and to manage the roles, members and channels in question."
+msgstr ""
+"**그 사용자의 권한.** 서버에서 서버 관리와 역할 관리 권한이 있어야 합니다. 그 명령어를 직접 쓸 수 있어야 하고, 설정하려는"
+" 역할, 멤버, 채널도 관리할 수 있어야 합니다."
+
+#: ../repo/docs/source/guide_permission_api.rst:26
+msgid ""
+"**The IDs** of the application, the server and the command, see "
+":ref:`below <permission-api-ids>`."
+msgstr "**앱, 서버, 명령어의 ID.** 찾는 방법은 :ref:`아래 <permission-api-ids>`\\ 에 있습니다."
+
+#: ../repo/docs/source/guide_permission_api.rst:28
+msgid ""
+"A dashboard gets the token when an administrator logs in, through "
+"Discord's `authorization code grant "
+"<https://docs.discord.com/developers/topics/oauth2#authorization-code-"
+"grant>`__. To try the API on your own server, the `client credentials "
+"grant <https://docs.discord.com/developers/topics/oauth2#client-"
+"credentials-grant>`__ gives you a token of your own account, unless the "
+"application belongs to a team. Keep these tokens as secret as the token "
+"of the bot. They expire after some time."
+msgstr ""
+"대시보드에서는 서버 관리자가 로그인할 때 디스코드의 `authorization code grant "
+"<https://docs.discord.com/developers/topics/oauth2#authorization-code-"
+"grant>`__\\ 로 토큰을 받습니다. 내 서버에서 먼저 써 보고 싶다면 `client credentials grant "
+"<https://docs.discord.com/developers/topics/oauth2#client-credentials-"
+"grant>`__\\ 로 내 계정의 토큰을 받을 수 있습니다. 단, 팀이 소유한 앱에서는 받을 수 없습니다. 이 토큰도 봇 토큰처럼"
+" 다른 사람에게 보이지 않게 보관하세요. 토큰은 일정 시간이 지나면 만료됩니다."
+
+#: ../repo/docs/source/guide_permission_api.rst:33
+msgid "Allowing a command for a role"
+msgstr "역할에 명령어 허용하기"
+
+#: ../repo/docs/source/guide_permission_api.rst:35
+msgid ""
+"import aiohttp\n"
+"\n"
+"\n"
+"async def allow_role(token: str, guild_id: int, command_id: int, role_id:"
+" int):\n"
+"    new = interaction.CommandPermission(\n"
+"        role_id, interaction.CommandPermissionType.ROLE, True\n"
+"    )\n"
+"    command = (client.application_id, guild_id, command_id)\n"
+"    async with aiohttp.ClientSession() as session:\n"
+"        api = interaction.CommandPermissionsAPI(session, token)\n"
+"        try:\n"
+"            current = await api.fetch_command_permissions(*command)\n"
+"            entries = [x for x in current.permissions if x.id != role_id]"
+"\n"
+"        except discord.NotFound:\n"
+"            entries = []  # Nothing has been set for this command yet.\n"
+"        await api.edit_command_permissions(*command, [*entries, new])"
+msgstr ""
+"import aiohttp\n"
+"\n"
+"\n"
+"async def allow_role(token: str, guild_id: int, command_id: int, role_id:"
+" int):\n"
+"    new = interaction.CommandPermission(\n"
+"        role_id, interaction.CommandPermissionType.ROLE, True\n"
+"    )\n"
+"    command = (client.application_id, guild_id, command_id)\n"
+"    async with aiohttp.ClientSession() as session:\n"
+"        api = interaction.CommandPermissionsAPI(session, token)\n"
+"        try:\n"
+"            current = await api.fetch_command_permissions(*command)\n"
+"            entries = [x for x in current.permissions if x.id != role_id]"
+"\n"
+"        except discord.NotFound:\n"
+"            entries = []  # 이 명령어에는 아직 설정이 없습니다.\n"
+"        await api.edit_command_permissions(*command, [*entries, new])"
+
+#: ../repo/docs/source/guide_permission_api.rst:54
+msgid ""
+":meth:`~CommandPermissionsAPI.edit_command_permissions` replaces all "
+"entries of the command. That is why the function reads the entries first,"
+" takes out an old one for the same role, and sends the others again "
+"together with the new one. Pass the token as Discord gives it to you, "
+"without ``Bearer`` in front."
+msgstr ""
+":meth:`~CommandPermissionsAPI.edit_command_permissions`\\ 는 명령어의 기존 항목을 "
+"모두 새 항목으로 바꿉니다. 그래서 이 함수는 먼저 항목을 읽고, 같은 역할의 옛 항목을 뺀 다음, 나머지를 새 항목과 함께 다시 "
+"보냅니다. 토큰은 앞에 ``Bearer``\\ 를 붙이지 말고 디스코드에서 받은 그대로 넘기세요."
+
+#: ../repo/docs/source/guide_permission_api.rst:59
+msgid "Roles, members and channels"
+msgstr "역할, 멤버, 채널"
+
+#: ../repo/docs/source/guide_permission_api.rst:61
+msgid ""
+"An entry is a :class:`CommandPermission` with an ID, a type, and ``True``"
+" to allow the command or ``False`` to forbid it."
+msgstr ""
+"항목 하나는 :class:`CommandPermission` 객체이며, ID와 유형을 적습니다. 마지막 값이 ``True``\\ "
+"이면 명령어를 허용하고 ``False``\\ 이면 막습니다."
+
+#: ../repo/docs/source/guide_permission_api.rst:67
+msgid "For"
+msgstr "대상"
+
+#: ../repo/docs/source/guide_permission_api.rst:68
+msgid "Entry"
+msgstr "항목"
+
+#: ../repo/docs/source/guide_permission_api.rst:69
+msgid "A role"
+msgstr "역할"
+
+#: ../repo/docs/source/guide_permission_api.rst:70
+msgid "``CommandPermission(role_id, CommandPermissionType.ROLE, True)``"
+msgstr "``CommandPermission(role_id, CommandPermissionType.ROLE, True)``"
+
+#: ../repo/docs/source/guide_permission_api.rst:71
+msgid "A member"
+msgstr "멤버"
+
+#: ../repo/docs/source/guide_permission_api.rst:72
+msgid "``CommandPermission(user_id, CommandPermissionType.USER, True)``"
+msgstr "``CommandPermission(user_id, CommandPermissionType.USER, True)``"
+
+#: ../repo/docs/source/guide_permission_api.rst:73
+msgid "A channel"
+msgstr "채널"
+
+#: ../repo/docs/source/guide_permission_api.rst:74
+msgid "``CommandPermission(channel_id, CommandPermissionType.CHANNEL, True)``"
+msgstr "``CommandPermission(channel_id, CommandPermissionType.CHANNEL, True)``"
+
+#: ../repo/docs/source/guide_permission_api.rst:75
+msgid "Everyone"
+msgstr "모든 멤버"
+
+#: ../repo/docs/source/guide_permission_api.rst:76
+msgid "``CommandPermission.everyone(guild_id, False)``"
+msgstr "``CommandPermission.everyone(guild_id, False)``"
+
+#: ../repo/docs/source/guide_permission_api.rst:77
+msgid "All channels"
+msgstr "모든 채널"
+
+#: ../repo/docs/source/guide_permission_api.rst:78
+msgid "``CommandPermission.all_channels(guild_id, False)``"
+msgstr "``CommandPermission.all_channels(guild_id, False)``"
+
+#: ../repo/docs/source/guide_permission_api.rst:80
+msgid ""
+"This function gets the ``api`` of the first example, and allows a command"
+" only for one role and only in one channel:"
+msgstr "다음 함수는 첫 예제의 ``api``\\ 를 받아, 역할 하나에만, 채널 하나에서만 명령어를 허용합니다."
+
+#: ../repo/docs/source/guide_permission_api.rst:82
+msgid ""
+"async def limit_to(api, guild_id: int, command_id: int, role_id: int, "
+"channel_id: int):\n"
+"    entry, kind = interaction.CommandPermission, "
+"interaction.CommandPermissionType\n"
+"    await api.edit_command_permissions(\n"
+"        client.application_id,\n"
+"        guild_id,\n"
+"        command_id,\n"
+"        [\n"
+"            entry.everyone(guild_id, False),\n"
+"            entry(role_id, kind.ROLE, True),\n"
+"            entry.all_channels(guild_id, False),\n"
+"            entry(channel_id, kind.CHANNEL, True),\n"
+"        ],\n"
+"    )"
+msgstr ""
+"async def limit_to(api, guild_id: int, command_id: int, role_id: int, "
+"channel_id: int):\n"
+"    entry, kind = interaction.CommandPermission, "
+"interaction.CommandPermissionType\n"
+"    await api.edit_command_permissions(\n"
+"        client.application_id,\n"
+"        guild_id,\n"
+"        command_id,\n"
+"        [\n"
+"            entry.everyone(guild_id, False),\n"
+"            entry(role_id, kind.ROLE, True),\n"
+"            entry.all_channels(guild_id, False),\n"
+"            entry(channel_id, kind.CHANNEL, True),\n"
+"        ],\n"
+"    )"
+
+#: ../repo/docs/source/guide_permission_api.rst:98
+msgid ""
+"A command can have up to 100 entries, and only one for each role, member "
+"or channel."
+msgstr "항목은 명령어마다 100개까지이고, 같은 역할, 멤버, 채널에는 하나만 둘 수 있습니다."
+
+#: ../repo/docs/source/guide_permission_api.rst:99
+msgid "An empty list removes all entries of the command."
+msgstr "빈 리스트를 보내면 명령어의 항목이 모두 삭제됩니다."
+
+#: ../repo/docs/source/guide_permission_api.rst:100
+msgid "Administrators can still use every command."
+msgstr "서버의 관리자는 설정과 관계없이 모든 명령어를 쓸 수 있습니다."
+
+#: ../repo/docs/source/guide_permission_api.rst:103
+msgid "Showing the current settings"
+msgstr "현재 설정 보기"
+
+#: ../repo/docs/source/guide_permission_api.rst:105
+msgid ""
+"async def show_settings(api, guild_id: int):\n"
+"    found = await "
+"api.fetch_guild_command_permissions(client.application_id, guild_id)\n"
+"    for command in found:\n"
+"        for entry in command.permissions:\n"
+"            print(command.id, entry.type.name, entry.id, entry.permission)"
+msgstr ""
+"async def show_settings(api, guild_id: int):\n"
+"    found = await "
+"api.fetch_guild_command_permissions(client.application_id, guild_id)\n"
+"    for command in found:\n"
+"        for entry in command.permissions:\n"
+"            print(command.id, entry.type.name, entry.id, entry.permission)"
+
+#: ../repo/docs/source/guide_permission_api.rst:113
+msgid ""
+":meth:`~CommandPermissionsAPI.fetch_guild_command_permissions` returns "
+"one object for each command that has entries. If the ``id`` of an object "
+"is that of the application, its entries apply to all commands without "
+"entries of their own."
+msgstr ""
+":meth:`~CommandPermissionsAPI.fetch_guild_command_permissions`\\ 는 항목이 있는"
+" 명령어마다 객체를 하나씩 반환합니다. 객체의 ``id``\\ 가 앱의 ID와 같다면, 따로 항목을 두지 않은 모든 명령어에 "
+"적용되는 설정입니다."
+
+#: ../repo/docs/source/guide_permission_api.rst:119
+msgid "Where to find the IDs"
+msgstr "ID를 찾는 곳"
+
+#: ../repo/docs/source/guide_permission_api.rst:125
+msgid "ID"
+msgstr "ID"
+
+#: ../repo/docs/source/guide_permission_api.rst:126
+msgid "Where"
+msgstr "찾는 곳"
+
+#: ../repo/docs/source/guide_permission_api.rst:127
+msgid "Application"
+msgstr "앱"
+
+#: ../repo/docs/source/guide_permission_api.rst:128
+msgid ""
+"``client.application_id`` once the bot is logged in, or the page "
+"**General Information** of the Developer Portal"
+msgstr ""
+"봇이 로그인한 뒤의 ``client.application_id``, 또는 Developer Portal의 **General "
+"Information** 페이지"
+
+#: ../repo/docs/source/guide_permission_api.rst:129
+msgid "Command"
+msgstr "명령어"
+
+#: ../repo/docs/source/guide_permission_api.rst:130
+msgid ""
+"``(await client.fetch_commands())[0][\"slowmode\"].id`` for the slash "
+"command ``/slowmode``. Use ``fetch_guild_commands(guild_id)`` for the "
+"commands of a single server."
+msgstr ""
+"슬래시 명령어 ``/slowmode``\\ 라면 ``(await "
+"client.fetch_commands())[0][\"slowmode\"].id``. 서버 명령어는 "
+"``fetch_guild_commands(guild_id)``\\ 로 가져옵니다."
+
+#: ../repo/docs/source/guide_permission_api.rst:131
+msgid "Server, role, member, channel"
+msgstr "서버, 역할, 멤버, 채널"
+
+#: ../repo/docs/source/guide_permission_api.rst:132
+msgid ""
+"The attribute ``id`` of the objects of discord.py, such as "
+"``ctx.guild.id``. You can also pass the objects themselves."
+msgstr "``ctx.guild.id``\\ 처럼 discord.py 객체의 ``id`` 속성. 객체를 그대로 넘겨도 됩니다."
+
+#: ../repo/docs/source/guide_permission_api.rst:135
+msgid "Errors"
+msgstr "오류"
+
+#: ../repo/docs/source/guide_permission_api.rst:141
+msgid "Exception"
+msgstr "예외"
+
+#: ../repo/docs/source/guide_permission_api.rst:142
+msgid "Reason"
+msgstr "원인"
+
+#: ../repo/docs/source/guide_permission_api.rst:143
+msgid "``ValueError``"
+msgstr "``ValueError``"
+
+#: ../repo/docs/source/guide_permission_api.rst:144
+msgid ""
+"The token begins with ``Bot`` or ``Bearer``, or there are too many "
+"entries or two for the same target."
+msgstr "토큰이 ``Bot``\\ 이나 ``Bearer``\\ 로 시작합니다. 또는 항목이 너무 많거나, 같은 대상의 항목이 두 개 있습니다."
+
+#: ../repo/docs/source/guide_permission_api.rst:145
+msgid ":exc:`discord.Forbidden`"
+msgstr ":exc:`discord.Forbidden`"
+
+#: ../repo/docs/source/guide_permission_api.rst:146
+msgid "The user may not change these settings."
+msgstr "사용자에게 이 설정을 바꿀 권한이 없습니다."
+
+#: ../repo/docs/source/guide_permission_api.rst:147
+msgid ":exc:`discord.NotFound`"
+msgstr ":exc:`discord.NotFound`"
+
+#: ../repo/docs/source/guide_permission_api.rst:148
+msgid "The command does not exist, or nothing has been set for it."
+msgstr "명령어가 없거나, 명령어에 정해 둔 설정이 없습니다."
+
+#: ../repo/docs/source/guide_permission_api.rst:149
+msgid ":exc:`discord.HTTPException`"
+msgstr ":exc:`discord.HTTPException`"
+
+#: ../repo/docs/source/guide_permission_api.rst:150
+msgid ""
+"Everything else that Discord refuses, such as an expired token with the "
+"``status`` 401. The two exceptions above belong to it too."
+msgstr ""
+"그 밖에 디스코드가 요청을 거절했습니다. 예를 들어 토큰이 만료되었다면 ``status``\\ 가 401입니다. 위의 두 예외도 이"
+" 예외에 속합니다."
+
+#: ../repo/docs/source/guide_permission_api.rst:152
+msgid ""
+"If there are too many requests, the methods wait as long as Discord asks "
+"for and try again, with five requests at most. This can take a while. Use"
+" :func:`asyncio.wait_for` if your website has to answer in time."
+msgstr ""
+"요청이 너무 많으면 디스코드가 알려 준 시간만큼 기다렸다가 다시 보냅니다. 요청은 모두 합쳐 다섯 번까지 보냅니다. 오래 걸릴 수 "
+"있으므로, 웹사이트가 제때 응답해야 한다면 :func:`asyncio.wait_for`\\ 를 사용하세요."
+
+#: ../repo/docs/source/guide_permission_api.rst:156
+msgid "See also"
+msgstr "함께 보기"
+
+#: ../repo/docs/source/guide_permission_api.rst:158
+msgid ":doc:`api_permissions`: all methods and attributes in the API reference"
+msgstr ":doc:`api_permissions`: API 레퍼런스의 모든 메서드와 속성"
+
+#: ../repo/docs/source/guide_permission_api.rst:159
+msgid ":doc:`guide_permissions`: the guide on the settings in the code of the bot"
+msgstr ":doc:`guide_permissions`: 봇의 코드로 정하는 설정을 다루는 가이드"
+
+#: ../repo/docs/source/guide_permission_api.rst:160
+msgid ":doc:`guide_synchronization`: fetching and managing registered commands"
+msgstr ":doc:`guide_synchronization`: 등록된 명령어를 가져오고 관리하는 방법"
 
