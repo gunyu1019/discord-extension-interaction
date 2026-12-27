@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 03:54+0900\n"
+"POT-Creation-Date: 2026-12-27 13:28+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -20,11 +20,712 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/tutorial_options.rst:2
+#: ../repo/docs/source/tutorial_options.rst:2
 msgid "Adding options"
 msgstr "옵션 추가하기"
 
-#: ../../source/tutorial_options.rst:4
-msgid "This page is not written yet."
-msgstr "아직 준비 중인 페이지입니다."
+#: ../repo/docs/source/tutorial_options.rst:6
+msgid ""
+"In this chapter your commands ask the user for values. With ``/roll`` the"
+" user rolls a die and chooses how many sides it has, and with ``/coffee``"
+" the user buys another member a coffee."
+msgstr ""
+"이번 장에서는 사용자에게 값을 입력받는 명령어를 만듭니다. ``/roll``\\ 은 원하는 면의 수로 주사위를 굴리고, "
+"``/coffee``\\ 는 다른 멤버에게 커피를 사 줍니다."
+
+#: ../repo/docs/source/tutorial_options.rst:10
+msgid "The code"
+msgstr "코드"
+
+#: ../repo/docs/source/tutorial_options.rst:12
+msgid ""
+"Start with ``/roll``. Put the function below ``lunch``, and the last line"
+" below the other ``client.add_interaction_command()`` lines."
+msgstr ""
+"먼저 ``/roll``\\ 을 만듭니다. 함수는 ``lunch`` 아래에, 마지막 줄은 다른 "
+"``client.add_interaction_command()`` 줄 아래에 넣으세요."
+
+#: ../repo/docs/source/tutorial_options.rst:15
+#, python-brace-format
+msgid ""
+"@interaction.command(description=\"Roll a die\")\n"
+"@interaction.option(\n"
+"    name=\"sides\", description=\"Number of sides\", min_value=2, "
+"max_value=100\n"
+")\n"
+"async def roll(ctx: interaction.ApplicationContext, sides: int = 6):\n"
+"    await ctx.send(f\"You rolled {random.randint(1, sides)}.\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(roll)"
+msgstr ""
+"@interaction.command(description=\"주사위를 굴립니다\")\n"
+"@interaction.option(\n"
+"    name=\"sides\", description=\"주사위 면의 수\", min_value=2, max_value=100\n"
+")\n"
+"async def roll(ctx: interaction.ApplicationContext, sides: int = 6):\n"
+"    await ctx.send(f\"주사위 결과: {random.randint(1, sides)}\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(roll)"
+
+#: ../repo/docs/source/tutorial_options.rst:28
+msgid "Run it"
+msgstr "실행하기"
+
+#: ../repo/docs/source/tutorial_options.rst:30
+msgid ""
+"Restart the bot, type ``/roll`` in your server and choose the command. "
+"Discord shows that it has an option called ``sides``. Try three things."
+msgstr ""
+"봇을 다시 실행하고, 서버에서 ``/roll``\\ 을 입력해 명령어를 고르세요. 이 명령어에 ``sides``\\ 라는 옵션이 "
+"있다고 표시됩니다. 다음 세 가지를 해 보세요."
+
+#: ../repo/docs/source/tutorial_options.rst:33
+msgid ""
+"Enter ``20`` for ``sides``. The bot answers with a number from 1 to 20, "
+"for example \"You rolled 14.\""
+msgstr "``sides``\\ 에 ``20``\\ 을 입력합니다. 봇이 \"주사위 결과: 14\"처럼 1부터 20 사이의 숫자로 답합니다."
+
+#: ../repo/docs/source/tutorial_options.rst:34
+msgid "Leave ``sides`` out. Now the number is from 1 to 6."
+msgstr "``sides``\\ 를 비워 둡니다. 이번에는 1부터 6 사이의 숫자가 나옵니다."
+
+#: ../repo/docs/source/tutorial_options.rst:35
+msgid ""
+"Enter ``1``, or a word. Discord refuses the value and does not send the "
+"command."
+msgstr "``1``\\ 이나 글자를 입력합니다. 디스코드가 값을 받아 주지 않고, 명령어도 전송되지 않습니다."
+
+#: ../repo/docs/source/tutorial_options.rst:38
+msgid "How it works"
+msgstr "코드 살펴보기"
+
+#: ../repo/docs/source/tutorial_options.rst:41
+msgid "Options are parameters"
+msgstr "옵션은 매개변수"
+
+#: ../repo/docs/source/tutorial_options.rst:43
+msgid ""
+"An *option* is a value that the user fills in after the name of the "
+"command. In your code, every parameter after ``ctx`` is an option, so "
+"``roll`` has one with the name ``sides``."
+msgstr ""
+"*옵션*\\ 은 사용자가 명령어 이름 뒤에 입력하는 값입니다. 코드에서는 ``ctx`` 뒤에 오는 매개변수가 모두 옵션이 됩니다. "
+"그래서 ``roll``\\ 에는 ``sides``\\ 라는 옵션이 있습니다."
+
+#: ../repo/docs/source/tutorial_options.rst:46
+msgid ""
+"When the client calls the function, ``sides`` is what the user entered. "
+"``random.randint(1, sides)`` then picks a whole number from 1 to "
+"``sides``."
+msgstr ""
+"함수가 실행될 때 ``sides``\\ 에는 사용자가 입력한 값이 들어 있습니다. ``random.randint(1, "
+"sides)``\\ 는 1부터 ``sides``\\ 까지의 정수 중 하나를 무작위로 고릅니다."
+
+#: ../repo/docs/source/tutorial_options.rst:50
+msgid "Type hints"
+msgstr "타입 힌트"
+
+#: ../repo/docs/source/tutorial_options.rst:52
+msgid ""
+"Normally, a type hint like ``int`` has no effect when a program runs. "
+"Here it has one: the package reads it and tells Discord the type of the "
+"option."
+msgstr ""
+"``int`` 같은 타입 힌트는 원래 프로그램이 실행될 때 아무 영향을 주지 않습니다. 하지만 여기서는 다릅니다. 이 패키지가 타입"
+" 힌트를 읽어서 옵션의 타입을 디스코드에 알려 줍니다."
+
+#: ../repo/docs/source/tutorial_options.rst:55
+msgid ""
+"Discord then shows an input that fits the type, and refuses wrong values "
+"before your function runs. That is why ``roll`` does not check or convert"
+" anything. ``sides`` is always an ``int``."
+msgstr ""
+"그러면 디스코드는 타입에 맞는 입력란을 보여 주고, 잘못된 값은 함수가 실행되기 전에 막아 줍니다. 그래서 ``roll``\\ 에는"
+" 값을 검사하거나 변환하는 코드가 없습니다. ``sides``\\ 는 항상 ``int``\\ 입니다."
+
+#: ../repo/docs/source/tutorial_options.rst:62
+msgid "Type hint"
+msgstr "타입 힌트"
+
+#: ../repo/docs/source/tutorial_options.rst:63
+msgid "What the user enters"
+msgstr "사용자가 입력하는 것"
+
+#: ../repo/docs/source/tutorial_options.rst:64
+msgid "What the function receives"
+msgstr "함수가 받는 값"
+
+#: ../repo/docs/source/tutorial_options.rst:65
+msgid "``str``"
+msgstr "``str``"
+
+#: ../repo/docs/source/tutorial_options.rst:66
+msgid "A text"
+msgstr "글자"
+
+#: ../repo/docs/source/tutorial_options.rst:67
+msgid "The text"
+msgstr "입력한 문자열"
+
+#: ../repo/docs/source/tutorial_options.rst:68
+msgid "``int``"
+msgstr "``int``"
+
+#: ../repo/docs/source/tutorial_options.rst:69
+msgid "A whole number"
+msgstr "정수"
+
+#: ../repo/docs/source/tutorial_options.rst:70
+msgid "The number"
+msgstr "입력한 정수"
+
+#: ../repo/docs/source/tutorial_options.rst:71
+msgid "``float``"
+msgstr "``float``"
+
+#: ../repo/docs/source/tutorial_options.rst:72
+msgid "A number, also with decimals"
+msgstr "소수를 포함한 숫자"
+
+#: ../repo/docs/source/tutorial_options.rst:73
+msgid "The number as a ``float``, so ``3.0`` for 3"
+msgstr "``float`` 값. 3을 입력하면 ``3.0``\\ 을 받습니다"
+
+#: ../repo/docs/source/tutorial_options.rst:74
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../repo/docs/source/tutorial_options.rst:75
+msgid "True or False"
+msgstr "True 또는 False"
+
+#: ../repo/docs/source/tutorial_options.rst:76
+msgid "``True`` or ``False``"
+msgstr "``True`` 또는 ``False``"
+
+#: ../repo/docs/source/tutorial_options.rst:77
+msgid "``discord.Member``"
+msgstr "``discord.Member``"
+
+#: ../repo/docs/source/tutorial_options.rst:78
+msgid "A user from a list"
+msgstr "목록에서 고른 사용자"
+
+#: ../repo/docs/source/tutorial_options.rst:79
+msgid ""
+"A :class:`discord.Member`, or a :class:`discord.User` if the user is not "
+"in the server"
+msgstr ":class:`discord.Member`. 서버에 없는 사용자라면 :class:`discord.User`"
+
+#: ../repo/docs/source/tutorial_options.rst:80
+msgid "``discord.TextChannel``"
+msgstr "``discord.TextChannel``"
+
+#: ../repo/docs/source/tutorial_options.rst:81
+msgid "A text channel from a list"
+msgstr "목록에서 고른 텍스트 채널"
+
+#: ../repo/docs/source/tutorial_options.rst:82
+msgid "A :class:`discord.TextChannel`"
+msgstr ":class:`discord.TextChannel`"
+
+#: ../repo/docs/source/tutorial_options.rst:83
+msgid "``discord.Role``"
+msgstr "``discord.Role``"
+
+#: ../repo/docs/source/tutorial_options.rst:84
+msgid "A role from a list"
+msgstr "목록에서 고른 역할"
+
+#: ../repo/docs/source/tutorial_options.rst:85
+msgid "A :class:`discord.Role`"
+msgstr ":class:`discord.Role`"
+
+#: ../repo/docs/source/tutorial_options.rst:86
+msgid "``discord.Attachment``"
+msgstr "``discord.Attachment``"
+
+#: ../repo/docs/source/tutorial_options.rst:87
+msgid "A file to upload"
+msgstr "업로드할 파일"
+
+#: ../repo/docs/source/tutorial_options.rst:88
+msgid "A :class:`discord.Attachment`"
+msgstr ":class:`discord.Attachment`"
+
+#: ../repo/docs/source/tutorial_options.rst:90
+msgid ""
+"The guide :doc:`guide_options` shows all types, such as those of the "
+"other channels."
+msgstr "다른 종류의 채널을 비롯한 모든 타입은 :doc:`guide_options` 가이드에서 볼 수 있습니다."
+
+#: ../repo/docs/source/tutorial_options.rst:93
+msgid "Default values"
+msgstr "기본값"
+
+#: ../repo/docs/source/tutorial_options.rst:95
+msgid ""
+"A default value makes an option optional. With ``sides: int = 6``, the "
+"user can leave the option out, and ``sides`` is 6 then. With ``sides: "
+"int``, Discord does not send the command until the option is filled in."
+msgstr ""
+"매개변수에 기본값이 있으면 옵션을 비워 둘 수 있습니다. ``sides: int = 6``\\ 에서는 사용자가 옵션을 비워 두면 "
+"``sides``\\ 가 6이 됩니다. ``sides: int``\\ 라고만 쓰면 옵션을 채워야 명령어를 보낼 수 있습니다."
+
+#: ../repo/docs/source/tutorial_options.rst:100
+msgid "Description and limits"
+msgstr "설명과 범위"
+
+#: ../repo/docs/source/tutorial_options.rst:102
+#, python-brace-format
+msgid ""
+"@interaction.option(\n"
+"    name=\"sides\", description=\"Number of sides\", min_value=2, "
+"max_value=100\n"
+")\n"
+"async def roll(ctx: interaction.ApplicationContext, sides: int = 6):\n"
+"    await ctx.send(f\"You rolled {random.randint(1, sides)}.\")"
+msgstr ""
+"@interaction.option(\n"
+"    name=\"sides\", description=\"주사위 면의 수\", min_value=2, max_value=100\n"
+")\n"
+"async def roll(ctx: interaction.ApplicationContext, sides: int = 6):\n"
+"    await ctx.send(f\"주사위 결과: {random.randint(1, sides)}\")"
+
+#: ../repo/docs/source/tutorial_options.rst:110
+msgid ""
+"The decorator :func:`@interaction.option <option>` adds details to the "
+"parameter that has the same ``name``."
+msgstr ""
+":func:`@interaction.option <option>` 데코레이터는 ``name``\\ 과 이름이 같은 매개변수에 자세한"
+" 정보를 더합니다."
+
+#: ../repo/docs/source/tutorial_options.rst:112
+msgid ""
+"``description`` tells the user what the option is for. ``min_value`` and "
+"``max_value`` are the smallest and the largest number that Discord "
+"accepts."
+msgstr ""
+"``description``\\ 은 사용자에게 보여 줄 옵션 설명입니다. ``min_value``\\ 와 "
+"``max_value``\\ 는 입력할 수 있는 가장 작은 수와 가장 큰 수입니다."
+
+#: ../repo/docs/source/tutorial_options.rst:115
+msgid ""
+"Without the decorator, ``sides`` is still an option, but with the "
+"description \"No description.\" and without limits. A user could enter "
+"``0`` then, and ``random.randint(1, 0)`` is an error."
+msgstr ""
+"데코레이터가 없어도 ``sides``\\ 는 옵션이 됩니다. 다만 설명은 \"No description.\"이 되고, 범위 제한도 "
+"없습니다. 그러면 사용자가 ``0``\\ 을 입력할 수 있는데, ``random.randint(1, 0)``\\ 은 오류를 냅니다."
+
+#: ../repo/docs/source/tutorial_options.rst:118
+msgid ""
+"Write ``@interaction.command`` in the first line, and "
+"``@interaction.option`` between it and the function."
+msgstr ""
+"``@interaction.command``\\ 는 맨 윗줄에 쓰고, ``@interaction.option``\\ 은 그 줄과 "
+"함수 사이에 쓰세요."
+
+#: ../repo/docs/source/tutorial_options.rst:121
+msgid "Offer choices"
+msgstr "선택지 보여 주기"
+
+#: ../repo/docs/source/tutorial_options.rst:123
+msgid ""
+"``/coffee`` has two options, so it has two ``@interaction.option`` "
+"decorators. Add it below ``roll`` in the same way."
+msgstr ""
+"``/coffee``\\ 에는 옵션이 두 개 있어서 ``@interaction.option``\\ 도 두 개입니다. 앞에서와 같은 "
+"방법으로 ``roll`` 아래에 추가하세요."
+
+#: ../repo/docs/source/tutorial_options.rst:126
+#, python-brace-format
+msgid ""
+"@interaction.command(description=\"Buy a member a coffee\")\n"
+"@interaction.option(name=\"member\", description=\"Who gets the coffee\")"
+"\n"
+"@interaction.option(\n"
+"    name=\"size\",\n"
+"    description=\"Size of the cup\",\n"
+"    choices=[\n"
+"        interaction.CommandOptionChoice(\"Small\", \"small\"),\n"
+"        interaction.CommandOptionChoice(\"Large\", \"large\"),\n"
+"    ],\n"
+")\n"
+"async def coffee(\n"
+"    ctx: interaction.ApplicationContext, member: discord.Member, size: "
+"str\n"
+"):\n"
+"    await ctx.send(f\"{member.mention}, here is a {size} coffee for "
+"you.\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(coffee)"
+msgstr ""
+"@interaction.command(description=\"멤버에게 커피를 사 줍니다\")\n"
+"@interaction.option(name=\"member\", description=\"커피를 받을 멤버\")\n"
+"@interaction.option(\n"
+"    name=\"size\",\n"
+"    description=\"컵 크기\",\n"
+"    choices=[\n"
+"        interaction.CommandOptionChoice(\"작은 컵\", \"작은\"),\n"
+"        interaction.CommandOptionChoice(\"큰 컵\", \"큰\"),\n"
+"    ],\n"
+")\n"
+"async def coffee(\n"
+"    ctx: interaction.ApplicationContext, member: discord.Member, size: "
+"str\n"
+"):\n"
+"    await ctx.send(f\"{member.mention}님, {size} 컵 커피가 나왔습니다.\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(coffee)"
+
+#: ../repo/docs/source/tutorial_options.rst:146
+msgid ""
+"Restart the bot and use ``/coffee``. Both options are required, because "
+"they have no default value. Choose a member and a size, and the bot "
+"answers, for example, \"@Alex, here is a large coffee for you.\""
+msgstr ""
+"봇을 다시 실행하고 ``/coffee``\\ 를 사용해 보세요. 두 옵션 모두 기본값이 없으므로 반드시 채워야 합니다. 멤버와 컵 "
+"크기를 고르면 봇이 \"@민수님, 큰 컵 커피가 나왔습니다.\"처럼 답합니다."
+
+#: ../repo/docs/source/tutorial_options.rst:149
+msgid ""
+"With ``choices``, the user can not enter a value of their own, only pick "
+"one from a list. An option can have up to 25 choices. Each "
+":class:`CommandOptionChoice` has a name for the user and a value for your"
+" code. If the user picks \"Small\", ``size`` is ``\"small\"``."
+msgstr ""
+"``choices``\\ 를 쓰면 사용자는 값을 직접 입력하지 못하고 목록에서만 고를 수 있습니다. 선택지는 25개까지 넣을 수 "
+"있습니다. :class:`CommandOptionChoice`\\ 에는 사용자에게 보이는 이름과 코드에서 쓰는 값을 차례로 "
+"적습니다. 사용자가 \"작은 컵\"을 고르면 ``size``\\ 는 ``\"작은\"``\\ 이 됩니다."
+
+#: ../repo/docs/source/tutorial_options.rst:153
+msgid ""
+"The values have to fit the type hint. ``size`` is a ``str``, so they are "
+"texts. For an ``int``, they are numbers."
+msgstr ""
+"값은 타입 힌트와 맞아야 합니다. ``size``\\ 의 타입이 ``str``\\ 이므로 여기서는 문자열을 썼습니다. 타입이 "
+"``int``\\ 라면 정수를 씁니다."
+
+#: ../repo/docs/source/tutorial_options.rst:156
+msgid "Mentions"
+msgstr "멘션"
+
+#: ../repo/docs/source/tutorial_options.rst:158
+msgid ""
+"``member`` is the member that the user has chosen, and has a "
+"``display_name`` like ``ctx.author``. ``member.mention`` is a text such "
+"as ``<@1234>``. Discord shows it as \"@Alex\" in the message and notifies"
+" the member."
+msgstr ""
+"``member``\\ 는 사용자가 고른 멤버이고, ``ctx.author``\\ 처럼 ``display_name``\\ 이 "
+"있습니다. ``member.mention``\\ 은 ``<@1234>`` 같은 문자열입니다. 메시지에 넣으면 디스코드가 "
+"\"@민수\"처럼 보여 주고, 그 멤버에게 알림을 보냅니다."
+
+#: ../repo/docs/source/tutorial_options.rst:162
+msgid "When you change an option"
+msgstr "옵션을 바꾼 뒤에는"
+
+#: ../repo/docs/source/tutorial_options.rst:164
+msgid ""
+"Options belong to the command that Discord has stored. A changed type, "
+"description or choice is sent when the bot starts. Restart the bot after "
+"every change, and reload Discord with :kbd:`Ctrl+R` if it still shows the"
+" old version."
+msgstr ""
+"옵션은 디스코드에 저장된 명령어의 일부입니다. 타입이나 설명, 선택지를 바꾸면 봇이 켜질 때 디스코드에 반영됩니다. 옵션을 바꿀 "
+"때마다 봇을 다시 실행하고, 그래도 예전 옵션이 보이면 :kbd:`Ctrl+R`\\ 로 디스코드를 새로 고치세요."
+
+#: ../repo/docs/source/tutorial_options.rst:168
+msgid "Complete code"
+msgstr "전체 코드"
+
+#: ../repo/docs/source/tutorial_options.rst:170
+msgid "bot.py"
+msgstr "bot.py"
+
+#: ../repo/docs/source/tutorial_options.rst:170
+#, python-brace-format
+msgid ""
+"import asyncio\n"
+"import os\n"
+"import random\n"
+"\n"
+"import discord\n"
+"from discord.ext import interaction\n"
+"\n"
+"intents = discord.Intents.default()\n"
+"client = interaction.Client(global_sync_command=True, intents=intents)\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Say hello to the bot\")\n"
+"async def hello(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(\"Hello!\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Show who used the command\")\n"
+"async def whoami(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(f\"You are {ctx.author.display_name}.\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Get a fortune that only you can see\")"
+"\n"
+"async def fortune(ctx: interaction.ApplicationContext):\n"
+"    result = random.choice([\"Great luck\", \"Good luck\", \"A quiet "
+"day\"])\n"
+"    await ctx.send(f\"Your fortune: {result}\", hidden=True)\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Let the bot choose your lunch\")\n"
+"async def lunch(ctx: interaction.ApplicationContext):\n"
+"    await ctx.defer()\n"
+"    await asyncio.sleep(5)  # Something that takes a while.\n"
+"    menu = random.choice([\"noodles\", \"curry\", \"a sandwich\"])\n"
+"    await ctx.send(f\"How about {menu}?\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Roll a die\")\n"
+"@interaction.option(\n"
+"    name=\"sides\", description=\"Number of sides\", min_value=2, "
+"max_value=100\n"
+")\n"
+"async def roll(ctx: interaction.ApplicationContext, sides: int = 6):\n"
+"    await ctx.send(f\"You rolled {random.randint(1, sides)}.\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Buy a member a coffee\")\n"
+"@interaction.option(name=\"member\", description=\"Who gets the coffee\")"
+"\n"
+"@interaction.option(\n"
+"    name=\"size\",\n"
+"    description=\"Size of the cup\",\n"
+"    choices=[\n"
+"        interaction.CommandOptionChoice(\"Small\", \"small\"),\n"
+"        interaction.CommandOptionChoice(\"Large\", \"large\"),\n"
+"    ],\n"
+")\n"
+"async def coffee(\n"
+"    ctx: interaction.ApplicationContext, member: discord.Member, size: "
+"str\n"
+"):\n"
+"    await ctx.send(f\"{member.mention}, here is a {size} coffee for "
+"you.\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(hello)\n"
+"client.add_interaction_command(whoami)\n"
+"client.add_interaction_command(fortune)\n"
+"client.add_interaction_command(lunch)\n"
+"client.add_interaction_command(roll)\n"
+"client.add_interaction_command(coffee)\n"
+"client.run(os.environ[\"DISCORD_TOKEN\"])"
+msgstr ""
+"import asyncio\n"
+"import os\n"
+"import random\n"
+"\n"
+"import discord\n"
+"from discord.ext import interaction\n"
+"\n"
+"intents = discord.Intents.default()\n"
+"client = interaction.Client(global_sync_command=True, intents=intents)\n"
+"\n"
+"\n"
+"@interaction.command(description=\"봇에게 인사합니다\")\n"
+"async def hello(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(\"안녕하세요!\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"명령어를 사용한 사람을 보여 줍니다\")\n"
+"async def whoami(ctx: interaction.ApplicationContext):\n"
+"    await ctx.send(f\"{ctx.author.display_name}님이 사용했습니다.\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"본인에게만 보이는 운세를 뽑습니다\")\n"
+"async def fortune(ctx: interaction.ApplicationContext):\n"
+"    result = random.choice([\"큰 행운\", \"작은 행운\", \"평온한 하루\"])\n"
+"    await ctx.send(f\"오늘의 운세: {result}\", hidden=True)\n"
+"\n"
+"\n"
+"@interaction.command(description=\"봇이 점심 메뉴를 골라 줍니다\")\n"
+"async def lunch(ctx: interaction.ApplicationContext):\n"
+"    await ctx.defer()\n"
+"    await asyncio.sleep(5)  # 시간이 오래 걸리는 작업\n"
+"    menu = random.choice([\"국수\", \"카레\", \"샌드위치\"])\n"
+"    await ctx.send(f\"{menu} 어떠세요?\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"주사위를 굴립니다\")\n"
+"@interaction.option(\n"
+"    name=\"sides\", description=\"주사위 면의 수\", min_value=2, max_value=100\n"
+")\n"
+"async def roll(ctx: interaction.ApplicationContext, sides: int = 6):\n"
+"    await ctx.send(f\"주사위 결과: {random.randint(1, sides)}\")\n"
+"\n"
+"\n"
+"@interaction.command(description=\"멤버에게 커피를 사 줍니다\")\n"
+"@interaction.option(name=\"member\", description=\"커피를 받을 멤버\")\n"
+"@interaction.option(\n"
+"    name=\"size\",\n"
+"    description=\"컵 크기\",\n"
+"    choices=[\n"
+"        interaction.CommandOptionChoice(\"작은 컵\", \"작은\"),\n"
+"        interaction.CommandOptionChoice(\"큰 컵\", \"큰\"),\n"
+"    ],\n"
+")\n"
+"async def coffee(\n"
+"    ctx: interaction.ApplicationContext, member: discord.Member, size: "
+"str\n"
+"):\n"
+"    await ctx.send(f\"{member.mention}님, {size} 컵 커피가 나왔습니다.\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(hello)\n"
+"client.add_interaction_command(whoami)\n"
+"client.add_interaction_command(fortune)\n"
+"client.add_interaction_command(lunch)\n"
+"client.add_interaction_command(roll)\n"
+"client.add_interaction_command(coffee)\n"
+"client.run(os.environ[\"DISCORD_TOKEN\"])"
+
+#: ../repo/docs/source/tutorial_options.rst:241
+msgid "Common mistakes"
+msgstr "자주 하는 실수"
+
+#: ../repo/docs/source/tutorial_options.rst:243
+msgid ""
+"Some of these mistakes stop the program at the start. The others are "
+"found during the synchronization. The bot goes online, but the terminal "
+"shows ``Failed to create command`` or ``Failed to edit command``. That "
+"command is then missing in Discord, or still the old version. The other "
+"commands work."
+msgstr ""
+"프로그램이 시작하자마자 멈추는 실수도 있고, 동기화할 때 드러나는 실수도 있습니다. 동기화할 때 드러나는 실수는 봇이 온라인이 된 "
+"뒤 터미널에 ``Failed to create command``\\ 나 ``Failed to edit command``\\ 로 "
+"나옵니다. 이때 디스코드에는 그 명령어가 없거나 예전 상태로 남아 있습니다. 다른 명령어는 그대로 쓸 수 있습니다."
+
+#: ../repo/docs/source/tutorial_options.rst:251
+msgid "What you see"
+msgstr "증상"
+
+#: ../repo/docs/source/tutorial_options.rst:252
+msgid "What to do"
+msgstr "해결 방법"
+
+#: ../repo/docs/source/tutorial_options.rst:253
+msgid ""
+"``Failed to create command \"roll\": option type invalid: option 'sides' "
+"... has no type.``"
+msgstr ""
+"``Failed to create command \"roll\": option type invalid: option 'sides' "
+"... has no type.``"
+
+#: ../repo/docs/source/tutorial_options.rst:254
+msgid "The type hint of the parameter is missing. Write ``sides: int``."
+msgstr "매개변수에 타입 힌트가 빠졌습니다. ``sides: int``\\ 처럼 적으세요."
+
+#: ../repo/docs/source/tutorial_options.rst:255
+msgid ""
+"``Failed to create command \"roll\": ... options['Sides'].name must be in"
+" lowercase``"
+msgstr ""
+"``Failed to create command \"roll\": ... options['Sides'].name must be in"
+" lowercase``"
+
+#: ../repo/docs/source/tutorial_options.rst:256
+msgid ""
+"The parameter has a capital letter. Write it in lowercase, also in "
+"``@interaction.option``."
+msgstr "매개변수 이름에 대문자가 있습니다. 소문자로 바꾸고, ``@interaction.option``\\ 에 적은 이름도 함께 바꾸세요."
+
+#: ../repo/docs/source/tutorial_options.rst:257
+msgid ""
+"``Failed to create command \"coffee\": ... options['size'].choices may "
+"have 25 entries, not 26.``"
+msgstr ""
+"``Failed to create command \"coffee\": ... options['size'].choices may "
+"have 25 entries, not 26.``"
+
+#: ../repo/docs/source/tutorial_options.rst:258
+msgid ""
+"Remove some choices. For longer lists, the bot can suggest values while "
+"the user types. See :doc:`guide_autocomplete`."
+msgstr ""
+"선택지를 줄이세요. 목록이 더 길다면 사용자가 입력하는 동안 봇이 값을 추천하게 할 수 있습니다. "
+":doc:`guide_autocomplete` 가이드를 참고하세요."
+
+#: ../repo/docs/source/tutorial_options.rst:259
+msgid ""
+"``Failed to create command \"coffee\": 'str' object has no attribute "
+"'to_dict'``"
+msgstr ""
+"``Failed to create command \"coffee\": 'str' object has no attribute "
+"'to_dict'``"
+
+#: ../repo/docs/source/tutorial_options.rst:260
+msgid ""
+"``choices`` has texts in it, like ``choices=[\"small\", \"large\"]``. "
+"Every choice has to be an ``interaction.CommandOptionChoice``."
+msgstr ""
+"``choices=[\"작은\", \"큰\"]``\\ 처럼 문자열을 넣었습니다. 선택지는 모두 "
+"``interaction.CommandOptionChoice``\\ 로 만들어야 합니다."
+
+#: ../repo/docs/source/tutorial_options.rst:261
+msgid ""
+"``TypeError: min_value and max_value of option 'sides' ... can only be "
+"used with int and float``"
+msgstr ""
+"``TypeError: min_value and max_value of option 'sides' ... can only be "
+"used with int and float``"
+
+#: ../repo/docs/source/tutorial_options.rst:262
+msgid ""
+"The type hint is something else, such as ``str``. Limits only exist for "
+"numbers."
+msgstr ""
+"타입 힌트가 ``str`` 같은 다른 타입입니다. ``min_value``\\ 와 ``max_value``\\ 는 숫자 옵션에만 쓸"
+" 수 있습니다."
+
+#: ../repo/docs/source/tutorial_options.rst:263
+msgid ""
+"``TypeError: There is no parameter for the options 'size' of function "
+"'coffee'``"
+msgstr ""
+"``TypeError: There is no parameter for the options 'size' of function "
+"'coffee'``"
+
+#: ../repo/docs/source/tutorial_options.rst:264
+msgid ""
+"The function has no parameter for this option. Add it. The message also "
+"appears if the parameter ``ctx`` is missing."
+msgstr "함수에 이 옵션을 받을 매개변수가 없습니다. 매개변수를 추가하세요. ``ctx``\\ 를 빠뜨렸을 때도 같은 오류가 납니다."
+
+#: ../repo/docs/source/tutorial_options.rst:265
+msgid "Discord shows the option as ``side``, but the parameter is ``sides``"
+msgstr "매개변수는 ``sides``\\ 인데 디스코드에는 옵션이 ``side``\\ 로 나옵니다"
+
+#: ../repo/docs/source/tutorial_options.rst:266
+msgid ""
+"The ``name`` in ``@interaction.option`` is misspelled. There is no error,"
+" because the option goes to the first parameter that is left."
+msgstr ""
+"``@interaction.option``\\ 의 ``name``\\ 을 잘못 적었습니다. 이름이 맞는 매개변수가 없으면 남은 "
+"매개변수 중 첫 번째에 연결되므로 오류가 나지 않습니다."
+
+#: ../repo/docs/source/tutorial_options.rst:269
+msgid "Next chapter"
+msgstr "다음 장"
+
+#: ../repo/docs/source/tutorial_options.rst:271
+msgid ""
+"So far, the user can only type commands. In :doc:`tutorial_buttons` your "
+"bot sends a message with buttons, and clicking them turns a light on and "
+"off."
+msgstr ""
+"지금까지는 명령어를 입력해야만 봇을 쓸 수 있었습니다. :doc:`tutorial_buttons`\\ 에서는 봇이 버튼이 달린 "
+"메시지를 보내고, 버튼을 누르면 전등이 켜지고 꺼집니다."
 
