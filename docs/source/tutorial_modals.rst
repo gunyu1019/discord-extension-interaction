@@ -1,19 +1,18 @@
-Asking with a modal
-===================
+Using modals
+============
 
 .. currentmodule:: discord.ext.interaction
 
-In this chapter you open a *modal*, a window with inputs that appears on top of Discord.
-The command ``/feedback`` asks for a title and details, thanks the user and shows the text in your terminal.
+Opens a modal and processes the submitted values.
+The ``/feedback`` command of this chapter takes a title and details, and prints them in the terminal.
 
-Options are good for short values, such as a number or a member.
-A modal is better for longer texts, and for several questions at once.
+A *modal* is a dialog with input components.
+It is suitable for long texts and for multiple values at once, whereas options are suitable for short values.
 
-The code
---------
+Opening a modal
+---------------
 
-Add these two functions to ``bot.py``, above the lines that begin with ``client.add_``.
-There is nothing new to import.
+Add the command and the handler of the modal to ``bot.py``, above the ``client.add_...`` lines.
 
 .. code-block:: python
 
@@ -47,50 +46,20 @@ There is nothing new to import.
        print(f"{ctx.author}: {title} / {content}")
        await ctx.send(f"Thank you for your feedback: {title}", hidden=True)
 
-Then add both to the bot, above ``client.run()``.
+Register both above ``client.run()``.
 
 .. code-block:: python
 
    client.add_interaction_command(feedback)
    client.add_detect_modal(feedback_form)
 
-Run it
-------
+:meth:`ctx.modal() <ApplicationContext.modal>` takes a ``custom_id``, the title of the modal, and a list of 1 to 5 components.
 
-Restart the bot and use ``/feedback``.
-A window with the title "Feedback" opens. It has a small input for the title and a larger one for the details.
+* A modal must be opened as the first response to the command. ``ctx.send()`` or ``ctx.defer()`` cannot be called before it.
+* ``ctx.modal()`` does not wait for the submission. The submitted values are passed to the handler of the modal.
 
-.. photo:: modals-feedback
-
-   The modal of ``/feedback``
-
-Fill in both and submit the modal.
-The bot answers "Thank you for your feedback: ..." with your title, and only you can see it.
-The whole text is in the terminal.
-
-.. code-block:: text
-
-   alex: A channel for music / We could share our playlists there.
-
-Now use the command again and leave the details empty. This works as well.
-Without a title, however, the modal can not be submitted.
-
-How it works
-------------
-
-Opening the modal
-`````````````````
-
-:meth:`ctx.modal() <ApplicationContext.modal>` takes three things: a ``custom_id``, the title of the window, and a list with 1 to 5 components.
-
-Opening the modal is the response to the command.
-It has to be the first one, so there can be no ``ctx.send()`` or ``ctx.defer()`` before it.
-
-The function does not wait for the user. It is finished as soon as the modal is open.
-What the user enters arrives in another function, as with a button.
-
-The inputs
-``````````
+Configuring inputs
+``````````````````
 
 .. code-block:: python
 
@@ -102,32 +71,31 @@ The inputs
        description="You can leave this empty.",
    )
 
-A :class:`TextInput` is only the box to write in.
-The :class:`Label` around it has the texts that the user sees: a title, and a description if you want one.
-Every input needs a label of its own.
+:class:`TextInput` is a text field, and :class:`Label` displays a title and an optional description above it.
+Each input component must be placed in its own ``Label``.
 
 .. list-table::
    :header-rows: 1
    :widths: 40 60
 
    * - Argument of ``TextInput``
-     - What it does
+     - Description
    * - ``"content"``
-     - The ``custom_id`` of the input. The user does not see it.
+     - The ``custom_id`` of the input. Not displayed to the user.
    * - ``style=discord.TextStyle.short``
-     - The input has a single line.
+     - Single-line input
    * - ``style=discord.TextStyle.paragraph``
-     - The input has several lines.
+     - Multi-line input
    * - ``max_length=50``
-     - The user can enter at most 50 characters. The highest limit is 4000.
+     - The maximum number of characters, up to 4000
    * - ``required=False``
-     - The input can stay empty. Without this argument, the user has to enter something.
+     - Allows the input to be empty. By default, an input is required.
 
-A label can also hold other inputs: choices, checkboxes, files, colors and select menus.
-The :doc:`guide <guide_modals>` shows how to use them, and the :doc:`reference <api_modals>` lists all of them.
+A ``Label`` can also contain select menus, checkboxes, radio buttons, file uploads and color pickers.
+For details, see :doc:`guide_modals` and :doc:`api_modals`.
 
-Receiving the answers
-`````````````````````
+Handling the submission
+-----------------------
 
 .. code-block:: python
 
@@ -135,39 +103,51 @@ Receiving the answers
    async def feedback_form(ctx: interaction.ModalSubmitContext):
        title = ctx.get_component("title").value
 
-:func:`@interaction.detect_modal <detect_modal>` works like ``detect_component``, but for modals.
-The function runs when a modal with this ``custom_id`` is submitted, and :meth:`Client.add_detect_modal` adds it to the bot.
-If the user closes the window without submitting, it does not run.
+:func:`@interaction.detect_modal <detect_modal>` defines the handler for a modal with the given ``custom_id``, and :meth:`Client.add_detect_modal` registers it.
+The handler is not called if the user closes the modal without submitting it.
 
-There are two kinds of ``custom_id`` here.
+The ``custom_id`` of the modal and the ``custom_id`` of an input have different purposes.
 
 .. list-table::
    :header-rows: 1
    :widths: 30 30 40
 
    * - ``custom_id``
-     - What it belongs to
-     - Where you use it again
+     - Target
+     - Purpose
    * - ``"feedback_form"``
-     - The modal
-     - In ``detect_modal``, to receive the modal
+     - Modal
+     - Identifies the modal in ``detect_modal``
    * - ``"title"``, ``"content"``
-     - One input
-     - In ``ctx.get_component()``, to get this input
+     - Input
+     - Identifies the input in ``ctx.get_component()``
 
-:meth:`ctx.get_component() <ModalSubmitContext.get_component>` returns the input, and its ``value`` is the text that the user entered.
-For an input that was left empty, this is an empty text. ``if content:`` tells you whether there is something in it.
+:meth:`ctx.get_component() <ModalSubmitContext.get_component>` returns the submitted input, and its ``value`` is the entered text.
+The ``value`` of an empty input is an empty string, which can be checked with ``if content:``.
 
-``print()`` shows the text in your terminal. A real bot would store it, or send it to a channel.
+The example prints the values with ``print()``. In production, store them or send them to a channel.
 
-Responding to the modal
-```````````````````````
+Responding to a modal
+`````````````````````
 
-The submission needs a response of its own, or Discord shows an error to the user.
-The 3 seconds for it begin when the modal is submitted, so the user can take their time to write.
+A submission requires its own response within 3 seconds after the modal is submitted. The time for entering the text is not included.
+``ctx.send()`` and ``ctx.defer()`` are used in the same way as in a command. A modal cannot be opened in response to a modal.
 
-``ctx.send()`` and ``ctx.defer()`` work as in a command.
-There is one exception: you can not respond to a modal with another modal.
+Running the bot
+---------------
+
+Restart the bot and run ``/feedback``. The modal "Feedback" opens with the inputs for the title and the details.
+
+.. photo:: modals-feedback
+
+   The modal of ``/feedback``
+
+After the modal is submitted, "Thank you for your feedback: ..." is displayed only to the user, and the entered text is printed in the terminal.
+The details can be omitted, the title is required.
+
+.. code-block:: text
+
+   alex: A channel for music / We could share our playlists there.
 
 Complete code
 -------------
@@ -340,32 +320,31 @@ Complete code
    client.add_detect_modal(feedback_form)
    client.run(os.environ["DISCORD_TOKEN"])
 
-Common mistakes
+Troubleshooting
 ---------------
 
 .. list-table::
    :header-rows: 1
    :widths: 40 60
 
-   * - What you see
-     - What to do
-   * - Discord shows an error after submitting, and nothing appears in the terminal
-     - No function received the modal. Add it with ``client.add_detect_modal()``, not with ``client.add_detect_component()``. The ``custom_id`` has to be the same in ``ctx.modal()`` and ``detect_modal``.
+   * - Symptom
+     - Solution
+   * - Discord displays an error after the submission, and the terminal shows no error
+     - No handler was found for the modal. Check that the handler is registered with ``client.add_detect_modal()`` and that the ``custom_id`` of ``ctx.modal()`` and ``detect_modal`` are identical.
    * - ``ComponentPlacementError: ... Put it into a Label.``
-     - There is an input without a label. Put ``interaction.Label(..., label="...")`` around it.
+     - An input component is not placed in a ``Label``. Use ``interaction.Label(..., label="...")``.
    * - ``RuntimeError: This interaction has already been deferred.``
-     - Remove the ``ctx.defer()`` before ``ctx.modal()``. If something takes long, do it in the function that receives the modal.
+     - Remove ``ctx.defer()`` before ``ctx.modal()``. Perform long operations in the handler of the modal.
    * - ``AttributeError: 'NoneType' object has no attribute 'value'``
-     - The modal has no input with the ``custom_id`` in ``ctx.get_component()``. Compare it with the one in ``TextInput``.
+     - The modal has no input with the ``custom_id`` passed to ``ctx.get_component()``. Check that it matches the ``custom_id`` of the ``TextInput``.
    * - ``ComponentLimitError: ... the limit is 45.``
-     - The title of the modal or of a label is too long. Shorten it to 45 characters. For a longer text, a label has a ``description`` with up to 100 characters.
+     - The title of the modal or of a ``Label`` is limited to 45 characters. For longer texts, use ``description`` of the ``Label`` (up to 100 characters).
    * - ``ComponentLimitError: ... The modal has 6 components; 1 to 5 are allowed.``
-     - Remove an input, or ask the remaining questions with another command.
+     - Reduce the number of inputs, or split them into multiple commands.
    * - ``DuplicateComponentError: ... is already used by ...``
-     - Two inputs have the same ``custom_id``. Give each one its own.
+     - Two inputs have the same ``custom_id``. Specify a different value for each input.
 
-Next chapter
-------------
+Next steps
+----------
 
-So far, everyone in the server can use all of your commands. What if a command deletes messages?
-In :doc:`tutorial_permissions` you decide who may use it.
+:doc:`tutorial_permissions` describes how to restrict the users of a command.
