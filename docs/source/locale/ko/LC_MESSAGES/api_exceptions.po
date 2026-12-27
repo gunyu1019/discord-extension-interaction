@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 03:54+0900\n"
+"POT-Creation-Date: 2026-12-27 13:05+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -24,7 +24,173 @@ msgstr ""
 msgid "Exceptions"
 msgstr "예외"
 
-#: ../../source/api_exceptions.rst:4
-msgid "This page is not written yet."
-msgstr "아직 준비 중인 페이지입니다."
+#: ../../source/api_exceptions.rst:6
+msgid ""
+"The exceptions that this package raises. Requests that fail raise the "
+"exceptions of discord.py, such as :exc:`discord.HTTPException`."
+msgstr ""
+"이 패키지가 발생시키는 예외입니다. 디스코드에 보낸 요청이 실패하면 :exc:`discord.HTTPException` 같은 "
+"discord.py의 예외가 발생합니다."
+
+#: ../../source/api_exceptions.rst:9
+msgid "Commands"
+msgstr "명령어"
+
+#: discord.ext.interaction.errors.CheckFailure:1 of
+msgid ":meth:`Client.can_run` rejected a command or component."
+msgstr ":meth:`Client.can_run`\\ 이 명령어나 컴포넌트를 거부했습니다."
+
+#: discord.ext.interaction.errors.CheckFailure:3 of
+msgid ""
+"It is raised when ``can_run`` returns ``False``. ``can_run`` can also "
+"raise it, or a subclass, to tell the error handler the reason."
+msgstr ""
+"``can_run``\\ 이 ``False``\\ 를 반환하면 발생합니다. ``can_run`` 안에서 이 예외나 하위 클래스를 "
+"직접 발생시켜 오류를 처리하는 쪽에 이유를 알릴 수도 있습니다."
+
+#: discord.ext.interaction.errors.CommandRegistrationError:1 of
+msgid "A command can't be added, because another command has the same name."
+msgstr "이름이 같은 명령어가 이미 있어 추가할 수 없습니다."
+
+#: discord.ext.interaction.errors.CommandRegistrationError:5 of
+msgid "The name of the command."
+msgstr "명령어의 이름입니다."
+
+#: discord.ext.interaction.errors.CommandRegistrationError
+#: discord.ext.interaction.errors.ComponentError
+#: discord.ext.interaction.errors.ExtensionError
+#: discord.ext.interaction.errors.ExtensionFailed of
+msgid "type"
+msgstr "유형"
+
+#: discord.ext.interaction.errors.CommandRegistrationError:7
+#: discord.ext.interaction.errors.ComponentError:9
+#: discord.ext.interaction.errors.ExtensionError:7
+#: discord.ext.interaction.errors.ExtensionFailed:7 of
+msgid "str"
+msgstr "str"
+
+#: discord.ext.interaction.errors.CommandNotFound:1 of
+msgid "The client has no such command."
+msgstr "클라이언트에 없는 명령어입니다."
+
+#: discord.ext.interaction.errors.CommandLimitError:1 of
+msgid "An application command exceeds a limit of Discord."
+msgstr "애플리케이션 명령어가 디스코드의 제한을 넘었습니다."
+
+#: discord.ext.interaction.errors.CommandLimitError:3
+#: discord.ext.interaction.errors.ComponentError:3 of
+msgid "It is also a :exc:`ValueError`."
+msgstr ":exc:`ValueError`\\ 이기도 합니다."
+
+#: ../../source/api_exceptions.rst:18
+msgid "Responses"
+msgstr "응답"
+
+#: discord.ext.interaction.errors.AlreadyDeferred:1 of
+msgid "An interaction was deferred a second time."
+msgstr "이미 지연한 응답을 다시 지연하려고 했습니다."
+
+#: discord.ext.interaction.errors.InvalidArgument:1 of
+msgid "An argument for one item was mixed with the one for several."
+msgstr "하나를 지정하는 인수와 여러 개를 지정하는 인수를 함께 썼습니다."
+
+#: discord.ext.interaction.errors.InvalidArgument:3 of
+msgid "For example ``channel_type`` and ``channel_types`` of :func:`option`."
+msgstr ""
+":func:`option`\\ 의 ``channel_type``\\ 과 ``channel_types``\\ 를 함께 쓴 경우가 그 "
+"예입니다."
+
+#: ../../source/api_exceptions.rst:25
+msgid "Components"
+msgstr "컴포넌트"
+
+#: ../../source/api_exceptions.rst:27
+msgid "They are raised before anything is sent, so nothing has reached Discord."
+msgstr "보내기 전에 발생하므로 디스코드에는 아무것도 전달되지 않은 상태입니다."
+
+#: discord.ext.interaction.errors.ComponentError:1 of
+msgid "The base exception for components that Discord would reject."
+msgstr "디스코드가 거부할 컴포넌트에 발생하는 예외의 상위 클래스입니다."
+
+#: discord.ext.interaction.errors.ComponentError:7 of
+msgid "What is wrong."
+msgstr "무엇이 잘못되었는지 설명합니다."
+
+#: discord.ext.interaction.errors.ComponentError:13 of
+msgid "Where the component is, for example ``components[0].components[2]``."
+msgstr "문제가 있는 컴포넌트의 위치입니다. 예: ``components[0].components[2]``"
+
+#: discord.ext.interaction.errors.ComponentError:15 of
+msgid "str | None"
+msgstr "str | None"
+
+#: discord.ext.interaction.errors.ComponentError:19 of
+msgid "The component that caused the error."
+msgstr "문제가 있는 컴포넌트입니다."
+
+#: discord.ext.interaction.errors.ComponentError:21 of
+msgid "Any"
+msgstr "Any"
+
+#: discord.ext.interaction.errors.ComponentPlacementError:1 of
+msgid "A component is in a place where it is not allowed."
+msgstr "컴포넌트를 놓을 수 없는 곳에 놓았습니다."
+
+#: discord.ext.interaction.errors.ComponentLimitError:1 of
+msgid "There are too many components, or a value is too long."
+msgstr "컴포넌트가 너무 많거나 값이 너무 깁니다."
+
+#: discord.ext.interaction.errors.ComponentFieldError:1 of
+msgid "A value is invalid, or cannot be used together with another one."
+msgstr "값이 올바르지 않거나, 다른 값과 함께 쓸 수 없습니다."
+
+#: discord.ext.interaction.errors.DuplicateComponentError:1 of
+msgid "A ``custom_id`` or ``id`` is used more than once."
+msgstr "같은 ``custom_id``\\ 나 ``id``\\ 를 두 번 이상 썼습니다."
+
+#: discord.ext.interaction.errors.MissingAttachmentError:1 of
+msgid "No file matches an ``attachment://`` reference."
+msgstr "``attachment://``\\ 로 가리킨 파일이 없습니다."
+
+#: ../../source/api_exceptions.rst:38
+msgid "Extensions"
+msgstr "확장"
+
+#: discord.ext.interaction.errors.ExtensionError:1 of
+msgid "The base exception for errors of extensions."
+msgstr "확장에서 발생하는 예외의 상위 클래스입니다."
+
+#: discord.ext.interaction.errors.ExtensionError:5
+#: discord.ext.interaction.errors.ExtensionFailed:5 of
+msgid "The name of the extension."
+msgstr "확장의 이름입니다."
+
+#: discord.ext.interaction.errors.ExtensionNotFound:1 of
+msgid "The module of an extension does not exist."
+msgstr "확장의 모듈이 없습니다."
+
+#: discord.ext.interaction.errors.ExtensionAlreadyLoaded:1 of
+msgid "An extension is already loaded."
+msgstr "이미 불러온 확장입니다."
+
+#: discord.ext.interaction.errors.ExtensionNotLoaded:1 of
+msgid "An extension is not loaded."
+msgstr "불러오지 않은 확장입니다."
+
+#: discord.ext.interaction.errors.NoEntryPointError:1 of
+msgid "An extension has no ``setup`` function."
+msgstr "확장에 ``setup`` 함수가 없습니다."
+
+#: discord.ext.interaction.errors.ExtensionFailed:1 of
+msgid "The module of an extension, or its ``setup`` function, raised an error."
+msgstr "확장의 모듈이나 ``setup`` 함수에서 오류가 났습니다."
+
+#: discord.ext.interaction.errors.ExtensionFailed:11 of
+msgid "The error that was raised. It is also the ``__cause__``."
+msgstr "원래 발생한 오류입니다. ``__cause__``\\ 에도 있습니다."
+
+#: discord.ext.interaction.errors.ExtensionFailed:13 of
+msgid "Exception"
+msgstr "Exception"
 
