@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 03:54+0900\n"
+"POT-Creation-Date: 2026-12-27 13:10+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -24,7 +24,1184 @@ msgstr ""
 msgid "Contexts"
 msgstr "컨텍스트"
 
-#: ../../source/api_context.rst:4
-msgid "This page is not written yet."
-msgstr "아직 준비 중인 페이지입니다."
+#: ../../source/api_context.rst:6
+msgid ""
+"A context is the first argument of every function that handles a command,"
+" a component or a modal. It knows who used it and where, and it has the "
+"methods to respond."
+msgstr ""
+"컨텍스트는 명령어, 컴포넌트, 모달을 처리하는 모든 함수가 첫 번째로 받는 인수입니다. 누가 어디에서 사용했는지 담고 있으며, "
+"응답하는 메서드를 가지고 있습니다."
+
+#: ../../source/api_context.rst:13
+msgid "What was used"
+msgstr "사용한 것"
+
+#: ../../source/api_context.rst:14
+msgid "Context"
+msgstr "컨텍스트"
+
+#: ../../source/api_context.rst:15
+msgid "A slash command"
+msgstr "슬래시 명령어"
+
+#: ../../source/api_context.rst:16
+msgid ":class:`ApplicationContext`"
+msgstr ":class:`ApplicationContext`"
+
+#: ../../source/api_context.rst:17
+msgid "A user command"
+msgstr "사용자 명령어"
+
+#: ../../source/api_context.rst:18
+msgid ":class:`UserCommandContext`"
+msgstr ":class:`UserCommandContext`"
+
+#: ../../source/api_context.rst:19
+msgid "A message command"
+msgstr "메시지 명령어"
+
+#: ../../source/api_context.rst:20
+msgid ":class:`MessageCommandContext`"
+msgstr ":class:`MessageCommandContext`"
+
+#: ../../source/api_context.rst:21
+msgid "A button or select menu"
+msgstr "버튼 또는 선택 메뉴"
+
+#: ../../source/api_context.rst:22
+msgid ":class:`ComponentsContext`"
+msgstr ":class:`ComponentsContext`"
+
+#: ../../source/api_context.rst:23
+msgid "A modal"
+msgstr "모달"
+
+#: ../../source/api_context.rst:24
+msgid ":class:`ModalSubmitContext`"
+msgstr ":class:`ModalSubmitContext`"
+
+#: ../../source/api_context.rst:25
+msgid "An option with autocomplete"
+msgstr "자동완성 옵션"
+
+#: ../../source/api_context.rst:26
+msgid ":class:`AutocompleteContext`"
+msgstr ":class:`AutocompleteContext`"
+
+#: ../../source/api_context.rst:28
+msgid ""
+"All of them have the attributes and methods of "
+":class:`InteractionContext`."
+msgstr "모두 :class:`InteractionContext`\\ 의 속성과 메서드를 가지고 있습니다."
+
+#: ../../source/api_context.rst:31
+msgid "InteractionContext"
+msgstr "InteractionContext"
+
+#: discord.ext.interaction.contexts.InteractionContext:1 of
+msgid "What every context has: who used something where, and the ways to respond."
+msgstr "모든 컨텍스트에 공통으로 있는 정보와 응답 방법입니다."
+
+#: discord.ext.interaction.contexts.InteractionContext:3 of
+msgid ""
+"A function never receives an object of this class itself, but one of the "
+"classes below it."
+msgstr "함수가 이 클래스의 객체를 직접 받는 일은 없으며, 항상 하위 클래스의 객체를 받습니다."
+
+#: discord.ext.interaction.contexts.InteractionContext:8 of
+msgid "The client that received the interaction."
+msgstr "인터랙션을 받은 클라이언트입니다."
+
+#: discord.ext.interaction.contexts.ApplicationContext
+#: discord.ext.interaction.contexts.ComponentsContext
+#: discord.ext.interaction.contexts.InteractionContext
+#: discord.ext.interaction.contexts.ModalSubmitContext
+#: discord.ext.interaction.contexts.SubcommandContext of
+msgid "type"
+msgstr "유형"
+
+#: discord.ext.interaction.contexts.InteractionContext:10 of
+msgid "discord.Client"
+msgstr "discord.Client"
+
+#: discord.ext.interaction.contexts.InteractionContext:14 of
+msgid "The interaction as an object of discord.py."
+msgstr "discord.py가 만든 인터랙션 객체입니다."
+
+#: discord.ext.interaction.contexts.InteractionContext:16 of
+msgid "discord.Interaction"
+msgstr "discord.Interaction"
+
+#: discord.ext.interaction.contexts.InteractionContext:20 of
+msgid "The ID of the interaction."
+msgstr "인터랙션의 ID입니다."
+
+#: discord.ext.interaction.contexts.ApplicationContext:13
+#: discord.ext.interaction.contexts.ComponentsContext:13
+#: discord.ext.interaction.contexts.InteractionContext:22
+#: discord.ext.interaction.contexts.InteractionContext:28
+#: discord.ext.interaction.contexts.InteractionContext:46 of
+msgid "int"
+msgstr "int"
+
+#: discord.ext.interaction.contexts.InteractionContext:26 of
+msgid "The version of the interaction, always ``1``."
+msgstr "인터랙션의 버전이며 항상 ``1``\\ 입니다."
+
+#: discord.ext.interaction.contexts.InteractionContext:32 of
+msgid "The type of the interaction."
+msgstr "인터랙션의 유형입니다."
+
+#: discord.ext.interaction.contexts.InteractionContext:34 of
+msgid "discord.InteractionType"
+msgstr "discord.InteractionType"
+
+#: discord.ext.interaction.contexts.InteractionContext:38 of
+msgid "The token that responses are sent with. It is valid for 15 minutes."
+msgstr "응답을 보낼 때 쓰는 토큰입니다. 15분 동안 유효합니다."
+
+#: discord.ext.interaction.contexts.ApplicationContext:7
+#: discord.ext.interaction.contexts.ApplicationContext:19
+#: discord.ext.interaction.contexts.ComponentsContext:7
+#: discord.ext.interaction.contexts.InteractionContext:40
+#: discord.ext.interaction.contexts.ModalSubmitContext:14
+#: discord.ext.interaction.contexts.SubcommandContext:12 of
+msgid "str"
+msgstr "str"
+
+#: discord.ext.interaction.contexts.InteractionContext:44 of
+msgid "The ID of the application."
+msgstr "애플리케이션의 ID입니다."
+
+#: discord.ext.interaction.contexts.InteractionContext:50 of
+msgid ""
+"The ID of the guild the interaction was sent from. ``None`` outside a "
+"guild."
+msgstr "인터랙션이 발생한 서버의 ID입니다. 서버 밖이면 ``None``\\ 입니다."
+
+#: discord.ext.interaction.contexts.InteractionContext:52
+#: discord.ext.interaction.contexts.InteractionContext:59 of
+msgid "Optional[int]"
+msgstr "Optional[int]"
+
+#: discord.ext.interaction.contexts.InteractionContext:56 of
+msgid ""
+"The ID of the channel the interaction was sent from. ``None`` only if "
+"Discord sent no channel."
+msgstr "인터랙션이 발생한 채널의 ID입니다. 디스코드가 채널을 보내지 않은 경우에만 ``None``\\ 입니다."
+
+#: discord.ext.interaction.contexts.InteractionContext:63 of
+msgid ""
+"Who sent the interaction. A :class:`discord.Member` in a guild that is in"
+" the client's cache, otherwise a :class:`discord.User`, also in a guild "
+"the bot is not a member of."
+msgstr ""
+"인터랙션을 일으킨 사람입니다. 클라이언트의 캐시에 있는 서버라면 :class:`discord.Member`\\ 입니다. 봇이 들어가"
+" 있지 않은 서버를 포함해 그 밖에는 :class:`discord.User`\\ 입니다."
+
+#: discord.ext.interaction.contexts.InteractionContext:67 of
+msgid "Union[discord.Member, discord.User]"
+msgstr "Union[discord.Member, discord.User]"
+
+#: discord.ext.interaction.contexts.InteractionContext:71 of
+msgid "When the interaction was created."
+msgstr "인터랙션이 만들어진 시각입니다."
+
+#: discord.ext.interaction.contexts.InteractionContext:73 of
+msgid "datetime.datetime"
+msgstr "datetime.datetime"
+
+#: discord.ext.interaction.contexts.InteractionContext:77 of
+msgid "The language of the user."
+msgstr "사용자의 언어입니다."
+
+#: discord.ext.interaction.contexts.InteractionContext:79 of
+msgid "discord.Locale"
+msgstr "discord.Locale"
+
+#: discord.ext.interaction.contexts.InteractionContext:83 of
+msgid "The preferred language of the guild. ``None`` outside a guild."
+msgstr "서버의 기본 언어입니다. 서버 밖이면 ``None``\\ 입니다."
+
+#: discord.ext.interaction.contexts.InteractionContext:85 of
+msgid "Optional[discord.Locale]"
+msgstr "Optional[discord.Locale]"
+
+#: discord.ext.interaction.contexts.InteractionContext:89 of
+msgid "Whether a deferred response is waiting to be completed."
+msgstr "응답을 지연한 뒤 아직 마치지 않았는지를 나타냅니다."
+
+#: discord.ext.interaction.contexts.InteractionContext:91
+#: discord.ext.interaction.contexts.InteractionContext:98 of
+msgid "bool"
+msgstr "bool"
+
+#: discord.ext.interaction.contexts.InteractionContext:95 of
+msgid ""
+"Whether the interaction has been responded to. ``False`` while a response"
+" is only deferred."
+msgstr "응답했는지를 나타냅니다. 응답을 지연하기만 한 동안에는 ``False``\\ 입니다."
+
+#: discord.ext.interaction.contexts.InteractionContext:101 of
+msgid "Notes"
+msgstr "참고"
+
+#: discord.ext.interaction.contexts.InteractionContext:102 of
+msgid ""
+"A response sent through ``interaction.response`` is reflected in "
+"``deferred`` and ``responded`` once a response method of this context is "
+"called."
+msgstr ""
+"``interaction.response``\\ 로 보낸 응답은 이 컨텍스트의 응답 메서드를 호출할 때 ``deferred``\\ "
+"와 ``responded``\\ 에 반영됩니다."
+
+#: discord.ext.interaction.InteractionContext.guild:1 of
+msgid "The guild the interaction was sent from."
+msgstr "인터랙션이 발생한 서버입니다."
+
+#: discord.ext.interaction.InteractionContext.guild:3 of
+msgid ""
+"``None`` outside a guild, and also in a guild that is not in the client's"
+" cache, e.g. when the app is installed to a user. :attr:`guild_id` is set"
+" in the latter case."
+msgstr ""
+"서버 밖이면 ``None``\\ 입니다. 사용자에게 설치된 앱을 쓰는 경우처럼 클라이언트의 캐시에 없는 서버도 ``None``\\ "
+"이지만, 이때 :attr:`guild_id`\\ 에는 값이 있습니다."
+
+#: discord.ext.interaction.InteractionContext.channel:1 of
+msgid "The channel the interaction was sent from."
+msgstr "인터랙션이 발생한 채널입니다."
+
+#: discord.ext.interaction.InteractionContext.channel:3 of
+msgid ""
+"A :class:`discord.PartialMessageable` if discord.py can not tell what the"
+" channel is. ``None`` only if Discord sent no channel."
+msgstr ""
+"discord.py가 어떤 채널인지 알 수 없으면 :class:`discord.PartialMessageable`\\ 입니다. "
+"디스코드가 채널을 보내지 않은 경우에만 ``None``\\ 입니다."
+
+#: discord.ext.interaction.InteractionContext.me:1 of
+msgid "The bot as a member of the guild."
+msgstr "서버 멤버로서의 봇입니다."
+
+#: discord.ext.interaction.InteractionContext.me:3 of
+msgid "The bot's user if :attr:`guild` is ``None``."
+msgstr ":attr:`guild`\\ 가 ``None``\\ 이면 봇의 사용자 객체입니다."
+
+#: discord.ext.interaction.InteractionContext.voice_client:1 of
+msgid "The voice connection of the bot in the guild."
+msgstr "서버에서 봇이 연결한 음성 채널의 연결 객체입니다."
+
+#: discord.ext.interaction.InteractionContext.voice_client:3 of
+msgid "``None`` if there is none, or if :attr:`guild` is ``None``."
+msgstr "연결이 없거나 :attr:`guild`\\ 가 ``None``\\ 이면 ``None``\\ 입니다."
+
+#: discord.ext.interaction.InteractionContext.permissions:1 of
+msgid "The permissions of the user in the channel, as Discord sent them."
+msgstr "채널에서 사용자가 가진 권한입니다. 디스코드가 보낸 값입니다."
+
+#: discord.ext.interaction.InteractionContext.permissions:3 of
+msgid "No permission outside a guild."
+msgstr "서버 밖이면 비어 있습니다."
+
+#: discord.ext.interaction.InteractionContext.app_permissions:1 of
+msgid "The permissions of the app in the channel, as Discord sent them."
+msgstr "채널에서 봇이 가진 권한입니다. 디스코드가 보낸 값입니다."
+
+#: discord.ext.interaction.InteractionContext.app_permissions:3 of
+msgid "``None`` if Discord sent none."
+msgstr "디스코드가 보내지 않았으면 ``None``\\ 입니다."
+
+#: discord.ext.interaction.InteractionContext.context:1 of
+msgid "Where the interaction was triggered."
+msgstr "인터랙션이 발생한 장소의 종류입니다."
+
+#: discord.ext.interaction.InteractionContext.context:3 of
+msgid ""
+"An :class:`int` for a place this package does not know, and ``None`` if "
+"Discord did not tell."
+msgstr "이 패키지가 알지 못하는 종류라면 :class:`int`\\ 이고, 디스코드가 알려 주지 않았으면 ``None``\\ 입니다."
+
+#: discord.ext.interaction.InteractionContext.authorizing_integration_owners:1
+#: of
+msgid "The installations that authorized the interaction."
+msgstr "인터랙션을 허용한 설치 정보입니다."
+
+#: discord.ext.interaction.InteractionContext.authorizing_integration_owners:3
+#: of
+msgid ""
+"The ID of the guild or user for each installation type. The guild install"
+" has the ID ``0`` in a DM with the bot. A type this package does not know"
+" is an :class:`int`."
+msgstr ""
+"설치 유형마다 서버나 사용자의 ID가 들어 있습니다. 봇과의 DM에서는 서버 설치의 ID가 ``0``\\ 입니다. 이 패키지가 알지"
+" 못하는 유형은 :class:`int`\\ 로 나타냅니다."
+
+#: discord.ext.interaction.InteractionContext.entitlements:1 of
+msgid "The subscriptions and purchases of the user and the guild."
+msgstr "사용자와 서버의 구독 및 구매 내역입니다."
+
+#: discord.ext.interaction.InteractionContext.attachment_size_limit:1 of
+msgid "The largest file in bytes that a response can upload."
+msgstr "응답에 올릴 수 있는 파일의 최대 크기(바이트)입니다."
+
+#: discord.ext.interaction.InteractionContext.envelope:1 of
+msgid "The interaction as Discord sent it, read-only."
+msgstr "디스코드가 보낸 그대로의 인터랙션 데이터입니다. 읽기 전용입니다."
+
+#: discord.ext.interaction.InteractionContext.envelope:3 of
+msgid ""
+"Empty if the context was not built from a payload, e.g. when a "
+"``discord.Interaction`` is wrapped by hand, so every attribute is "
+"``None``. It includes the ``token``."
+msgstr ""
+"``discord.Interaction``\\ 으로 컨텍스트를 직접 만든 경우처럼 원본 데이터가 없으면 비어 있으며, 모든 속성이 "
+"``None``\\ 입니다. ``token``\\ 도 들어 있습니다."
+
+#: discord.ext.interaction.InteractionContext.command_guild_id:1 of
+msgid "The ID of the guild the command is registered to."
+msgstr "명령어가 등록된 서버의 ID입니다."
+
+#: discord.ext.interaction.InteractionContext.command_guild_id:3 of
+msgid ""
+"``None`` for a global command, and if there is no command, as for a "
+"component. Unlike :attr:`guild_id`, it is not where the command was used."
+msgstr ""
+"전역 명령어이거나 컴포넌트처럼 명령어가 없는 경우에는 ``None``\\ 입니다. :attr:`guild_id`\\ 와 달리 "
+"명령어를 사용한 곳을 뜻하지 않습니다."
+
+#: discord.ext.interaction.InteractionContext.followup_remaining:1 of
+msgid "How many more followup messages this interaction can send."
+msgstr "이 인터랙션으로 더 보낼 수 있는 후속 메시지의 수입니다."
+
+#: discord.ext.interaction.InteractionContext.followup_remaining:3 of
+msgid ""
+"Discord allows five if only a user installation authorized the "
+"interaction. ``None`` if there is no limit. Followups sent through "
+"``interaction.followup`` are not counted."
+msgstr ""
+"사용자 설치만으로 허용된 인터랙션은 후속 메시지를 5개까지 보낼 수 있습니다. 제한이 없으면 ``None``\\ 입니다. "
+"``interaction.followup``\\ 으로 보낸 메시지는 세지 않습니다."
+
+#: discord.ext.interaction.InteractionContext.callback_response:1 of
+msgid "What Discord returned for the initial response."
+msgstr "첫 응답을 보냈을 때 디스코드가 돌려준 정보입니다."
+
+#: discord.ext.interaction.InteractionContext.callback_response:3 of
+msgid ""
+"``None`` if this context has not sent an initial response, also when it "
+"was sent through ``interaction.response``, whose methods return it "
+"themselves."
+msgstr ""
+"이 컨텍스트로 첫 응답을 보내지 않았으면 ``None``\\ 입니다. ``interaction.response``\\ 로 보낸 "
+"경우에도 ``None``\\ 이며, 그 메서드가 직접 값을 반환합니다."
+
+#: discord.ext.interaction._context_response.ResponseMixin.defer:1 of
+msgid "Tells the user to wait, for a response that takes longer than 3 seconds."
+msgstr "응답에 3초보다 오래 걸릴 때 사용자에게 기다리도록 알립니다."
+
+#: discord.ext.interaction._context_response.ResponseMixin.defer:3 of
+msgid ""
+"Discord shows that the bot is thinking until the response follows with "
+":meth:`send` or :meth:`edit`."
+msgstr ":meth:`send`\\ 나 :meth:`edit`\\ 로 응답할 때까지 디스코드에 봇이 생각하는 중이라고 표시됩니다."
+
+#: ../../source/api_context.rst
+msgid "Parameters"
+msgstr "매개변수"
+
+#: discord.ext.interaction._context_response.ResponseMixin.defer:6 of
+msgid "Whether only the user can see the response. It can not be changed later."
+msgstr "응답을 본인에게만 보이게 할지 정합니다. 나중에 바꿀 수 없습니다."
+
+#: ../../source/api_context.rst
+msgid "Raises"
+msgstr "예외"
+
+#: discord.ext.interaction._context_response.ComponentResponseMixin.defer_update:9
+#: discord.ext.interaction._context_response.ResponseMixin.defer:9 of
+msgid "The interaction is already deferred."
+msgstr "이미 응답을 지연했습니다."
+
+#: discord.ext.interaction._context_response.AutocompleteResponseMixin.autocomplete:6
+#: discord.ext.interaction._context_response.ResponseMixin.defer:10 of
+msgid "The interaction has already been responded to."
+msgstr "이미 응답했습니다."
+
+#: discord.ext.interaction._context_response.ResponseMixin.delete:1 of
+msgid "Deletes the original response or a followup message."
+msgstr "원본 응답이나 후속 메시지를 삭제합니다."
+
+#: discord.ext.interaction._context_response.ResponseMixin.delete:3
+#: discord.ext.interaction._context_response.ResponseMixin.edit:6 of
+msgid "The ID of a followup message. The original response if not given."
+msgstr "후속 메시지의 ID입니다. 지정하지 않으면 원본 응답입니다."
+
+#: discord.ext.interaction._context_response.ResponseMixin.edit:1 of
+msgid "Edits the original response or a followup message."
+msgstr "원본 응답이나 후속 메시지를 수정합니다."
+
+#: discord.ext.interaction._context_response.ResponseMixin.edit:3 of
+msgid ""
+"Only what is passed changes. Editing the original response completes a "
+":meth:`defer`."
+msgstr "전달한 내용만 바뀝니다. :meth:`defer`\\ 로 지연한 상태에서 원본 응답을 수정하면 응답을 마친 것이 됩니다."
+
+#: discord.ext.interaction._context_response.ResponseMixin.edit:8 of
+msgid "The new text. ``None`` removes the text."
+msgstr "새 글입니다. ``None``\\ 이면 글을 지웁니다."
+
+#: discord.ext.interaction._context_response.ComponentResponseMixin.update:11
+#: discord.ext.interaction._context_response.ResponseMixin.edit:10 of
+msgid "The new embed. It cannot be mixed with ``embeds``."
+msgstr "새 임베드입니다. ``embeds``\\ 와 함께 쓸 수 없습니다."
+
+#: discord.ext.interaction._context_response.ComponentResponseMixin.update:13
+#: discord.ext.interaction._context_response.ResponseMixin.edit:12 of
+msgid "The new embeds; max 10. They cannot be mixed with ``embed``."
+msgstr "새 임베드 목록입니다. 최대 10개입니다. ``embed``\\ 와 함께 쓸 수 없습니다."
+
+#: discord.ext.interaction._context_response.ResponseMixin.edit:14 of
+msgid ""
+"The attachments to keep and the new files to upload. ``[]`` removes all "
+"attachments."
+msgstr "남겨 둘 첨부 파일과 새로 올릴 파일입니다. ``[]``\\ 이면 첨부 파일을 모두 지웁니다."
+
+#: discord.ext.interaction._context_response.ComponentResponseMixin.update:21
+#: discord.ext.interaction._context_response.ResponseMixin.edit:17
+#: discord.ext.interaction._context_response.ResponseMixin.send:23 of
+msgid "Who can be notified by the mentions in the message."
+msgstr "메시지의 멘션으로 알림을 받을 수 있는 대상입니다."
+
+#: discord.ext.interaction._context_response.ResponseMixin.edit:19 of
+msgid "The new components. ``[]`` removes all components."
+msgstr "새 컴포넌트입니다. ``[]``\\ 이면 컴포넌트를 모두 지웁니다."
+
+#: discord.ext.interaction._context_response.ResponseMixin.edit:21 of
+msgid ""
+"The poll to create. Discord only accepts it when this edits the original "
+"response of a deferred interaction."
+msgstr "만들 투표입니다. 디스코드는 지연한 응답을 수정할 때만 투표를 받습니다."
+
+#: discord.ext.interaction._context_response.ComponentResponseMixin.update:27
+#: discord.ext.interaction._context_response.ResponseMixin.edit:24
+#: discord.ext.interaction._context_response.ResponseMixin.send:36 of
+msgid ""
+"If provided, the number of seconds to wait in the background before "
+"deleting the message. A failure to delete it is ignored."
+msgstr "지정하면 이 시간(초)이 지난 뒤 메시지를 삭제합니다. 기다리는 동안 다른 작업을 막지 않으며, 삭제에 실패해도 무시합니다."
+
+#: ../../source/api_context.rst
+msgid "Returns"
+msgstr "반환"
+
+#: discord.ext.interaction._context_response.ResponseMixin.edit:28 of
+msgid "The edited message."
+msgstr "수정한 메시지입니다."
+
+#: ../../source/api_context.rst
+msgid "Return type"
+msgstr "반환 형식"
+
+#: discord.ext.interaction._context_response.ResponseMixin.fetch:1 of
+msgid "Gets the original response or a followup message."
+msgstr "원본 응답이나 후속 메시지를 가져옵니다."
+
+#: discord.ext.interaction._context_response.ResponseMixin.fetch:3 of
+msgid ""
+"The ID of a followup message. The original response if not given, which "
+"after :meth:`defer_update <ComponentsContext.defer_update>` or "
+":meth:`update <ComponentsContext.update>` is the component's message."
+msgstr ""
+"후속 메시지의 ID입니다. 지정하지 않으면 원본 응답입니다. :meth:`defer_update "
+"<ComponentsContext.defer_update>`\\ 나 :meth:`update "
+"<ComponentsContext.update>`\\ 를 쓴 뒤에는 컴포넌트가 있는 메시지가 원본 응답입니다."
+
+#: discord.ext.interaction._context_response.ResponseMixin.fetch:8 of
+msgid "The message as it is now."
+msgstr "현재 상태의 메시지입니다."
+
+#: discord.ext.interaction._context_response.ResponseMixin.launch_activity:1 of
+msgid "Respond to this interaction by launching the Activity of the application."
+msgstr "애플리케이션의 Activity를 실행하는 것으로 응답합니다."
+
+#: discord.ext.interaction._context_response.ResponseMixin.launch_activity:3 of
+msgid ""
+"It can only be the initial response, of a command, a component or a modal"
+" submission."
+msgstr "명령어, 컴포넌트, 모달 제출의 첫 응답으로만 쓸 수 있습니다."
+
+#: discord.ext.interaction._context_response.ResponseMixin.launch_activity:6 of
+msgid "What Discord returned, with the ID of the Activity instance."
+msgstr "디스코드가 돌려준 정보입니다. Activity 인스턴스의 ID가 들어 있습니다."
+
+#: discord.ext.interaction._context_response.ResponseMixin.launch_activity:9 of
+msgid ""
+"The interaction has already been responded to or deferred, or it is an"
+"     autocomplete request."
+msgstr "이미 응답했거나 응답을 지연했습니다. 또는 자동완성 요청입니다."
+
+#: discord.ext.interaction._context_response.ResponseMixin.send:1 of
+msgid "Responds to this interaction by sending a message."
+msgstr "메시지를 보내 응답합니다."
+
+#: discord.ext.interaction._context_response.ResponseMixin.send:3 of
+msgid ""
+"This is the initial response, completes a :meth:`defer`, or is a followup"
+" message if the interaction has already been responded to. After "
+":meth:`defer_update <ComponentsContext.defer_update>` it is a followup "
+"message as well, since the original response is the component's message."
+msgstr ""
+"처음 호출하면 첫 응답이 되고, :meth:`defer` 뒤에 호출하면 지연한 응답을 마치며, 이미 응답했다면 후속 메시지를 "
+"보냅니다. :meth:`defer_update <ComponentsContext.defer_update>` 뒤에도 후속 메시지를 "
+"보냅니다. 이때의 원본 응답은 컴포넌트가 있는 메시지이기 때문입니다."
+
+#: discord.ext.interaction._context_response.ResponseMixin.send:8 of
+msgid "The text of the message."
+msgstr "메시지의 글입니다."
+
+#: discord.ext.interaction._context_response.ComponentResponseMixin.update:9
+#: discord.ext.interaction._context_response.ResponseMixin.send:10 of
+msgid "Whether the message is read out by text-to-speech."
+msgstr "메시지를 음성으로 읽어 줄지 정합니다."
+
+#: discord.ext.interaction._context_response.ResponseMixin.send:12 of
+msgid "The embed of the message. It cannot be mixed with ``embeds``."
+msgstr "메시지의 임베드입니다. ``embeds``\\ 와 함께 쓸 수 없습니다."
+
+#: discord.ext.interaction._context_response.ResponseMixin.send:14 of
+msgid "The embeds of the message; max 10. They cannot be mixed with ``embed``."
+msgstr "메시지의 임베드 목록입니다. 최대 10개입니다. ``embed``\\ 와 함께 쓸 수 없습니다."
+
+#: discord.ext.interaction._context_response.ResponseMixin.send:16 of
+msgid "The file to upload. It cannot be mixed with ``files``."
+msgstr "올릴 파일입니다. ``files``\\ 와 함께 쓸 수 없습니다."
+
+#: discord.ext.interaction._context_response.ResponseMixin.send:18 of
+msgid "The files to upload; max 10. They cannot be mixed with ``file``."
+msgstr "올릴 파일 목록입니다. 최대 10개입니다. ``file``\\ 과 함께 쓸 수 없습니다."
+
+#: discord.ext.interaction._context_response.ResponseMixin.send:20 of
+msgid ""
+"Whether only the user can see the message. A deferred response keeps what"
+" was passed to :meth:`defer`."
+msgstr "메시지를 본인에게만 보이게 할지 정합니다. 지연한 응답이라면 :meth:`defer`\\ 에서 정한 대로 유지됩니다."
+
+#: discord.ext.interaction._context_response.ResponseMixin.send:25 of
+msgid "Whether to send the message without any embeds, also those of links."
+msgstr "임베드 없이 보낼지 정합니다. 링크의 미리보기도 나오지 않습니다."
+
+#: discord.ext.interaction._context_response.ResponseMixin.send:27 of
+msgid ""
+"The components of the message. A button or select menu outside of an "
+":class:`ActionRow` gets a row of its own."
+msgstr "메시지의 컴포넌트입니다. :class:`ActionRow` 밖에 있는 버튼과 선택 메뉴는 하나마다 한 줄을 차지합니다."
+
+#: discord.ext.interaction._context_response.ResponseMixin.send:30 of
+msgid "The poll to send with the message."
+msgstr "메시지와 함께 보낼 투표입니다."
+
+#: discord.ext.interaction._context_response.ResponseMixin.send:32 of
+msgid ""
+"Whether to suppress push and desktop notifications for the message. "
+"Discord ignores it when this edits a deferred response, as an edit never "
+"notifies anyone."
+msgstr ""
+"푸시 알림과 데스크톱 알림 없이 보낼지 정합니다. 지연한 응답은 메시지를 수정하는 방식이라 원래 알림이 가지 않으므로 디스코드가 이"
+" 값을 무시합니다."
+
+#: discord.ext.interaction._context_response.ResponseMixin.send:40 of
+msgid "The message that was sent."
+msgstr "보낸 메시지입니다."
+
+#: discord.ext.interaction._context_response.ResponseMixin.send:43 of
+msgid "``hidden`` was passed, but the deferred response is not hidden."
+msgstr "``hidden``\\ 을 지정했지만, 앞서 지연한 응답은 모두에게 보이는 응답입니다."
+
+#: discord.ext.interaction._context_response.ComponentResponseMixin.update:32
+#: discord.ext.interaction._context_response.ResponseMixin.send:44 of
+msgid "Discord would refuse the components. Nothing was sent."
+msgstr "디스코드가 거부할 컴포넌트입니다. 아무것도 보내지 않았습니다."
+
+#: discord.ext.interaction._context_response.ResponseMixin.send:45 of
+msgid "``embed`` and ``embeds``, or ``file`` and ``files``, were mixed."
+msgstr "``embed``\\ 와 ``embeds``, 또는 ``file``\\ 과 ``files``\\ 를 함께 썼습니다."
+
+#: ../../source/api_context.rst:39
+msgid "Contexts of commands"
+msgstr "명령어의 컨텍스트"
+
+#: discord.ext.interaction.contexts.ApplicationContext:1 of
+msgid ""
+"The use of a command. The function of a slash command receives it as "
+"``ctx``."
+msgstr "명령어를 사용한 정보입니다. 슬래시 명령어의 함수가 ``ctx``\\ 로 받습니다."
+
+#: discord.ext.interaction.contexts.ApplicationContext:5 of
+msgid "The name of the command. For a subcommand, that of its command."
+msgstr "명령어의 이름입니다. 하위 명령어를 사용했다면 최상위 명령어의 이름입니다."
+
+#: discord.ext.interaction.contexts.ApplicationContext:11 of
+msgid "The type of the command, a value of :class:`ApplicationCommandType`."
+msgstr "명령어의 유형입니다. :class:`ApplicationCommandType`\\ 의 값입니다."
+
+#: discord.ext.interaction.contexts.ApplicationContext:17 of
+msgid "The ID of the command."
+msgstr "명령어의 ID입니다."
+
+#: discord.ext.interaction.contexts.ApplicationContext:23 of
+msgid "The ID of the user or message that a user or message command was used on."
+msgstr "사용자 명령어나 메시지 명령어가 가리키는 사용자 또는 메시지의 ID입니다."
+
+#: discord.ext.interaction.contexts.ApplicationContext:25 of
+msgid "Optional[str]"
+msgstr "Optional[str]"
+
+#: discord.ext.interaction.contexts.ApplicationContext:29 of
+msgid ""
+"The command of the client that runs. ``None`` if the client does not have"
+" it."
+msgstr "실행하는 명령어입니다. 클라이언트에 없는 명령어라면 ``None``\\ 입니다."
+
+#: discord.ext.interaction.contexts.ApplicationContext:31 of
+msgid "Optional[Union[Command, SubCommand, MemberCommand, ContextMenuCommand]]"
+msgstr "Optional[Union[Command, SubCommand, MemberCommand, ContextMenuCommand]]"
+
+#: discord.ext.interaction.contexts.ApplicationContext:35 of
+msgid "The cog of the command, if it belongs to one."
+msgstr "명령어가 Cog에 속해 있다면 그 Cog입니다."
+
+#: discord.ext.interaction.contexts.ApplicationContext:37 of
+msgid "Optional[object]"
+msgstr "Optional[object]"
+
+#: discord.ext.interaction.contexts.ApplicationContext:41 of
+msgid "The options the user filled in, by the name Discord knows them by."
+msgstr "사용자가 입력한 옵션입니다. 디스코드에 보이는 이름을 키로 씁니다."
+
+#: discord.ext.interaction.contexts.ApplicationContext:43 of
+msgid ""
+"A user is a :class:`discord.Member`, or a :class:`discord.User` if the "
+"user is not in the guild or :attr:`~InteractionContext.guild` is "
+"``None``."
+msgstr ""
+"사용자는 :class:`discord.Member`\\ 입니다. 서버에 없는 사용자이거나 "
+":attr:`~InteractionContext.guild`\\ 가 ``None``\\ 이면 "
+":class:`discord.User`\\ 입니다."
+
+#: discord.ext.interaction.contexts.ApplicationContext:45 of
+msgid ""
+"A role is a :class:`discord.Role`. If :attr:`~InteractionContext.guild` "
+"is ``None``, the ``guild`` of the role is a partial one."
+msgstr ""
+"역할은 :class:`discord.Role`\\ 입니다. :attr:`~InteractionContext.guild`\\ 가 "
+"``None``\\ 이면 역할의 ``guild``\\ 에는 일부 정보만 있습니다."
+
+#: discord.ext.interaction.contexts.ApplicationContext:47 of
+msgid "A mentionable is one of the above."
+msgstr "멘션할 수 있는 대상은 위의 두 가지 중 하나입니다."
+
+#: discord.ext.interaction.contexts.ApplicationContext:48 of
+msgid ""
+"A channel or thread is the cached one, otherwise a "
+":class:`discord.app_commands.AppCommandChannel` or "
+":class:`discord.app_commands.AppCommandThread`."
+msgstr ""
+"채널과 스레드는 캐시에 있는 객체입니다. 캐시에 없으면 "
+":class:`discord.app_commands.AppCommandChannel`\\ 이나 "
+":class:`discord.app_commands.AppCommandThread`\\ 입니다."
+
+#: discord.ext.interaction.contexts.ApplicationContext:51 of
+msgid "An attachment is a :class:`discord.Attachment`."
+msgstr "첨부 파일은 :class:`discord.Attachment`\\ 입니다."
+
+#: discord.ext.interaction.contexts.ApplicationContext:53 of
+msgid ""
+"During autocomplete, the option the user is typing in is the ``str`` as "
+"Discord sent it, whatever its type, and required options may be missing. "
+"An object that Discord did not send along is a :class:`discord.Object`."
+msgstr ""
+"자동완성 중에는 사용자가 입력하고 있는 옵션이 유형과 관계없이 ``str``\\ 이며, 필수 옵션도 비어 있을 수 있습니다. "
+"디스코드가 정보를 함께 보내지 않은 대상은 :class:`discord.Object`\\ 입니다."
+
+#: discord.ext.interaction.contexts.ApplicationContext:57
+#: discord.ext.interaction.contexts.SubcommandContext:18 of
+msgid "dict[str, Any]"
+msgstr "dict[str, Any]"
+
+#: discord.ext.interaction.contexts.ApplicationContext:61 of
+msgid ""
+"The names of the options the user is typing in, also those of a "
+"subcommand. Only filled for autocomplete."
+msgstr "사용자가 입력하고 있는 옵션의 이름입니다. 하위 명령어의 옵션도 포함합니다. 자동완성에서만 채워집니다."
+
+#: discord.ext.interaction.contexts.ApplicationContext:64
+#: discord.ext.interaction.contexts.ComponentsContext:21
+#: discord.ext.interaction.contexts.SubcommandContext:24 of
+msgid "list[str]"
+msgstr "list[str]"
+
+#: discord.ext.interaction.ApplicationContext.content:1 of
+msgid "The command as text, e.g. ``/tag show rules``."
+msgstr "``/tag show rules``\\ 처럼 글로 나타낸 명령어입니다."
+
+#: discord.ext.interaction.ApplicationContext.content:3 of
+msgid ""
+"It consists of the names of the command and its subcommand, and the "
+"values of the options."
+msgstr "명령어와 하위 명령어의 이름, 옵션의 값으로 이루어집니다."
+
+#: discord.ext.interaction.ApplicationContext.is_context:1 of
+msgid "Whether the client has the command, so that a function runs for it."
+msgstr "클라이언트에 있는 명령어여서 함수가 실행되는지를 나타냅니다."
+
+#: discord.ext.interaction._context_response.ModalResponseMixin.modal:1 of
+msgid "Respond to this interaction by opening a modal."
+msgstr "모달을 여는 것으로 응답합니다."
+
+#: discord.ext.interaction._context_response.ModalResponseMixin.modal:3 of
+msgid ""
+"It has to be the first response, so it can not follow a "
+":meth:`~InteractionContext.defer`. The submission is received by a "
+":func:`detect_modal` function or :meth:`Client.wait_for_modal`."
+msgstr ""
+"첫 응답으로만 쓸 수 있으므로 :meth:`~InteractionContext.defer` 뒤에는 쓸 수 없습니다. 제출한 내용은 "
+":func:`detect_modal` 함수나 :meth:`Client.wait_for_modal`\\ 로 받습니다."
+
+#: discord.ext.interaction._context_response.ModalResponseMixin.modal:7 of
+msgid "The ID that the submission is recognized by; max 100 characters."
+msgstr "제출한 모달을 구분하는 ID입니다. 최대 100자입니다."
+
+#: discord.ext.interaction._context_response.ModalResponseMixin.modal:9 of
+msgid "The title of the modal; max 45 characters."
+msgstr "모달의 제목입니다. 최대 45자입니다."
+
+#: discord.ext.interaction._context_response.ModalResponseMixin.modal:11 of
+msgid ""
+"1 to 5 components: a :class:`Label` around each input, and "
+":class:`TextDisplay` for texts."
+msgstr ""
+"컴포넌트 1~5개입니다. 입력마다 :class:`Label`\\ 로 감싸고, 안내 글은 :class:`TextDisplay`\\ 로"
+" 넣습니다."
+
+#: discord.ext.interaction._context_response.ModalResponseMixin.modal:15 of
+msgid "The interaction has already been deferred or responded to."
+msgstr "이미 응답했거나 응답을 지연했습니다."
+
+#: discord.ext.interaction._context_response.ModalResponseMixin.modal:16 of
+msgid "Discord would refuse the modal. Nothing was sent."
+msgstr "디스코드가 거부할 모달입니다. 아무것도 보내지 않았습니다."
+
+#: discord.ext.interaction.contexts.BaseApplicationContext.resolve_target:1 of
+msgid "Get an object that Discord sent along with this interaction."
+msgstr "디스코드가 인터랙션과 함께 보낸 객체를 가져옵니다."
+
+#: discord.ext.interaction.contexts.BaseApplicationContext.resolve_target:3 of
+msgid "One of ``message``, ``members``, ``users``, ``roles`` or ``channels``."
+msgstr "``message``, ``members``, ``users``, ``roles``, ``channels`` 중 하나입니다."
+
+#: discord.ext.interaction.contexts.BaseApplicationContext.resolve_target:5 of
+msgid "The ID of the object. Defaults to the target of the context menu command."
+msgstr "객체의 ID입니다. 지정하지 않으면 사용자 명령어나 메시지 명령어가 가리키는 대상입니다."
+
+#: discord.ext.interaction.contexts.BaseApplicationContext.resolve_target:8 of
+msgid ""
+"The object, or ``None`` if the interaction does not have it. ``members`` "
+"is always ``None`` if :attr:`~InteractionContext.guild` is ``None``."
+msgstr ""
+"찾은 객체입니다. 인터랙션에 없으면 ``None``\\ 입니다. :attr:`~InteractionContext.guild`\\ 가"
+" ``None``\\ 이면 ``members``\\ 는 항상 ``None``\\ 입니다."
+
+#: discord.ext.interaction.contexts.UserCommandContext:1 of
+msgid "The use of a user command, made by :func:`user`."
+msgstr ":func:`user`\\ 로 만든 사용자 명령어를 사용한 정보입니다."
+
+#: discord.ext.interaction.UserCommandContext.target:1 of
+msgid "The user the command was used on."
+msgstr "명령어가 가리키는 사용자입니다."
+
+#: discord.ext.interaction.UserCommandContext.target:3 of
+msgid ""
+"A :class:`discord.Member` if the user is in the guild and "
+":attr:`~InteractionContext.guild` is not ``None``, otherwise a "
+":class:`discord.User`."
+msgstr ""
+"서버에 있는 사용자이고 :attr:`~InteractionContext.guild`\\ 가 ``None``\\ 이 아니면 "
+":class:`discord.Member`, 그 밖에는 :class:`discord.User`\\ 입니다."
+
+#: discord.ext.interaction.MessageCommandContext.message:1
+#: discord.ext.interaction.UserCommandContext.user:1 of
+msgid "The same object as :attr:`target`."
+msgstr ":attr:`target`\\ 과 같은 객체입니다."
+
+#: discord.ext.interaction.UserCommandContext.user:3 of
+msgid "The user who used the command is :attr:`~InteractionContext.author`."
+msgstr "명령어를 사용한 사람은 :attr:`~InteractionContext.author`\\ 입니다."
+
+#: discord.ext.interaction.contexts.MessageCommandContext:1 of
+msgid "The use of a message command, made by :func:`message`."
+msgstr ":func:`message`\\ 로 만든 메시지 명령어를 사용한 정보입니다."
+
+#: discord.ext.interaction.MessageCommandContext.target:1 of
+msgid "The message the command was used on."
+msgstr "명령어가 가리키는 메시지입니다."
+
+#: discord.ext.interaction.contexts.AutocompleteContext:1 of
+msgid "A request for choices while the user types in an option."
+msgstr "사용자가 옵션을 입력하는 동안 선택지를 달라는 요청입니다."
+
+#: discord.ext.interaction.contexts.AutocompleteContext:3 of
+msgid ""
+":attr:`~ApplicationContext.option_focused` has the name of that option, "
+"and :attr:`~ApplicationContext.options` what was entered so far. It can "
+"only be answered with :meth:`autocomplete`, or by returning the choices "
+"from the handler."
+msgstr ""
+":attr:`~ApplicationContext.option_focused`\\ 에는 입력하고 있는 옵션의 이름이, "
+":attr:`~ApplicationContext.options`\\ 에는 지금까지 입력한 내용이 있습니다. "
+":meth:`autocomplete`\\ 를 호출하거나 핸들러에서 선택지를 반환해서만 응답할 수 있습니다."
+
+#: discord.ext.interaction._context_response.AutocompleteResponseMixin.autocomplete:1
+#: of
+msgid "Respond with the choices that the user can pick from."
+msgstr "사용자가 고를 수 있는 선택지로 응답합니다."
+
+#: discord.ext.interaction._context_response.AutocompleteResponseMixin.autocomplete:3
+#: of
+msgid "The choices; max 25. ``[]`` shows that there are none."
+msgstr "선택지입니다. 최대 25개입니다. ``[]``\\ 이면 추천할 것이 없다고 표시됩니다."
+
+#: discord.ext.interaction._context_response.AutocompleteResponseMixin.autocomplete:7
+#: of
+msgid "There are more than 25 choices. Nothing is sent."
+msgstr "선택지가 25개를 넘습니다. 아무것도 보내지 않습니다."
+
+#: discord.ext.interaction.contexts.SubcommandContext:1 of
+msgid "A subcommand or a group that was used, as a part of its command."
+msgstr "사용한 하위 명령어나 그룹의 정보입니다."
+
+#: discord.ext.interaction.contexts.SubcommandContext:3 of
+msgid ""
+"It is in the ``options`` of the :class:`ApplicationContext` under the key"
+" ``subcommand`` or ``subcommand_group``. The function of a subcommand "
+"receives the :class:`ApplicationContext`, so you rarely need this class. "
+"It can respond like :class:`ApplicationContext`, but there is only one "
+"initial response for both."
+msgstr ""
+":class:`ApplicationContext`\\ 의 ``options``\\ 에 ``subcommand``\\ 나 "
+"``subcommand_group`` 키로 들어 있습니다. 하위 명령어의 함수도 "
+":class:`ApplicationContext`\\ 를 받으므로 이 클래스를 직접 쓸 일은 거의 없습니다. "
+":class:`ApplicationContext`\\ 처럼 응답할 수 있지만, 첫 응답은 둘을 합쳐 한 번뿐입니다."
+
+#: discord.ext.interaction.contexts.SubcommandContext:10 of
+msgid "The name of the subcommand or group."
+msgstr "하위 명령어나 그룹의 이름입니다."
+
+#: discord.ext.interaction.contexts.SubcommandContext:16 of
+msgid ""
+"The options the user filled in. See :class:`ApplicationContext` for the "
+"types."
+msgstr "사용자가 입력한 옵션입니다. 값의 유형은 :class:`ApplicationContext`\\ 를 참고하세요."
+
+#: discord.ext.interaction.contexts.SubcommandContext:22 of
+msgid ""
+"The names of the options the user is typing in. Only filled for "
+"autocomplete."
+msgstr "사용자가 입력하고 있는 옵션의 이름입니다. 자동완성에서만 채워집니다."
+
+#: ../../source/api_context.rst:60
+msgid "Contexts of components and modals"
+msgstr "컴포넌트와 모달의 컨텍스트"
+
+#: discord.ext.interaction.contexts.ComponentsContext:1 of
+msgid "The use of a button or select menu of a message."
+msgstr "메시지에 있는 버튼이나 선택 메뉴를 사용한 정보입니다."
+
+#: discord.ext.interaction.contexts.ComponentsContext:5 of
+msgid "The ``custom_id`` of the component."
+msgstr "컴포넌트의 ``custom_id``\\ 입니다."
+
+#: discord.ext.interaction.contexts.ComponentsContext:11 of
+msgid "The number of the component type, ``TYPE`` of the component classes."
+msgstr "컴포넌트의 유형 번호입니다. 컴포넌트 클래스의 ``TYPE``\\ 과 같습니다."
+
+#: discord.ext.interaction.contexts.ComponentsContext:17 of
+msgid ""
+"What the user selected in a select menu, as Discord sent it: the strings "
+"of a :class:`.Selection`, the IDs for the other select menus. Empty for "
+"any other component. See :attr:`resolved_values` for the objects."
+msgstr ""
+"사용자가 선택 메뉴에서 고른 값이며, 디스코드가 보낸 그대로입니다. :class:`.Selection`\\ 이면 선택지의 값이고, "
+"다른 선택 메뉴이면 ID입니다. 선택 메뉴가 아니면 비어 있습니다. 객체는 :attr:`resolved_values`\\ 에 "
+"있습니다."
+
+#: discord.ext.interaction.contexts.ComponentsContext:25 of
+msgid "The message the component belongs to."
+msgstr "컴포넌트가 있는 메시지입니다."
+
+#: discord.ext.interaction.contexts.ComponentsContext:27 of
+msgid "Message"
+msgstr "Message"
+
+#: discord.ext.interaction.contexts.ComponentsContext:31
+#: discord.ext.interaction.contexts.ModalSubmitContext:35 of
+msgid "The match, if the handler or waiter was found by a pattern."
+msgstr "정규식으로 처리할 함수나 대기를 찾았다면 일치한 결과입니다."
+
+#: discord.ext.interaction.contexts.ComponentsContext:33
+#: discord.ext.interaction.contexts.ModalSubmitContext:37 of
+msgid "Optional[re.Match]"
+msgstr "Optional[re.Match]"
+
+#: discord.ext.interaction.ComponentsContext.resolved_values:1 of
+msgid "What the user selected, as objects and in the order of :attr:`values`."
+msgstr "사용자가 고른 대상을 객체로 나타낸 것입니다. 순서는 :attr:`values`\\ 와 같습니다."
+
+#: discord.ext.interaction.ComponentsContext.resolved_values:3 of
+msgid ":class:`.Selection`: the strings of :attr:`values`."
+msgstr ":class:`.Selection`: :attr:`values`\\ 의 문자열입니다."
+
+#: discord.ext.interaction.ComponentsContext.resolved_values:4 of
+msgid ""
+":class:`.UserSelection`: a :class:`discord.Member`, or a "
+":class:`discord.User` if the user is not in the guild or "
+":attr:`~InteractionContext.guild` is ``None``."
+msgstr ""
+":class:`.UserSelection`: :class:`discord.Member`\\ 입니다. 서버에 없는 사용자이거나 "
+":attr:`~InteractionContext.guild`\\ 가 ``None``\\ 이면 "
+":class:`discord.User`\\ 입니다."
+
+#: discord.ext.interaction.ComponentsContext.resolved_values:7 of
+msgid ""
+":class:`.RoleSelection`: a :class:`discord.Role`. If "
+":attr:`~InteractionContext.guild` is ``None``, the ``guild`` of the role "
+"is a partial one."
+msgstr ""
+":class:`.RoleSelection`: :class:`discord.Role`\\ 입니다. "
+":attr:`~InteractionContext.guild`\\ 가 ``None``\\ 이면 역할의 ``guild``\\ 에는 일부"
+" 정보만 있습니다."
+
+#: discord.ext.interaction.ComponentsContext.resolved_values:10 of
+msgid ":class:`.MentionableSelection`: one of the two above."
+msgstr ":class:`.MentionableSelection`: 위의 두 가지 중 하나입니다."
+
+#: discord.ext.interaction.ComponentsContext.resolved_values:11 of
+msgid ""
+":class:`.ChannelSelection`: the cached channel or thread, otherwise a "
+":class:`discord.app_commands.AppCommandChannel` or "
+":class:`discord.app_commands.AppCommandThread`."
+msgstr ""
+":class:`.ChannelSelection`: 캐시에 있는 채널이나 스레드입니다. 캐시에 없으면 "
+":class:`discord.app_commands.AppCommandChannel`\\ 이나 "
+":class:`discord.app_commands.AppCommandThread`\\ 입니다."
+
+#: discord.ext.interaction.ComponentsContext.resolved_values:15 of
+msgid ""
+"An object that Discord did not send along is a :class:`discord.Object`, "
+"which only has the ID. Empty for other components."
+msgstr ""
+"디스코드가 정보를 함께 보내지 않은 대상은 ID만 있는 :class:`discord.Object`\\ 입니다. 선택 메뉴가 아니면 "
+"비어 있습니다."
+
+#: discord.ext.interaction.ComponentsContext.component_id:1 of
+msgid "The numeric ``id`` of the component that was used."
+msgstr "사용한 컴포넌트의 숫자 ``id``\\ 입니다."
+
+#: discord.ext.interaction._context_response.ComponentResponseMixin.defer_update:1
+#: of
+msgid "Postpones the response, for an update that takes longer than 3 seconds."
+msgstr "메시지를 바꾸는 데 3초보다 오래 걸릴 때 응답을 미룹니다."
+
+#: discord.ext.interaction._context_response.ComponentResponseMixin.defer_update:3
+#: of
+msgid ""
+"The message stays as it is until :meth:`update` changes it, and the user "
+"sees no sign of waiting."
+msgstr ":meth:`update`\\ 로 바꿀 때까지 메시지는 그대로이며, 사용자에게는 기다리는 표시가 보이지 않습니다."
+
+#: discord.ext.interaction._context_response.ComponentResponseMixin.defer_update:6
+#: of
+msgid "Has no effect on the component's message, whose visibility can not change."
+msgstr "아무 효과가 없습니다. 컴포넌트가 있는 메시지를 누가 볼 수 있는지는 바꿀 수 없습니다."
+
+#: discord.ext.interaction._context_response.ComponentResponseMixin.defer_update:10
+#: of
+msgid ""
+"The interaction has already been responded to, or it is a modal that     "
+"was not opened from a component."
+msgstr "이미 응답했거나, 컴포넌트에서 연 모달이 아닙니다."
+
+#: discord.ext.interaction._context_response.ComponentResponseMixin.update:1 of
+msgid ""
+"Updates the message the component belongs to, however the interaction has"
+" been responded to before."
+msgstr "컴포넌트가 있는 메시지를 바꿉니다. 앞서 어떻게 응답했는지는 상관없습니다."
+
+#: discord.ext.interaction._context_response.ComponentResponseMixin.update:4 of
+msgid ""
+"Only what is passed changes. Pass ``content=None``, ``embed=None`` or "
+"``components=[]`` to remove something from the message."
+msgstr ""
+"전달한 내용만 바뀝니다. 메시지에서 무언가를 지우려면 ``content=None``, ``embed=None``, "
+"``components=[]``\\ 를 전달하세요."
+
+#: discord.ext.interaction._context_response.ComponentResponseMixin.update:7 of
+msgid "The new text."
+msgstr "새 글입니다."
+
+#: discord.ext.interaction._context_response.ComponentResponseMixin.update:15
+#: of
+msgid "The file to upload. It replaces the attachments of the message."
+msgstr "올릴 파일입니다. 메시지에 있던 첨부 파일을 대신합니다."
+
+#: discord.ext.interaction._context_response.ComponentResponseMixin.update:17
+#: of
+msgid "The files to upload; max 10. They replace the attachments of the message."
+msgstr "올릴 파일 목록입니다. 최대 10개입니다. 메시지에 있던 첨부 파일을 대신합니다."
+
+#: discord.ext.interaction._context_response.ComponentResponseMixin.update:19
+#: of
+msgid "Has no effect, as the visibility of a message can not change."
+msgstr "아무 효과가 없습니다. 메시지를 누가 볼 수 있는지는 바꿀 수 없습니다."
+
+#: discord.ext.interaction._context_response.ComponentResponseMixin.update:23
+#: of
+msgid "Whether to hide all embeds of the message. ``False`` brings them back."
+msgstr "메시지의 임베드를 모두 숨길지 정합니다. ``False``\\ 이면 숨긴 임베드를 다시 보여 줍니다."
+
+#: discord.ext.interaction._context_response.ComponentResponseMixin.update:25
+#: of
+msgid "The new components."
+msgstr "새 컴포넌트입니다."
+
+#: discord.ext.interaction._context_response.ComponentResponseMixin.update:31
+#: of
+msgid ""
+"The interaction is waiting for a reply after     "
+":meth:`~InteractionContext.defer`. Use :meth:`defer_update` to update the"
+"     message later. Also raised for a modal that was not opened from a "
+"component."
+msgstr ""
+":meth:`~InteractionContext.defer` 뒤에 보낼 답을 기다리고 있습니다. 나중에 메시지를 바꾸려면 "
+":meth:`defer_update`\\ 를 쓰세요. 컴포넌트에서 연 모달이 아닌 경우에도 발생합니다."
+
+#: discord.ext.interaction.contexts.ModalSubmitContext:1 of
+msgid "The submission of a modal."
+msgstr "모달을 제출한 정보입니다."
+
+#: discord.ext.interaction.contexts.ModalSubmitContext:3 of
+msgid "A submission can not be answered with another modal."
+msgstr "모달 제출에 다른 모달로 응답할 수는 없습니다."
+
+#: discord.ext.interaction.contexts.ModalSubmitContext:5 of
+msgid ""
+"If a component of a message opened the modal, "
+":meth:`~ComponentsContext.update` and "
+":meth:`~ComponentsContext.defer_update` change that message, as for a "
+":class:`ComponentsContext`. Otherwise both raise :class:`RuntimeError`."
+msgstr ""
+"메시지의 컴포넌트에서 연 모달이라면 :class:`ComponentsContext`\\ 처럼 "
+":meth:`~ComponentsContext.update`\\ 와 "
+":meth:`~ComponentsContext.defer_update`\\ 로 그 메시지를 바꿀 수 있습니다. 그 밖에는 두 메서드"
+" 모두 :class:`RuntimeError`\\ 를 발생시킵니다."
+
+#: discord.ext.interaction.contexts.ModalSubmitContext:12 of
+msgid "The ``custom_id`` of the modal."
+msgstr "모달의 ``custom_id``\\ 입니다."
+
+#: discord.ext.interaction.contexts.ModalSubmitContext:18 of
+msgid ""
+"The inputs of the modal with what the user entered, without the "
+":class:`.Label` or :class:`.ActionRow` around them. Text inputs, "
+":class:`.RadioGroup`, :class:`.Checkbox` and :class:`.ColorPicker` have "
+"``value``; select menus, :class:`.CheckboxGroup` and :class:`.FileUpload`"
+" have ``values``."
+msgstr ""
+"사용자가 입력한 값이 담긴 모달의 입력입니다. 입력을 감싼 :class:`.Label`\\ 이나 "
+":class:`.ActionRow`\\ 는 빠져 있습니다. 텍스트 입력, :class:`.RadioGroup`, "
+":class:`.Checkbox`, :class:`.ColorPicker`\\ 는 ``value``\\ 에, 선택 메뉴, "
+":class:`.CheckboxGroup`, :class:`.FileUpload`\\ 는 ``values``\\ 에 값이 있습니다."
+
+#: discord.ext.interaction.contexts.ModalSubmitContext:24 of
+msgid "list[Components]"
+msgstr "list[Components]"
+
+#: discord.ext.interaction.contexts.ModalSubmitContext:28 of
+msgid ""
+"The message of the component that opened the modal. ``None`` if a command"
+" opened it."
+msgstr "모달을 연 컴포넌트가 있는 메시지입니다. 명령어에서 연 모달이면 ``None``\\ 입니다."
+
+#: discord.ext.interaction.contexts.ModalSubmitContext:31 of
+msgid "Optional[Message]"
+msgstr "Optional[Message]"
+
+#: discord.ext.interaction.contexts.ModalSubmitContext.get_component:1 of
+msgid "The input with the ``custom_id``, or ``None`` if the modal had none."
+msgstr "``custom_id``\\ 가 일치하는 입력입니다. 모달에 없으면 ``None``\\ 입니다."
+
+#: discord.ext.interaction.contexts.ModalSubmitContext.get_resolved_values:1 of
+msgid "What the user chose in a select menu or file upload, as objects."
+msgstr "선택 메뉴나 파일 업로드에서 사용자가 고른 대상을 객체로 가져옵니다."
+
+#: discord.ext.interaction.contexts.ModalSubmitContext.get_resolved_values:3 of
+msgid ""
+"The objects are those of :attr:`ComponentsContext.resolved_values`, in "
+"the order of the selection; a file is a :class:`discord.Attachment`. An "
+"object that Discord did not send along is a :class:`discord.Object`."
+msgstr ""
+"객체는 :attr:`ComponentsContext.resolved_values`\\ 와 같으며 고른 순서대로 들어 있습니다. "
+"파일은 :class:`discord.Attachment`\\ 입니다. 디스코드가 정보를 함께 보내지 않은 대상은 "
+":class:`discord.Object`\\ 입니다."
+
+#: discord.ext.interaction.contexts.ModalSubmitContext.get_resolved_values:7 of
+msgid ""
+"Empty if the user chose nothing. ``None`` if the modal had no select menu"
+" or file upload with this custom ID."
+msgstr ""
+"아무것도 고르지 않았으면 비어 있습니다. 이 ``custom_id``\\ 의 선택 메뉴나 파일 업로드가 모달에 없으면 "
+"``None``\\ 입니다."
+
+#: discord.ext.interaction.ModalSubmitContext.file_uploads:1 of
+msgid "The uploaded files of each :class:`.FileUpload`, by its custom ID."
+msgstr ":class:`.FileUpload`\\ 마다 올린 파일이며, ``custom_id``\\ 를 키로 씁니다."
+
+#: discord.ext.interaction.ModalSubmitContext.file_uploads:3 of
+msgid ""
+"The list is empty for an upload that was left empty. A file that Discord "
+"did not send along is a :class:`discord.Object`."
+msgstr ""
+"파일을 올리지 않았으면 빈 리스트입니다. 디스코드가 정보를 함께 보내지 않은 파일은 :class:`discord.Object`\\ "
+"입니다."
+
+#: ../../source/api_context.rst:71
+msgid "Raw data"
+msgstr "원본 데이터"
+
+#: discord.ext.interaction.contexts.Envelope:1 of
+msgid "A read-only copy of a JSON object that Discord sent."
+msgstr "디스코드가 보낸 JSON 객체의 읽기 전용 복사본입니다."
+
+#: discord.ext.interaction.contexts.Envelope:3 of
+msgid ""
+"A key is read as an attribute or an item: ``envelope.member.nick`` or "
+"``envelope[\"member\"][\"nick\"]``. A missing key is ``None`` as an "
+"attribute and raises :class:`KeyError` as an item. ``in``, ``len`` and "
+"iteration work on the keys. There are no methods, so that no key is "
+"hidden by one."
+msgstr ""
+"``envelope.member.nick``\\ 처럼 속성으로 읽거나 "
+"``envelope[\"member\"][\"nick\"]``\\ 처럼 키로 읽습니다. 없는 키를 속성으로 읽으면 "
+"``None``\\ 이고, 키로 읽으면 :class:`KeyError`\\ 가 발생합니다. ``in``, ``len``, 반복은 "
+"키를 대상으로 동작합니다. 키와 이름이 겹치지 않도록 메서드는 없습니다."
+
+#: discord.ext.interaction.contexts.Envelope:8 of
+msgid ""
+"Objects are :class:`Envelope` and arrays are :class:`tuple`. Other values"
+" are as Discord sent them, e.g. IDs are :class:`str`. ``token`` is left "
+"out of ``repr``."
+msgstr ""
+"객체는 :class:`Envelope`, 배열은 :class:`tuple`\\ 입니다. 다른 값은 디스코드가 보낸 그대로이므로 "
+"ID는 :class:`str`\\ 입니다. ``repr``\\ 에는 ``token``\\ 이 나오지 않습니다."
 
