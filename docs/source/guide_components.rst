@@ -3,10 +3,10 @@ Components
 
 .. currentmodule:: discord.ext.interaction
 
-This guide shows which buttons and select menus a message can have, how to receive them, and who gets a component if several functions want it.
+Describes the buttons and select menus of a message, how to handle them, and the order in which handlers are selected.
 
-Buttons
--------
+Creating buttons
+----------------
 
 .. code-block:: python
 
@@ -24,8 +24,8 @@ Buttons
 
    client.add_interaction_command(support)
 
-The two buttons are side by side below the text. **Rules** opens a page.
-The function for **Ask the team** is at the end of this guide.
+Two buttons are displayed in one row below the content. **Rules** opens a web page.
+The handler for **Ask the team** is defined in the last example of this page.
 
 .. photo:: components-row
 
@@ -36,49 +36,49 @@ The function for **Ask the team** is at the end of this guide.
    :widths: 36 20 44
 
    * - Style
-     - What it needs
-     - What happens when it is pressed
+     - Required argument
+     - On click
    * - ``primary``, ``secondary``, ``success``, ``danger``
      - ``custom_id``
      - The bot receives a :class:`ComponentsContext`.
    * - ``link``
      - ``url``
-     - Discord opens the page. The bot is not told.
+     - Opens the URL. No event is sent to the bot.
    * - ``premium``
      - ``sku_id``
-     - Discord offers something that your application sells. The bot is not told.
+     - Displays the purchase dialog of a product of the application. No event is sent to the bot.
 
-* ``emoji`` takes an emoji as text, ``"<:name:id>"`` for one of a server, or an emoji object of discord.py.
-* With ``disabled=True``, a button is grayed out and nobody can press it. Select menus have this argument too.
-* ``interaction.Button(sku_id=...)`` is enough for a purchase button. Discord adds the name and the price, so a label or an emoji is an error.
+* ``emoji`` takes a unicode emoji, ``"<:name:id>"`` for a custom emoji, or an emoji object of discord.py.
+* ``disabled=True`` disables the button. The argument is also available for select menus.
+* A premium button takes only ``sku_id``: ``interaction.Button(sku_id=...)``. Discord displays the name and the price. Specifying a label or an emoji raises an error.
 
-Select menus
-------------
+Creating select menus
+---------------------
 
 .. list-table::
    :header-rows: 1
    :widths: 38 26 36
 
-   * - Menu
-     - Users choose from
-     - What ``ctx.resolved_values`` has
+   * - Class
+     - Items
+     - Items of ``ctx.resolved_values``
    * - :class:`Selection`
-     - Your own options
-     - The same strings as ``ctx.values``
+     - Options defined in the code
+     - ``str``, same as ``ctx.values``
    * - :class:`UserSelection`
      - Users
-     - :class:`discord.Member`, or :class:`discord.User` for somebody who is not in the server
+     - :class:`discord.Member`, or :class:`discord.User` for users outside of the server
    * - :class:`RoleSelection`
      - Roles
      - :class:`discord.Role`
    * - :class:`MentionableSelection`
      - Users and roles
-     - Members, users and roles
+     - :class:`discord.Member`, :class:`discord.User` or :class:`discord.Role`
    * - :class:`ChannelSelection`
-     - Channels, only certain kinds with ``channel_types=[discord.ChannelType.text]``
-     - The channel, such as a :class:`discord.TextChannel`
+     - Channels. The types can be restricted, such as ``channel_types=[discord.ChannelType.text]``
+     - Channel objects such as :class:`discord.TextChannel`
 
-A menu can open with entries that are already selected, and allow more than one.
+The following example specifies preselected items and the number of items that can be selected.
 
 .. code-block:: python
 
@@ -94,43 +94,43 @@ A menu can open with entries that are already selected, and allow more than one.
        ],
    )
 
-``roles`` opens with two roles, and users can select none, or up to five. ``rhythm`` opens with **Every week**.
+In the menu ``roles``, two roles are preselected and up to five can be selected. In the menu ``rhythm``, **Every week** is preselected.
 
 .. photo:: components-menus
 
-   Both menus with the entries that are already selected
+   Select menus with preselected items
 
-* ``default`` takes objects such as roles, or their IDs, alone or in a list. Only a :class:`Selection` uses ``default=True`` in its :class:`SelectOption`.
-* An ID does not tell a :class:`MentionableSelection` whether it is a user or a role. Pass a :class:`SelectDefaultValue`, for example ``SelectDefaultValue(role_id, "role")``.
-* Without ``min_values`` and ``max_values``, users choose exactly one entry. The number of defaults has to be in this range too, or creating the menu raises a ``ValueError``.
-* With ``min_values=0``, users can remove every entry. ``ctx.values`` is empty then, so ``ctx.values[0]`` fails.
+* ``default`` takes an object such as a role, an ID, or a list of them. For a :class:`Selection`, specify ``default=True`` in the :class:`SelectOption`.
+* For a :class:`MentionableSelection`, the type cannot be determined from an ID alone. Use :class:`SelectDefaultValue`, such as ``SelectDefaultValue(role_id, "role")``.
+* The default of ``min_values`` and ``max_values`` is 1. The number of preselected items must be within this range, otherwise a ``ValueError`` is raised.
+* With ``min_values=0``, the user can clear the selection. ``ctx.values`` can then be an empty list, so check its length before accessing ``ctx.values[0]``.
 
 Rows and limits
 ---------------
 
-Buttons that belong side by side go into one :class:`ActionRow`. Every button without one gets a row of its own.
-A select menu always fills a row, so it needs no ``ActionRow``.
+An :class:`ActionRow` arranges buttons in one row. Buttons without an ``ActionRow`` are placed in separate rows.
+A select menu always takes up a whole row, so an ``ActionRow`` is not required.
 
 .. list-table::
    :header-rows: 1
    :widths: 40 60
 
-   * - What
+   * - Item
      - Limit
    * - Rows
-     - 5 in a message, each with up to 5 buttons or 1 select menu
+     - 5 per message, each with up to 5 buttons or 1 select menu
    * - ``custom_id``
-     - 1 to 100 characters, different for every component of the message
-   * - Texts
-     - 80 characters on a button, 150 in a ``placeholder``
+     - 1 to 100 characters, unique within the message
+   * - Text
+     - 80 characters for the label of a button, 150 for ``placeholder``
    * - Options of a :class:`Selection`
-     - 25, with 100 characters each for the label, the value and the description
+     - Up to 25. Up to 100 characters each for the label, value and description
 
-``ctx.send()`` checks this first and raises a :exc:`ComponentError` that says which component is wrong.
-:doc:`guide_components_v2` lifts the limit of 5 rows and allows texts between the buttons.
+``ctx.send()`` validates the components before sending and raises a :exc:`ComponentError` if a limit is exceeded.
+For more than 5 rows, or for text between components, see :doc:`guide_components_v2`.
 
-Two ways to receive a component
--------------------------------
+Handling components
+-------------------
 
 .. list-table::
    :header-rows: 1
@@ -139,32 +139,32 @@ Two ways to receive a component
    * -
      - :func:`detect_component`
      - :meth:`Client.wait_for_component`
-   * - How it works
-     - A function of its own that answers every time, added with :meth:`Client.add_detect_component`
-     - A line in a function, which continues after the first answer
+   * - Behavior
+     - A handler registered with :meth:`Client.add_detect_component` is called each time
+     - The function waits, and continues after the component is used once
    * - After a restart
-     - Still answers old messages
-     - Nobody waits any more
-   * - What it knows
-     - The context, and what you have stored
+     - Messages sent before remain usable
+     - Messages sent before no longer respond
+   * - Accessible data
+     - The context and separately stored data
      - All variables of the function
-   * - Use it for
-     - Messages that stay: panels, role menus, sign-ups
-     - A question to one user who answers within a few minutes
+   * - Suitable for
+     - Permanent messages such as panels, role menus and sign-ups
+     - One-time questions to a user
 
-Both give you a :class:`ComponentsContext`, here called ``ctx``.
+In both cases, the context is a :class:`ComponentsContext` with the following attributes.
 
-* ``ctx.author``: who used the component, which can be somebody else than the user of the command
-* ``ctx.custom_id``: the ``custom_id`` of the component
-* ``ctx.values``: a list of strings, either your own values or the IDs of the chosen users, roles and channels. It is empty for a button.
-* ``ctx.resolved_values``: the same as objects, in the same order
-* ``ctx.message``: the :class:`Message` with the component
+* ``ctx.author`` - The user who used the component. Can differ from the user of the command.
+* ``ctx.custom_id`` - The ``custom_id`` of the component
+* ``ctx.values`` - A list of strings with the selected values, or the IDs of the selected users, roles or channels. Empty for buttons.
+* ``ctx.resolved_values`` - The selected items as objects, in the same order
+* ``ctx.message`` - The :class:`Message` that contains the component
 
-Values in the ``custom_id``
----------------------------
+Storing values in the custom_id
+-------------------------------
 
-A ``custom_id`` can carry a value, such as the number of an event.
-One function with a regular expression then handles the buttons of all events.
+A ``custom_id`` can contain a value, such as the ID of an event.
+With a regular expression, one handler can process the buttons of all events.
 
 .. code-block:: python
 
@@ -195,18 +195,18 @@ One function with a regular expression then handles the buttons of all events.
    client.add_interaction_command(upcoming)
    client.add_detect_component(join)
 
-The pattern has to match the whole ``custom_id``. ``ctx.custom_id_match`` is the match object, and its groups are always text.
-Only 100 characters fit, so store longer data yourself and put its number into the ``custom_id``.
+The pattern must match the entire ``custom_id``. The match object is available as ``ctx.custom_id_match``, and its groups are strings.
+The ``custom_id`` is limited to 100 characters, so store larger data separately and include only its ID.
 
 .. warning::
 
-   The buttons of old messages keep their old values. Check that the value still exists, as ``join`` does.
-   Users do not see the ``custom_id``, but other bots can read it in the message. Do not put secrets into it.
+   The buttons of older messages keep their previous values. Check that the value still exists, as in ``join``.
+   The ``custom_id`` is not displayed to users, but can be read by other bots. Do not include confidential information.
 
-Waiting for one of several components
--------------------------------------
+Waiting for multiple components
+-------------------------------
 
-:meth:`Client.wait_for_component` accepts a list and returns the context of the first component that is used.
+If a list is passed to :meth:`Client.wait_for_component`, the context of the first used component is returned.
 
 .. code-block:: python
 
@@ -239,36 +239,36 @@ Waiting for one of several components
 
    client.add_interaction_command(invite)
 
-* The ``custom_id`` can also be a pattern, alone or in the list. The result has ``custom_id_match`` then.
-* Without ``check``, the function takes the press of anybody, also in other messages with the same ``custom_id``.
-* Without ``timeout``, it waits until the bot stops.
+* The ``custom_id`` can also be a regular expression, including in a list. The result is available as ``custom_id_match``.
+* Without ``check``, components used by any user are accepted, including those in other messages with the same ``custom_id``.
+* Without ``timeout``, the function waits until the bot is stopped.
 
-:meth:`Client.wait_for_global_component` waits for every ``custom_id``, in all servers of the bot.
-Give it a ``check`` such as ``lambda pressed: pressed.message.id == message.id``.
+:meth:`Client.wait_for_global_component` waits for components with any ``custom_id`` in all servers.
+Always specify a ``check``, such as ``lambda pressed: pressed.message.id == message.id``.
 
-Who gets a component
---------------------
+Handler selection order
+-----------------------
 
-Every press is handled in one place. The client asks from top to bottom, and stops where somebody takes it.
+Each use of a component is handled in one place. The client checks the following handlers from top to bottom and stops at the first match.
 
 .. list-table::
    :header-rows: 1
    :widths: 60 40
 
-   * - Who is asked
-     - Goes on to the next if
+   * - Handler
+     - Skipped if
    * - ``wait_for_component()``
-     - the ``custom_id`` differs or ``check`` returns ``False``
+     - The ``custom_id`` does not match, or ``check`` returns ``False``
    * - ``wait_for_global_component()``
      - ``check`` returns ``False``
-   * - All ``detect_component`` functions with exactly this ``custom_id``
-     - there is none
-   * - The first added ``detect_component`` function with a pattern that matches
-     - there is none
+   * - All ``detect_component`` handlers with an identical ``custom_id``
+     - No handler exists
+   * - The first registered ``detect_component`` handler with a matching pattern
+     - No handler exists
    * - The event ``on_components_cancelled``
      -
 
-``/invite`` only takes the buttons from its host. This function answers everybody else.
+In the previous example, ``/invite`` accepts only the buttons clicked by the user of the command. The following handler responds to other users.
 
 .. code-block:: python
 
@@ -282,17 +282,17 @@ Every press is handled in one place. The client asks from top to bottom, and sto
 
    client.add_detect_component(not_the_host)
 
-If Mina uses ``/invite`` and presses **Start**, ``invite`` takes it, and ``not_the_host`` is not asked.
-If Jun presses **Start**, ``check`` returns ``False``, so ``not_the_host`` answers.
+If the user of ``/invite`` clicks **Start**, it is handled by ``invite``, and ``not_the_host`` is not called.
+If another user clicks **Start**, ``check`` returns ``False`` and ``not_the_host`` is called.
 
-* If several functions wait for the same component, the one that has waited longest is asked first.
-* If ``check`` raises an exception, the waiting function receives it, and the next one is asked.
-* If several functions have exactly the same ``custom_id``, they all run, in the order they were added. The first ``ctx.send()`` is the response, and every other one sends another message.
+* If multiple functions wait for the same component, they are checked in the order in which they started waiting.
+* If ``check`` raises an exception, it is raised in the waiting function, and the next handler is checked.
+* If multiple handlers have an identical ``custom_id``, all of them are called in the order of registration. The first ``ctx.send()`` is the response, the others are sent as follow-ups.
 
-Expired components
-------------------
+Handling expired components
+---------------------------
 
-If nobody takes a component, Discord tells the user that the interaction failed. A listener can answer instead.
+If no handler matches, Discord displays that the interaction failed. Respond to such components with a listener.
 
 .. code-block:: python
 
@@ -300,22 +300,22 @@ If nobody takes a component, Discord tells the user that the interaction failed.
    async def on_components_cancelled(ctx: interaction.ComponentsContext):
        await ctx.send("This does not work any more. Use the command again.", hidden=True)
 
-This is how you avoid it:
+The following measures reduce the number of expired components.
 
-* Use ``detect_component`` for messages that stay. A waiting function is gone after a restart.
-* Remove or disable the components after a ``TimeoutError``, as ``/invite`` does.
-* If ``check`` refuses some users, add a function that answers them, such as ``not_the_host``.
-* If you change a ``custom_id`` in your code, keep a function for the old one.
+* Use ``detect_component`` for permanent messages. Waiting functions end when the bot is restarted.
+* Remove or disable the components after a ``TimeoutError``, as in ``/invite``.
+* If ``check`` rejects users, register a handler that responds to them, such as ``not_the_host``.
+* If the ``custom_id`` is changed in the code, keep a handler for the previous value.
 
-The event does not happen for buttons of a :class:`discord.ui.View`, which the client recognizes.
-If you answer other components in your own way, add them to the list ``client.ignore_component_custom_id``, as text or as a pattern.
-An error in your function causes another event, see :doc:`guide_events`.
+The event does not occur for the components of a :class:`discord.ui.View`.
+If other components are handled outside of this package, add their ``custom_id`` or a pattern to the list ``client.ignore_component_custom_id``.
+For exceptions raised in a handler, see :doc:`guide_events`.
 
-Disabling buttons after use
----------------------------
+Disabling components
+--------------------
 
-``components=[]`` removes all components. To keep them visible, disable them and send them again.
-``/invite`` still has its buttons in variables. A ``detect_component`` function finds them in ``ctx.message``.
+``components=[]`` removes all components. To keep them visible, disable them and update the message.
+In a ``detect_component`` handler, get the components from ``ctx.message``.
 
 .. code-block:: python
 
@@ -330,14 +330,14 @@ Disabling buttons after use
 
    client.add_detect_component(ask_team)
 
-Two people can still press at almost the same time, before the message has changed. If only one may win, remember in your code who was first.
+Multiple users can click a button before the message is updated. If only one user is allowed, store the state in the code.
 
-``client.remove_detect_component("ask_team")`` removes the function. It takes the ``custom_id`` or pattern that the function was made with.
+To remove a handler, call ``client.remove_detect_component("ask_team")`` with the ``custom_id`` or pattern of the handler.
 
 See also
 --------
 
-* :doc:`api_components`: all arguments of the buttons and menus
-* :doc:`guide_components_v2`: texts, images and layouts around the buttons
-* :doc:`guide_permissions`: who may use a component
-* :doc:`guide_responses`: changing the message or sending a new one
+* :doc:`api_components` - Arguments of buttons and select menus
+* :doc:`guide_components_v2` - Layouts with text, images and components
+* :doc:`guide_permissions` - Restricting the use of components
+* :doc:`guide_responses` - Editing messages and sending new ones
