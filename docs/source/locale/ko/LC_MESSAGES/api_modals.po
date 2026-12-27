@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 03:54+0900\n"
+"POT-Creation-Date: 2026-12-27 13:05+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -24,7 +24,467 @@ msgstr ""
 msgid "Modals"
 msgstr "모달"
 
-#: ../../source/api_modals.rst:4
-msgid "This page is not written yet."
-msgstr "아직 준비 중인 페이지입니다."
+#: ../../source/api_modals.rst:6
+msgid ""
+"A modal is a window with inputs. :meth:`ApplicationContext.modal` and "
+":meth:`ComponentsContext.modal` open one. Besides the inputs on this "
+"page, a :class:`Label` can hold every select menu of "
+":doc:`api_components`."
+msgstr ""
+"모달은 입력을 받는 창입니다. :meth:`ApplicationContext.modal`\\ 이나 "
+":meth:`ComponentsContext.modal`\\ 로 엽니다. :class:`Label`\\ 에는 이 페이지의 입력 외에"
+" :doc:`api_components` 페이지의 모든 선택 메뉴도 넣을 수 있습니다."
+
+#: ../../source/api_modals.rst:13
+msgid "Input"
+msgstr "입력"
+
+#: ../../source/api_modals.rst:14
+msgid "What the submitted input has"
+msgstr "제출한 값"
+
+#: ../../source/api_modals.rst:15
+msgid ":class:`TextInput`"
+msgstr ":class:`TextInput`"
+
+#: ../../source/api_modals.rst:16
+msgid "``value``, a string"
+msgstr "``value``, 문자열"
+
+#: ../../source/api_modals.rst:17
+msgid ":class:`RadioGroup`"
+msgstr ":class:`RadioGroup`"
+
+#: ../../source/api_modals.rst:18
+msgid "``value``, the value of the picked option or ``None``"
+msgstr "``value``, 고른 선택지의 값 또는 ``None``"
+
+#: ../../source/api_modals.rst:19
+msgid ":class:`CheckboxGroup`"
+msgstr ":class:`CheckboxGroup`"
+
+#: ../../source/api_modals.rst:20
+msgid "``values``, the values of the checked options"
+msgstr "``values``, 체크한 선택지의 값"
+
+#: ../../source/api_modals.rst:21
+msgid ":class:`Checkbox`"
+msgstr ":class:`Checkbox`"
+
+#: ../../source/api_modals.rst:22
+msgid "``value``, ``True`` or ``False``"
+msgstr "``value``, ``True`` 또는 ``False``"
+
+#: ../../source/api_modals.rst:23
+msgid ":class:`FileUpload`"
+msgstr ":class:`FileUpload`"
+
+#: ../../source/api_modals.rst:24
+msgid ""
+"``values``, the IDs of the files. The files are in "
+":attr:`ModalSubmitContext.file_uploads`."
+msgstr "``values``, 파일의 ID. 파일은 :attr:`ModalSubmitContext.file_uploads`\\ 에 있습니다."
+
+#: ../../source/api_modals.rst:25
+msgid ":class:`ColorPicker`"
+msgstr ":class:`ColorPicker`"
+
+#: ../../source/api_modals.rst:26
+msgid "``value``, a :class:`discord.Colour` or ``None``"
+msgstr "``value``, :class:`discord.Colour` 또는 ``None``"
+
+#: ../../source/api_modals.rst:27
+msgid "A select menu"
+msgstr "선택 메뉴"
+
+#: ../../source/api_modals.rst:28
+msgid ""
+"``values``. The objects come from "
+":meth:`ModalSubmitContext.get_resolved_values`."
+msgstr "``values``. 객체는 :meth:`ModalSubmitContext.get_resolved_values`\\ 로 가져옵니다."
+
+#: ../../source/api_modals.rst:31
+msgid "Receiving modals"
+msgstr "모달 받기"
+
+#: discord.ext.interaction.component_events.detect_modal:1 of
+msgid "A decorator that makes a function handle the modals with a ``custom_id``."
+msgstr "지정한 ``custom_id``\\ 의 모달을 처리하는 함수를 만드는 데코레이터입니다."
+
+#: discord.ext.interaction.component_events.detect_modal:3 of
+msgid ""
+"Register the result, a :class:`DetectModal`, with "
+":meth:`Client.add_detect_modal`. A submission that the function handles "
+"does not dispatch ``on_modal``, so a ``client.wait_for(\"modal\")`` does "
+"not receive it either: that waits for the submissions nobody else "
+"handles. ``on_modal_complete`` or ``on_modal_error`` follow the function."
+" An error also reaches :meth:`discord.Client.on_error`. "
+":meth:`Client.can_run` is not asked."
+msgstr ""
+"결과로 만들어지는 :class:`DetectModal`\\ 을 :meth:`Client.add_detect_modal`\\ 로 "
+"등록하세요. 이 함수가 처리한 제출에는 ``on_modal`` 이벤트가 발생하지 않으므로 "
+"``client.wait_for(\"modal\")``\\ 로도 받을 수 없습니다. "
+"``client.wait_for(\"modal\")``\\ 은 아무도 처리하지 않은 제출을 기다립니다. 함수가 끝나면 "
+"``on_modal_complete``\\ 나 ``on_modal_error`` 이벤트가 발생하고, 오류는 "
+":meth:`discord.Client.on_error`\\ 에도 전달됩니다. :meth:`Client.can_run`\\ 은 "
+"확인하지 않습니다."
+
+#: ../../source/api_modals.rst
+msgid "Parameters"
+msgstr "매개변수"
+
+#: discord.ext.interaction.component_events.detect_modal:10 of
+msgid ""
+"The ``custom_id`` of the modal. The name of the function if not given. A "
+"pattern has to match the whole ``custom_id``; the function reads the "
+"match from ``ctx.custom_id_match``."
+msgstr ""
+"모달의 ``custom_id``\\ 입니다. 지정하지 않으면 함수 이름을 씁니다. 정규식은 ``custom_id`` 전체와 일치해야"
+" 하며, 일치한 결과는 함수에서 ``ctx.custom_id_match``\\ 로 읽습니다."
+
+#: discord.ext.interaction.component_events.detect_modal:14 of
+msgid "The class to construct with. You usually don't change ``cls``."
+msgstr "객체를 만들 때 쓸 클래스입니다. 보통은 바꿀 필요가 없습니다."
+
+#: discord.ext.interaction.component_events.DetectModal:1 of
+msgid ""
+"A function that handles the submissions of the modals with a "
+"``custom_id``."
+msgstr "지정한 ``custom_id``\\ 의 모달 제출을 처리하는 함수입니다."
+
+#: discord.ext.interaction.component_events.DetectModal:3 of
+msgid ""
+"It is made by :func:`detect_modal` and registered with "
+":meth:`Client.add_detect_modal`, or together with its cog."
+msgstr ""
+":func:`detect_modal`\\ 이 만들며, :meth:`Client.add_detect_modal`\\ 로 등록합니다. "
+"Cog 안에 있으면 Cog와 함께 등록됩니다."
+
+#: discord.ext.interaction.component_events.DetectModal:8 of
+msgid "The ``custom_id`` it handles."
+msgstr "처리하는 ``custom_id``\\ 입니다."
+
+#: discord.ext.interaction.component_events.DetectModal
+#: discord.ext.interaction.modal_component.Checkbox
+#: discord.ext.interaction.modal_component.CheckboxGroup
+#: discord.ext.interaction.modal_component.ColorPicker
+#: discord.ext.interaction.modal_component.FileUpload
+#: discord.ext.interaction.modal_component.Label
+#: discord.ext.interaction.modal_component.RadioGroup
+#: discord.ext.interaction.modal_component.TextInput of
+msgid "type"
+msgstr "유형"
+
+#: discord.ext.interaction.component_events.DetectModal:10 of
+msgid "Union[str, re.Pattern]"
+msgstr "Union[str, re.Pattern]"
+
+#: ../../source/api_modals.rst:40
+msgid "Label"
+msgstr "Label"
+
+#: discord.ext.interaction.modal_component.Label:1 of
+msgid "A title and a description around one input of a modal."
+msgstr "모달의 입력 하나를 감싸서 제목과 설명을 붙입니다."
+
+#: discord.ext.interaction.modal_component.Label:3 of
+msgid "Every input of a modal is put directly into a label."
+msgstr "모달의 입력은 모두 ``Label``\\ 에 바로 넣어야 합니다."
+
+#: discord.ext.interaction.modal_component.Label:5 of
+msgid ""
+"A :class:`.TextInput`, a select menu, :class:`.RadioGroup`, "
+":class:`.CheckboxGroup`, :class:`.Checkbox`, :class:`.FileUpload` or "
+":class:`.ColorPicker`."
+msgstr ""
+":class:`.TextInput`, 선택 메뉴, :class:`.RadioGroup`, "
+":class:`.CheckboxGroup`, :class:`.Checkbox`, :class:`.FileUpload`, "
+":class:`.ColorPicker` 중 하나입니다."
+
+#: discord.ext.interaction.modal_component.Label:9 of
+msgid "The title of the input; max 45 characters. ``None`` for a submitted label."
+msgstr "입력의 제목입니다. 최대 45자입니다. 제출된 모달에서는 ``None``\\ 입니다."
+
+#: discord.ext.interaction.modal_component.Label:11 of
+msgid "A text below the title; max 100 characters."
+msgstr "제목 아래에 보이는 설명입니다. 최대 100자입니다."
+
+#: discord.ext.interaction.modal_component.Checkbox:9
+#: discord.ext.interaction.modal_component.CheckboxGroup:15
+#: discord.ext.interaction.modal_component.ColorPicker:9
+#: discord.ext.interaction.modal_component.FileUpload:15
+#: discord.ext.interaction.modal_component.Label:13
+#: discord.ext.interaction.modal_component.RadioGroup:9 of
+msgid "The identifier of the component."
+msgstr "컴포넌트의 식별 번호입니다."
+
+#: discord.ext.interaction.modal_component.Label:18 of
+msgid ""
+"The input. For a submitted label it has what the user chose: ``value`` or"
+" ``values``, also a select menu has ``values`` (the strings Discord "
+"sent). An :class:`.UnknownComponent` if the package does not know its "
+"type."
+msgstr ""
+"안에 든 입력입니다. 제출된 모달에서는 사용자가 입력한 값이 ``value``\\ 나 ``values``\\ 에 있습니다. 선택 "
+"메뉴의 ``values``\\ 에는 디스코드가 보낸 문자열이 들어 있습니다. 이 패키지가 알지 못하는 유형이면 "
+":class:`.UnknownComponent`\\ 입니다."
+
+#: discord.ext.interaction.modal_component.Label:22 of
+msgid "Components | None"
+msgstr "Components | None"
+
+#: ../../source/api_modals.rst:46
+msgid "Inputs"
+msgstr "입력"
+
+#: discord.ext.interaction.modal_component.TextInput:1 of
+msgid "An input for text in a modal."
+msgstr "글을 입력받습니다."
+
+#: discord.ext.interaction.modal_component.Checkbox:5
+#: discord.ext.interaction.modal_component.CheckboxGroup:3
+#: discord.ext.interaction.modal_component.ColorPicker:3
+#: discord.ext.interaction.modal_component.FileUpload:3
+#: discord.ext.interaction.modal_component.RadioGroup:3
+#: discord.ext.interaction.modal_component.TextInput:5 of
+msgid "The ID of the input; max 100 characters."
+msgstr "입력을 구분하는 ID입니다. 최대 100자입니다."
+
+#: discord.ext.interaction.modal_component.TextInput:7 of
+msgid "str"
+msgstr "str"
+
+#: discord.ext.interaction.modal_component.TextInput:11 of
+msgid "``short`` (1) for a single line, ``paragraph`` (2) for several."
+msgstr "한 줄이면 ``short``\\ (1), 여러 줄이면 ``paragraph``\\ (2)입니다."
+
+#: discord.ext.interaction.modal_component.TextInput:13 of
+msgid "Union[discord.TextStyle, int]"
+msgstr "Union[discord.TextStyle, int]"
+
+#: discord.ext.interaction.modal_component.TextInput:17 of
+msgid ""
+"The title of an input in an :class:`ActionRow`; max 45 characters. Leave "
+"it out inside a :class:`Label`, which has a title of its own."
+msgstr ""
+":class:`ActionRow`\\ 에 넣은 입력의 제목입니다. 최대 45자입니다. :class:`Label`\\ 에는 제목이 "
+"따로 있으므로 그 안에서는 지정하지 않습니다."
+
+#: discord.ext.interaction.modal_component.TextInput:20
+#: discord.ext.interaction.modal_component.TextInput:26
+#: discord.ext.interaction.modal_component.TextInput:51 of
+msgid "Optional[str]"
+msgstr "Optional[str]"
+
+#: discord.ext.interaction.modal_component.TextInput:24 of
+msgid "What the input shows while it is empty; max 100 characters."
+msgstr "비어 있을 때 보이는 안내 글입니다. 최대 100자입니다."
+
+#: discord.ext.interaction.modal_component.TextInput:30 of
+msgid "The smallest length of the text; 0 to 4000."
+msgstr "글의 최소 길이입니다. 0~4000입니다."
+
+#: discord.ext.interaction.modal_component.TextInput:32
+#: discord.ext.interaction.modal_component.TextInput:38 of
+msgid "Optional[int]"
+msgstr "Optional[int]"
+
+#: discord.ext.interaction.modal_component.TextInput:36 of
+msgid "The largest length of the text; 1 to 4000."
+msgstr "글의 최대 길이입니다. 1~4000입니다."
+
+#: discord.ext.interaction.modal_component.TextInput:42 of
+msgid "Whether the user has to enter something."
+msgstr "반드시 입력해야 하는지 정합니다."
+
+#: discord.ext.interaction.modal_component.TextInput:44 of
+msgid "Optional[bool]"
+msgstr "Optional[bool]"
+
+#: discord.ext.interaction.modal_component.TextInput:48 of
+msgid ""
+"The text that is already entered when the modal opens; max 4000 "
+"characters. In a submitted modal, what the user entered."
+msgstr "모달을 열 때 미리 채워 둘 글입니다. 최대 4000자입니다. 제출된 모달에서는 사용자가 입력한 글입니다."
+
+#: discord.ext.interaction.modal_component.RadioGroup:1 of
+msgid "A list of choices of which the user picks one."
+msgstr "여러 선택지 중 하나를 고르게 합니다."
+
+#: discord.ext.interaction.modal_component.RadioGroup:5 of
+msgid "2 to 10 choices."
+msgstr "선택지 2~10개입니다."
+
+#: discord.ext.interaction.modal_component.RadioGroup:7 of
+msgid "Whether the user has to pick one."
+msgstr "반드시 하나를 골라야 하는지 정합니다."
+
+#: discord.ext.interaction.modal_component.RadioGroup:14 of
+msgid ""
+"The submitted value. ``None`` if the user picked nothing, and for a group"
+" that was not submitted."
+msgstr "제출한 값입니다. 아무것도 고르지 않았거나 제출된 것이 아니면 ``None``\\ 입니다."
+
+#: discord.ext.interaction.modal_component.RadioGroup:17 of
+msgid "str | None"
+msgstr "str | None"
+
+#: discord.ext.interaction.modal_component.RadioGroupOption:1 of
+msgid "One choice of a :class:`RadioGroup`."
+msgstr ":class:`RadioGroup`\\ 의 선택지 하나입니다."
+
+#: discord.ext.interaction.modal_component.CheckboxGroupOption:3
+#: discord.ext.interaction.modal_component.RadioGroupOption:3 of
+msgid "Unlike :class:`.SelectOption`, the value comes first."
+msgstr ":class:`.SelectOption`\\ 과 달리 값을 먼저 적습니다."
+
+#: discord.ext.interaction.modal_component.CheckboxGroupOption:5
+#: discord.ext.interaction.modal_component.RadioGroupOption:5 of
+msgid "What is submitted; max 100 characters."
+msgstr "제출되는 값입니다. 최대 100자입니다."
+
+#: discord.ext.interaction.modal_component.CheckboxGroupOption:7
+#: discord.ext.interaction.modal_component.RadioGroupOption:7 of
+msgid "What the user sees; max 100 characters."
+msgstr "사용자에게 보이는 글입니다. 최대 100자입니다."
+
+#: discord.ext.interaction.modal_component.CheckboxGroupOption:9
+#: discord.ext.interaction.modal_component.RadioGroupOption:9 of
+msgid "A further text; max 100 characters."
+msgstr "추가로 보이는 설명입니다. 최대 100자입니다."
+
+#: discord.ext.interaction.modal_component.RadioGroupOption:11 of
+msgid "Whether the option is selected when the modal opens."
+msgstr "모달을 열 때 선택되어 있을지 정합니다."
+
+#: discord.ext.interaction.modal_component.CheckboxGroup:1 of
+msgid "A list of choices of which the user can check several."
+msgstr "여러 선택지를 체크할 수 있게 합니다."
+
+#: discord.ext.interaction.modal_component.CheckboxGroup:5 of
+msgid "1 to 10 choices."
+msgstr "선택지 1~10개입니다."
+
+#: discord.ext.interaction.modal_component.CheckboxGroup:7 of
+msgid ""
+"The least number of checked choices; 0 to 10, Discord's default is 1. It "
+"has to be at least 1 if the input is required."
+msgstr "체크해야 하는 최소 개수입니다. 0~10이며, 디스코드의 기본값은 1입니다. 필수 입력이라면 1 이상이어야 합니다."
+
+#: discord.ext.interaction.modal_component.CheckboxGroup:10 of
+msgid ""
+"The greatest number of checked choices; 1 to 10, Discord's default is the"
+" number of options."
+msgstr "체크할 수 있는 최대 개수입니다. 1~10이며, 디스코드의 기본값은 선택지의 개수입니다."
+
+#: discord.ext.interaction.modal_component.CheckboxGroup:13 of
+msgid "Whether the user has to check something."
+msgstr "반드시 체크해야 하는지 정합니다."
+
+#: discord.ext.interaction.modal_component.CheckboxGroup:20 of
+msgid ""
+"The submitted values. Empty if the user checked nothing, and for a group "
+"that was not submitted."
+msgstr "제출한 값입니다. 아무것도 체크하지 않았거나 제출된 것이 아니면 비어 있습니다."
+
+#: discord.ext.interaction.modal_component.CheckboxGroup:23
+#: discord.ext.interaction.modal_component.FileUpload:24 of
+msgid "list[str]"
+msgstr "list[str]"
+
+#: discord.ext.interaction.modal_component.CheckboxGroupOption:1 of
+msgid "One choice of a :class:`CheckboxGroup`."
+msgstr ":class:`CheckboxGroup`\\ 의 선택지 하나입니다."
+
+#: discord.ext.interaction.modal_component.CheckboxGroupOption:11 of
+msgid "Whether the option is checked when the modal opens."
+msgstr "모달을 열 때 체크되어 있을지 정합니다."
+
+#: discord.ext.interaction.modal_component.Checkbox:1 of
+msgid "A single checkbox."
+msgstr "체크박스 하나입니다."
+
+#: discord.ext.interaction.modal_component.Checkbox:3 of
+msgid ""
+"It can not be required; use a :class:`CheckboxGroup` with one option for "
+"that."
+msgstr "필수로 지정할 수 없습니다. 꼭 체크하게 하려면 선택지가 하나인 :class:`CheckboxGroup`\\ 을 쓰세요."
+
+#: discord.ext.interaction.modal_component.Checkbox:7 of
+msgid "Whether it is checked when the modal opens."
+msgstr "모달을 열 때 체크되어 있을지 정합니다."
+
+#: discord.ext.interaction.modal_component.Checkbox:14 of
+msgid ""
+"Whether the user submitted it checked. ``False`` for a checkbox that was "
+"not submitted."
+msgstr "체크한 상태로 제출했는지를 나타냅니다. 제출된 것이 아니면 ``False``\\ 입니다."
+
+#: discord.ext.interaction.modal_component.Checkbox:17 of
+msgid "bool"
+msgstr "bool"
+
+#: discord.ext.interaction.modal_component.FileUpload:1 of
+msgid "An input to upload files with."
+msgstr "파일을 올리게 합니다."
+
+#: discord.ext.interaction.modal_component.FileUpload:5 of
+msgid ""
+"The least number of files; 0 to 10, Discord's default is 1. It has to be "
+"at least 1 if the input is required."
+msgstr "올려야 하는 파일의 최소 개수입니다. 0~10이며, 디스코드의 기본값은 1입니다. 필수 입력이라면 1 이상이어야 합니다."
+
+#: discord.ext.interaction.modal_component.FileUpload:8 of
+msgid "The greatest number of files; 1 to 10, Discord's default is 1."
+msgstr "올릴 수 있는 파일의 최대 개수입니다. 1~10이며, 디스코드의 기본값은 1입니다."
+
+#: discord.ext.interaction.modal_component.FileUpload:10 of
+msgid "Whether the user has to upload something."
+msgstr "반드시 파일을 올려야 하는지 정합니다."
+
+#: discord.ext.interaction.modal_component.FileUpload:12 of
+msgid ""
+"The accepted files, at most 10 entries: ``\"image\"``, ``\"video\"``, "
+"``\"audio\"`` or an extension with its dot such as ``\".pdf\"``."
+msgstr ""
+"받을 파일의 종류입니다. 최대 10개이며, ``\"image\"``, ``\"video\"``, ``\"audio\"`` 또는 "
+"``\".pdf\"`` 같은 점이 붙은 확장자를 적습니다."
+
+#: discord.ext.interaction.modal_component.FileUpload:20 of
+msgid ""
+"The IDs of the uploaded files, the keys of ``resolved.attachments`` in "
+"the interaction. Empty if nothing was uploaded, and for an input that was"
+" not submitted."
+msgstr ""
+"올린 파일의 ID입니다. 인터랙션 데이터의 ``resolved.attachments``\\ 에서 키로 쓰입니다. 파일을 올리지 "
+"않았거나 제출된 것이 아니면 비어 있습니다."
+
+#: discord.ext.interaction.modal_component.ColorPicker:1 of
+msgid "An input to pick a color with."
+msgstr "색을 고르게 합니다."
+
+#: discord.ext.interaction.modal_component.ColorPicker:5 of
+msgid "Whether the user has to pick a color."
+msgstr "반드시 색을 골라야 하는지 정합니다."
+
+#: discord.ext.interaction.modal_component.ColorPicker:7 of
+msgid "The color picked when the modal opens, ``0x000000`` to ``0xFFFFFF``."
+msgstr "모달을 열 때 골라져 있을 색입니다. ``0x000000``\\ ~\\ ``0xFFFFFF`` 범위입니다."
+
+#: discord.ext.interaction.modal_component.ColorPicker:14 of
+msgid "The color picked when the modal opens."
+msgstr "모달을 열 때 골라져 있을 색입니다."
+
+#: discord.ext.interaction.modal_component.ColorPicker:16
+#: discord.ext.interaction.modal_component.ColorPicker:23 of
+msgid "discord.Colour | None"
+msgstr "discord.Colour | None"
+
+#: discord.ext.interaction.modal_component.ColorPicker:20 of
+msgid ""
+"The submitted color. ``None`` if the user picked none, and for a picker "
+"that was not submitted. Black is a color with the value 0, not ``None``."
+msgstr ""
+"제출한 색입니다. 색을 고르지 않았거나 제출된 것이 아니면 ``None``\\ 입니다. 검은색은 ``None``\\ 이 아니라 값이"
+" 0인 색입니다."
 
