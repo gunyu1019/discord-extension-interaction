@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 03:54+0900\n"
+"POT-Creation-Date: 2026-12-27 17:15+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -20,11 +20,980 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/guide_components_v2.rst:2
+#: ../repo/docs/source/guide_components_v2.rst:2
 msgid "Components V2"
 msgstr "Components V2"
 
-#: ../../source/guide_components_v2.rst:4
-msgid "This page is not written yet."
-msgstr "아직 준비 중인 페이지입니다."
+#: ../repo/docs/source/guide_components_v2.rst:6
+msgid ""
+"This guide shows how to build a message only from components. Texts, "
+"images, files and buttons appear in the order that you choose, and parts "
+"of the message can be in a box or fold up."
+msgstr ""
+"컴포넌트만으로 메시지를 만드는 방법을 알아봅니다. 글, 이미지, 파일, 버튼을 원하는 순서로 놓을 수 있고, 메시지의 일부를 상자에"
+" 담거나 접어 둘 수도 있습니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:10
+msgid "When you need it"
+msgstr "쓰면 좋은 때"
+
+#: ../repo/docs/source/guide_components_v2.rst:12
+msgid ""
+"In a normal message, buttons and menus are always below the text and the "
+"embeds. An embed is enough for a box with a title, a few fields and one "
+"image."
+msgstr ""
+"일반 메시지에서는 버튼과 메뉴가 항상 글과 임베드 아래에 놓입니다. 제목과 필드 몇 개, 이미지 하나를 상자에 담는 정도라면 "
+"임베드로 충분합니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:15
+msgid "Components V2 is the better choice in these cases:"
+msgstr "다음과 같을 때는 Components V2가 더 알맞습니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:17
+msgid "A button or an image belongs next to a certain text."
+msgstr "특정 글 바로 옆에 버튼이나 이미지를 두고 싶을 때"
+
+#: ../repo/docs/source/guide_components_v2.rst:18
+msgid "Texts and images take turns."
+msgstr "글과 이미지를 번갈아 놓고 싶을 때"
+
+#: ../repo/docs/source/guide_components_v2.rst:19
+msgid "Long parts should stay closed until someone opens them."
+msgstr "긴 내용은 접어 두고, 보고 싶은 사람만 펼치게 하고 싶을 때"
+
+#: ../repo/docs/source/guide_components_v2.rst:22
+msgid "A first layout"
+msgstr "첫 레이아웃 만들기"
+
+#: ../repo/docs/source/guide_components_v2.rst:24
+#, python-brace-format
+msgid ""
+"@interaction.command(description=\"Announce the next movie night\")\n"
+"async def movie_night(ctx: interaction.ApplicationContext):\n"
+"    layout = interaction.Container(\n"
+"        [\n"
+"            interaction.TextDisplay(\"## Movie night\\nFriday, 8 pm\"),\n"
+"            interaction.Separator(),\n"
+"            interaction.Section(\n"
+"                [interaction.TextDisplay(\"**Snacks**\\nWho brings "
+"popcorn?\")],\n"
+"                accessory=interaction.Button(\n"
+"                    discord.ButtonStyle.primary, \"I do\", "
+"custom_id=\"popcorn\"\n"
+"                ),\n"
+"            ),\n"
+"        ],\n"
+"        accent_color=discord.Colour.gold(),\n"
+"    )\n"
+"    await ctx.send(components=[layout])\n"
+"\n"
+"\n"
+"@interaction.detect_component(custom_id=\"popcorn\")\n"
+"async def popcorn(ctx: interaction.ComponentsContext):\n"
+"    await ctx.send(f\"{ctx.author.mention} brings popcorn.\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(movie_night)\n"
+"client.add_detect_component(popcorn)"
+msgstr ""
+"@interaction.command(description=\"다음 영화의 밤을 알립니다\")\n"
+"async def movie_night(ctx: interaction.ApplicationContext):\n"
+"    layout = interaction.Container(\n"
+"        [\n"
+"            interaction.TextDisplay(\"## 영화의 밤\\n금요일 저녁 8시\"),\n"
+"            interaction.Separator(),\n"
+"            interaction.Section(\n"
+"                [interaction.TextDisplay(\"**간식**\\n팝콘 가져오실 분?\")],\n"
+"                accessory=interaction.Button(\n"
+"                    discord.ButtonStyle.primary, \"제가 가져갈게요\", "
+"custom_id=\"popcorn\"\n"
+"                ),\n"
+"            ),\n"
+"        ],\n"
+"        accent_color=discord.Colour.gold(),\n"
+"    )\n"
+"    await ctx.send(components=[layout])\n"
+"\n"
+"\n"
+"@interaction.detect_component(custom_id=\"popcorn\")\n"
+"async def popcorn(ctx: interaction.ComponentsContext):\n"
+"    await ctx.send(f\"{ctx.author.mention}님이 팝콘을 가져옵니다.\")\n"
+"\n"
+"\n"
+"client.add_interaction_command(movie_night)\n"
+"client.add_detect_component(popcorn)"
+
+#: ../repo/docs/source/guide_components_v2.rst:52
+msgid ""
+"``/movie_night`` sends a box with a golden bar at its edge. At the top is"
+" the large heading \"Movie night\" with the time below it, followed by a "
+"line. Below the line is the question about popcorn, with the button **I "
+"do** on its right side."
+msgstr ""
+"``/movie_night``\\ 를 사용하면 가장자리에 금색 막대가 있는 상자가 나옵니다. 맨 위에는 \"영화의 밤\"이라는 큰 "
+"제목과 시간이 있고, 그 아래에 구분선이 있습니다. 구분선 아래에는 팝콘을 묻는 글이 있고, 그 오른쪽에 **제가 가져갈게요** "
+"버튼이 있습니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:56
+msgid ""
+"The list in ``components`` is the message from top to bottom, and a "
+":class:`Container` has a list of its own. The button works as in every "
+"other message, see :doc:`guide_components`."
+msgstr ""
+"``components``\\ 에 넣은 리스트의 순서대로 메시지가 위에서 아래로 만들어집니다. :class:`Container`\\"
+" 안의 내용도 리스트로 넣습니다. 버튼을 처리하는 방법은 다른 메시지와 같으며, :doc:`guide_components`\\ 에서"
+" 설명합니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:60
+msgid "What is different from a normal message"
+msgstr "일반 메시지와 다른 점"
+
+#: ../repo/docs/source/guide_components_v2.rst:62
+msgid ""
+"There is nothing to switch on. As soon as a message has one of the "
+"components in the next section, the package marks it as a Components V2 "
+"message. A message with only rows, buttons and select menus stays a "
+"normal one."
+msgstr ""
+"따로 켜야 하는 설정은 없습니다. 아래 컴포넌트 목록에 있는 것이 메시지에 하나라도 들어 있으면, 패키지가 Components V2"
+" 메시지로 표시해서 보냅니다. ``ActionRow``\\ 와 버튼, 선택 메뉴만 있으면 일반 메시지로 보냅니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:65
+msgid ""
+"``content``, ``embed``, ``embeds``, ``poll`` and stickers are not "
+"possible. They raise a :exc:`ComponentFieldError`. Write texts into a "
+":class:`TextDisplay`."
+msgstr ""
+"``content``, ``embed``, ``embeds``, ``poll``\\ 과 스티커는 쓸 수 없습니다. 함께 넣으면 "
+":exc:`ComponentFieldError`\\ 가 발생합니다. 글은 :class:`TextDisplay`\\ 에 적으세요."
+
+#: ../repo/docs/source/guide_components_v2.rst:66
+msgid ""
+"This can not be undone. You can still edit the components, but "
+"``content`` and embeds do not come back. Send a new message if you need "
+"them."
+msgstr ""
+"한 번 보내면 일반 메시지로 되돌릴 수 없습니다. 컴포넌트는 수정할 수 있지만 ``content``\\ 와 임베드는 다시 넣을 수 "
+"없습니다. 필요하다면 새 메시지를 보내세요."
+
+#: ../repo/docs/source/guide_components_v2.rst:67
+msgid ""
+"The other direction works: an edit can turn a normal message into a "
+"layout. If the message has a text or embeds, pass ``content=None`` and "
+"``embed=None`` together with ``components``, or Discord refuses the edit."
+msgstr ""
+"반대로 일반 메시지를 수정해서 레이아웃으로 바꿀 수는 있습니다. 메시지에 글이나 임베드가 있다면 ``components``\\ 와 "
+"함께 ``content=None``\\ 과 ``embed=None``\\ 을 넣으세요. 그러지 않으면 디스코드가 수정을 거부합니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:68
+msgid ""
+"Mentions in a ``TextDisplay`` notify people, like those in ``content``. "
+"``allowed_mentions=discord.AllowedMentions.none()`` prevents that."
+msgstr ""
+"``TextDisplay``\\ 에 적은 멘션도 ``content``\\ 처럼 알림을 보냅니다. 알림을 막으려면 "
+"``allowed_mentions=discord.AllowedMentions.none()``\\ 을 넣으세요."
+
+#: ../repo/docs/source/guide_components_v2.rst:71
+msgid "All components"
+msgstr "컴포넌트 목록"
+
+#: ../repo/docs/source/guide_components_v2.rst:77
+msgid "Component"
+msgstr "컴포넌트"
+
+#: ../repo/docs/source/guide_components_v2.rst:78
+msgid "What users see"
+msgstr "사용자에게 보이는 모습"
+
+#: ../repo/docs/source/guide_components_v2.rst:79
+msgid ":class:`TextDisplay`"
+msgstr ":class:`TextDisplay`"
+
+#: ../repo/docs/source/guide_components_v2.rst:80
+msgid "Text with markdown, such as headings, lists and mentions"
+msgstr "제목, 목록, 멘션 같은 마크다운을 쓸 수 있는 글"
+
+#: ../repo/docs/source/guide_components_v2.rst:81
+msgid ":class:`Section`"
+msgstr ":class:`Section`"
+
+#: ../repo/docs/source/guide_components_v2.rst:82
+msgid "One to three texts, with a button, an image or a menu on the right side"
+msgstr "글 1~3개와 그 오른쪽의 버튼, 이미지 또는 메뉴"
+
+#: ../repo/docs/source/guide_components_v2.rst:83
+msgid ":class:`Thumbnail`"
+msgstr ":class:`Thumbnail`"
+
+#: ../repo/docs/source/guide_components_v2.rst:84
+msgid "A small square image, only inside of a ``Section``"
+msgstr "작은 정사각형 이미지. ``Section`` 안에서만 쓸 수 있습니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:85
+msgid ":class:`MediaGallery`"
+msgstr ":class:`MediaGallery`"
+
+#: ../repo/docs/source/guide_components_v2.rst:86
+msgid ""
+"Up to ten images and videos together. Each one is a "
+":class:`MediaGalleryItem`."
+msgstr "이미지와 동영상을 10개까지 모아 놓은 갤러리. 하나하나를 :class:`MediaGalleryItem`\\ 으로 넣습니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:87
+msgid ":class:`File`"
+msgstr ":class:`File`"
+
+#: ../repo/docs/source/guide_components_v2.rst:88
+msgid "A card for a file that is sent with the message"
+msgstr "메시지와 함께 보낸 파일을 보여 주는 카드"
+
+#: ../repo/docs/source/guide_components_v2.rst:89
+msgid ":class:`Separator`"
+msgstr ":class:`Separator`"
+
+#: ../repo/docs/source/guide_components_v2.rst:90
+msgid ""
+"A line with space around it. ``divider=False`` hides the line, and "
+"``spacing=2`` makes the space larger."
+msgstr ""
+"구분선과 여백. ``divider=False``\\ 를 넣으면 선이 사라지고, ``spacing=2``\\ 를 넣으면 여백이 "
+"넓어집니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:91
+msgid ":class:`Container`"
+msgstr ":class:`Container`"
+
+#: ../repo/docs/source/guide_components_v2.rst:92
+msgid "A box around other components. ``accent_color`` gives it a colored bar."
+msgstr "다른 컴포넌트를 담는 상자. ``accent_color``\\ 를 넣으면 그 색의 막대가 생깁니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:93
+msgid ":class:`Collapsible`"
+msgstr ":class:`Collapsible`"
+
+#: ../repo/docs/source/guide_components_v2.rst:94
+msgid ""
+"Entries that users can open and close. Each one is a "
+":class:`CollapsibleItem`."
+msgstr "눌러서 펼치고 접는 항목. 하나하나를 :class:`CollapsibleItem`\\ 으로 넣습니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:95
+msgid ":class:`OverflowMenu`"
+msgstr ":class:`OverflowMenu`"
+
+#: ../repo/docs/source/guide_components_v2.rst:96
+msgid "A button that opens a menu of actions"
+msgstr "누르면 동작을 모아 둔 메뉴가 열리는 버튼"
+
+#: ../repo/docs/source/guide_components_v2.rst:98
+msgid ""
+"``ActionRow``, buttons and select menus are the same as in a normal "
+"message. ``spoiler=True`` hides a ``Container``, ``Thumbnail``, "
+"``MediaGalleryItem`` or ``File`` behind a blur."
+msgstr ""
+"``ActionRow``\\ 와 버튼, 선택 메뉴는 일반 메시지에서와 똑같이 씁니다. ``Container``, "
+"``Thumbnail``, ``MediaGalleryItem``, ``File``\\ 에 ``spoiler=True``\\ 를 "
+"넣으면 내용이 흐리게 가려집니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:102
+msgid "Images"
+msgstr "이미지 넣기"
+
+#: ../repo/docs/source/guide_components_v2.rst:104
+#, python-brace-format
+msgid ""
+"@interaction.command(description=\"Announce a match between two "
+"members\")\n"
+"async def match(\n"
+"    ctx: interaction.ApplicationContext, first: discord.Member, second: "
+"discord.Member\n"
+"):\n"
+"    title = interaction.TextDisplay(f\"## {first.mention} vs. "
+"{second.mention}\")\n"
+"    referee = interaction.Thumbnail(\n"
+"        ctx.author.display_avatar.url,\n"
+"        description=\"Picture of the referee\",\n"
+"        size=interaction.ThumbnailSize.small,\n"
+"    )\n"
+"    players = interaction.MediaGallery(\n"
+"        [\n"
+"            interaction.MediaGalleryItem(first.display_avatar.url),\n"
+"            interaction.MediaGalleryItem(second.display_avatar.url),\n"
+"        ]\n"
+"    )\n"
+"    header = interaction.Section([title], accessory=referee)\n"
+"    await ctx.send(components=[header, players])\n"
+"\n"
+"\n"
+"client.add_interaction_command(match)"
+msgstr ""
+"@interaction.command(description=\"두 멤버의 대결을 알립니다\")\n"
+"async def match(\n"
+"    ctx: interaction.ApplicationContext, first: discord.Member, second: "
+"discord.Member\n"
+"):\n"
+"    title = interaction.TextDisplay(f\"## {first.mention} 대 "
+"{second.mention}\")\n"
+"    referee = interaction.Thumbnail(\n"
+"        ctx.author.display_avatar.url,\n"
+"        description=\"심판의 프로필 사진\",\n"
+"        size=interaction.ThumbnailSize.small,\n"
+"    )\n"
+"    players = interaction.MediaGallery(\n"
+"        [\n"
+"            interaction.MediaGalleryItem(first.display_avatar.url),\n"
+"            interaction.MediaGalleryItem(second.display_avatar.url),\n"
+"        ]\n"
+"    )\n"
+"    header = interaction.Section([title], accessory=referee)\n"
+"    await ctx.send(components=[header, players])\n"
+"\n"
+"\n"
+"client.add_interaction_command(match)"
+
+#: ../repo/docs/source/guide_components_v2.rst:128
+msgid ""
+"At the top are the names of both players and the small picture of the "
+"referee. Below are the pictures of the players."
+msgstr "맨 위에 두 선수의 이름과 심판의 작은 프로필 사진이 나오고, 그 아래에 두 선수의 사진이 나옵니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:130
+msgid ""
+"``description`` is the alternative text, for people who can not see the "
+"image. A ``MediaGalleryItem`` can have one too."
+msgstr ""
+"``description``\\ 은 이미지를 볼 수 없는 사람을 위한 대체 텍스트입니다. ``MediaGalleryItem``\\ "
+"에도 넣을 수 있습니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:131
+msgid ""
+":class:`ThumbnailSize` has ``large``, ``medium`` and ``small``. The "
+"default is ``large_responsive``, which gets smaller if the message has "
+"little room. ``medium_responsive`` does the same."
+msgstr ""
+":class:`ThumbnailSize`\\ 에는 ``large``, ``medium``, ``small``\\ 이 있습니다. "
+"기본값은 ``large_responsive``\\ 이며, 메시지를 표시할 공간이 좁으면 작아집니다. "
+"``medium_responsive``\\ 도 마찬가지입니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:132
+msgid ""
+"A thumbnail can be an animated image, but not a video. Videos belong in a"
+" ``MediaGallery``."
+msgstr ""
+"``Thumbnail``\\ 에는 움직이는 이미지도 넣을 수 있지만 동영상은 넣을 수 없습니다. 동영상은 "
+"``MediaGallery``\\ 에 넣으세요."
+
+#: ../repo/docs/source/guide_components_v2.rst:135
+msgid "Files"
+msgstr "파일 넣기"
+
+#: ../repo/docs/source/guide_components_v2.rst:137
+msgid ""
+"A file that you send along has no web address yet. Refer to it with "
+"``attachment://`` and its name."
+msgstr "메시지와 함께 보내는 파일에는 아직 웹 주소가 없습니다. 그래서 ``attachment://`` 뒤에 파일 이름을 적어 가리킵니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:139
+msgid ""
+"import io\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Show who wrote the most messages\")\n"
+"async def ranking(ctx: interaction.ApplicationContext):\n"
+"    table = \"name,messages\\nalex,120\\nkim,87\\n\"\n"
+"    await ctx.send(\n"
+"        file=discord.File(io.BytesIO(table.encode()), \"ranking.csv\"),\n"
+"        components=[\n"
+"            interaction.TextDisplay(\"## Ranking of this week\\n1. "
+"alex\\n2. kim\"),\n"
+"            interaction.File(\"attachment://ranking.csv\"),\n"
+"        ],\n"
+"    )\n"
+"\n"
+"\n"
+"client.add_interaction_command(ranking)"
+msgstr ""
+"import io\n"
+"\n"
+"\n"
+"@interaction.command(description=\"메시지를 많이 쓴 사람을 보여 줍니다\")\n"
+"async def ranking(ctx: interaction.ApplicationContext):\n"
+"    table = \"이름,메시지\\n민수,120\\n지우,87\\n\"\n"
+"    await ctx.send(\n"
+"        file=discord.File(io.BytesIO(table.encode()), \"ranking.csv\"),\n"
+"        components=[\n"
+"            interaction.TextDisplay(\"## 이번 주 순위\\n1. 민수\\n2. 지우\"),\n"
+"            interaction.File(\"attachment://ranking.csv\"),\n"
+"        ],\n"
+"    )\n"
+"\n"
+"\n"
+"client.add_interaction_command(ranking)"
+
+#: ../repo/docs/source/guide_components_v2.rst:158
+msgid "Below the ranking is a card with the file ``ranking.csv``."
+msgstr "순위 아래에 ``ranking.csv`` 파일 카드가 나옵니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:160
+msgid ""
+"``Thumbnail`` and ``MediaGalleryItem`` take a web address or "
+"``attachment://``, so you can upload images as well. ``File`` only takes "
+"``attachment://``."
+msgstr ""
+"``Thumbnail``\\ 과 ``MediaGalleryItem``\\ 에는 웹 주소와 ``attachment://``\\ 를 "
+"모두 쓸 수 있으므로 이미지도 직접 올릴 수 있습니다. ``File``\\ 에는 ``attachment://``\\ 만 쓸 수 "
+"있습니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:161
+msgid "A file that no component refers to is uploaded, but users do not see it."
+msgstr "파일을 가리키는 컴포넌트가 없으면 파일은 올라가지만 사용자에게 보이지 않습니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:162
+msgid ""
+"The name has to be the same as in :class:`discord.File`. Otherwise a "
+":exc:`MissingAttachmentError` lists the files of the message."
+msgstr ""
+"이름은 :class:`discord.File`\\ 에 적은 것과 같아야 합니다. 다르면 "
+":exc:`MissingAttachmentError`\\ 가 발생하고, 메시지에 어떤 파일이 있는지 알려 줍니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:163
+msgid ""
+"To hide a file or image, use ``spoiler=True`` of the component. The "
+"argument of ``discord.File`` changes the name of the file."
+msgstr ""
+"파일이나 이미지를 가리려면 컴포넌트에 ``spoiler=True``\\ 를 넣으세요. ``discord.File``\\ 의 "
+"``spoiler`` 인수를 쓰면 파일 이름이 바뀝니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:166
+msgid "Parts that open and close"
+msgstr "펼치고 접는 항목"
+
+#: ../repo/docs/source/guide_components_v2.rst:168
+msgid ""
+"@interaction.command(description=\"Answer frequent questions\")\n"
+"async def questions(ctx: interaction.ApplicationContext):\n"
+"    color = interaction.CollapsibleItem(\n"
+"        [interaction.TextDisplay(\"Use `/color` and choose one.\")],\n"
+"        label=\"How do I change the color of my name?\",\n"
+"        expanded=True,\n"
+"    )\n"
+"    bots = interaction.CollapsibleItem(\n"
+"        [interaction.TextDisplay(\"Yes. Ask a moderator for the "
+"channel.\")],\n"
+"        label=\"Can I invite my own bot?\",\n"
+"        description=\"For everyone who writes bots\",\n"
+"    )\n"
+"    await ctx.send(components=[interaction.Collapsible([color, bots])])\n"
+"\n"
+"\n"
+"client.add_interaction_command(questions)"
+msgstr ""
+"@interaction.command(description=\"자주 묻는 질문에 답합니다\")\n"
+"async def questions(ctx: interaction.ApplicationContext):\n"
+"    color = interaction.CollapsibleItem(\n"
+"        [interaction.TextDisplay(\"`/color`를 사용해 색을 고르세요.\")],\n"
+"        label=\"이름 색은 어떻게 바꾸나요?\",\n"
+"        expanded=True,\n"
+"    )\n"
+"    bots = interaction.CollapsibleItem(\n"
+"        [interaction.TextDisplay(\"네. 운영진에게 채널을 물어보세요.\")],\n"
+"        label=\"제가 만든 봇을 초대해도 되나요?\",\n"
+"        description=\"봇을 만드는 분께\",\n"
+"    )\n"
+"    await ctx.send(components=[interaction.Collapsible([color, bots])])\n"
+"\n"
+"\n"
+"client.add_interaction_command(questions)"
+
+#: ../repo/docs/source/guide_components_v2.rst:187
+msgid ""
+"Both questions are visible. The first answer is already open because of "
+"``expanded=True``, and the second one opens with a click."
+msgstr ""
+"두 질문이 모두 보입니다. 첫 번째 답은 ``expanded=True``\\ 를 넣었으므로 처음부터 펼쳐져 있고, 두 번째 답은 "
+"누르면 펼쳐집니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:189
+msgid ""
+"Every user opens and closes the entries for themselves, and the bot is "
+"not told about it. ``label`` and ``description`` are plain text without "
+"markdown."
+msgstr ""
+"펼치고 접는 것은 누른 사람의 화면에만 적용되고, 봇에게는 전달되지 않습니다. ``label``\\ 과 "
+"``description``\\ 에는 마크다운을 쓸 수 없습니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:193
+msgid "A menu of actions"
+msgstr "동작을 메뉴로 묶기"
+
+#: ../repo/docs/source/guide_components_v2.rst:195
+msgid "An :class:`OverflowMenu` keeps rarely used actions out of the way."
+msgstr "가끔만 쓰는 동작은 버튼으로 늘어놓는 대신 :class:`OverflowMenu`\\ 에 넣어 두면 메시지가 깔끔해집니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:197
+#, python-brace-format
+msgid ""
+"@interaction.command(description=\"Open a ticket for the moderators\")\n"
+"async def ticket(ctx: interaction.ApplicationContext, problem: str):\n"
+"    close = interaction.MenuActionItem(\n"
+"        \"Close the ticket\",\n"
+"        custom_id=\"ticket_close\",\n"
+"        style=interaction.MenuActionItemStyle.danger,\n"
+"    )\n"
+"    website = interaction.MenuActionItem(\"Help\", "
+"url=\"https://support.discord.com\")\n"
+"    menu = interaction.OverflowMenu(\n"
+"        [\n"
+"            interaction.OverflowMenuGroup([close], label=\"Moderators\"),"
+"\n"
+"            interaction.OverflowMenuGroup([website]),\n"
+"        ]\n"
+"    )\n"
+"    text = interaction.TextDisplay(f\"## New ticket\\n{problem}\")\n"
+"    await ctx.send(components=[interaction.Section([text], "
+"accessory=menu)])\n"
+"\n"
+"\n"
+"@interaction.detect_component(\n"
+"    custom_id=\"ticket_close\", component_type=interaction.MenuActionItem"
+"\n"
+")\n"
+"async def ticket_close(ctx: interaction.ComponentsContext):\n"
+"    await ctx.update(components=[interaction.TextDisplay(\"This ticket is"
+" closed.\")])\n"
+"\n"
+"\n"
+"client.add_interaction_command(ticket)\n"
+"client.add_detect_component(ticket_close)"
+msgstr ""
+"@interaction.command(description=\"운영진에게 문의합니다\")\n"
+"async def ticket(ctx: interaction.ApplicationContext, problem: str):\n"
+"    close = interaction.MenuActionItem(\n"
+"        \"문의 닫기\",\n"
+"        custom_id=\"ticket_close\",\n"
+"        style=interaction.MenuActionItemStyle.danger,\n"
+"    )\n"
+"    website = interaction.MenuActionItem(\"도움말\", "
+"url=\"https://support.discord.com\")\n"
+"    menu = interaction.OverflowMenu(\n"
+"        [\n"
+"            interaction.OverflowMenuGroup([close], label=\"운영진\"),\n"
+"            interaction.OverflowMenuGroup([website]),\n"
+"        ]\n"
+"    )\n"
+"    text = interaction.TextDisplay(f\"## 새 문의\\n{problem}\")\n"
+"    await ctx.send(components=[interaction.Section([text], "
+"accessory=menu)])\n"
+"\n"
+"\n"
+"@interaction.detect_component(\n"
+"    custom_id=\"ticket_close\", component_type=interaction.MenuActionItem"
+"\n"
+")\n"
+"async def ticket_close(ctx: interaction.ComponentsContext):\n"
+"    await ctx.update(components=[interaction.TextDisplay(\"종료된 "
+"문의입니다.\")])\n"
+"\n"
+"\n"
+"client.add_interaction_command(ticket)\n"
+"client.add_detect_component(ticket_close)"
+
+#: ../repo/docs/source/guide_components_v2.rst:227
+msgid ""
+"Next to the ticket is a button that opens a menu. It has **Close the "
+"ticket** below the heading \"Moderators\", and the link **Help** in a "
+"second group. Closing the ticket replaces the message with \"This ticket "
+"is closed.\""
+msgstr ""
+"문의 내용 옆에 메뉴를 여는 버튼이 있습니다. 메뉴에는 \"운영진\"이라는 제목 아래에 **문의 닫기**\\ 가 있고, 두 번째 "
+"그룹에 **도움말** 링크가 있습니다. 문의를 닫으면 메시지가 \"종료된 문의입니다.\"로 바뀝니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:230
+msgid ""
+"An item works like a button and is received with its ``custom_id``. "
+"``component_type`` is optional. With it, the function only receives items"
+" of a menu."
+msgstr ""
+"메뉴의 항목도 버튼처럼 ``custom_id``\\ 로 받습니다. ``component_type``\\ 은 생략할 수 있으며, "
+"넣으면 함수가 메뉴의 항목만 받습니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:231
+msgid ""
+"An item with a ``url`` is a link and can not have a ``custom_id``. The "
+"bot is not told when someone clicks it."
+msgstr ""
+"``url``\\ 을 넣은 항목은 링크가 되고 ``custom_id``\\ 를 함께 넣을 수 없습니다. 누가 링크를 눌러도 봇에게는"
+" 전달되지 않습니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:232
+msgid ""
+"The ``label`` of a group is optional. An item can also have a "
+"``description`` and an ``emoji``."
+msgstr ""
+"그룹의 ``label``\\ 은 생략할 수 있습니다. 항목에는 ``description``\\ 과 ``emoji``\\ 도 넣을 수"
+" 있습니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:235
+msgid "Updating a layout"
+msgstr "레이아웃 바꾸기"
+
+#: ../repo/docs/source/guide_components_v2.rst:237
+msgid ""
+"``components`` always replaces the whole layout. It helps to have a "
+"function that builds it."
+msgstr "``components``\\ 를 넣으면 레이아웃 전체가 새것으로 바뀝니다. 그래서 레이아웃을 만드는 함수를 따로 두면 편합니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:239
+#, python-brace-format
+msgid ""
+"players = []\n"
+"\n"
+"\n"
+"def game_layout() -> interaction.Container:\n"
+"    names = \"\\n\".join(f\"- {name}\" for name in players) or \"Nobody "
+"yet\"\n"
+"    join = interaction.Button(discord.ButtonStyle.primary, \"Join\", "
+"custom_id=\"join\")\n"
+"    return interaction.Container(\n"
+"        [\n"
+"            interaction.TextDisplay(f\"## Card game tonight\\n{names}\"),"
+"\n"
+"            interaction.ActionRow([join]),\n"
+"        ]\n"
+"    )\n"
+"\n"
+"\n"
+"@interaction.command(description=\"Look for players for a card game\")\n"
+"async def card_game(ctx: interaction.ApplicationContext):\n"
+"    players.clear()\n"
+"    await ctx.send(components=[game_layout()])\n"
+"\n"
+"\n"
+"@interaction.detect_component(custom_id=\"join\")\n"
+"async def join(ctx: interaction.ComponentsContext):\n"
+"    if ctx.author.display_name not in players:\n"
+"        players.append(ctx.author.display_name)\n"
+"    await ctx.update(components=[game_layout()])\n"
+"\n"
+"\n"
+"client.add_interaction_command(card_game)\n"
+"client.add_detect_component(join)"
+msgstr ""
+"players = []\n"
+"\n"
+"\n"
+"def game_layout() -> interaction.Container:\n"
+"    names = \"\\n\".join(f\"- {name}\" for name in players) or \"아직 없음\"\n"
+"    join = interaction.Button(discord.ButtonStyle.primary, \"참여하기\", "
+"custom_id=\"join\")\n"
+"    return interaction.Container(\n"
+"        [\n"
+"            interaction.TextDisplay(f\"## 오늘 밤 카드 게임\\n{names}\"),\n"
+"            interaction.ActionRow([join]),\n"
+"        ]\n"
+"    )\n"
+"\n"
+"\n"
+"@interaction.command(description=\"카드 게임을 함께할 사람을 찾습니다\")\n"
+"async def card_game(ctx: interaction.ApplicationContext):\n"
+"    players.clear()\n"
+"    await ctx.send(components=[game_layout()])\n"
+"\n"
+"\n"
+"@interaction.detect_component(custom_id=\"join\")\n"
+"async def join(ctx: interaction.ComponentsContext):\n"
+"    if ctx.author.display_name not in players:\n"
+"        players.append(ctx.author.display_name)\n"
+"    await ctx.update(components=[game_layout()])\n"
+"\n"
+"\n"
+"client.add_interaction_command(card_game)\n"
+"client.add_detect_component(join)"
+
+#: ../repo/docs/source/guide_components_v2.rst:271
+msgid ""
+"The box first says \"Nobody yet\". When someone presses **Join**, "
+":meth:`ctx.update() <ComponentsContext.update>` replaces it with a box "
+"that has the new name."
+msgstr ""
+"처음에는 상자에 \"아직 없음\"이라고 나옵니다. 누군가 **참여하기**\\ 를 누르면 :meth:`ctx.update() "
+"<ComponentsContext.update>`\\ 가 그 사람의 이름이 들어간 상자로 바꿉니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:274
+msgid "What can be where"
+msgstr "컴포넌트를 놓을 수 있는 곳"
+
+#: ../repo/docs/source/guide_components_v2.rst:280
+msgid "Place"
+msgstr "위치"
+
+#: ../repo/docs/source/guide_components_v2.rst:281
+msgid "What it can have"
+msgstr "넣을 수 있는 것"
+
+#: ../repo/docs/source/guide_components_v2.rst:282
+msgid "The message"
+msgstr "메시지"
+
+#: ../repo/docs/source/guide_components_v2.rst:283
+msgid ""
+"``ActionRow``, ``TextDisplay``, ``Section``, ``MediaGallery``, ``File``, "
+"``Separator``, ``Container`` and ``Collapsible``. Buttons, menus and "
+"``OverflowMenu`` get a row of their own."
+msgstr ""
+"``ActionRow``, ``TextDisplay``, ``Section``, ``MediaGallery``, ``File``, "
+"``Separator``, ``Container``, ``Collapsible``. 버튼과 선택 메뉴, "
+"``OverflowMenu``\\ 를 바로 넣으면 하나마다 ``ActionRow``\\ 로 감싸서 보냅니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:284
+msgid "``Container``"
+msgstr "``Container``"
+
+#: ../repo/docs/source/guide_components_v2.rst:285
+msgid ""
+"The same, but no ``Container``. Buttons and menus need an ``ActionRow`` "
+"here."
+msgstr ""
+"메시지와 같지만 ``Container``\\ 는 넣을 수 없습니다. 버튼과 메뉴는 직접 ``ActionRow``\\ 에 담아야 "
+"합니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:286
+msgid "``CollapsibleItem``"
+msgstr "``CollapsibleItem``"
+
+#: ../repo/docs/source/guide_components_v2.rst:287
+msgid ""
+"At least one component. The same as in a ``Container``, but no "
+"``Collapsible``."
+msgstr "컴포넌트 1개 이상. ``Container``\\ 와 같지만 ``Collapsible``\\ 은 넣을 수 없습니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:288
+msgid "``Section``"
+msgstr "``Section``"
+
+#: ../repo/docs/source/guide_components_v2.rst:289
+msgid ""
+"1 to 3 ``TextDisplay``. The ``accessory`` is required and is a button, a "
+"``Thumbnail`` or an ``OverflowMenu``."
+msgstr ""
+"``TextDisplay`` 1~3개. ``accessory``\\ 는 생략할 수 없으며 버튼, ``Thumbnail``, "
+"``OverflowMenu`` 중 하나를 넣습니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:290
+msgid "``ActionRow``"
+msgstr "``ActionRow``"
+
+#: ../repo/docs/source/guide_components_v2.rst:291
+msgid "Up to 5 buttons and ``OverflowMenu`` together, or 1 select menu"
+msgstr "버튼과 ``OverflowMenu``\\ 를 합쳐 5개까지, 또는 선택 메뉴 1개"
+
+#: ../repo/docs/source/guide_components_v2.rst:292
+msgid "``MediaGallery``"
+msgstr "``MediaGallery``"
+
+#: ../repo/docs/source/guide_components_v2.rst:293
+msgid "1 to 10 ``MediaGalleryItem``"
+msgstr "``MediaGalleryItem`` 1~10개"
+
+#: ../repo/docs/source/guide_components_v2.rst:294
+msgid "``Collapsible``"
+msgstr "``Collapsible``"
+
+#: ../repo/docs/source/guide_components_v2.rst:295
+msgid "1 to 10 ``CollapsibleItem``"
+msgstr "``CollapsibleItem`` 1~10개"
+
+#: ../repo/docs/source/guide_components_v2.rst:296
+msgid "``OverflowMenu``"
+msgstr "``OverflowMenu``"
+
+#: ../repo/docs/source/guide_components_v2.rst:297
+msgid ""
+"1 to 8 ``OverflowMenuGroup``, with at most 8 ``MenuActionItem`` in all of"
+" them together"
+msgstr ""
+"``OverflowMenuGroup`` 1~8개. ``MenuActionItem``\\ 은 모든 그룹을 합쳐 8개까지 넣을 수 "
+"있습니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:299
+msgid "Two limits apply to the whole message:"
+msgstr "메시지 전체에는 두 가지 제한이 있습니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:301
+msgid ""
+"**40 components.** Those inside of other components count as well. "
+"``/movie_night`` has six: the container, the heading, the line, the "
+"section, its text and its button."
+msgstr ""
+"**컴포넌트 40개.** 다른 컴포넌트 안에 든 것도 셉니다. ``/movie_night``\\ 의 레이아웃은 상자, 제목, "
+"구분선, ``Section``, 그 안의 글과 버튼으로 모두 6개입니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:302
+msgid "**4000 characters** in all ``TextDisplay`` together."
+msgstr "모든 ``TextDisplay``\\ 의 글을 합쳐 **4,000자**"
+
+#: ../repo/docs/source/guide_components_v2.rst:304
+msgid ""
+"A button that gets a row of its own counts as two components, because the"
+" row is one. ``MediaGalleryItem``, ``CollapsibleItem`` and "
+"``OverflowMenuGroup`` are only parts of a component and do not count."
+msgstr ""
+"``ActionRow``\\ 도 컴포넌트이므로, 자동으로 감싼 버튼은 2개로 셉니다. ``MediaGalleryItem``, "
+"``CollapsibleItem``, ``OverflowMenuGroup``\\ 은 컴포넌트의 일부일 뿐이라 세지 않습니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:308
+msgid "Errors before sending"
+msgstr "보내기 전에 발생하는 오류"
+
+#: ../repo/docs/source/guide_components_v2.rst:310
+msgid ""
+"The package checks the components before it sends anything, and raises an"
+" exception that says what is wrong and where."
+msgstr "패키지는 메시지를 보내기 전에 컴포넌트를 검사합니다. 잘못된 곳이 있으면 위치와 이유를 담은 예외가 발생합니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:316
+msgid "Exception"
+msgstr "예외"
+
+#: ../repo/docs/source/guide_components_v2.rst:317
+msgid "Example"
+msgstr "예"
+
+#: ../repo/docs/source/guide_components_v2.rst:318
+msgid ":exc:`ComponentPlacementError`"
+msgstr ":exc:`ComponentPlacementError`"
+
+#: ../repo/docs/source/guide_components_v2.rst:319
+msgid ""
+"A ``Container`` in a ``Container``, or a button in it without an "
+"``ActionRow``"
+msgstr "``Container`` 안에 ``Container``\\ 를 넣거나, 버튼을 ``ActionRow`` 없이 넣었을 때"
+
+#: ../repo/docs/source/guide_components_v2.rst:320
+msgid ":exc:`ComponentLimitError`"
+msgstr ":exc:`ComponentLimitError`"
+
+#: ../repo/docs/source/guide_components_v2.rst:321
+msgid "41 components, or a ``Section`` with four texts"
+msgstr "컴포넌트가 41개이거나, ``Section``\\ 에 글을 4개 넣었을 때"
+
+#: ../repo/docs/source/guide_components_v2.rst:322
+msgid ":exc:`ComponentFieldError`"
+msgstr ":exc:`ComponentFieldError`"
+
+#: ../repo/docs/source/guide_components_v2.rst:323
+msgid ""
+"``content`` together with a ``TextDisplay``, or an item with ``url`` and "
+"``custom_id``"
+msgstr ""
+"``content``\\ 와 ``TextDisplay``\\ 를 함께 쓰거나, 메뉴 항목에 ``url``\\ 과 "
+"``custom_id``\\ 를 모두 넣었을 때"
+
+#: ../repo/docs/source/guide_components_v2.rst:324
+msgid ":exc:`DuplicateComponentError`"
+msgstr ":exc:`DuplicateComponentError`"
+
+#: ../repo/docs/source/guide_components_v2.rst:325
+msgid "Two buttons with the same ``custom_id``"
+msgstr "두 버튼의 ``custom_id``\\ 가 같을 때"
+
+#: ../repo/docs/source/guide_components_v2.rst:326
+msgid ":exc:`MissingAttachmentError`"
+msgstr ":exc:`MissingAttachmentError`"
+
+#: ../repo/docs/source/guide_components_v2.rst:327
+msgid "``attachment://map.png`` without a file of that name"
+msgstr "``attachment://map.png``\\ 라고 적었지만 그 이름의 파일이 없을 때"
+
+#: ../repo/docs/source/guide_components_v2.rst:329
+msgid ""
+"All of them are a :exc:`ComponentError`. Catch it if a layout contains "
+"what users have written."
+msgstr "모두 :exc:`ComponentError`\\ 의 하위 클래스입니다. 사용자가 쓴 글을 레이아웃에 넣는다면 이 예외를 처리하세요."
+
+#: ../repo/docs/source/guide_components_v2.rst:331
+msgid ""
+"@interaction.command(description=\"Publish a story\")\n"
+"async def story(ctx: interaction.ApplicationContext, text: str):\n"
+"    box = interaction.Container([interaction.TextDisplay(text)])\n"
+"    try:\n"
+"        await ctx.send(components=[box])\n"
+"    except interaction.ComponentError as error:\n"
+"        print(error)\n"
+"        await ctx.send(\"Your story is too long.\", hidden=True)\n"
+"\n"
+"\n"
+"client.add_interaction_command(story)"
+msgstr ""
+"@interaction.command(description=\"이야기를 올립니다\")\n"
+"async def story(ctx: interaction.ApplicationContext, text: str):\n"
+"    box = interaction.Container([interaction.TextDisplay(text)])\n"
+"    try:\n"
+"        await ctx.send(components=[box])\n"
+"    except interaction.ComponentError as error:\n"
+"        print(error)\n"
+"        await ctx.send(\"이야기가 너무 깁니다.\", hidden=True)\n"
+"\n"
+"\n"
+"client.add_interaction_command(story)"
+
+#: ../repo/docs/source/guide_components_v2.rst:345
+msgid ""
+"For a text with 5000 characters, the user reads \"Your story is too "
+"long.\" Nothing was sent before the error, so ``ctx.send()`` can still "
+"answer. The terminal shows ``components[0].components[0]: All "
+"TextDisplays have 5000 characters together; the limit is 4000.``"
+msgstr ""
+"5,000자를 입력하면 사용자에게 \"이야기가 너무 깁니다.\"라는 답이 보입니다. 오류가 발생하기 전에 보낸 것이 없으므로 "
+"``ctx.send()``\\ 로 응답할 수 있습니다. 터미널에는 ``components[0].components[0]: All "
+"TextDisplays have 5000 characters together; the limit is 4000.``\\ 라고 "
+"나옵니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:348
+msgid ""
+"``components[0].components[0]`` is the first component inside of the "
+"first component. ``error.path`` is this place alone, ``error.component`` "
+"is the object there, and ``error.message`` is the text without the place."
+msgstr ""
+"``components[0].components[0]``\\ 은 첫 번째 컴포넌트 안의 첫 번째 컴포넌트라는 뜻입니다. "
+"``error.path``\\ 에는 이 위치만, ``error.component``\\ 에는 그 자리에 있는 객체가, "
+"``error.message``\\ 에는 위치를 뺀 설명이 들어 있습니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:351
+msgid "Components that the package does not know"
+msgstr "패키지가 모르는 컴포넌트"
+
+#: ../repo/docs/source/guide_components_v2.rst:353
+msgid ""
+"Discord adds new kinds of components from time to time. In a received "
+"message, such a component is an :class:`UnknownComponent` with its JSON "
+"in ``data``. It is sent back unchanged, so that it does not get lost when"
+" you update the message. You can also create one from the JSON in "
+"Discord's documentation. The package does not check what is in it."
+msgstr ""
+"디스코드에는 가끔 새로운 컴포넌트가 추가됩니다. 패키지가 아직 모르는 컴포넌트는 받은 메시지에서 "
+":class:`UnknownComponent`\\ 로 나타나며, 원본 JSON은 ``data``\\ 에 있습니다. 다시 보낼 때는 "
+"받은 그대로 보내므로 메시지를 수정해도 사라지지 않습니다. 디스코드 문서에 있는 JSON으로 직접 만들 수도 있지만, 그 내용은 "
+"패키지가 검사하지 않습니다."
+
+#: ../repo/docs/source/guide_components_v2.rst:358
+msgid "See also"
+msgstr "함께 보기"
+
+#: ../repo/docs/source/guide_components_v2.rst:360
+msgid ":doc:`api_components`: all components with their arguments"
+msgstr ":doc:`api_components`: 모든 컴포넌트와 인수"
+
+#: ../repo/docs/source/guide_components_v2.rst:361
+msgid ":doc:`guide_components`: receiving buttons and select menus"
+msgstr ":doc:`guide_components`: 버튼과 선택 메뉴를 처리하는 방법"
+
+#: ../repo/docs/source/guide_components_v2.rst:362
+msgid ":doc:`guide_responses`: sending and editing messages in general"
+msgstr ":doc:`guide_responses`: 메시지를 보내고 수정하는 방법"
+
+#: ../repo/docs/source/guide_components_v2.rst:363
+msgid ":doc:`guide_messages`: layouts in normal channel messages"
+msgstr ":doc:`guide_messages`: 채널에 직접 보내는 메시지에서 레이아웃 쓰기"
 
