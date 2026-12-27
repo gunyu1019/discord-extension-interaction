@@ -102,24 +102,31 @@ def _convert_integration_types(values) -> list[ApplicationIntegrationType] | Non
 
 
 class ApplicationCommand:
-    """Represents an application command.
+    """An application command as Discord stores it.
+
+    The commands that :meth:`Client.fetch_commands` returns are objects of the classes
+    below this one. The commands that the decorators make derive from them.
+
+    For ``default_member_permissions``, ``nsfw``, ``contexts`` and
+    ``integration_types``, ``None`` means not set: nothing is sent and Discord's default
+    applies. :mod:`~discord.ext.interaction.permission` describes their effect.
 
     Attributes
     ----------
     id: int
-        The id of application command
+        The ID of the command. ``0`` if it is not known.
     name: str
-        The name of application command
-    description: str
-        The description of application command
+        The name of the command.
+    description: Optional[str]
+        The description of the command.
     version: int
-        The version of application command
+        The version of the command. Discord increases it when the command changes.
     type: ApplicationCommandType
-        The type of application command
-    application_id: ApplicationCommandType
-        The application id of application command
+        The type of the command.
+    application_id: int
+        The ID of the application. ``0`` if it is not known.
     guild_id: Optional[int]
-        The guild id of application command for private command
+        The guild the command is registered in. ``None`` for a global command.
     default_member_permissions: Optional[str]
         The permissions a member needs to see the command, as a bit set. ``"0"``
         leaves it to administrators only. It can be given as
@@ -135,10 +142,6 @@ class ApplicationCommand:
         :class:`discord.Locale` or as strings such as ``"ko"``.
     description_localizations: Optional[dict[str, str]]
         The description in other languages. User and message commands have none.
-
-    For ``default_member_permissions``, ``nsfw``, ``contexts`` and
-    ``integration_types``, ``None`` means not set: nothing is sent and Discord's default
-    applies. :mod:`~discord.ext.interaction.permission` describes their effect.
     """
 
     # Whether the object was built from data of Discord, see __eq__().
@@ -268,7 +271,7 @@ class ApplicationCommand:
 
     @property
     def is_guild(self) -> bool:
-        """Whether a private command(guild command)"""
+        """Whether the command is registered in a guild."""
         return self.guild_id is not None
 
     def __eq__(self, other):
@@ -304,12 +307,12 @@ class ApplicationCommand:
 
 
 class SlashCommand(ApplicationCommand):
-    """Represents an application command for ``CHAT_INPUT`` type.
+    """A slash command as Discord stores it.
 
     Attributes
     ----------
     options: list[Union[CommandOption, ApplicationSubcommand, ApplicationSubcommandGroup]]
-        A list of options for application command.
+        The options of the command, or its subcommands and groups.
     """
 
     def __init__(
@@ -351,10 +354,7 @@ class SlashCommand(ApplicationCommand):
 
 
 class UserCommand(ApplicationCommand):
-    """Represents an application command for ``User`` type.
-
-    Discord does not allow a description for it.
-    """
+    """A user command as Discord stores it. It has no description."""
 
     def __init__(self, **kwargs):
         if "description" in kwargs or "description_localizations" in kwargs:
@@ -364,10 +364,7 @@ class UserCommand(ApplicationCommand):
 
 
 class ContextMenu(ApplicationCommand):
-    """Represents an application command for ``Context Menu`` type.
-
-    Discord does not allow a description for it.
-    """
+    """A message command as Discord stores it. It has no description."""
 
     def __init__(self, **kwargs):
         if "description" in kwargs or "description_localizations" in kwargs:
