@@ -160,14 +160,13 @@ def _check_stickers(stickers):
 
 
 class Message(discord.Message):
-    """Represents a message from Discord for ``discord-extension-interaction``
-    This depends on :class:`discord.Message`.
+    """A :class:`discord.Message` with the components of this package.
 
     Attributes
     ----------
-    components: list[Component]
-        A list of components in the message. Referenced messages and forwarded
-        snapshots (``message_snapshots``) hold them too.
+    components: list[Components]
+        The components of the message. Referenced messages and forwarded snapshots
+        (``message_snapshots``) hold them too.
     """
 
     def __init__(
@@ -196,7 +195,7 @@ class Message(discord.Message):
 
         Parameters
         ----------
-        message: :class:`discord.Message`
+        message: discord.Message
             The message to wrap, e.g. one received by ``on_message``.
         data: Optional[dict[str, Any]]
             The payload that ``message`` was parsed from, if it is known. The
@@ -257,6 +256,16 @@ class Message(discord.Message):
         nonce: str | int = None,
         delete_after: float = None
     ) -> "Message":
+        """Sends another message to the channel of this message.
+
+        The arguments are those of :meth:`MessageTransferable.send`. Use :meth:`reply` to
+        answer the message.
+
+        Returns
+        -------
+        Message
+            The message that was sent.
+        """
         channel = MessageTransferable(state=self._state, channel=self.channel)
         return await channel.send(
             content=content,
@@ -290,6 +299,15 @@ class Message(discord.Message):
         stickers: list[discord.Sticker] = MISSING,
         delete_after: float = None
     ) -> "Message":
+        """Edits the message. Only what is passed changes.
+
+        The arguments are those of :meth:`MessageEditable.edit`.
+
+        Returns
+        -------
+        Message
+            The edited message. This object does not change.
+        """
         message = MessageEditable(self.channel, self.id)
         message._message = self
         return await message.edit(
@@ -326,17 +344,26 @@ class Message(discord.Message):
 
 
 class MessageTransferable:
-    """Use :class:`discord.Message` in ``discord-extension-interaction`` to send a message.
-    Usage is the same as ``send()`` in :class:`discord.Message`.
-    It can use the :class:`Components` in ``discord-extension-interaction``.
+    """Sends messages with the components of this package to a channel.
+
+    It is for messages that do not respond to an interaction. ``send()`` of discord.py's
+    channels does not accept these components.
+
+    Parameters
+    ----------
+    state
+        The connection state of the client, ``client._connection``.
+    channel: discord.abc.Messageable
+        The channel to send to.
 
     Examples
-    ---------
-    @client.event
-    async def on_message(message):
-        state = getattr(client, "_connection")  # For private attributes
-        message_send = interaction.MessageTransferable(state, message.channel)
-        await message_send.send("Hello World")
+    --------
+    .. code-block:: python
+
+        async def send_panel(channel: discord.TextChannel):
+            sender = interaction.MessageTransferable(client._connection, channel)
+            button = interaction.Button(1, "OK", custom_id="ok")
+            await sender.send("Panel", components=[button])
     """
 
     def __init__(self, state: ConnectionState, channel):
@@ -370,8 +397,15 @@ class MessageTransferable:
         The arguments are those of :meth:`discord.abc.Messageable.send`, with
         ``components`` of this package instead of ``view``.
 
+        Returns
+        -------
+        Message
+            The message that was sent.
+
         Raises
         ------
+        ComponentError
+            Discord would refuse the components. Nothing was sent.
         TypeError
             ``reference`` is not a message or a message reference.
         ValueError
@@ -429,17 +463,24 @@ class MessageTransferable:
 
 
 class MessageEditable:
-    """Use :class:`discord.Message` in ``discord-extension-interaction`` to edit a message.
-    Usage is the same as ``edit()`` in :class:`discord.Message`.
-    It can use the :class:`Components` in ``discord-extension-interaction``.
+    """Edits a message of the bot, of which only the ID is needed.
+
+    It is for messages that do not respond to an interaction, for example a panel that the
+    bot has sent before a restart.
+
+    Parameters
+    ----------
+    channel: discord.abc.Messageable
+        The channel of the message.
+    message_id: int
+        The ID of the message.
 
     Examples
-    ---------
-    @client.event
-    async def on_message(message):
-        state = getattr(client, "_connection")  # For private attributes
-        message_send = interaction.MessageEditable(message.channel, message.id)
-        await message_send.edit("Hello World")
+    --------
+    .. code-block:: python
+
+        message = interaction.MessageEditable(channel, 123456789012345678)
+        await message.edit("The panel is closed.", components=[])
     """
 
     def __init__(self, channel, message_id: int):
@@ -462,7 +503,30 @@ class MessageEditable:
         stickers: list[discord.Sticker] = MISSING,
         delete_after: float = None
     ) -> "Message":
-        """Edits the message. Only the passed fields are changed.
+        """Edits the message. Only what is passed changes.
+
+        Parameters
+        ----------
+        content: Optional[str]
+            The new text. ``None`` removes the text.
+        embed: Optional[discord.Embed]
+            The new embed. It cannot be mixed with ``embeds``.
+        embeds: Optional[list[discord.Embed]]
+            The new embeds; max 10. They cannot be mixed with ``embed``.
+        attachment: Optional[Union[discord.Attachment, discord.File]]
+            The only attachment that the message has afterwards.
+        attachments: Optional[list[Union[discord.Attachment, discord.File]]]
+            The attachments to keep and the new files to upload. ``[]`` removes all
+            attachments. They cannot be mixed with ``attachment``.
+        allowed_mentions: discord.AllowedMentions
+            Who can be notified by the mentions in the message.
+        components: list[Components]
+            The new components. ``[]`` removes all components.
+        stickers: list[discord.Sticker]
+            The new stickers; max 3.
+        delete_after: Optional[float]
+            If provided, the number of seconds to wait in the background before
+            deleting the message.
 
         Returns
         -------
@@ -471,6 +535,10 @@ class MessageEditable:
 
         Raises
         ------
+        ComponentError
+            Discord would refuse the components. Nothing was sent.
+        InvalidArgument
+            ``attachment`` and ``attachments`` were mixed.
         ValueError
             More than 3 stickers or 10 embeds were passed.
         """
