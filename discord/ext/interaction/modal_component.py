@@ -69,9 +69,9 @@ class _Input(_Component):
 
 
 class Label(_Component):
-    """A title and a description around one input of a modal.
+    """Displays a title and a description for an input component of a modal.
 
-    Every input of a modal is put directly into a label.
+    Each input component of a modal must be placed directly in a label.
 
     Parameters
     ----------
@@ -80,18 +80,19 @@ class Label(_Component):
         :class:`.CheckboxGroup`, :class:`.Checkbox`, :class:`.FileUpload` or
         :class:`.ColorPicker`.
     label: str
-        The title of the input; max 45 characters. ``None`` for a submitted label.
+        The title of the input. Max. 45 characters. ``None`` for a submitted label.
     description: str | None
-        A text below the title; max 100 characters.
+        The description displayed below the title. Max. 100 characters.
     id: int | None
-        The identifier of the component.
+        The numeric identifier of the component.
 
     Attributes
     ----------
     component: Components | None
-        The input. For a submitted label it has what the user chose: ``value`` or
-        ``values``, also a select menu has ``values`` (the strings Discord sent).
-        An :class:`.UnknownComponent` if the package does not know its type.
+        The input component. In a submitted modal, the value is available as ``value``
+        or ``values``. For select menus, ``values`` contains the strings sent by
+        Discord. An :class:`.UnknownComponent` if the type is not supported by this
+        package.
     """
 
     TYPE = 18
@@ -137,28 +138,28 @@ class Label(_Component):
 
 
 class TextInput(Components):
-    """An input for text in a modal.
+    """A text input.
 
     Attributes
     ----------
     custom_id: str
-        The ID of the input; max 100 characters.
+        The ID that identifies the input. Max. 100 characters.
     style : Union[discord.TextStyle, int]
-        ``short`` (1) for a single line, ``paragraph`` (2) for several.
+        ``short`` (1) for a single line, or ``paragraph`` (2) for multiple lines.
     label: Optional[str]
-        The title of an input in an :class:`ActionRow`; max 45 characters. Leave it out
-        inside a :class:`Label`, which has a title of its own.
+        The title of an input in an :class:`ActionRow`. Max. 45 characters. Must be
+        omitted in a :class:`Label`, which has its own title.
     placeholder : Optional[str]
-        What the input shows while it is empty; max 100 characters.
+        The text displayed while the input is empty. Max. 100 characters.
     min_length : Optional[int]
-        The smallest length of the text; 0 to 4000.
+        The minimum length of the text, from 0 to 4000.
     max_length: Optional[int]
-        The largest length of the text; 1 to 4000.
+        The maximum length of the text, from 1 to 4000.
     required: Optional[bool]
-        Whether the user has to enter something.
+        Whether the input is required.
     value: Optional[str]
-        The text that is already entered when the modal opens; max 4000 characters. In a
-        submitted modal, what the user entered.
+        The initial text of the input. Max. 4000 characters. In a submitted modal, the
+        entered text.
     """
 
     TYPE = 4
@@ -272,42 +273,42 @@ class _GroupOption(_ComparesByPayload):
 
 
 class RadioGroupOption(_GroupOption):
-    """One choice of a :class:`RadioGroup`.
+    """An option of a :class:`RadioGroup`.
 
-    Unlike :class:`.SelectOption`, the value comes first.
+    In contrast to :class:`.SelectOption`, the first argument is the value.
 
     Parameters
     ----------
     value: str
-        What is submitted; max 100 characters.
+        The submitted value. Max. 100 characters.
     label: str
-        What the user sees; max 100 characters.
+        The label displayed to the user. Max. 100 characters.
     description: str | None
-        A further text; max 100 characters.
+        An additional description. Max. 100 characters.
     default: bool
-        Whether the option is selected when the modal opens.
+        Whether the option is preselected.
     """
 
 
 class RadioGroup(_Input):
-    """A list of choices of which the user picks one.
+    """A list of options with a single selection.
 
     Parameters
     ----------
     custom_id: str
-        The ID of the input; max 100 characters.
+        The ID that identifies the input. Max. 100 characters.
     options: Iterable[RadioGroupOption]
-        2 to 10 choices.
+        2 to 10 options.
     required: bool
-        Whether the user has to pick one.
+        Whether a selection is required.
     id: int | None
-        The identifier of the component.
+        The numeric identifier of the component.
 
     Attributes
     ----------
     value: str | None
-        The submitted value. ``None`` if the user picked nothing, and for a group
-        that was not submitted.
+        The submitted value. ``None`` if nothing was selected or the component was not
+        submitted.
     """
 
     TYPE = 21
@@ -346,48 +347,48 @@ class RadioGroup(_Input):
 
 
 class CheckboxGroupOption(_GroupOption):
-    """One choice of a :class:`CheckboxGroup`.
+    """An option of a :class:`CheckboxGroup`.
 
-    Unlike :class:`.SelectOption`, the value comes first.
+    In contrast to :class:`.SelectOption`, the first argument is the value.
 
     Parameters
     ----------
     value: str
-        What is submitted; max 100 characters.
+        The submitted value. Max. 100 characters.
     label: str
-        What the user sees; max 100 characters.
+        The label displayed to the user. Max. 100 characters.
     description: str | None
-        A further text; max 100 characters.
+        An additional description. Max. 100 characters.
     default: bool
-        Whether the option is checked when the modal opens.
+        Whether the checkbox is preselected.
     """
 
 
 class CheckboxGroup(_Input):
-    """A list of choices of which the user can check several.
+    """A list of options with multiple selection.
 
     Parameters
     ----------
     custom_id: str
-        The ID of the input; max 100 characters.
+        The ID that identifies the input. Max. 100 characters.
     options: Iterable[CheckboxGroupOption]
-        1 to 10 choices.
+        1 to 10 options.
     min_values: int | None
-        The least number of checked choices; 0 to 10, Discord's default is 1.
-        It has to be at least 1 if the input is required.
+        The minimum number of selected options, from 0 to 10. The default of Discord is
+        1. Must be at least 1 if the input is required.
     max_values: int | None
-        The greatest number of checked choices; 1 to 10, Discord's default is the
-        number of options.
+        The maximum number of selected options, from 1 to 10. The default of Discord is
+        the number of options.
     required: bool
-        Whether the user has to check something.
+        Whether at least one selection is required.
     id: int | None
-        The identifier of the component.
+        The numeric identifier of the component.
 
     Attributes
     ----------
     values: list[str]
-        The submitted values. Empty if the user checked nothing, and for a group
-        that was not submitted.
+        The submitted values. Empty if nothing was selected or the component was not
+        submitted.
     """
 
     TYPE = 22
@@ -439,22 +440,23 @@ class CheckboxGroup(_Input):
 class Checkbox(_Input):
     """A single checkbox.
 
-    It can not be required; use a :class:`CheckboxGroup` with one option for that.
+    A checkbox cannot be required. For a mandatory confirmation, use a
+    :class:`CheckboxGroup` with one option.
 
     Parameters
     ----------
     custom_id: str
-        The ID of the input; max 100 characters.
+        The ID that identifies the input. Max. 100 characters.
     default: bool
-        Whether it is checked when the modal opens.
+        Whether the checkbox is checked by default.
     id: int | None
-        The identifier of the component.
+        The numeric identifier of the component.
 
     Attributes
     ----------
     value: bool
-        Whether the user submitted it checked. ``False`` for a checkbox that was
-        not submitted.
+        Whether the checkbox was checked when the modal was submitted. ``False`` if the
+        component was not submitted.
     """
 
     TYPE = 23
@@ -482,30 +484,30 @@ class Checkbox(_Input):
 
 
 class FileUpload(_Input):
-    """An input to upload files with.
+    """A file upload.
 
     Parameters
     ----------
     custom_id: str
-        The ID of the input; max 100 characters.
+        The ID that identifies the input. Max. 100 characters.
     min_values: int | None
-        The least number of files; 0 to 10, Discord's default is 1. It has to be at
-        least 1 if the input is required.
+        The minimum number of files, from 0 to 10. The default of Discord is 1. Must be
+        at least 1 if the input is required.
     max_values: int | None
-        The greatest number of files; 1 to 10, Discord's default is 1.
+        The maximum number of files, from 1 to 10. The default of Discord is 1.
     required: bool
-        Whether the user has to upload something.
+        Whether a file is required.
     file_types: Iterable[str] | None
-        The accepted files, at most 10 entries: ``"image"``, ``"video"``,
-        ``"audio"`` or an extension with its dot such as ``".pdf"``.
+        The allowed file types. Max. 10. Each is ``"image"``, ``"video"``, ``"audio"``
+        or an extension with a leading dot, such as ``".pdf"``.
     id: int | None
-        The identifier of the component.
+        The numeric identifier of the component.
 
     Attributes
     ----------
     values: list[str]
-        The IDs of the uploaded files, the keys of ``resolved.attachments`` in the
-        interaction. Empty if nothing was uploaded, and for an input that was not
+        The IDs of the uploaded files, which are the keys of ``resolved.attachments`` in
+        the interaction. Empty if no file was uploaded or the component was not
         submitted.
     """
 
@@ -558,26 +560,26 @@ class FileUpload(_Input):
 
 
 class ColorPicker(_Input):
-    """An input to pick a color with.
+    """A color picker.
 
     Parameters
     ----------
     custom_id: str
-        The ID of the input; max 100 characters.
+        The ID that identifies the input. Max. 100 characters.
     required: bool
-        Whether the user has to pick a color.
+        Whether a color is required.
     default: discord.Colour | int | None
-        The color picked when the modal opens, ``0x000000`` to ``0xFFFFFF``.
+        The preselected color, from ``0x000000`` to ``0xFFFFFF``.
     id: int | None
-        The identifier of the component.
+        The numeric identifier of the component.
 
     Attributes
     ----------
     default: discord.Colour | None
-        The color picked when the modal opens.
+        The preselected color.
     value: discord.Colour | None
-        The submitted color. ``None`` if the user picked none, and for a picker
-        that was not submitted. Black is a color with the value 0, not ``None``.
+        The submitted color. ``None`` if no color was selected or the component was not
+        submitted. Black is represented by the value 0, not by ``None``.
     """
 
     TYPE = 28
