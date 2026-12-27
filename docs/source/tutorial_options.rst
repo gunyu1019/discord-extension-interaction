@@ -3,14 +3,13 @@ Adding options
 
 .. currentmodule:: discord.ext.interaction
 
-In this chapter your commands ask the user for values.
-With ``/roll`` the user rolls a die and chooses how many sides it has, and with ``/coffee`` the user buys another member a coffee.
+Adds options to commands to take values from the user.
+The example adds ``/roll``, which rolls a die with a given number of sides, and ``/coffee``, which takes a member and a size.
 
-The code
---------
+Defining an option
+------------------
 
-Start with ``/roll``.
-Put the function below ``lunch``, and the last line below the other ``client.add_interaction_command()`` lines.
+Add the command below ``lunch``, and register it below the existing ``client.add_interaction_command()`` calls.
 
 .. code-block:: python
 
@@ -24,84 +23,58 @@ Put the function below ``lunch``, and the last line below the other ``client.add
 
    client.add_interaction_command(roll)
 
-Run it
-------
+An *option* is a value that the user enters after the name of the command.
+Each parameter of the function after ``ctx`` is an option, and receives the entered value when the function is called.
+In the example, the command ``roll`` has the option ``sides``.
 
-Restart the bot, type ``/roll`` in your server and choose the command.
-Discord shows that it has an option called ``sides``. Try three things.
+Type of an option
+`````````````````
 
-1. Enter ``20`` for ``sides``. The bot answers with a number from 1 to 20, for example "You rolled 14."
-2. Leave ``sides`` out. Now the number is from 1 to 6.
-3. Enter ``1``, or a word. Discord refuses the value and does not send the command.
-
-.. photo:: options-roll
-
-   The option ``sides``, and a value that Discord refuses
-
-How it works
-------------
-
-Options are parameters
-``````````````````````
-
-An *option* is a value that the user fills in after the name of the command.
-In your code, every parameter after ``ctx`` is an option, so ``roll`` has one with the name ``sides``.
-
-When the client calls the function, ``sides`` is what the user entered.
-``random.randint(1, sides)`` then picks a whole number from 1 to ``sides``.
-
-Type hints
-``````````
-
-Normally, a type hint like ``int`` has no effect when a program runs.
-Here it has one: the package reads it and tells Discord the type of the option.
-
-Discord then shows an input that fits the type, and refuses wrong values before your function runs.
-That is why ``roll`` does not check or convert anything. ``sides`` is always an ``int``.
+The type of an option is determined by the type hint of the parameter.
+Discord displays an input field for the type and validates the value before the function is called, so the function does not need to check or convert it.
 
 .. list-table::
    :header-rows: 1
    :widths: 28 32 40
 
    * - Type hint
-     - What the user enters
-     - What the function receives
+     - Input
+     - Value passed to the function
    * - ``str``
-     - A text
-     - The text
+     - Text
+     - ``str``
    * - ``int``
-     - A whole number
-     - The number
+     - Integer
+     - ``int``
    * - ``float``
-     - A number, also with decimals
-     - The number as a ``float``, so ``3.0`` for 3
+     - Number, including decimals
+     - ``float``. ``3.0`` for the input 3
    * - ``bool``
      - True or False
-     - ``True`` or ``False``
+     - ``bool``
    * - ``discord.Member``
-     - A user from a list
-     - A :class:`discord.Member`, or a :class:`discord.User` if the user is not in the server
+     - User
+     - :class:`discord.Member`, or :class:`discord.User` if the user is not in the server
    * - ``discord.TextChannel``
-     - A text channel from a list
-     - A :class:`discord.TextChannel`
+     - Text channel
+     - :class:`discord.TextChannel`
    * - ``discord.Role``
-     - A role from a list
-     - A :class:`discord.Role`
+     - Role
+     - :class:`discord.Role`
    * - ``discord.Attachment``
-     - A file to upload
-     - A :class:`discord.Attachment`
+     - File upload
+     - :class:`discord.Attachment`
 
-The guide :doc:`guide_options` shows all types, such as those of the other channels.
+For all supported types, see :doc:`guide_options`.
 
-Default values
-``````````````
+Default value
+`````````````
 
-A default value makes an option optional.
-With ``sides: int = 6``, the user can leave the option out, and ``sides`` is 6 then.
-With ``sides: int``, Discord does not send the command until the option is filled in.
+A parameter with a default value defines an optional option.
+With ``sides: int = 6``, ``sides`` is 6 if the user omits the option. With ``sides: int``, the command cannot be used without the option.
 
-Description and limits
-``````````````````````
+Description and range
+`````````````````````
 
 .. code-block:: python
 
@@ -111,21 +84,39 @@ Description and limits
    async def roll(ctx: interaction.ApplicationContext, sides: int = 6):
        await ctx.send(f"You rolled {random.randint(1, sides)}.")
 
-The decorator :func:`@interaction.option <option>` adds details to the parameter that has the same ``name``.
+The decorator :func:`@interaction.option <option>` specifies the details of the option with the same ``name`` as the parameter.
+It must be placed between ``@interaction.command`` and the function.
 
-``description`` tells the user what the option is for.
-``min_value`` and ``max_value`` are the smallest and the largest number that Discord accepts.
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
 
-Without the decorator, ``sides`` is still an option, but with the description "No description." and without limits.
-A user could enter ``0`` then, and ``random.randint(1, 0)`` is an error.
+   * - Property
+     - Description
+   * - ``description``
+     - The description displayed to the user. If omitted, "No description." is displayed.
+   * - ``min_value``, ``max_value``
+     - The minimum and maximum of a number. If omitted, the range is not limited.
 
-Write ``@interaction.command`` in the first line, and ``@interaction.option`` between it and the function.
+Without a minimum, a user could enter ``0``, and ``random.randint(1, 0)`` raises an error.
 
-Offer choices
--------------
+Running the command
+```````````````````
 
-``/coffee`` has two options, so it has two ``@interaction.option`` decorators.
-Add it below ``roll`` in the same way.
+Restart the bot and run ``/roll``.
+
+* ``20`` for ``sides``: Responds with a number from 1 to 20, for example "You rolled 14."
+* ``sides`` omitted: Responds with a number from 1 to 6
+* ``1`` or text for ``sides``: Discord rejects the value, and the command is not sent
+
+.. photo:: options-roll
+
+   The ``sides`` option with a rejected value
+
+Setting choices
+---------------
+
+Add ``/coffee`` below ``roll`` in the same way. It has two options, so ``@interaction.option`` is used twice.
 
 .. code-block:: python
 
@@ -147,30 +138,26 @@ Add it below ``roll`` in the same way.
 
    client.add_interaction_command(coffee)
 
-Restart the bot and use ``/coffee``. Both options are required, because they have no default value.
-Choose a member and a size, and the bot answers, for example, "@Alex, here is a large coffee for you."
+``choices`` restricts the values of an option to a list. Up to 25 choices can be specified.
+A :class:`CommandOptionChoice` consists of the name displayed to the user and the value passed to the function.
+If the user selects "Small", ``size`` is ``"small"``.
+
+The type of the values must match the type hint of the parameter: ``str`` values for ``str``, integers for ``int``.
+
+Restart the bot and run ``/coffee``. Both options are required, as they have no default value.
+After a member and a size are selected, the bot responds with, for example, "@Alex, here is a large coffee for you."
 
 .. photo:: options-choices
 
-   The choices for ``size``
+   The choices of the ``size`` option
 
-With ``choices``, the user can not enter a value of their own, only pick one from a list. An option can have up to 25 choices.
-Each :class:`CommandOptionChoice` has a name for the user and a value for your code.
-If the user picks "Small", ``size`` is ``"small"``.
+``member.mention`` is the mention of the member, such as ``<@1234>``.
+In a message it is displayed as "@Alex", and the member is notified.
 
-The values have to fit the type hint. ``size`` is a ``str``, so they are texts. For an ``int``, they are numbers.
+.. note::
 
-Mentions
-````````
-
-``member`` is the member that the user has chosen, and has a ``display_name`` like ``ctx.author``.
-``member.mention`` is a text such as ``<@1234>``. Discord shows it as "@Alex" in the message and notifies the member.
-
-When you change an option
-`````````````````````````
-
-Options belong to the command that Discord has stored. A changed type, description or choice is sent when the bot starts.
-Restart the bot after every change, and reload Discord with :kbd:`Ctrl+R` if it still shows the old version.
+   Changes to options are applied to Discord when the bot starts.
+   Restart the bot after changing a type, a description or a choice. If the previous options are still displayed, reload Discord with :kbd:`Ctrl+R`.
 
 Complete code
 -------------
@@ -245,35 +232,34 @@ Complete code
    client.add_interaction_command(coffee)
    client.run(os.environ["DISCORD_TOKEN"])
 
-Common mistakes
+Troubleshooting
 ---------------
 
-Some of these mistakes stop the program at the start.
-The others are found during the synchronization. The bot goes online, but the terminal shows ``Failed to create command`` or ``Failed to edit command``.
-That command is then missing in Discord, or still the old version. The other commands work.
+If an error occurs during the synchronization, the bot starts, but ``Failed to create command`` or ``Failed to edit command`` is printed in the terminal.
+The command is then not registered or not updated on Discord. Other commands are not affected.
 
 .. list-table::
    :header-rows: 1
    :widths: 45 55
 
-   * - What you see
-     - What to do
+   * - Symptom
+     - Solution
    * - ``Failed to create command "roll": option type invalid: option 'sides' ... has no type.``
-     - The type hint of the parameter is missing. Write ``sides: int``.
+     - The parameter has no type hint. Specify a type, such as ``sides: int``.
    * - ``Failed to create command "roll": ... options['Sides'].name must be in lowercase``
-     - The parameter has a capital letter. Write it in lowercase, also in ``@interaction.option``.
+     - The name of the parameter contains an uppercase letter. Change it to lowercase in the function and in ``@interaction.option``.
    * - ``Failed to create command "coffee": ... options['size'].choices may have 25 entries, not 26.``
-     - Remove some choices. For longer lists, the bot can suggest values while the user types. See :doc:`guide_autocomplete`.
+     - Reduce the number of choices to 25 or fewer. For longer lists, use autocomplete (:doc:`guide_autocomplete`).
    * - ``Failed to create command "coffee": 'str' object has no attribute 'to_dict'``
-     - ``choices`` has texts in it, like ``choices=["small", "large"]``. Every choice has to be an ``interaction.CommandOptionChoice``.
+     - ``choices`` contains strings, such as ``choices=["small", "large"]``. Use ``interaction.CommandOptionChoice`` for each choice.
    * - ``TypeError: min_value and max_value of option 'sides' ... can only be used with int and float``
-     - The type hint is something else, such as ``str``. Limits only exist for numbers.
+     - ``min_value`` and ``max_value`` are only available for options of the types ``int`` and ``float``.
    * - ``TypeError: There is no parameter for the options 'size' of function 'coffee'``
-     - The function has no parameter for this option. Add it. The message also appears if the parameter ``ctx`` is missing.
-   * - Discord shows the option as ``side``, but the parameter is ``sides``
-     - The ``name`` in ``@interaction.option`` is misspelled. There is no error, because the option goes to the first parameter that is left.
+     - The function has no parameter for the option. Add the parameter. The error also occurs if ``ctx`` is missing.
+   * - Discord displays the option as ``side`` although the parameter is ``sides``
+     - The ``name`` of ``@interaction.option`` does not match the parameter. If no parameter matches, the option is assigned to the first remaining parameter, so no error occurs.
 
-Next chapter
-------------
+Next steps
+----------
 
-So far, the user can only type commands. In :doc:`tutorial_buttons` your bot sends a message with buttons, and clicking them turns a light on and off.
+:doc:`tutorial_buttons` describes messages with buttons.
