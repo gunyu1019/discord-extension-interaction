@@ -68,16 +68,16 @@ def _to_id(value: int | str | _Snowflake, name: str) -> int:
 
 
 class CommandPermission:
-    """One permission overwrite of an application command in a guild.
+    """A permission entry of an application command in a guild.
 
     Parameters
     ----------
     id: int | str | discord.abc.Snowflake
-        The role, user or channel the overwrite applies to.
+        The role, user or channel to which the permission applies.
     type: CommandPermissionType
-        What ``id`` refers to.
+        The type of the target.
     permission: bool
-        ``True`` to allow the command, ``False`` to disallow it.
+        ``True`` to allow the command, ``False`` to deny it.
     """
 
     __slots__ = ("id", "type", "permission")
@@ -98,12 +98,12 @@ class CommandPermission:
     def everyone(
         cls, guild: int | str | _Snowflake, permission: bool
     ) -> CommandPermission:
-        """The overwrite for all members of a guild.
+        """The entry for all members of a guild.
 
         Parameters
         ----------
         guild: int | str | discord.abc.Snowflake
-            The guild.
+            The target guild.
         permission: bool
             Whether the command is allowed.
         """
@@ -113,12 +113,12 @@ class CommandPermission:
     def all_channels(
         cls, guild: int | str | _Snowflake, permission: bool
     ) -> CommandPermission:
-        """The overwrite for all channels of a guild.
+        """The entry for all channels of a guild.
 
         Parameters
         ----------
         guild: int | str | discord.abc.Snowflake
-            The guild.
+            The target guild.
         permission: bool
             Whether the command is allowed.
         """
@@ -157,19 +157,19 @@ class CommandPermission:
 
 
 class GuildCommandPermissions:
-    """The permission overwrites of one command in one guild, as Discord returns them.
+    """The permissions of a command in a guild, as returned by Discord.
 
     Attributes
     ----------
     id: int
-        The command ID, or the application ID for the overwrites that apply to every
-        command without overwrites of its own.
+        The ID of the command, or the ID of the application for the permissions that
+        apply to all commands without separate settings.
     application_id: int
         The ID of the application.
     guild_id: int
         The ID of the guild.
     permissions: list[CommandPermission]
-        The overwrites.
+        The permission entries.
     """
 
     __slots__ = ("id", "application_id", "guild_id", "permissions")
@@ -198,22 +198,22 @@ class _ResponseInfo(NamedTuple):
 
 
 class CommandPermissionsAPI:
-    """Reads and edits the per-guild permissions of application commands.
+    """Fetches and edits the command permissions of a guild.
 
-    These are the settings of "Server Settings > Integrations". A bot token cannot
-    be used: ``oauth_token`` is the OAuth2 access token of a user who granted
-    ``applications.commands.permissions.update``. Editing additionally requires that
-    this user may manage the guild and its roles.
+    The permissions correspond to "Server Settings > Integrations". A bot token is not
+    supported: ``oauth_token`` is the OAuth2 access token of a user with the scope
+    ``applications.commands.permissions.update``. To edit the permissions, the user must
+    be able to manage the guild and its roles.
 
-    A rate limited request waits for the ``retry_after`` Discord gives and is sent
-    again, at most 5 times in total. The wait itself is not limited.
+    Rate-limited requests are retried after the time specified by ``retry_after``, with
+    up to 5 requests in total. The waiting time is not limited.
 
     Parameters
     ----------
     session: aiohttp.ClientSession
-        The session requests are sent with. It is never closed here.
+        The session used for the requests. It is not closed by this class.
     oauth_token: str
-        The access token, without the ``Bearer`` prefix.
+        The access token without the prefix ``Bearer``.
 
     Raises
     ------
@@ -244,19 +244,19 @@ class CommandPermissionsAPI:
         application_id: int | str | _Snowflake,
         guild_id: int | str | _Snowflake,
     ) -> list[GuildCommandPermissions]:
-        """Fetches the overwrites of every command of the application in a guild.
+        """Fetch the permissions of all commands of the application in a guild.
 
         Parameters
         ----------
         application_id: int | str | discord.abc.Snowflake
             The application.
         guild_id: int | str | discord.abc.Snowflake
-            The guild.
+            The target guild.
 
         Returns
         -------
         list[GuildCommandPermissions]
-            One object for each command that has overwrites.
+            An object for each command with permission settings.
 
         Raises
         ------
@@ -278,26 +278,26 @@ class CommandPermissionsAPI:
         guild_id: int | str | _Snowflake,
         command_id: int | str | _Snowflake,
     ) -> GuildCommandPermissions:
-        """Fetches the overwrites of one command in a guild.
+        """Fetch the permissions of a command in a guild.
 
         Parameters
         ----------
         application_id: int | str | discord.abc.Snowflake
             The application.
         guild_id: int | str | discord.abc.Snowflake
-            The guild.
+            The target guild.
         command_id: int | str | discord.abc.Snowflake
-            The command.
+            The affected command.
 
         Returns
         -------
         GuildCommandPermissions
-            The overwrites of the command.
+            The permissions of the command.
 
         Raises
         ------
         discord.NotFound
-            Discord has no such command, or no overwrites for it.
+            The command does not exist or has no permission settings.
         discord.HTTPException
             The request failed.
         """
@@ -311,32 +311,32 @@ class CommandPermissionsAPI:
         command_id: int | str | _Snowflake,
         permissions: Iterable[CommandPermission],
     ) -> GuildCommandPermissions:
-        """Replaces all overwrites of one command in a guild.
+        """Replace all permissions of a command in a guild.
 
         Parameters
         ----------
         application_id: int | str | discord.abc.Snowflake
             The application.
         guild_id: int | str | discord.abc.Snowflake
-            The guild.
+            The target guild.
         command_id: int | str | discord.abc.Snowflake
-            The command.
+            The affected command.
         permissions: Iterable[CommandPermission]
-            The new overwrites; max 100.
+            The new permissions. Max. 100.
 
         Returns
         -------
         GuildCommandPermissions
-            The overwrites as they are now.
+            The updated permissions.
 
         Raises
         ------
         TypeError
-            An entry is not a :class:`CommandPermission`.
+            An item is not a :class:`CommandPermission`.
         ValueError
-            There are more than 100 entries, or two for the same target.
+            The number of items exceeds 100, or a target is specified more than once.
         discord.Forbidden
-            The user of the token may not edit these permissions.
+            The user of the token is not allowed to edit the permissions.
         discord.HTTPException
             The request failed.
         """

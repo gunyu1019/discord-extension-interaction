@@ -3,9 +3,7 @@ Permissions
 
 .. currentmodule:: discord.ext.interaction
 
-There are two ways to decide who can use a command.
-The decorators declare it in the code, for all guilds.
-:class:`CommandPermissionsAPI` changes the settings of a single guild.
+Command permissions can be specified in two ways. The decorators specify the default for all guilds in the code. :class:`CommandPermissionsAPI` changes the settings of a specific guild.
 
 Decorators
 ----------
@@ -13,8 +11,7 @@ Decorators
 
 .. py:module:: discord.ext.interaction.permission
 
-The decorators are in the module ``interaction.permission``.
-Discord hides the command from everyone else; the package does not check the permissions when the command runs.
+The decorators are provided by the module ``interaction.permission``. Commands are hidden by Discord from users who do not meet the conditions. The package does not check the permissions when a command is executed.
 
 .. code-block:: python
 
@@ -24,8 +21,7 @@ Discord hides the command from everyone else; the package does not check the per
    async def purge(ctx: interaction.ApplicationContext):
        ...
 
-They can be written above or below :func:`~discord.ext.interaction.command`, :func:`~discord.ext.interaction.user` and :func:`~discord.ext.interaction.message`, also in a cog.
-They only work on top-level commands, and each setting can only be given once.
+The decorators can be placed above or below :func:`~discord.ext.interaction.command`, :func:`~discord.ext.interaction.user` and :func:`~discord.ext.interaction.message`, and can be used in cogs. They are only available for top-level commands, and each setting can be specified only once.
 
 .. autofunction:: has_permission
 .. autofunction:: guild_only

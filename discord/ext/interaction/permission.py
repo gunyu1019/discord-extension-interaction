@@ -55,31 +55,32 @@ def _decorator(field: str, value) -> Callable[[T], T]:
 
 
 def nsfw(value: bool = True) -> Callable[[T], T]:
-    """Make the command age-restricted (``nsfw``)."""
+    """Mark the command as age-restricted (``nsfw``)."""
     return _decorator("nsfw", _convert_nsfw(value))
 
 
 def has_permission(**permissions: bool) -> Callable[[T], T]:
-    """Show the command to members who have all of these permissions.
+    """Display the command only to members with all specified permissions.
 
-    This is ``default_member_permissions``. It is only a default: an administrator of
-    a guild can allow or deny the command for roles, users and channels in the
-    "Integrations" settings. It has no meaning outside a guild, so it is usually used
-    with :func:`guild_only`.
+    Specifies ``default_member_permissions``. This is only a default: administrators of
+    a guild can allow or deny the command for roles, users and channels under
+    "Integrations" in the server settings. It has no effect outside of a guild and is
+    therefore usually combined with :func:`guild_only`.
 
     Parameters
     ----------
     permissions: bool
-        The names of :class:`discord.Permissions`, such as ``manage_messages=True``.
-        A permission given as ``False`` is not required.
+        The names of the permissions in :class:`discord.Permissions`, such as
+        ``manage_messages=True``. Permissions with the value ``False`` are not required.
 
     Raises
     ------
     TypeError
-        There is no permission of that name.
+        The name of a permission is invalid.
     ValueError
-        No permission is ``True``. Discord would understand that as "only
-        administrators"; write ``has_permission(administrator=True)`` for that.
+        No permission is ``True``. Discord interprets this as a restriction to
+        administrators, which must be specified as
+        ``has_permission(administrator=True)``.
     """
     unknown = [x for x in permissions if x not in discord.Permissions.VALID_FLAGS]
     if unknown:
@@ -93,22 +94,23 @@ def has_permission(**permissions: bool) -> Callable[[T], T]:
 def context(
     *, guild: bool = True, dm: bool = True, private: bool = True
 ) -> Callable[[T], T]:
-    """Limit where the command can be used (``contexts``). Global commands only.
+    """Restrict the places in which the command can be used (``contexts``). Only for
+    global commands.
 
     Parameters
     ----------
     guild: bool
-        The channels of guilds.
+        Channels of guilds.
     dm: bool
-        The direct messages with the bot.
+        Direct messages with the bot.
     private: bool
-        Direct messages with others and group direct messages. It only has an effect
-        for an application that is installed to users.
+        Direct messages with other users and group DMs. Applies only to applications
+        that support user installation.
 
     Raises
     ------
     ValueError
-        All of them are ``False``.
+        All arguments are ``False``.
     """
     chosen = [
         value
@@ -123,31 +125,32 @@ def context(
 
 
 def guild_only() -> Callable[[T], T]:
-    """The command can only be used in guilds.
+    """Restrict the command to guilds.
 
-    The same as ``context(guild=True, dm=False, private=False)``. A guild command may
-    have it too.
+    Equivalent to ``context(guild=True, dm=False, private=False)``. Also available for
+    guild commands.
     """
     return context(guild=True, dm=False, private=False)
 
 
 def install(*, guild: bool = True, user: bool = True) -> Callable[[T], T]:
-    """Choose the installations that have the command (``integration_types``).
+    """Specify the installation types for which the command is available
+    (``integration_types``).
 
-    Global commands only. The installation type has to be enabled in the Developer
-    Portal too.
+    Only for global commands. The installation type must also be enabled in the
+    Developer Portal.
 
     Parameters
     ----------
     guild: bool
-        The application was added to a guild.
+        Installed to a guild.
     user: bool
-        A user added the application to their account.
+        Installed to the account of a user.
 
     Raises
     ------
     ValueError
-        Both are ``False``.
+        Both arguments are ``False``.
     """
     chosen = [
         value
