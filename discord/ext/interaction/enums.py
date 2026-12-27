@@ -41,45 +41,45 @@ class ApplicationCommandType(IntEnum):
 
     #: A slash command.
     CHAT_INPUT = 1
-    #: A command in the context menu of users.
+    #: A user command, displayed in the context menu of a user.
     USER = 2
-    #: A command in the context menu of messages.
+    #: A message command, displayed in the context menu of a message.
     MESSAGE = 3
     #: The entry point command of an Activity.
     PRIMARY_ENTRY_POINT = 4
 
 
 class ApplicationContextType(IntEnum):
-    """Where an application command can be used."""
+    """The places in which an application command can be used."""
 
-    #: In guilds.
+    #: Guilds.
     GUILD = 0
-    #: In direct messages with the bot.
+    #: Direct messages with the bot.
     BOT_DM = 1
-    #: In direct messages with others and in group direct messages.
+    #: Direct messages with other users and group DMs.
     PRIVATE_CHANNEL = 2
 
 
 class ApplicationIntegrationType(IntEnum):
-    """How an application is installed."""
+    """The installation types of an application."""
 
-    #: The application was added to a guild.
+    #: Installed to a guild.
     GUILD_INSTALL = 0
-    #: A user added the application to their account.
+    #: Installed to the account of a user.
     USER_INSTALL = 1
 
 
 class ActivityHandler(IntEnum):
-    """Who handles an entry point command."""
+    """The handler types of an entry point command."""
 
     #: The bot handles the command.
     APP_HANDLER = 1
-    #: Discord launches the Activity; the bot receives nothing.
+    #: Discord launches the Activity. No event is sent to the bot.
     DISCORD_LAUNCH_ACTIVITY = 2
 
 
 class CommandPermissionType(IntEnum):
-    """What an application command permission applies to."""
+    """The target types of a command permission."""
 
     #: A role.
     ROLE = 1
@@ -92,9 +92,9 @@ class CommandPermissionType(IntEnum):
 class MenuActionItemStyle(IntEnum):
     """The style of an overflow menu item."""
 
-    #: An ordinary action.
+    #: A regular action.
     default = 1
-    #: For actions that cannot be undone.
+    #: An irreversible action.
     danger = 2
     #: Opens a URL.
     link = 3
@@ -103,11 +103,11 @@ class MenuActionItemStyle(IntEnum):
 class ThumbnailSize(IntEnum):
     """The display size of a thumbnail."""
 
-    #: Large, but smaller if the message has little room.
+    #: Large. Reduced if the available space is limited.
     large_responsive = 0
     #: Large.
     large = 1
-    #: Medium, but smaller if the message has little room.
+    #: Medium. Reduced if the available space is limited.
     medium_responsive = 2
     #: Medium.
     medium = 3
@@ -116,26 +116,26 @@ class ThumbnailSize(IntEnum):
 
 
 class SyncOperation(Enum):
-    """What synchronization has to do with a command."""
+    """The operation required to synchronize a command."""
 
-    #: Discord does not have the command yet.
+    #: The command is not registered on Discord.
     create = "create"
-    #: The command at Discord is different.
+    #: The command differs from the command registered on Discord.
     edit = "edit"
-    #: The command is not in the code any more.
+    #: The command is not defined in the code.
     delete = "delete"
-    #: The code and Discord agree.
+    #: The command is identical to the command registered on Discord.
     unchanged = "unchanged"
 
 
 class SyncStatus(Enum):
-    """What happened to a command during synchronization."""
+    """The result of synchronizing a command."""
 
-    #: The change was made.
+    #: The operation was completed.
     applied = "applied"
-    #: The policy forbids the change, or it is not needed any more.
+    #: The operation is not allowed by the policy or is no longer required.
     skipped = "skipped"
-    #: There was nothing to do.
+    #: No change was required.
     unchanged = "unchanged"
-    #: The change failed.
+    #: The operation failed.
     failed = "failed"
