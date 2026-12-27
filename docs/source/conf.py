@@ -10,12 +10,14 @@
 
 import pathlib
 import re
+import sys
 
 import discord.ext
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 # discord.ext is discord.py's: document this checkout, not an installed copy.
 discord.ext.__path__ = [str(ROOT / "discord" / "ext"), *discord.ext.__path__]
+sys.path.insert(0, str(pathlib.Path(__file__).parent / "_ext"))
 
 project = "discord-extension-interaction"
 copyright = "2021-present, gunyu1019"
@@ -29,6 +31,7 @@ extensions = [
     "sphinx.ext.autodoc",
     "sphinx.ext.napoleon",
     "sphinx.ext.intersphinx",
+    "photo",  # _ext/photo.py
 ]
 add_module_names = False
 autodoc_member_order = "bysource"
@@ -41,6 +44,8 @@ intersphinx_mapping = {
     "aio": ("https://docs.aiohttp.org/en/stable/", None),
     "dpy": ("https://discordpy.readthedocs.io/en/stable/", None),
 }
+
+photo_spaces = True  # False hides the spaces of photos that are missing in images/.
 
 templates_path = ["_templates"]
 

@@ -63,3 +63,25 @@ header button[title="Toggle color scheme"] svg {
 code, pre, .sig {
     font-variant-ligatures: none;
 }
+
+/* Photos, and the spaces for those that are still missing. */
+.photo img {
+    max-height: 32rem;
+    margin: 0 auto;
+    border: 1px solid hsl(var(--border));
+    border-radius: .5rem;
+}
+
+.photo figcaption {
+    margin-top: .5rem;
+    text-align: center;
+}
+
+.photo-space {
+    margin: 1.5rem 0;
+    padding: 2rem 1rem;
+    border: 2px dashed hsl(var(--border));
+    border-radius: .5rem;
+    text-align: center;
+    color: hsl(var(--muted-foreground));
+}
