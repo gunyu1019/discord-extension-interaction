@@ -153,13 +153,6 @@
 |---|---|---|
 | `http-endpoint-url` | **General Information** 페이지의 **Interactions Endpoint URL** | 주소를 입력하고 저장한 상태. 실제 주소는 가립니다 |
 
-### 자주 묻는 질문 (`faq`)
-
-| 파일 이름 | 보여 줄 것 | 찍는 방법 |
-|---|---|---|
-| `faq-message-content-intent` | **Bot** 페이지의 **Message Content Intent** | **Privileged Gateway Intents**에서 켠 상태 |
-| `faq-interaction-failed` | 응답하지 않은 버튼 | `add_detect_component()` 줄을 지우고 `/light`의 버튼을 누름 |
-
 ## 버튼 스타일 사진용 코드
 
 `buttons-styles`에 필요한 메시지를 보내는 명령어입니다. 튜토리얼의 `bot.py`에 잠시 넣고, 사진을 찍은 뒤 지웁니다.
