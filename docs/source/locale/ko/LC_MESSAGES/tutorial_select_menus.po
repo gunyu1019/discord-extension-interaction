@@ -210,7 +210,7 @@ msgstr ""
 "수 있습니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:74
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:188
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:189
 msgid "Running the command"
 msgstr "실행 결과"
 
@@ -479,12 +479,16 @@ msgid ""
 "Like a button click, a selection requires a response within 3 seconds. "
 "``ctx`` is the context of the command, which has already been responded "
 "to. Respond with the context of the selection instead, such as "
-"``selected.update()``."
+"``selected.update()``. If ``ctx.send()`` or ``ctx.edit()`` is used, the "
+"message is sent or edited, but Discord displays that the interaction "
+"failed, and no error is printed in the terminal."
 msgstr ""
 "버튼 클릭과 마찬가지로 선택에도 3초 이내에 응답해야 합니다. ``ctx``\\ 는 이미 응답한 명령어의 컨텍스트이므로, "
-"``selected.update()``\\ 와 같이 선택의 컨텍스트로 응답합니다."
+"``selected.update()``\\ 와 같이 선택의 컨텍스트로 응답합니다. ``ctx.send()`` 또는 "
+"``ctx.edit()``\\ 를 사용하면 메시지는 전송되거나 수정되지만 디스코드에 상호작용 실패가 표시되며, 터미널에는 오류가 "
+"출력되지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:190
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:191
 msgid ""
 "Restart the bot, run ``/order`` and select **Green tea**. The content "
 "changes to \"One green tea, please!\" and the menu is removed. If nothing"
@@ -494,19 +498,19 @@ msgstr ""
 "봇을 다시 실행하고 ``/order``\\ 를 사용한 뒤 **녹차**\\ 를 선택하면 메시지의 내용이 \"녹차 한 잔 "
 "주문했습니다!\"로 변경되고 메뉴가 제거됩니다. 30초 동안 선택하지 않으면 내용이 \"주문하지 않았습니다.\"로 변경됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:195
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:196
 msgid "The menu of ``/order``"
 msgstr "``/order``\\ 의 선택 메뉴"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:198
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:199
 msgid "Complete code"
 msgstr "전체 코드"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:200
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:201
 msgid "bot.py"
 msgstr "bot.py"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:200
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:201
 #, python-brace-format
 msgid ""
 "import asyncio\n"
@@ -795,80 +799,4 @@ msgstr ""
 "client.add_detect_component(praise_member)\n"
 "client.add_interaction_command(order)\n"
 "client.run(os.environ[\"DISCORD_TOKEN\"])"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:336
-msgid "Troubleshooting"
-msgstr "문제 해결"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:342
-msgid "Symptom"
-msgstr "증상"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:343
-msgid "Solution"
-msgstr "해결 방법"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:344
-msgid "The bot responds, but Discord displays that the interaction failed"
-msgstr "봇이 응답했지만 디스코드에 상호작용 실패가 표시됨"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:345
-msgid ""
-"The selection was responded to with ``ctx.send()`` or ``ctx.edit()``. Use"
-" ``selected.update()`` or ``selected.send()``."
-msgstr ""
-"선택에 ``ctx.send()`` 또는 ``ctx.edit()``\\ 로 응답한 경우입니다. ``selected.update()``"
-" 또는 ``selected.send()``\\ 를 사용합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:346
-msgid "``TypeError: check must not be a coroutine function.``"
-msgstr "``TypeError: check must not be a coroutine function.``"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:347
-msgid "Remove ``async`` before ``def check``."
-msgstr "``def check`` 앞의 ``async``\\ 를 삭제합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:348
-msgid "``AttributeError: 'coroutine' object has no attribute 'update'``"
-msgstr "``AttributeError: 'coroutine' object has no attribute 'update'``"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:349
-msgid "``await`` is missing before ``client.wait_for_component()``."
-msgstr "``client.wait_for_component()`` 앞에 ``await``\\ 가 누락되었습니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:350
-msgid "``TimeoutError`` is raised and the menu remains"
-msgstr "``TimeoutError``\\ 가 발생하고 메뉴가 제거되지 않음"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:351
-msgid ""
-"Nothing was selected within the ``timeout``. Handle the exception with "
-"``except asyncio.TimeoutError``."
-msgstr "제한 시간 내에 선택하지 않은 경우입니다. ``except asyncio.TimeoutError``\\ 로 예외를 처리합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:352
-msgid "The content changes, but the menu remains"
-msgstr "내용은 변경되지만 메뉴가 제거되지 않음"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:353
-msgid "``components=[]`` is missing in ``ctx.edit()`` or ``selected.update()``."
-msgstr "``ctx.edit()`` 또는 ``selected.update()``\\ 에 ``components=[]``\\ 가 누락되었습니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:354
-msgid "``selected.values == \"coffee\"`` is always ``False``"
-msgstr "``selected.values == \"커피\"``\\ 가 항상 ``False``"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:355
-msgid ""
-"``selected.values`` is a list. Compare its first element, "
-"``selected.values[0]``."
-msgstr "``selected.values``\\ 는 리스트입니다. 첫 번째 요소인 ``selected.values[0]``\\ 과 비교합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:356
-msgid "``ComponentLimitError: ... Selection has 26 options; the limit is 25.``"
-msgstr "``ComponentLimitError: ... Selection has 26 options; the limit is 25.``"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:357
-msgid "Reduce the options to 25 or fewer, or split them into multiple menus."
-msgstr "선택지를 25개 이하로 줄이거나 여러 메뉴로 나눕니다."
 
