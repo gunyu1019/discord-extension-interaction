@@ -46,6 +46,8 @@ Create a project folder and a virtual environment, and activate it.
 When the environment is active, the prompt of the terminal begins with ``(.venv)``.
 In this state, the ``python`` command can be used on every operating system.
 
+If PowerShell does not allow scripts to be run, run ``Set-ExecutionPolicy -Scope Process RemoteSigned`` first. The setting applies only to the current window.
+
 .. note::
 
    The activation applies only to the current terminal window.
