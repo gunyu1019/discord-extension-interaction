@@ -47,6 +47,8 @@ intersphinx_mapping = {
 
 photo_spaces = True  # False hides the spaces of photos that are missing in images/.
 
+pygments_style = "code_colors.CodeColors"  # _ext/code_colors.py
+
 templates_path = ["_templates"]
 
 language = "en"

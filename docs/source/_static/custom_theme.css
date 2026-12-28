@@ -39,9 +39,26 @@ header button[title="Toggle color scheme"] svg {
         D2Coding, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", monospace;
 }
 
-/* Slanted Korean letters are hard to read. */
-:lang(ko) .highlight :is(.s, .s1, .s2, .sa, .sd, .c1) {
-    font-style: normal;
+/* The colours of the code blocks, see _ext/code_colors.py. The button of the header sets the
+   class dark on <html>. Each has a contrast of 4.5:1 or more, also on a highlighted line. */
+:root {
+    --code-comment: #5e6a7d;
+    --code-keyword: #7c3aed;
+    --code-function: #c2410c;
+    --code-string: #15803d;
+    --code-constant: #1d4ed8;
+    --code-class: #0e7490;
+    --code-self: #be185d;
+}
+
+:root.dark {
+    --code-comment: #a0aec0;
+    --code-keyword: #d2a8ff;
+    --code-function: #ffa657;
+    --code-string: #7ee787;
+    --code-constant: #79b8ff;
+    --code-class: #56d4dd;
+    --code-self: #ff9bce;
 }
 
 /* Long names and code would be wider than the page, above all on a phone. */
