@@ -32,13 +32,6 @@ With ``hidden=True``, it is displayed only to the user of the command. In the Di
 
 This is suitable for personal information and for messages that are relevant only to the user, such as input errors.
 
-.. code-block:: python
-
-   result = random.choice(["Great luck", "Good luck", "A quiet day"])
-   await ctx.send(f"Your fortune: {result}", hidden=True)
-
-``random.choice()`` returns a random element of the list.
-
 Restart the bot and run ``/fortune``. One of the three fortunes is displayed only to the user, for example "Your fortune: Good luck".
 
 .. photo:: responses-hidden
@@ -187,25 +180,3 @@ Complete code
    client.add_interaction_command(fortune)
    client.add_interaction_command(lunch)
    client.run(os.environ["DISCORD_TOKEN"])
-
-Troubleshooting
----------------
-
-.. list-table::
-   :header-rows: 1
-   :widths: 40 60
-
-   * - Symptom
-     - Solution
-   * - ``NotFound: 404 Not Found (error code: 10062): Unknown interaction``
-     - The first response was sent after more than 3 seconds. Call ``ctx.defer()`` in the first line of the function.
-   * - No other command responds while a command is running
-     - A blocking function such as ``time.sleep()`` is used. Use ``await asyncio.sleep()`` instead.
-   * - ``RuntimeError: A deferred response can not be hidden afterwards. Use ctx.defer(hidden=True).``
-     - The response was deferred without ``hidden=True``. Pass ``hidden=True`` to ``ctx.defer()`` instead of ``ctx.send()``.
-   * - The bot keeps thinking and no response is displayed
-     - ``ctx.send()`` was not called after ``ctx.defer()``, or an error occurred before it. Check the terminal for errors.
-   * - ``RuntimeError: This interaction has already been responded to.``
-     - ``ctx.defer()`` was called after ``ctx.send()``. It can only be used as the first response.
-   * - ``NameError: name 'asyncio' is not defined``
-     - ``import asyncio`` is missing at the top of the file. The same applies to ``random``.
