@@ -105,6 +105,7 @@ Handling the submission
 
 :func:`@interaction.detect_modal <detect_modal>` defines the handler for a modal with the given ``custom_id``, and :meth:`Client.add_detect_modal` registers it.
 The handler is not called if the user closes the modal without submitting it.
+If no handler with the ``custom_id`` is registered, Discord displays an error after the submission, and no error is printed in the terminal.
 
 The ``custom_id`` of the modal and the ``custom_id`` of an input have different purposes.
 
@@ -123,6 +124,7 @@ The ``custom_id`` of the modal and the ``custom_id`` of an input have different 
      - Identifies the input in ``ctx.get_component()``
 
 :meth:`ctx.get_component() <ModalSubmitContext.get_component>` returns the submitted input, and its ``value`` is the entered text.
+If the modal has no input with the ``custom_id``, it returns ``None``.
 The ``value`` of an empty input is an empty string, which can be checked with ``if content:``.
 
 The example prints the values with ``print()``. In production, store them or send them to a channel.
@@ -319,27 +321,3 @@ Complete code
    client.add_interaction_command(feedback)
    client.add_detect_modal(feedback_form)
    client.run(os.environ["DISCORD_TOKEN"])
-
-Troubleshooting
----------------
-
-.. list-table::
-   :header-rows: 1
-   :widths: 40 60
-
-   * - Symptom
-     - Solution
-   * - Discord displays an error after the submission, and the terminal shows no error
-     - No handler was found for the modal. Check that the handler is registered with ``client.add_detect_modal()`` and that the ``custom_id`` of ``ctx.modal()`` and ``detect_modal`` are identical.
-   * - ``ComponentPlacementError: ... Put it into a Label.``
-     - An input component is not placed in a ``Label``. Use ``interaction.Label(..., label="...")``.
-   * - ``RuntimeError: This interaction has already been deferred.``
-     - Remove ``ctx.defer()`` before ``ctx.modal()``. Perform long operations in the handler of the modal.
-   * - ``AttributeError: 'NoneType' object has no attribute 'value'``
-     - The modal has no input with the ``custom_id`` passed to ``ctx.get_component()``. Check that it matches the ``custom_id`` of the ``TextInput``.
-   * - ``ComponentLimitError: ... the limit is 45.``
-     - The title of the modal or of a ``Label`` is limited to 45 characters. For longer texts, use ``description`` of the ``Label`` (up to 100 characters).
-   * - ``ComponentLimitError: ... The modal has 6 components; 1 to 5 are allowed.``
-     - Reduce the number of inputs, or split them into multiple commands.
-   * - ``DuplicateComponentError: ... is already used by ...``
-     - Two inputs have the same ``custom_id``. Specify a different value for each input.
