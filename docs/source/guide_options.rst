@@ -78,6 +78,7 @@ The type of an option is determined by the type hint.
 
 * ``int`` and ``float`` support values up to ``2**53`` (16 digits). Discord IDs exceed this limit, so receive them as ``str`` and convert them with ``int()``.
 * Dates, emojis and messages have no option type. Receive them as ``str`` and validate them in the function. For messages, :doc:`message commands <guide_commands>` can also be used.
+* A missing or unsupported type hint is detected only during the synchronization. ``Failed to create command`` and the cause are logged, and the bot runs without the command.
 
 .. _options-users:
 
@@ -350,27 +351,7 @@ Limits
    * - ``min_length`` and ``max_length``
      - Up to 6000
 
-Errors
-------
-
-Invalid settings are detected at one of the following stages.
-
-.. list-table::
-   :header-rows: 1
-   :widths: 40 60
-
-   * - Stage
-     - Error
-   * - ``@interaction.option()``
-     - ``TypeError`` if ``choices`` and ``autocomplete`` are used together. ``ValueError`` if a length exceeds 6000 or a file type is unknown.
-   * - ``client.add_interaction_command()``
-     - ``TypeError`` if a setting does not match the type (such as ``min_value`` for ``str``), if there are more options than parameters, or if two options have the same name.
-   * - Synchronization
-     - ``TypeError`` if a type hint is missing or not supported. :exc:`CommandLimitError` if a limit is exceeded. ``Failed to create command`` and the cause are logged, and the bot runs without the command.
-
 See also
 --------
 
 * :doc:`api_commands` - Arguments of ``option`` and ``CommandOption``
-* :doc:`guide_autocomplete` - Suggesting values during the input
-* :doc:`tutorial_options` - Common errors and their messages
