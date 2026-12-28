@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:31+0900\n"
+"POT-Creation-Date: 2026-12-28 23:58+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -234,9 +234,9 @@ msgstr ""
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:78
 msgid ""
-"**Troubleshooting** - Lists common errors and their solutions in "
-":doc:`faq`."
-msgstr "**문제 해결** - 자주 발생하는 오류와 해결 방법은 :doc:`faq`\\ 을 참고합니다."
+"**Troubleshooting** - Lists common problems with commands and responses, "
+"and their solutions, in :doc:`faq`."
+msgstr "**문제 해결** - 명령어와 응답에서 자주 발생하는 문제와 해결 방법은 :doc:`faq`\\ 을 참고합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:79
 msgid ""
