@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:47+0900\n"
+"POT-Creation-Date: 2026-12-28 23:55+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -899,8 +899,8 @@ msgstr ""
 " ``RuntimeError``\\ 가 발생합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:328
-msgid "Limits and errors"
-msgstr "제한 사항과 오류"
+msgid "Limits"
+msgstr "제한 사항"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:334
 msgid "Item"
@@ -964,49 +964,26 @@ msgstr "각각 최대 100자"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:351
 msgid ""
-"``ctx.modal()`` validates the modal before opening it, and raises one of "
-"the following subclasses of :exc:`ComponentError`."
+"``ctx.modal()`` validates the modal before opening it, and raises a "
+"subclass of :exc:`ComponentError` if it is invalid. For the attributes of"
+" the exception, see :doc:`guide_components_v2`."
 msgstr ""
-"``ctx.modal()``\\ 은 모달을 열기 전에 검증하며, 오류가 있으면 :exc:`ComponentError`\\ 의 다음 "
-"하위 클래스가 발생합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:353
-msgid ""
-":exc:`ComponentPlacementError` - An input is not placed in a ``Label``, "
-"or the component is not available in modals, such as a button."
-msgstr ""
-":exc:`ComponentPlacementError` - 입력란이 ``Label``\\ 에 포함되지 않았거나, 버튼과 같이 "
-"모달에서 사용할 수 없는 컴포넌트를 포함한 경우"
+"``ctx.modal()``\\ 은 모달을 열기 전에 검증하며, 오류가 있으면 :exc:`ComponentError`\\ 의 하위 "
+"클래스가 발생합니다. 예외의 속성은 :doc:`guide_components_v2`\\ 를 참고합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:354
-msgid ":exc:`ComponentLimitError` - A limit is exceeded."
-msgstr ":exc:`ComponentLimitError` - 제한을 초과한 경우"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:355
-msgid ""
-":exc:`ComponentFieldError` - The arguments are incompatible, such as "
-"``min_values=0`` without ``required=False``."
-msgstr ""
-":exc:`ComponentFieldError` - ``required=False`` 없이 ``min_values=0``\\ 을 "
-"지정하는 등 인수의 조합이 올바르지 않은 경우"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:356
-msgid ":exc:`DuplicateComponentError` - Two inputs have the same ``custom_id``."
-msgstr ":exc:`DuplicateComponentError` - 두 입력란의 ``custom_id``\\ 가 같은 경우"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:359
 msgid "See also"
 msgstr "관련 문서"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:361
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:356
 msgid ":doc:`api_modals` - Arguments of the input components"
 msgstr ":doc:`api_modals` - 입력 컴포넌트의 인수"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:362
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:357
 msgid ":doc:`guide_components` - Regular expressions and waiting for components"
 msgstr ":doc:`guide_components` - 정규식 사용과 컴포넌트 대기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:363
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:358
 msgid ":doc:`guide_responses` - Response methods, which also apply to modals"
 msgstr ":doc:`guide_responses` - 모달에도 적용되는 응답 메서드"
 
