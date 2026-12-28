@@ -69,6 +69,7 @@ Localizing a command
 * The first argument of :meth:`@schedule.localization() <Command.localization>` is a :class:`discord.Locale` or its value, such as ``"ko"`` and ``"ja"``.
 * If ``name`` is omitted, the name of the function is used as the translated name. Python supports letters of all languages in function names, so ``name`` is not required for ``async def 일정(ctx)``.
 * If ``description`` is omitted, the original description is displayed.
+* The :doc:`limits <guide_commands>` of names and descriptions also apply to the translations.
 * Only the original command (``schedule``) is registered. The translations are registered with it.
 * The options, permissions and ``scope`` of the original command are applied.
 * ``ctx.name`` is always the original name (``"schedule"``), regardless of the language.
@@ -179,6 +180,8 @@ Specify the translations in :func:`@interaction.option <option>` and :class:`Com
 
 "작은 컵" and "큰 컵" are displayed to Korean users. The values are not translated, so ``size`` is ``"small"`` or ``"large"`` in every language.
 
+The translated name of an option must differ from the names of the other options of the command. Otherwise a :exc:`CommandLimitError` occurs during the synchronization, and the command is not registered.
+
 Localizing subcommands and groups
 ---------------------------------
 
@@ -248,40 +251,8 @@ The client selects the function by the same rule, so the displayed name and the 
 If an American English command has only a British translation, the British name is also displayed to American users.
 To prevent this, specify the original name as well: ``name_localizations={"en-GB": "colour", "en-US": "color"}``.
 
-Errors
-------
-
-.. list-table::
-   :header-rows: 1
-   :widths: 54 46
-
-   * - Cause
-     - Error
-   * - The same language is translated twice, including ``name_localizations``
-     - ``ValueError``
-   * - The language is not supported by Discord, such as ``"kr"`` or ``"en"``
-     - ``ValueError``
-   * - The name of a slash command or option contains spaces or uppercase letters, or a text exceeds the :doc:`limit <guide_commands>`
-     - ``ValueError``
-   * - The localized function has a parameter that the original function does not have
-     - ``TypeError`` in ``add_interaction_command()``
-   * - ``@interaction.permission`` is used on a localized function
-     - ``TypeError``
-   * - The translated name of an option is already used by another option of the command
-     - :exc:`CommandLimitError` during the synchronization. The command is not registered.
-
-Checking the result
--------------------
-
-1. Restart the bot to :doc:`synchronize <guide_synchronization>` the translations.
-2. Change the language in the user settings of Discord and type ``/``.
-3. If the previous names are still displayed, reload Discord with :kbd:`Ctrl+R`.
-
-Check both a language with a translation and a language without one.
-
 See also
 --------
 
-* :meth:`Command.localization` - Arguments of the decorator
 * :doc:`guide_options` - Options and choices
 * :doc:`guide_commands` - Subcommands, groups, user commands and message commands
