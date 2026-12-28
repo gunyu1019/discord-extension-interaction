@@ -10,7 +10,7 @@ Methods for sending
 
 Responses to an interaction are only available for 15 minutes. For permanent panels, welcome messages and reminders, send a message to the channel.
 
-``send()`` of the channels of discord.py does not support the components of this package, and ``channel.send(components=[...])`` raises ``TypeError: Messageable.send() got an unexpected keyword argument 'components'``.
+``send()`` of the channels of discord.py does not support the components of this package.
 Use one of the following methods.
 
 .. list-table::
@@ -117,7 +117,7 @@ The example sends a reply after one hour, when ``ctx.send()`` is no longer avail
 
 * ``mention_author`` specifies whether the author of the original message is notified.
 * ``message.send()`` takes the same arguments and sends a message that is not a reply.
-* To reply with ``MessageTransferable``, specify ``reference=message``. Passing only an ID raises a ``TypeError``.
+* To reply with ``MessageTransferable``, specify ``reference=message``.
 * If the original message may have been deleted, specify ``reference=message.to_reference(fail_if_not_exists=False)``. The message is then sent as a regular message instead of raising an error.
 
 Editing a message
@@ -213,9 +213,7 @@ The following example prints the link buttons of messages sent by others.
 If another bot sends a message with the button **Tickets**, the output is, for example, ``Event Bot#1234: Tickets https://example.com/tickets``.
 
 The *message content intent* is required. Enable it under **Privileged Gateway Intents** on the **Bot** page of the Developer Portal, and in the code.
-
-* If it is not enabled in the Developer Portal, the bot does not start and :exc:`discord.PrivilegedIntentsRequired` is raised.
-* If it is not enabled in the code, ``content``, ``components``, ``embeds``, ``attachments`` and ``poll`` are empty.
+If it is not enabled in the code, ``content``, ``components``, ``embeds``, ``attachments`` and ``poll`` are empty.
 
 The content of the following messages is available without the intent.
 
@@ -285,5 +283,3 @@ See also
 --------
 
 * :doc:`api_messages` - Reference of the message classes
-* :doc:`guide_components` - Creating and handling buttons and select menus
-* :doc:`guide_responses` - Responses to interactions
