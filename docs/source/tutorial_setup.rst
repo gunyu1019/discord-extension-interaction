@@ -159,21 +159,3 @@ If ``True`` is printed, the setup is complete.
 
    Do not share the token in chats, screenshots or public repositories.
    If the token is exposed, click **Reset Token** immediately. The previous token is invalidated.
-
-Troubleshooting
----------------
-
-.. list-table::
-   :header-rows: 1
-   :widths: 40 60
-
-   * - Symptom
-     - Solution
-   * - PowerShell reports that running scripts is disabled on this system
-     - Run ``Set-ExecutionPolicy -Scope Process RemoteSigned`` and activate the environment again. The setting applies only to the current window.
-   * - ``ModuleNotFoundError: No module named 'discord'``
-     - The virtual environment is not active. Activate it, and install the package again if it was installed outside of the environment.
-   * - The token check prints ``False``
-     - The variable was set in a different terminal window. Set it in the current window.
-   * - The bot is not in the member list
-     - The install link does not include the ``bot`` scope. Add the scope on the **Installation** page, save the changes and open the link again.
