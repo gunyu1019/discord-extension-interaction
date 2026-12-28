@@ -1,0 +1,24 @@
+{#- Cards that lead to the previous and the next page of the menu. -#}
+{%- macro card(page, rel, label, points) %}
+    <a class="page-nav-{{ rel }}" href="{{ page.link|e }}" rel="{{ rel }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="{{ points }}"></polyline>
+      </svg>
+      <span>
+        <span class="page-nav-label">{{ label|capitalize }}</span>
+        <span class="page-nav-title">{{ page.title|striptags|e }}</span>
+      </span>
+    </a>
+{%- endmacro %}
+
+{%- if prev or next %}
+  <nav class="page-nav" aria-label="{{ _('previous')|capitalize }} / {{ _('next')|capitalize }}">
+    {%- if prev %}
+    {{- card(prev, "prev", _("previous"), "15 18 9 12 15 6") }}
+    {%- endif %}
+    {%- if next %}
+    {{- card(next, "next", _("next"), "9 18 15 12 9 6") }}
+    {%- endif %}
+  </nav>
+{%- endif %}

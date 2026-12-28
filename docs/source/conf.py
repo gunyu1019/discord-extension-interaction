@@ -55,6 +55,7 @@ gettext_compact = False
 gettext_additional_targets = ["literal-block"]  # comments and texts in code examples
 
 html_theme = "sphinxawesome_theme"
+html_theme_options = {"show_prev_next": True}  # _templates/prev_next.html
 html_static_path = ["_static"]
 html_css_files = ["custom_theme.css"]
 html_title = "discord-extension-interaction"
