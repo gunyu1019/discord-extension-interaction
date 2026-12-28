@@ -324,8 +324,8 @@ If the modal was opened by a component, ``ctx.update()`` edits the message that 
 
 If the modal was opened by a command, ``ctx.message`` is ``None``, and ``ctx.update()`` raises a ``RuntimeError``.
 
-Limits and errors
------------------
+Limits
+------
 
 .. list-table::
    :header-rows: 1
@@ -348,12 +348,7 @@ Limits and errors
    * - Value, label and description of an option
      - Up to 100 characters each
 
-``ctx.modal()`` validates the modal before opening it, and raises one of the following subclasses of :exc:`ComponentError`.
-
-* :exc:`ComponentPlacementError` - An input is not placed in a ``Label``, or the component is not available in modals, such as a button.
-* :exc:`ComponentLimitError` - A limit is exceeded.
-* :exc:`ComponentFieldError` - The arguments are incompatible, such as ``min_values=0`` without ``required=False``.
-* :exc:`DuplicateComponentError` - Two inputs have the same ``custom_id``.
+``ctx.modal()`` validates the modal before opening it, and raises a subclass of :exc:`ComponentError` if it is invalid. For the attributes of the exception, see :doc:`guide_components_v2`.
 
 See also
 --------
