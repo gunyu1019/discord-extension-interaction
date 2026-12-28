@@ -160,7 +160,6 @@ The file ``ranking.csv`` is displayed below the ranking.
 
 * ``Thumbnail`` and ``MediaGalleryItem`` support URLs and ``attachment://``. ``File`` supports only ``attachment://``.
 * A file that is not referenced by a component is uploaded, but not displayed.
-* The name must match the name of the :class:`discord.File`. Otherwise a :exc:`MissingAttachmentError` with the names of the attached files is raised.
 * To hide a file or image, use ``spoiler=True`` of the component. The ``spoiler`` argument of ``discord.File`` changes the name of the file.
 
 Adding collapsible items
@@ -369,6 +368,4 @@ See also
 --------
 
 * :doc:`api_components` - Arguments of all components
-* :doc:`guide_components` - Handling buttons and select menus
-* :doc:`guide_responses` - Sending and editing messages
 * :doc:`guide_messages` - Sending layouts to a channel
