@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:50+0900\n"
+"POT-Creation-Date: 2026-12-28 23:55+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -300,6 +300,12 @@ msgstr "동기화"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:117
 msgid ""
+"The entry point command is always a global command and cannot be "
+"registered for a server."
+msgstr "진입점 명령어는 항상 전역 명령어이며, 서버 명령어로 등록할 수 없습니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:119
+msgid ""
 "Each application has only one entry point command. If one is already "
 "registered on Discord, it is edited regardless of its name. Otherwise a "
 "new one is registered."
@@ -307,7 +313,7 @@ msgstr ""
 "진입점 명령어는 애플리케이션마다 하나만 등록할 수 있습니다. 디스코드에 이미 등록되어 있으면 이름과 관계없이 해당 명령어를 "
 "수정하고, 없으면 새로 등록합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:119
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:121
 msgid ""
 "The entry point command is **not deleted** by the synchronization, even "
 "if it is not defined in the code. It is also kept by "
@@ -318,7 +324,7 @@ msgstr ""
 ":meth:`Client.overwrite_commands`\\ 와 :meth:`Client.delete_interaction`\\"
 " 을 호출해도 유지되며, 삭제하려면 :meth:`Client.delete_command`\\ 를 사용해야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:122
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:124
 msgid ""
 "If a command with ``APP_HANDLER`` is removed from the code, it remains on"
 " Discord without a function that responds to it. Change it to "
@@ -327,78 +333,11 @@ msgstr ""
 "``APP_HANDLER``\\ 로 설정한 명령어를 코드에서 삭제하면 디스코드에는 명령어가 남아 있지만 응답할 함수가 없는 상태가 "
 "됩니다. 삭제하는 대신 ``DISCORD_LAUNCH_ACTIVITY``\\ 로 변경해야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:125
-msgid "Errors"
-msgstr "오류"
-
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:127
-msgid ""
-"The entry point command is always a global command and cannot be "
-"registered for a server."
-msgstr "진입점 명령어는 항상 전역 명령어이며, 서버 명령어로 등록할 수 없습니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:133
-msgid "Cause"
-msgstr "원인"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:134
-msgid "Error"
-msgstr "오류"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:135
-msgid "A second entry point command is registered"
-msgstr "진입점 명령어를 두 개 이상 등록한 경우"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:136
-msgid ":exc:`CommandRegistrationError`"
-msgstr ":exc:`CommandRegistrationError`"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:137
-msgid ""
-"``APP_HANDLER`` without an asynchronous function, or "
-"``DISCORD_LAUNCH_ACTIVITY`` with a function"
-msgstr ""
-"``APP_HANDLER``\\ 에 비동기 함수를 전달하지 않거나 ``DISCORD_LAUNCH_ACTIVITY``\\ 에 함수를 "
-"전달한 경우"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:138
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:140
-msgid "``TypeError``"
-msgstr "``TypeError``"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:139
-msgid ""
-"The command is registered with ``add_interaction_command()`` or "
-"``add_interaction_guild_command()``"
-msgstr ""
-"``add_interaction_command()`` 또는 ``add_interaction_guild_command()``\\ 로 "
-"등록한 경우"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:141
-msgid ""
-"``launch_activity()`` is called after a response or in an autocomplete "
-"function"
-msgstr "이미 응답한 뒤 또는 자동완성 함수에서 ``launch_activity()``\\ 를 호출한 경우"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:142
-msgid "``RuntimeError``"
-msgstr "``RuntimeError``"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:145
 msgid "See also"
 msgstr "관련 문서"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:147
-msgid ""
-":meth:`Client.add_activity_command` and :class:`ActivityCommand` - "
-"Reference of the arguments"
-msgstr ":meth:`Client.add_activity_command`, :class:`ActivityCommand` - 인수 레퍼런스"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:148
-msgid ":doc:`guide_synchronization` - Synchronizing commands with Discord"
-msgstr ":doc:`guide_synchronization` - 디스코드와 명령어 동기화"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:149
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:129
 msgid ":doc:`guide_components` - Buttons and other components"
 msgstr ":doc:`guide_components` - 버튼과 그 외 컴포넌트"
 
