@@ -20,11 +20,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_modals.rst:2
+#: ../../source/api_modals.rst:2
 msgid "Modals"
 msgstr "모달"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_modals.rst:6
+#: ../../source/api_modals.rst:6
 msgid ""
 "A modal is a dialog with input components. It is opened with "
 ":meth:`ApplicationContext.modal` or :meth:`ComponentsContext.modal`. In "
@@ -35,51 +35,51 @@ msgstr ""
 ":meth:`ComponentsContext.modal`\\ 로 엽니다. :class:`Label`\\ 에는 이 문서의 입력 "
 "컴포넌트 외에 :doc:`api_components`\\ 의 선택 메뉴도 포함할 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_modals.rst:12
+#: ../../source/api_modals.rst:12
 msgid "Component"
 msgstr "컴포넌트"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_modals.rst:13
+#: ../../source/api_modals.rst:13
 msgid "Submitted value"
 msgstr "제출된 값"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_modals.rst:14
+#: ../../source/api_modals.rst:14
 msgid ":class:`TextInput`"
 msgstr ":class:`TextInput`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_modals.rst:15
+#: ../../source/api_modals.rst:15
 msgid "``value`` (string)"
 msgstr "``value``\\ (문자열)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_modals.rst:16
+#: ../../source/api_modals.rst:16
 msgid ":class:`RadioGroup`"
 msgstr ":class:`RadioGroup`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_modals.rst:17
+#: ../../source/api_modals.rst:17
 msgid "``value`` (value of the selected option, or ``None``)"
 msgstr "``value``\\ (선택한 선택지의 값 또는 ``None``)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_modals.rst:18
+#: ../../source/api_modals.rst:18
 msgid ":class:`CheckboxGroup`"
 msgstr ":class:`CheckboxGroup`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_modals.rst:19
+#: ../../source/api_modals.rst:19
 msgid "``values`` (values of the selected options)"
 msgstr "``values``\\ (선택한 선택지의 값)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_modals.rst:20
+#: ../../source/api_modals.rst:20
 msgid ":class:`Checkbox`"
 msgstr ":class:`Checkbox`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_modals.rst:21
+#: ../../source/api_modals.rst:21
 msgid "``value`` (``True`` or ``False``)"
 msgstr "``value``\\ (``True`` 또는 ``False``)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_modals.rst:22
+#: ../../source/api_modals.rst:22
 msgid ":class:`FileUpload`"
 msgstr ":class:`FileUpload`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_modals.rst:23
+#: ../../source/api_modals.rst:23
 msgid ""
 "``values`` (IDs of the files). The files are available as "
 ":attr:`ModalSubmitContext.file_uploads`."
@@ -87,25 +87,25 @@ msgstr ""
 "``values``\\ (파일의 ID). 파일은 :attr:`ModalSubmitContext.file_uploads`\\ 로 "
 "가져옵니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_modals.rst:24
+#: ../../source/api_modals.rst:24
 msgid ":class:`ColorPicker`"
 msgstr ":class:`ColorPicker`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_modals.rst:25
+#: ../../source/api_modals.rst:25
 msgid "``value`` (:class:`discord.Colour` or ``None``)"
 msgstr "``value``\\ (:class:`discord.Colour` 또는 ``None``)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_modals.rst:26
+#: ../../source/api_modals.rst:26
 msgid "Select menus"
 msgstr "선택 메뉴"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_modals.rst:27
+#: ../../source/api_modals.rst:27
 msgid ""
 "``values``. The objects are available with "
 ":meth:`ModalSubmitContext.get_resolved_values`."
 msgstr "``values``. 객체는 :meth:`ModalSubmitContext.get_resolved_values`\\ 로 가져옵니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_modals.rst:30
+#: ../../source/api_modals.rst:30
 msgid "Handling modals"
 msgstr "모달 처리"
 
@@ -178,7 +178,7 @@ msgstr "타입"
 msgid "Union[str, re.Pattern]"
 msgstr "Union[str, re.Pattern]"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_modals.rst:39
+#: ../../source/api_modals.rst:39
 msgid "Label"
 msgstr "Label"
 
@@ -234,7 +234,7 @@ msgstr ""
 msgid "Components | None"
 msgstr "Components | None"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_modals.rst:45
+#: ../../source/api_modals.rst:45
 msgid "Input components"
 msgstr "입력 컴포넌트"
 

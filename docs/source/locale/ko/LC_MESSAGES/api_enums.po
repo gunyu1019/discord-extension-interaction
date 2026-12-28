@@ -20,11 +20,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_enums.rst:2
+#: ../../source/api_enums.rst:2
 msgid "Enumerations"
 msgstr "열거형"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_enums.rst:7
+#: ../../source/api_enums.rst:7
 msgid "Commands"
 msgstr "명령어"
 
@@ -104,7 +104,7 @@ msgstr "사용자입니다."
 msgid "A channel."
 msgstr "채널입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_enums.rst:32
+#: ../../source/api_enums.rst:32
 msgid "Components"
 msgstr "컴포넌트"
 
@@ -148,7 +148,7 @@ msgstr "중간 크기입니다."
 msgid "Small."
 msgstr "작은 크기입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_enums.rst:45
+#: ../../source/api_enums.rst:45
 msgid "Synchronization"
 msgstr "동기화"
 

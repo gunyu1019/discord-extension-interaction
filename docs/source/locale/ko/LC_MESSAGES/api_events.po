@@ -20,11 +20,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:2
+#: ../../source/api_events.rst:2
 msgid "Events"
 msgstr "이벤트"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:6
+#: ../../source/api_events.rst:6
 msgid ""
 "The client dispatches the following events in addition to the "
 ":ref:`events of discord.py <discord-api-events>`. Register a listener "
@@ -34,7 +34,7 @@ msgstr ""
 "클라이언트는 :ref:`discord.py의 이벤트 <discord-api-events>` 외에 다음 이벤트를 추가로 제공합니다. "
 "리스너는 :meth:`Client.listener`\\ 로 등록하며, 함수 이름이 이벤트 이름으로 사용됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:8
+#: ../../source/api_events.rst:8
 #, python-brace-format
 msgid ""
 "@client.listener()\n"
@@ -45,13 +45,13 @@ msgstr ""
 "async def on_command_complete(ctx: interaction.ApplicationContext):\n"
 "    print(f\"{ctx.author}님이 {ctx.content} 명령어를 사용했습니다\")"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:14
+#: ../../source/api_events.rst:14
 msgid ""
 "A listener must be a coroutine function. Multiple listeners can be "
 "registered for an event."
 msgstr "리스너는 코루틴 함수여야 합니다. 하나의 이벤트에 여러 리스너를 등록할 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:17
+#: ../../source/api_events.rst:17
 msgid "Listeners of a cog"
 msgstr "Cog의 리스너"
 
@@ -85,11 +85,11 @@ msgstr "예외"
 msgid "The method is not a coroutine function."
 msgstr "메서드가 코루틴 함수가 아닌 경우"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:22
+#: ../../source/api_events.rst:22
 msgid "Commands"
 msgstr "명령어"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:27
+#: ../../source/api_events.rst:27
 msgid ""
 "Dispatched when a command is used, including commands that are not "
 "registered on the client. In this case, ``ctx.is_context`` is ``False``."
@@ -97,7 +97,7 @@ msgstr ""
 "명령어를 사용했을 때 발생합니다. 클라이언트에 등록되지 않은 명령어도 포함되며, 이 경우 ``ctx.is_context``\\ 는 "
 "``False``\\ 입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:29
+#: ../../source/api_events.rst:29
 msgid ""
 "Commands are executed by the default handler of this event, so it must "
 "only be received with a listener. See "
@@ -106,17 +106,17 @@ msgstr ""
 "명령어는 이 이벤트의 기본 핸들러에서 실행되므로 반드시 리스너로 수신해야 합니다. "
 ":meth:`Client.on_interaction_command`\\ 를 참고합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:31
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:38
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:47
+#: ../../source/api_events.rst:31
+#: ../../source/api_events.rst:38
+#: ../../source/api_events.rst:47
 msgid "The context of the command."
 msgstr "명령어의 컨텍스트입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:36
+#: ../../source/api_events.rst:36
 msgid "Dispatched when a command is completed without an exception."
 msgstr "명령어의 함수가 예외 없이 완료되었을 때 발생합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:43
+#: ../../source/api_events.rst:43
 msgid ""
 "Dispatched when a command raises an exception or is rejected by "
 ":meth:`Client.can_run`. In the latter case, the exception is a "
@@ -125,38 +125,38 @@ msgstr ""
 "명령어의 함수에서 예외가 발생하거나 :meth:`Client.can_run`\\ 에서 명령어를 거부했을 때 발생합니다. 거부된 경우"
 " 예외는 :exc:`CheckFailure`\\ 입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:45
+#: ../../source/api_events.rst:45
 msgid "The exception is also passed to :func:`discord.on_error`, which logs it."
 msgstr "예외는 :func:`discord.on_error`\\ 에도 전달되어 로그에 기록됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:48
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:74
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:110
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:145
+#: ../../source/api_events.rst:48
+#: ../../source/api_events.rst:74
+#: ../../source/api_events.rst:110
+#: ../../source/api_events.rst:145
 msgid "The exception."
 msgstr "발생한 예외입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:53
+#: ../../source/api_events.rst:53
 msgid ""
 "Dispatched when a command cannot be registered, edited or deleted on "
 "Discord. The remaining commands are still synchronized."
 msgstr "디스코드에 명령어를 등록, 수정, 삭제하지 못했을 때 발생합니다. 나머지 명령어는 계속 동기화됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:55
+#: ../../source/api_events.rst:55
 msgid "The affected command."
 msgstr "대상 명령어입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:56
+#: ../../source/api_events.rst:56
 msgid ""
 "The cause, such as a :exc:`CommandLimitError` or "
 ":exc:`discord.HTTPException`."
 msgstr ":exc:`CommandLimitError`, :exc:`discord.HTTPException` 등 실패한 원인입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:59
+#: ../../source/api_events.rst:59
 msgid "Autocomplete"
 msgstr "자동완성"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:64
+#: ../../source/api_events.rst:64
 msgid ""
 "Dispatched when the user enters an option without an autocomplete "
 "handler. See :meth:`Command.autocomplete`. Respond with "
@@ -167,37 +167,37 @@ msgstr ""
 "참고합니다. :meth:`AutocompleteContext.autocomplete`\\ 로 응답해야 하며, 리스너의 반환값은 "
 "무시됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:66
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:73
+#: ../../source/api_events.rst:66
+#: ../../source/api_events.rst:73
 msgid "The context of the request."
 msgstr "요청의 컨텍스트입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:71
+#: ../../source/api_events.rst:71
 msgid ""
 "Dispatched when an autocomplete handler raises an exception or Discord "
 "rejects the choices. If no listener is registered, the exception is "
 "logged."
 msgstr "자동완성 핸들러에서 예외가 발생하거나 디스코드에서 선택지를 거부했을 때 발생합니다. 등록된 리스너가 없으면 로그에 기록됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:77
+#: ../../source/api_events.rst:77
 msgid "Components"
 msgstr "컴포넌트"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:82
+#: ../../source/api_events.rst:82
 msgid ""
 "Dispatched when a component is used, after its handlers have been "
 "completed. This includes all components."
 msgstr "컴포넌트를 사용했을 때 핸들러가 완료된 후 발생합니다. 모든 컴포넌트에 대해 발생합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:84
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:93
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:100
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:109
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:117
+#: ../../source/api_events.rst:84
+#: ../../source/api_events.rst:93
+#: ../../source/api_events.rst:100
+#: ../../source/api_events.rst:109
+#: ../../source/api_events.rst:117
 msgid "The context of the component."
 msgstr "컴포넌트의 컨텍스트입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:89
+#: ../../source/api_events.rst:89
 msgid ""
 "Dispatched when a component without a handler is used, that is, without a"
 " :func:`detect_component` handler, a waiting "
@@ -208,7 +208,7 @@ msgstr ""
 ":meth:`Client.wait_for_component`, ``discord.ui.View``\\ 가 모두 없는 경우로, 봇을 "
 "다시 실행한 뒤 이전 메시지의 버튼을 클릭하는 경우 등이 해당합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:91
+#: ../../source/api_events.rst:91
 msgid ""
 "The interaction has not been responded to, so a message can be sent to "
 "the user. The event is not dispatched for components in "
@@ -217,13 +217,13 @@ msgstr ""
 "아직 응답하지 않은 상태이므로 사용자에게 안내 메시지를 전송할 수 있습니다. "
 ":attr:`Client.ignore_component_custom_id`\\ 에 포함된 컴포넌트에서는 발생하지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:98
+#: ../../source/api_events.rst:98
 msgid ""
 "Dispatched when a :func:`detect_component` handler is completed without "
 "an exception."
 msgstr ":func:`detect_component` 핸들러가 예외 없이 완료되었을 때 발생합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:105
+#: ../../source/api_events.rst:105
 msgid ""
 "Dispatched when a :func:`detect_component` handler raises an exception, "
 "or when :meth:`Client.can_run` raises an exception other than "
@@ -232,7 +232,7 @@ msgstr ""
 ":func:`detect_component` 핸들러에서 예외가 발생하거나, :meth:`Client.can_run`\\ 에서 "
 ":exc:`CheckFailure`\\ 가 아닌 예외가 발생했을 때 발생합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:107
+#: ../../source/api_events.rst:107
 msgid ""
 "The exception is also passed to :func:`discord.on_error` with the event "
 "name ``detect_component``."
@@ -240,21 +240,21 @@ msgstr ""
 "예외는 ``detect_component``\\ 라는 이벤트 이름으로 :func:`discord.on_error`\\ 에도 "
 "전달됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:115
+#: ../../source/api_events.rst:115
 msgid ""
 "Dispatched when a component is rejected by :meth:`Client.can_run`. No "
 "other error event is dispatched."
 msgstr ":meth:`Client.can_run`\\ 에서 컴포넌트를 거부했을 때 발생합니다. 다른 오류 이벤트는 발생하지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:118
+#: ../../source/api_events.rst:118
 msgid "The cause."
 msgstr "거부된 원인입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:121
+#: ../../source/api_events.rst:121
 msgid "Modals"
 msgstr "모달"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:126
+#: ../../source/api_events.rst:126
 msgid ""
 "Dispatched when a modal without a handler is submitted, that is, without "
 "a :func:`detect_modal` handler, a waiting :meth:`Client.wait_for_modal` "
@@ -263,33 +263,33 @@ msgstr ""
 "핸들러가 없는 모달이 제출되었을 때 발생합니다. :func:`detect_modal` 핸들러, 대기 중인 "
 ":meth:`Client.wait_for_modal`, ``discord.ui.Modal``\\ 이 모두 없는 경우입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:128
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:135
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:144
+#: ../../source/api_events.rst:128
+#: ../../source/api_events.rst:135
+#: ../../source/api_events.rst:144
 msgid "The context of the submitted modal."
 msgstr "제출된 모달의 컨텍스트입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:133
+#: ../../source/api_events.rst:133
 msgid ""
 "Dispatched when a :func:`detect_modal` handler is completed without an "
 "exception."
 msgstr ":func:`detect_modal` 핸들러가 예외 없이 완료되었을 때 발생합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:140
+#: ../../source/api_events.rst:140
 msgid "Dispatched when a :func:`detect_modal` handler raises an exception."
 msgstr ":func:`detect_modal` 핸들러에서 예외가 발생했을 때 발생합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:142
+#: ../../source/api_events.rst:142
 msgid ""
 "The exception is also passed to :func:`discord.on_error` with the event "
 "name ``detect_modal``."
 msgstr "예외는 ``detect_modal``\\ 이라는 이벤트 이름으로 :func:`discord.on_error`\\ 에도 전달됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:148
+#: ../../source/api_events.rst:148
 msgid "Messages"
 msgstr "메시지"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:153
+#: ../../source/api_events.rst:153
 msgid ""
 "Dispatched when a message is sent. Same as :func:`discord.on_message`, "
 "but the message contains the components of this package."
@@ -297,11 +297,11 @@ msgstr ""
 "메시지가 전송되었을 때 발생합니다. 메시지에 이 패키지의 컴포넌트가 포함된다는 점을 제외하고 "
 ":func:`discord.on_message`\\ 와 동일합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:155
+#: ../../source/api_events.rst:155
 msgid "Requires the same intents as :func:`discord.on_message`."
 msgstr ":func:`discord.on_message`\\ 와 같은 인텐트가 필요합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_events.rst:157
+#: ../../source/api_events.rst:157
 msgid "The message."
 msgstr "전송된 메시지입니다."
 

@@ -20,11 +20,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_messages.rst:2
+#: ../../source/api_messages.rst:2
 msgid "Messages"
 msgstr "메시지"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_messages.rst:6
+#: ../../source/api_messages.rst:6
 msgid ""
 "These classes are used for messages that are not a response to an "
 "interaction. For responses, use the methods of "
@@ -33,7 +33,7 @@ msgstr ""
 "상호작용에 대한 응답이 아닌 메시지에 사용하는 클래스입니다. 응답에는 :class:`InteractionContext`\\ 의 "
 "메서드를 사용합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_messages.rst:9
+#: ../../source/api_messages.rst:9
 msgid "Message"
 msgstr "Message"
 
@@ -145,7 +145,7 @@ msgstr "예외"
 msgid "``components`` and ``view`` were used together."
 msgstr "``components``\\ 와 ``view``\\ 를 함께 사용한 경우"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_messages.rst:16
+#: ../../source/api_messages.rst:16
 msgid "Sending and editing"
 msgstr "전송과 수정"
 

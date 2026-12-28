@@ -20,11 +20,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:2
+#: ../../source/tutorial_permissions.rst:2
 msgid "Restricting commands"
 msgstr "명령어 사용 제한하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:6
+#: ../../source/tutorial_permissions.rst:6
 msgid ""
 "Restricts a command by the permissions of the user and checks the "
 "permissions of the bot. The ``/clean`` command of this chapter deletes "
@@ -34,17 +34,17 @@ msgstr ""
 "사용자의 권한에 따라 명령어 사용을 제한하고, 봇의 권한을 확인합니다. 예제의 ``/clean`` 명령어는 채널의 최근 메시지를 "
 "삭제하며, 메시지 관리 권한이 있는 멤버에게만 표시됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:10
+#: ../../source/tutorial_permissions.rst:10
 msgid "Writing the command"
 msgstr "명령어 작성하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:12
+#: ../../source/tutorial_permissions.rst:12
 msgid ""
 "Add the command above the ``client.add_...`` lines, and register it below"
 " them."
 msgstr "``client.add_...`` 위에 명령어를 추가하고, 기존의 ``client.add_...`` 아래에서 등록합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:14
+#: ../../source/tutorial_permissions.rst:14
 #, python-brace-format
 msgid ""
 "@interaction.command(description=\"Delete the latest messages\")\n"
@@ -83,73 +83,73 @@ msgstr ""
 "\n"
 "client.add_interaction_command(clean)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:33
+#: ../../source/tutorial_permissions.rst:33
 msgid ""
 "The user and the bot require separate permissions. The messages are "
 "deleted only if both conditions are met."
 msgstr "사용자의 권한과 봇의 권한은 별도로 확인하며, 두 조건을 모두 충족해야 메시지가 삭제됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:40
+#: ../../source/tutorial_permissions.rst:40
 msgid "Permission of the user"
 msgstr "사용자의 권한"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:41
+#: ../../source/tutorial_permissions.rst:41
 msgid "Permission of the bot"
 msgstr "봇의 권한"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:42
+#: ../../source/tutorial_permissions.rst:42
 msgid "Purpose"
 msgstr "목적"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:43
+#: ../../source/tutorial_permissions.rst:43
 msgid "Whether the user can use the command"
 msgstr "명령어 사용 가능 여부"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:44
+#: ../../source/tutorial_permissions.rst:44
 msgid "Whether the bot can delete messages"
 msgstr "메시지 삭제 가능 여부"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:45
+#: ../../source/tutorial_permissions.rst:45
 msgid "Code"
 msgstr "코드"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:46
+#: ../../source/tutorial_permissions.rst:46
 msgid "``guild_only()`` and ``has_permission()``"
 msgstr "``guild_only()``, ``has_permission()``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:47
+#: ../../source/tutorial_permissions.rst:47
 msgid "``ctx.app_permissions``"
 msgstr "``ctx.app_permissions``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:48
+#: ../../source/tutorial_permissions.rst:48
 msgid "Checked by"
 msgstr "확인 주체"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:49
+#: ../../source/tutorial_permissions.rst:49
 msgid "Discord, before the command is sent to the bot"
 msgstr "디스코드(명령어가 봇에 전달되기 전)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:50
+#: ../../source/tutorial_permissions.rst:50
 msgid "The function of the command"
 msgstr "명령어의 함수"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:51
+#: ../../source/tutorial_permissions.rst:51
 msgid "If not met"
 msgstr "권한이 없는 경우"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:52
+#: ../../source/tutorial_permissions.rst:52
 msgid "The command is not displayed in the list"
 msgstr "명령어 목록에 표시되지 않음"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:53
+#: ../../source/tutorial_permissions.rst:53
 msgid "The bot responds with the required permission"
 msgstr "필요한 권한을 안내하는 메시지로 응답"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:56
+#: ../../source/tutorial_permissions.rst:56
 msgid "Permissions of the user"
 msgstr "사용자의 권한 제한하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:58
+#: ../../source/tutorial_permissions.rst:58
 msgid ""
 "@interaction.command(description=\"Delete the latest messages\")\n"
 "@interaction.permission.guild_only()\n"
@@ -163,7 +163,7 @@ msgstr ""
 "async def clean(ctx: interaction.ApplicationContext, count: int):\n"
 "    ..."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:66
+#: ../../source/tutorial_permissions.rst:66
 msgid ""
 ":func:`@interaction.permission.has_permission "
 "<permission.has_permission>` - Specifies the permissions required to use "
@@ -177,7 +177,7 @@ msgstr ""
 "``has_permission(manage_messages=True, kick_members=True)``\\ 와 같이 여러 권한을"
 " 지정하면 모든 권한이 필요합니다. 권한의 이름은 :class:`discord.Permissions`\\ 를 참고합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:67
+#: ../../source/tutorial_permissions.rst:67
 msgid ""
 ":func:`@interaction.permission.guild_only <permission.guild_only>` - "
 "Restricts the command to servers. Without it, the command is also "
@@ -186,13 +186,13 @@ msgstr ""
 ":func:`@interaction.permission.guild_only <permission.guild_only>` - "
 "서버에서만 명령어를 사용할 수 있도록 제한합니다. 지정하지 않으면 봇과의 DM에도 명령어가 표시됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:69
+#: ../../source/tutorial_permissions.rst:69
 msgid ""
 "Both settings are registered on Discord together with the command. The "
 "package does not check them again when the command is used."
 msgstr "두 설정은 명령어와 함께 디스코드에 등록되며, 명령어가 사용될 때 패키지에서 다시 확인하지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:71
+#: ../../source/tutorial_permissions.rst:71
 msgid ""
 "``has_permission()`` specifies only the default. Administrators can allow"
 " or deny the command for each role, member and channel under "
@@ -203,7 +203,7 @@ msgstr ""
 "멤버, 채널별로 명령어를 허용하거나 차단할 수 있습니다. 자세한 내용은 :doc:`guide_permissions`\\ 을 "
 "참고합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:76
+#: ../../source/tutorial_permissions.rst:76
 msgid ""
 "The owner and the administrators of a server can use all commands, "
 "regardless of the restriction. Test the restriction with an account that "
@@ -212,11 +212,11 @@ msgstr ""
 "서버 소유자와 관리자는 제한과 관계없이 모든 명령어를 사용할 수 있습니다. 제한이 적용되었는지 확인하려면 메시지 관리 권한이 없는 "
 "계정으로 테스트해야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:80
+#: ../../source/tutorial_permissions.rst:80
 msgid "Permissions of the bot"
 msgstr "봇의 권한 확인하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:82
+#: ../../source/tutorial_permissions.rst:82
 msgid ""
 "if not ctx.app_permissions.manage_messages:\n"
 "    await ctx.send(\"I need the permission Manage Messages.\", "
@@ -227,7 +227,7 @@ msgstr ""
 "    await ctx.send(\"저에게 메시지 관리 권한이 필요합니다.\", hidden=True)\n"
 "    return"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:88
+#: ../../source/tutorial_permissions.rst:88
 msgid ""
 ":attr:`ctx.app_permissions <InteractionContext.app_permissions>` is a "
 ":class:`discord.Permissions` object with the permissions of the bot in "
@@ -238,17 +238,17 @@ msgstr ""
 " 사용된 채널에서 봇이 가진 권한을 나타내는 :class:`discord.Permissions` 객체입니다. 명령어가 사용될 때마다"
 " 현재 권한이 전달되므로, 권한을 변경해도 봇을 다시 실행할 필요가 없습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:91
+#: ../../source/tutorial_permissions.rst:91
 msgid ""
 "Without this check, an error occurs when the messages are deleted, and "
 "the user receives no response."
 msgstr "권한을 확인하지 않으면 메시지를 삭제할 때 오류가 발생하며, 사용자에게 응답이 전송되지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:94
+#: ../../source/tutorial_permissions.rst:94
 msgid "Deleting messages"
 msgstr "메시지 삭제하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:96
+#: ../../source/tutorial_permissions.rst:96
 #, python-brace-format
 msgid ""
 "await ctx.defer(hidden=True)\n"
@@ -259,7 +259,7 @@ msgstr ""
 "deleted = await ctx.channel.purge(limit=count)\n"
 "await ctx.send(f\"메시지 {len(deleted)}개를 삭제했습니다.\")"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:102
+#: ../../source/tutorial_permissions.rst:102
 msgid ""
 "``ctx.channel`` is the channel in which the command was used. ``purge()``"
 " is a method of discord.py that deletes up to ``limit`` of the latest "
@@ -268,13 +268,13 @@ msgstr ""
 "``ctx.channel``\\ 은 명령어가 사용된 채널입니다. ``purge()``\\ 는 최근 메시지를 최대 "
 "``limit``\\ 개까지 삭제하고, 삭제한 메시지의 리스트를 반환하는 discord.py의 메서드입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:105
+#: ../../source/tutorial_permissions.rst:105
 msgid ""
 "The bot also requires the permission Read Message History to find the "
 "messages."
 msgstr "메시지를 조회하려면 봇에 메시지 기록 보기(Read Message History) 권한도 필요합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:106
+#: ../../source/tutorial_permissions.rst:106
 msgid ""
 "Deleting can take longer than 3 seconds, so the response is deferred. "
 "After ``ctx.defer(hidden=True)``, the following ``ctx.send()`` is also "
@@ -283,7 +283,7 @@ msgstr ""
 "삭제에 3초 이상 걸릴 수 있으므로 응답을 지연합니다. ``ctx.defer(hidden=True)`` 이후 "
 "``ctx.send()``\\ 로 전송한 메시지도 본인에게만 표시됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:107
+#: ../../source/tutorial_permissions.rst:107
 msgid ""
 "Messages older than 14 days are deleted one by one, which takes longer. "
 "The example limits the number of messages with ``max_value=50``."
@@ -291,17 +291,17 @@ msgstr ""
 "14일이 지난 메시지는 하나씩 삭제되므로 시간이 오래 걸립니다. 예제에서는 ``max_value=50``\\ 으로 삭제할 개수를 "
 "제한합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:110
+#: ../../source/tutorial_permissions.rst:110
 msgid "Running the bot"
 msgstr "실행 결과"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:114
+#: ../../source/tutorial_permissions.rst:114
 msgid ""
 "Deleted messages cannot be restored. Test the command in a separate "
 "channel."
 msgstr "삭제한 메시지는 복구할 수 없습니다. 테스트용 채널을 별도로 생성하여 실행합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:116
+#: ../../source/tutorial_permissions.rst:116
 msgid ""
 "Restart the bot, send some messages in the test channel and run "
 "``/clean`` with ``count`` set to 3. The bot was added with the permission"
@@ -312,43 +312,43 @@ msgstr ""
 "입력합니다. :doc:`tutorial_setup`\\ 에서 Send Messages 권한만 부여했으므로 \"저에게 메시지 관리 "
 "권한이 필요합니다.\"라는 메시지로 응답합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:119
+#: ../../source/tutorial_permissions.rst:119
 msgid "Grant the permission to the bot in the server settings."
 msgstr "서버 설정에서 봇에 권한을 부여합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:121
+#: ../../source/tutorial_permissions.rst:121
 msgid "Open the server settings and select **Roles**."
 msgstr "서버 설정에서 **역할**\\ 을 선택합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:122
+#: ../../source/tutorial_permissions.rst:122
 msgid "Select the role with the name of the bot."
 msgstr "봇과 이름이 같은 역할을 선택합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:123
+#: ../../source/tutorial_permissions.rst:123
 msgid ""
 "Enable **Manage Messages** in the permissions of the role and save the "
 "changes."
 msgstr "역할의 권한에서 **메시지 관리**\\ 를 활성화하고 변경 사항을 저장합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:127
+#: ../../source/tutorial_permissions.rst:127
 msgid "**Manage Messages** in the permissions of the role"
 msgstr "역할 권한의 **메시지 관리** 항목"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:129
+#: ../../source/tutorial_permissions.rst:129
 msgid ""
 "Run ``/clean`` again. The three latest messages are deleted, and the bot "
 "responds with \"Deleted 3 messages.\""
 msgstr "``/clean``\\ 을 다시 사용하면 최근 메시지 3개가 삭제되고 \"메시지 3개를 삭제했습니다.\"라는 메시지로 응답합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:132
+#: ../../source/tutorial_permissions.rst:132
 msgid "Complete code"
 msgstr "전체 코드"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:134
+#: ../../source/tutorial_permissions.rst:134
 msgid "bot.py"
 msgstr "bot.py"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:134
+#: ../../source/tutorial_permissions.rst:134
 #, python-brace-format
 msgid ""
 "import asyncio\n"

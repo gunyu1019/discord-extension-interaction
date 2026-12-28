@@ -20,11 +20,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:2
+#: ../../source/guide_localization.rst:2
 msgid "Localization"
 msgstr "지역화"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:6
+#: ../../source/guide_localization.rst:6
 msgid ""
 "Displays commands in the language that the user has set in Discord, and "
 "responds in the same language. The examples translate English commands "
@@ -33,11 +33,11 @@ msgstr ""
 "사용자가 디스코드에 설정한 언어로 명령어를 표시하고, 같은 언어로 응답합니다. 예제에서는 영어로 작성한 명령어를 한국어와 일본어로 "
 "번역합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:10
+#: ../../source/guide_localization.rst:10
 msgid "Scope of localization"
 msgstr "지역화 대상"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:12
+#: ../../source/guide_localization.rst:12
 msgid ""
 "**Commands** - The names and descriptions of commands, subcommands, "
 "groups and options, and the names of choices. Discord displays the "
@@ -46,7 +46,7 @@ msgstr ""
 "**명령어** - 명령어, 하위 명령어, 그룹, 옵션의 이름과 설명, 선택지의 이름. 디스코드에서 사용자의 언어에 맞는 번역을 "
 "표시합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:13
+#: ../../source/guide_localization.rst:13
 msgid ""
 "**Responses** - Messages, components and modals. The bot responds with a "
 "function for each language, or selects the text by ``ctx.locale``."
@@ -54,7 +54,7 @@ msgstr ""
 "**응답** - 메시지, 컴포넌트, 모달. 언어별 함수를 정의하거나 ``ctx.locale``\\ 에 따라 텍스트를 선택하여 "
 "응답합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:15
+#: ../../source/guide_localization.rst:15
 msgid ""
 "All translations must be specified in the code. Discord does not "
 "translate texts automatically. The original command can be written in any"
@@ -63,11 +63,11 @@ msgstr ""
 "번역은 모두 코드에서 지정해야 하며, 디스코드에서 자동으로 번역하지 않습니다. 원본 명령어는 어떤 언어로든 작성할 수 있고, 번역이"
 " 없는 언어의 사용자에게는 원본이 표시됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:19
+#: ../../source/guide_localization.rst:19
 msgid "Localizing a command"
 msgstr "명령어 번역하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:21
+#: ../../source/guide_localization.rst:21
 msgid ""
 "@interaction.command(description=\"Show when the next game night is\")\n"
 "async def schedule(ctx: interaction.ApplicationContext):\n"
@@ -113,69 +113,69 @@ msgstr ""
 "\n"
 "client.add_interaction_command(schedule)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:48
+#: ../../source/guide_localization.rst:48
 msgid "Language"
 msgstr "사용자의 언어"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:49
+#: ../../source/guide_localization.rst:49
 msgid "Displayed name"
 msgstr "표시되는 이름"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:50
+#: ../../source/guide_localization.rst:50
 msgid "Called function"
 msgstr "호출되는 함수"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:51
+#: ../../source/guide_localization.rst:51
 msgid "Response"
 msgstr "응답"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:52
+#: ../../source/guide_localization.rst:52
 msgid "Korean"
 msgstr "한국어"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:53
+#: ../../source/guide_localization.rst:53
 msgid "``/일정``"
 msgstr "``/일정``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:54
+#: ../../source/guide_localization.rst:54
 msgid "``schedule_korean``"
 msgstr "``schedule_korean``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:55
+#: ../../source/guide_localization.rst:55
 msgid "\"다음 게임 모임은 금요일입니다.\""
 msgstr "\"다음 게임 모임은 금요일입니다.\""
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:56
+#: ../../source/guide_localization.rst:56
 msgid "Japanese"
 msgstr "일본어"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:57
+#: ../../source/guide_localization.rst:57
 msgid "``/予定``"
 msgstr "``/予定``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:58
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:62
+#: ../../source/guide_localization.rst:58
+#: ../../source/guide_localization.rst:62
 msgid "``schedule``"
 msgstr "``schedule``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:59
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:63
+#: ../../source/guide_localization.rst:59
+#: ../../source/guide_localization.rst:63
 msgid "\"The next game night is on Friday.\""
 msgstr "\"The next game night is on Friday.\""
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:60
+#: ../../source/guide_localization.rst:60
 msgid "Other languages"
 msgstr "그 외 언어"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:61
+#: ../../source/guide_localization.rst:61
 msgid "``/schedule``"
 msgstr "``/schedule``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:67
+#: ../../source/guide_localization.rst:67
 msgid "The same command in Korean and in English"
 msgstr "한국어와 영어로 표시된 동일한 명령어"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:69
+#: ../../source/guide_localization.rst:69
 msgid ""
 "The first argument of :meth:`@schedule.localization() "
 "<Command.localization>` is a :class:`discord.Locale` or its value, such "
@@ -184,7 +184,7 @@ msgstr ""
 ":meth:`@schedule.localization() <Command.localization>`\\ 의 첫 번째 인수는 "
 ":class:`discord.Locale` 또는 ``\"ko\"``, ``\"ja\"``\\ 와 같은 값입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:70
+#: ../../source/guide_localization.rst:70
 msgid ""
 "If ``name`` is omitted, the name of the function is used as the "
 "translated name. Python supports letters of all languages in function "
@@ -193,45 +193,45 @@ msgstr ""
 "``name``\\ 을 생략하면 함수 이름이 번역된 이름으로 사용됩니다. 파이썬에서는 함수 이름에 한글을 사용할 수 있으므로 "
 "``async def 일정(ctx)``\\ 로 정의하면 ``name``\\ 을 지정하지 않아도 됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:71
+#: ../../source/guide_localization.rst:71
 msgid "If ``description`` is omitted, the original description is displayed."
 msgstr "``description``\\ 을 생략하면 원본 설명이 표시됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:72
+#: ../../source/guide_localization.rst:72
 msgid ""
 "The :doc:`limits <guide_commands>` of names and descriptions also apply "
 "to the translations."
 msgstr "이름과 설명의 :doc:`제한 <guide_commands>`\\ 은 번역에도 동일하게 적용됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:73
+#: ../../source/guide_localization.rst:73
 msgid ""
 "Only the original command (``schedule``) is registered. The translations "
 "are registered with it."
 msgstr "클라이언트에는 원본 명령어(``schedule``)만 등록합니다. 번역은 함께 등록됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:74
+#: ../../source/guide_localization.rst:74
 msgid ""
 "The options, permissions and ``scope`` of the original command are "
 "applied."
 msgstr "옵션, 권한, ``scope``\\ 는 원본 명령어의 설정이 적용됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:75
+#: ../../source/guide_localization.rst:75
 msgid ""
 "``ctx.name`` is always the original name (``\"schedule\"``), regardless "
 "of the language."
 msgstr "``ctx.name``\\ 은 언어와 관계없이 항상 원본 이름(``\"schedule\"``)입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:78
+#: ../../source/guide_localization.rst:78
 msgid "Localizing only the name and description"
 msgstr "이름과 설명만 번역하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:80
+#: ../../source/guide_localization.rst:80
 msgid ""
 "If the body of a localized function is empty, the original function is "
 "called, as in the Japanese translation above."
 msgstr "언어별 함수의 본문이 비어 있으면 원본 함수가 호출됩니다. 위 예제의 일본어 번역이 이에 해당합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:82
+#: ../../source/guide_localization.rst:82
 msgid ""
 "A body is considered empty if it contains only ``pass``, ``...``, "
 "``return``, ``return None`` or a docstring."
@@ -239,13 +239,13 @@ msgstr ""
 "본문에 ``pass``, ``...``, ``return``, ``return None`` 또는 docstring만 있으면 비어 "
 "있는 것으로 처리합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:83
+#: ../../source/guide_localization.rst:83
 msgid ""
 "If the body contains any other code, the localized function is called and"
 " must respond."
 msgstr "그 외의 코드가 있으면 언어별 함수가 호출되며, 해당 함수에서 응답해야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:84
+#: ../../source/guide_localization.rst:84
 msgid ""
 "A function that is wrapped by another decorator is not considered empty. "
 "Specify ``call_original=True`` in ``localization()`` to call the original"
@@ -256,13 +256,13 @@ msgstr ""
 "``call_original=True``\\ 를 지정하면 본문과 관계없이 원본 함수가 호출됩니다. Cython이나 Nuitka로 "
 "컴파일한 코드에도 이 인수가 필요합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:86
+#: ../../source/guide_localization.rst:86
 msgid ""
 "Translations can also be specified with dictionaries instead of "
 "functions, for example if they are loaded from a file."
 msgstr "번역을 파일에서 불러오는 경우 등에는 함수 대신 딕셔너리로 지정할 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:88
+#: ../../source/guide_localization.rst:88
 #, python-brace-format
 msgid ""
 "@interaction.command(\n"
@@ -287,7 +287,7 @@ msgstr ""
 "\n"
 "client.add_interaction_command(speed)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:101
+#: ../../source/guide_localization.rst:101
 msgid ""
 "Texts without a translation are displayed in the original language, such "
 "as the Japanese description in the example. Both methods can be used for "
@@ -296,17 +296,17 @@ msgstr ""
 "번역하지 않은 텍스트는 원본으로 표시됩니다. 예제에서는 일본어 사용자에게 원본 설명이 표시됩니다. 두 방식을 한 명령어에 함께 "
 "사용할 수 있지만, 같은 언어를 중복하여 지정할 수 없습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:105
+#: ../../source/guide_localization.rst:105
 msgid "Localizing the response"
 msgstr "응답 번역하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:107
+#: ../../source/guide_localization.rst:107
 msgid ""
 "``ctx.locale`` is the language of the user. Use it to respond in multiple"
 " languages with one function."
 msgstr "``ctx.locale``\\ 은 사용자의 언어입니다. 이 값을 사용하면 하나의 함수에서 여러 언어로 응답할 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:109
+#: ../../source/guide_localization.rst:109
 #, python-brace-format
 msgid ""
 "RULES = {\n"
@@ -337,20 +337,20 @@ msgstr ""
 "\n"
 "client.add_interaction_command(rule)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:125
+#: ../../source/guide_localization.rst:125
 msgid ""
 "``ctx.guild_locale`` is the language of the server. It is suitable for "
 "messages that are visible to everyone in the channel."
 msgstr "``ctx.guild_locale``\\ 은 서버의 언어입니다. 채널의 모든 사용자에게 표시되는 메시지에 적합합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:126
+#: ../../source/guide_localization.rst:126
 msgid ""
 "The language of a server can only be set in Community servers. In other "
 "servers ``ctx.guild_locale`` is American English, and in DMs it is "
 "``None``."
 msgstr "서버의 언어는 커뮤니티 서버에서만 설정할 수 있습니다. 그 외 서버에서는 미국 영어, DM에서는 ``None``\\ 입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:127
+#: ../../source/guide_localization.rst:127
 msgid ""
 "Both are :class:`discord.Locale` objects, so ``ctx.locale == \"ko\"`` is "
 "always ``False``. Compare with ``discord.Locale.korean`` or use "
@@ -360,7 +360,7 @@ msgstr ""
 "``False``\\ 입니다. ``discord.Locale.korean``\\ 과 비교하거나 "
 "``ctx.locale.value``\\ 를 사용합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:128
+#: ../../source/guide_localization.rst:128
 msgid ""
 "The attributes are also available for :doc:`components "
 "<guide_components>`, :doc:`modals <guide_modals>` and :doc:`autocomplete "
@@ -371,17 +371,17 @@ msgstr ""
 "<guide_autocomplete>`\\ 에서도 사용할 수 있으며, 이때 ``ctx.locale``\\ 은 해당 상호작용을 "
 "발생시킨 사용자의 언어입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:131
+#: ../../source/guide_localization.rst:131
 msgid "Parameters of a localized function"
 msgstr "언어별 함수의 매개변수"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:133
+#: ../../source/guide_localization.rst:133
 msgid ""
 "A localized function receives the options with the parameter names of the"
 " original function."
 msgstr "언어별 함수는 원본 함수와 같은 이름의 매개변수로 옵션을 받습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:135
+#: ../../source/guide_localization.rst:135
 #, python-brace-format
 msgid ""
 "@interaction.command(description=\"Cheer someone on\")\n"
@@ -412,11 +412,11 @@ msgstr ""
 "\n"
 "client.add_interaction_command(cheer)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:149
+#: ../../source/guide_localization.rst:149
 msgid "Parameters that are not used can be omitted."
 msgstr "사용하지 않는 매개변수는 생략할 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:150
+#: ../../source/guide_localization.rst:150
 msgid ""
 "A default value in the localized function takes precedence, such as "
 "\"여러분\" in the example. Otherwise the default value of the original "
@@ -425,7 +425,7 @@ msgstr ""
 "예제의 \"여러분\"과 같이 언어별 함수에 기본값을 지정하면 해당 값이 우선 적용됩니다. 지정하지 않으면 원본 함수의 기본값이 "
 "적용됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:151
+#: ../../source/guide_localization.rst:151
 msgid ""
 "Types, constraints and choices are always taken from the original "
 "function. ``@interaction.option`` has no effect on a localized function."
@@ -433,11 +433,11 @@ msgstr ""
 "타입, 입력 제한, 선택지는 항상 원본 함수의 설정이 적용됩니다. 언어별 함수에 ``@interaction.option``\\ 을 "
 "사용해도 적용되지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:154
+#: ../../source/guide_localization.rst:154
 msgid "Localizing options and choices"
 msgstr "옵션과 선택지 번역하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:156
+#: ../../source/guide_localization.rst:156
 msgid ""
 "Specify the translations in :func:`@interaction.option <option>` and "
 ":class:`CommandOptionChoice`."
@@ -445,7 +445,7 @@ msgstr ""
 ":func:`@interaction.option <option>`\\ 과 :class:`CommandOptionChoice`\\ 의"
 " 인수로 번역을 지정합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:158
+#: ../../source/guide_localization.rst:158
 #, python-brace-format
 msgid ""
 "@interaction.command(description=\"Order a drink\")\n"
@@ -494,7 +494,7 @@ msgstr ""
 "\n"
 "client.add_interaction_command(drink)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:181
+#: ../../source/guide_localization.rst:181
 msgid ""
 "\"작은 컵\" and \"큰 컵\" are displayed to Korean users. The values are not "
 "translated, so ``size`` is ``\"small\"`` or ``\"large\"`` in every "
@@ -503,7 +503,7 @@ msgstr ""
 "한국어 사용자에게는 \"작은 컵\"과 \"큰 컵\"이 표시됩니다. 값은 번역되지 않으므로 언어와 관계없이 ``size``\\ 에 "
 "``\"small\"`` 또는 ``\"large\"``\\ 가 전달됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:183
+#: ../../source/guide_localization.rst:183
 msgid ""
 "The translated name of an option must differ from the names of the other "
 "options of the command. Otherwise a :exc:`CommandLimitError` occurs "
@@ -512,17 +512,17 @@ msgstr ""
 "번역한 옵션 이름은 같은 명령어의 다른 옵션 이름과 중복될 수 없습니다. 중복되면 동기화할 때 "
 ":exc:`CommandLimitError`\\ 가 발생하고 해당 명령어가 등록되지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:186
+#: ../../source/guide_localization.rst:186
 msgid "Localizing subcommands and groups"
 msgstr "하위 명령어와 그룹 번역하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:188
+#: ../../source/guide_localization.rst:188
 msgid ""
 "Translations are specified separately for the command, the group and the "
 "subcommand."
 msgstr "명령어, 그룹, 하위 명령어의 번역을 각각 지정합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:190
+#: ../../source/guide_localization.rst:190
 #, python-brace-format
 msgid ""
 "@interaction.command(\n"
@@ -581,7 +581,7 @@ msgstr ""
 "\n"
 "client.add_interaction_command(song)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:218
+#: ../../source/guide_localization.rst:218
 msgid ""
 "``/노래 투표 시작`` is displayed to Korean users. ``start`` has no Japanese "
 "translation, so ``/曲 投票 start`` is displayed to Japanese users."
@@ -589,7 +589,7 @@ msgstr ""
 "한국어 사용자에게는 ``/노래 투표 시작``\\ 으로 표시됩니다. ``start``\\ 의 일본어 번역은 지정하지 않았으므로 일본어"
 " 사용자에게는 ``/曲 投票 start``\\ 로 표시됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:220
+#: ../../source/guide_localization.rst:220
 msgid ""
 "``song`` and ``vote`` are not called, so specifying the translations with"
 " dictionaries is recommended. If ``localization()`` is used for them, the"
@@ -598,17 +598,17 @@ msgstr ""
 "``song``\\ 과 ``vote``\\ 는 직접 호출되지 않으므로 딕셔너리로 번역을 지정하는 것을 권장합니다. "
 "``localization()``\\ 을 사용해도 언어별 함수는 호출되지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:223
+#: ../../source/guide_localization.rst:223
 msgid "Localizing user and message commands"
 msgstr "사용자 명령어와 메시지 명령어 번역하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:225
+#: ../../source/guide_localization.rst:225
 msgid ""
 "These commands have no description, so only the name is translated. The "
 "name can contain spaces and uppercase letters."
 msgstr "설명이 없으므로 이름만 번역합니다. 이름에는 공백과 대문자를 사용할 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:227
+#: ../../source/guide_localization.rst:227
 #, python-brace-format
 msgid ""
 "@interaction.user(name=\"Give a star\")\n"
@@ -635,11 +635,11 @@ msgstr ""
 "\n"
 "client.add_interaction_command(give_star)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:242
+#: ../../source/guide_localization.rst:242
 msgid "English and Spanish"
 msgstr "영어와 스페인어 처리"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:244
+#: ../../source/guide_localization.rst:244
 msgid ""
 "If only one variant of English or Spanish is translated, Discord may "
 "display it for the other variant instead of the original."
@@ -647,25 +647,25 @@ msgstr ""
 "영어와 스페인어는 지역에 따라 두 가지로 구분됩니다. 한쪽만 번역한 경우 디스코드에서 다른 쪽 사용자에게도 원본 대신 해당 번역을 "
 "표시할 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:246
+#: ../../source/guide_localization.rst:246
 msgid ""
 "``en-US`` (American English) and ``en-GB`` (British English) substitute "
 "each other."
 msgstr "``en-US``\\ (미국 영어)와 ``en-GB``\\ (영국 영어)는 서로를 대체합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:247
+#: ../../source/guide_localization.rst:247
 msgid ""
 "``es-ES`` (Spain) substitutes ``es-419`` (Latin America), but not the "
 "reverse."
 msgstr "``es-ES``\\ (스페인)는 ``es-419``\\ (중남미)를 대체하지만, 반대로는 대체되지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:249
+#: ../../source/guide_localization.rst:249
 msgid ""
 "The client selects the function by the same rule, so the displayed name "
 "and the language of the response match."
 msgstr "클라이언트도 같은 규칙으로 함수를 선택하므로 표시되는 이름과 응답의 언어가 일치합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:251
+#: ../../source/guide_localization.rst:251
 #, python-brace-format
 msgid ""
 "If an American English command has only a British translation, the "
@@ -677,15 +677,15 @@ msgstr ""
 "``name_localizations={\"en-GB\": \"colour\", \"en-US\": \"color\"}``\\ 와 "
 "같이 원본 이름도 함께 지정합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:255
+#: ../../source/guide_localization.rst:255
 msgid "See also"
 msgstr "관련 문서"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:257
+#: ../../source/guide_localization.rst:257
 msgid ":doc:`guide_options` - Options and choices"
 msgstr ":doc:`guide_options` - 옵션과 선택지"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_localization.rst:258
+#: ../../source/guide_localization.rst:258
 msgid ""
 ":doc:`guide_commands` - Subcommands, groups, user commands and message "
 "commands"

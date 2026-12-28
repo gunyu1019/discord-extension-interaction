@@ -20,40 +20,40 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:2
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:81
+#: ../../source/index.rst:2
+#: ../../source/index.rst:81
 msgid "Introduction"
 msgstr "소개"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:81
+#: ../../source/index.rst:81
 msgid "Getting Started"
 msgstr "시작하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:88
+#: ../../source/index.rst:88
 msgid "Tutorial"
 msgstr "튜토리얼"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:104
+#: ../../source/index.rst:104
 msgid "Guides"
 msgstr "가이드"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:127
+#: ../../source/index.rst:127
 msgid "API Reference"
 msgstr "API 레퍼런스"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:145
+#: ../../source/index.rst:145
 msgid "Migration guide"
 msgstr "마이그레이션 안내"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:145
+#: ../../source/index.rst:145
 msgid "Changelog"
 msgstr "변경 기록"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:145
+#: ../../source/index.rst:145
 msgid "Troubleshooting"
 msgstr "문제 해결"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:4
+#: ../../source/index.rst:4
 msgid ""
 "discord-extension-interaction is a Python package that extends "
 "`discord.py <https://github.com/Rapptz/discord.py>`__ with slash "
@@ -64,51 +64,51 @@ msgstr ""
 "<https://github.com/Rapptz/discord.py>`__\\ 에 슬래시 명령어, 컴포넌트, 모달 기능을 추가하는 "
 "파이썬 패키지입니다. discord.py의 기능도 그대로 사용할 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:11
+#: ../../source/index.rst:11
 msgid "Feature"
 msgstr "기능"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:12
+#: ../../source/index.rst:12
 msgid "Description"
 msgstr "설명"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:13
+#: ../../source/index.rst:13
 msgid "Commands"
 msgstr "명령어"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:14
+#: ../../source/index.rst:14
 msgid ""
 "Slash commands with options, subcommands and autocomplete, user commands "
 "and message commands"
 msgstr "옵션, 하위 명령어, 자동완성을 지원하는 슬래시 명령어와 사용자 명령어, 메시지 명령어"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:15
+#: ../../source/index.rst:15
 msgid "Components"
 msgstr "컴포넌트"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:16
+#: ../../source/index.rst:16
 msgid "Buttons, select menus and Components V2 layouts"
 msgstr "버튼, 선택 메뉴, Components V2 레이아웃"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:17
+#: ../../source/index.rst:17
 msgid "Modals"
 msgstr "모달"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:18
+#: ../../source/index.rst:18
 msgid "Dialogs with text inputs, select menus and file uploads"
 msgstr "텍스트 입력, 선택 메뉴, 파일 업로드를 제공하는 입력 창"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:19
+#: ../../source/index.rst:19
 msgid "Synchronization"
 msgstr "동기화"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:20
+#: ../../source/index.rst:20
 msgid ""
 "Registering, editing and deleting commands on Discord according to the "
 "code"
 msgstr "코드에 정의된 명령어를 기준으로 디스코드의 명령어를 등록, 수정, 삭제"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:24
+#: ../../source/index.rst:24
 msgid ""
 "This package replaces the command frameworks of discord.py. It cannot be "
 "used together with ``discord.ext.commands`` or "
@@ -117,17 +117,17 @@ msgstr ""
 "이 패키지는 discord.py의 명령어 프레임워크를 대체합니다. ``discord.ext.commands`` 또는 "
 "``discord.app_commands.CommandTree``\\ 와 함께 사용할 수 없습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:28
+#: ../../source/index.rst:28
 msgid "Installation"
 msgstr "설치"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:30
+#: ../../source/index.rst:30
 msgid ""
 "**Python 3.10 or higher is required.** discord.py is installed as a "
 "dependency."
 msgstr "**Python 3.10 이상이 필요합니다.** discord.py는 의존성으로 함께 설치됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:32
+#: ../../source/index.rst:32
 msgid ""
 "# Linux/macOS\n"
 "python3 -m pip install -U discord-extension-interaction\n"
@@ -141,17 +141,17 @@ msgstr ""
 "# Windows\n"
 "py -3 -m pip install -U discord-extension-interaction"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:41
+#: ../../source/index.rst:41
 msgid "Example"
 msgstr "예제"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:43
+#: ../../source/index.rst:43
 msgid ""
 "The following bot responds to ``/ping`` with \"Pong!\". The token is read"
 " from the environment variable ``DISCORD_TOKEN``."
 msgstr "``/ping`` 명령어에 \"퐁!\"으로 응답하는 봇입니다. 토큰은 환경 변수 ``DISCORD_TOKEN``\\ 에서 가져옵니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:46
+#: ../../source/index.rst:46
 msgid ""
 "import os\n"
 "\n"
@@ -187,7 +187,7 @@ msgstr ""
 "client.add_interaction_command(ping)\n"
 "client.run(os.environ[\"DISCORD_TOKEN\"])"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:67
+#: ../../source/index.rst:67
 msgid ""
 "With ``global_sync_command=True``, global commands that are registered on"
 " Discord but not defined in the code are **deleted**. Run the examples "
@@ -196,7 +196,7 @@ msgstr ""
 "``global_sync_command=True``\\ 로 설정하면 디스코드에 등록된 전역 명령어 중 코드에 없는 명령어가 "
 "**삭제됩니다.** 예제는 운영 중인 봇 대신 새로 생성한 애플리케이션에서 실행해야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:70
+#: ../../source/index.rst:70
 msgid ""
 "For more examples, see the `examples <https://github.com/gunyu1019"
 "/discord-extension-interaction/tree/main/examples>`__ directory on "
@@ -205,11 +205,11 @@ msgstr ""
 "더 많은 예제는 GitHub의 `examples <https://github.com/gunyu1019/discord-"
 "extension-interaction/tree/main/examples>`__ 디렉터리를 참고합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:73
+#: ../../source/index.rst:73
 msgid "Documentation"
 msgstr "문서 구성"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:75
+#: ../../source/index.rst:75
 msgid ""
 "**Tutorial** - Builds a bot step by step, starting with "
 ":doc:`tutorial_setup`. Requires basic knowledge of Python, including "
@@ -218,13 +218,13 @@ msgstr ""
 "**튜토리얼** - 하나의 봇을 단계별로 완성합니다. :doc:`tutorial_setup`\\ 부터 시작하며, 데코레이터를 포함한"
 " 파이썬 기본 문법을 알고 있어야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:76
+#: ../../source/index.rst:76
 msgid ""
 "**Guides** - Describe each feature in detail, starting with "
 ":doc:`guide_commands`."
 msgstr "**가이드** - 기능별 상세 사용 방법을 설명합니다. 첫 번째 문서는 :doc:`guide_commands`\\ 입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:77
+#: ../../source/index.rst:77
 msgid ""
 "**API Reference** - Lists the parameters, return values and exceptions of"
 " all classes and methods, starting with :doc:`api_client`."
@@ -232,13 +232,13 @@ msgstr ""
 "**API 레퍼런스** - 모든 클래스와 메서드의 매개변수, 반환값, 예외를 설명합니다. 첫 번째 문서는 "
 ":doc:`api_client`\\ 입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:78
+#: ../../source/index.rst:78
 msgid ""
 "**Troubleshooting** - Lists common problems with commands and responses, "
 "and their solutions, in :doc:`faq`."
 msgstr "**문제 해결** - 명령어와 응답에서 자주 발생하는 문제와 해결 방법은 :doc:`faq`\\ 을 참고합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/index.rst:79
+#: ../../source/index.rst:79
 msgid ""
 "**Migration** - Describes the changes from 0.6.x and 0.7.0 in the "
 "`migration guide <https://github.com/gunyu1019/discord-extension-"

@@ -20,11 +20,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_context.rst:2
+#: ../../source/api_context.rst:2
 msgid "Contexts"
 msgstr "컨텍스트"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_context.rst:6
+#: ../../source/api_context.rst:6
 msgid ""
 "A context is passed as the first argument to all functions that handle a "
 "command, a component or a modal. It provides information about the "
@@ -33,69 +33,69 @@ msgstr ""
 "컨텍스트는 명령어, 컴포넌트, 모달을 처리하는 모든 함수의 첫 번째 인수로 전달됩니다. 상호작용에 대한 정보와 응답 메서드를 "
 "제공합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_context.rst:12
+#: ../../source/api_context.rst:12
 msgid "Interaction"
 msgstr "상호작용"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_context.rst:13
+#: ../../source/api_context.rst:13
 msgid "Context"
 msgstr "컨텍스트"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_context.rst:14
+#: ../../source/api_context.rst:14
 msgid "Slash command"
 msgstr "슬래시 명령어"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_context.rst:15
+#: ../../source/api_context.rst:15
 msgid ":class:`ApplicationContext`"
 msgstr ":class:`ApplicationContext`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_context.rst:16
+#: ../../source/api_context.rst:16
 msgid "User command"
 msgstr "사용자 명령어"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_context.rst:17
+#: ../../source/api_context.rst:17
 msgid ":class:`UserCommandContext`"
 msgstr ":class:`UserCommandContext`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_context.rst:18
+#: ../../source/api_context.rst:18
 msgid "Message command"
 msgstr "메시지 명령어"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_context.rst:19
+#: ../../source/api_context.rst:19
 msgid ":class:`MessageCommandContext`"
 msgstr ":class:`MessageCommandContext`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_context.rst:20
+#: ../../source/api_context.rst:20
 msgid "Button or select menu"
 msgstr "버튼 또는 선택 메뉴"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_context.rst:21
+#: ../../source/api_context.rst:21
 msgid ":class:`ComponentsContext`"
 msgstr ":class:`ComponentsContext`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_context.rst:22
+#: ../../source/api_context.rst:22
 msgid "Modal"
 msgstr "모달"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_context.rst:23
+#: ../../source/api_context.rst:23
 msgid ":class:`ModalSubmitContext`"
 msgstr ":class:`ModalSubmitContext`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_context.rst:24
+#: ../../source/api_context.rst:24
 msgid "Autocomplete"
 msgstr "자동완성"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_context.rst:25
+#: ../../source/api_context.rst:25
 msgid ":class:`AutocompleteContext`"
 msgstr ":class:`AutocompleteContext`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_context.rst:27
+#: ../../source/api_context.rst:27
 msgid ""
 "All contexts provide the attributes and methods of "
 ":class:`InteractionContext`."
 msgstr "모든 컨텍스트는 :class:`InteractionContext`\\ 의 속성과 메서드를 제공합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_context.rst:30
+#: ../../source/api_context.rst:30
 msgid "InteractionContext"
 msgstr "InteractionContext"
 
@@ -631,7 +631,7 @@ msgstr "컴포넌트가 올바르지 않은 경우. 요청은 전송되지 않�
 msgid "``embed`` and ``embeds``, or ``file`` and ``files``, were used together."
 msgstr "``embed``\\ 와 ``embeds`` 또는 ``file``\\ 과 ``files``\\ 를 함께 사용한 경우"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_context.rst:38
+#: ../../source/api_context.rst:38
 msgid "Contexts of commands"
 msgstr "명령어의 컨텍스트"
 
@@ -917,7 +917,7 @@ msgstr "입력한 옵션입니다. 값의 타입은 :class:`ApplicationContext`\
 msgid "The names of the options being entered. Only available for autocomplete."
 msgstr "입력 중인 옵션의 이름입니다. 자동완성에서만 사용할 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_context.rst:59
+#: ../../source/api_context.rst:59
 msgid "Contexts of components and modals"
 msgstr "컴포넌트와 모달의 컨텍스트"
 
@@ -1187,7 +1187,7 @@ msgstr ""
 "파일을 업로드하지 않은 경우 빈 리스트입니다. 디스코드에서 데이터를 제공하지 않은 파일은 "
 ":class:`discord.Object`\\ 입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_context.rst:70
+#: ../../source/api_context.rst:70
 msgid "Raw data"
 msgstr "원본 데이터"
 

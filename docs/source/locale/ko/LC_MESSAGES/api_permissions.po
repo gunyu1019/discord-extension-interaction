@@ -20,11 +20,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_permissions.rst:2
+#: ../../source/api_permissions.rst:2
 msgid "Permissions"
 msgstr "권한"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_permissions.rst:6
+#: ../../source/api_permissions.rst:6
 msgid ""
 "Command permissions can be specified in two ways. The decorators specify "
 "the default for all guilds in the code. :class:`CommandPermissionsAPI` "
@@ -33,11 +33,11 @@ msgstr ""
 "명령어 권한은 두 가지 방식으로 설정합니다. 데코레이터는 모든 서버에 적용되는 기본값을 코드에서 지정하고, "
 ":class:`CommandPermissionsAPI`\\ 는 특정 서버의 설정을 변경합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_permissions.rst:9
+#: ../../source/api_permissions.rst:9
 msgid "Decorators"
 msgstr "데코레이터"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_permissions.rst:14
+#: ../../source/api_permissions.rst:14
 msgid ""
 "The decorators are provided by the module ``interaction.permission``. "
 "Commands are hidden by Discord from users who do not meet the conditions."
@@ -46,7 +46,7 @@ msgstr ""
 "데코레이터는 ``interaction.permission`` 모듈에서 제공합니다. 조건을 충족하지 않는 사용자에게는 디스코드에서 "
 "명령어를 표시하지 않습니다. 명령어를 실행할 때 패키지에서 권한을 다시 확인하지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_permissions.rst:16
+#: ../../source/api_permissions.rst:16
 msgid ""
 "@interaction.command(description=\"Delete messages\")\n"
 "@interaction.permission.guild_only()\n"
@@ -60,7 +60,7 @@ msgstr ""
 "async def purge(ctx: interaction.ApplicationContext):\n"
 "    ..."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_permissions.rst:24
+#: ../../source/api_permissions.rst:24
 msgid ""
 "The decorators can be placed above or below "
 ":func:`~discord.ext.interaction.command`, "
@@ -182,7 +182,7 @@ msgstr "두 인수가 모두 ``False``\\ 인 경우"
 msgid "Mark the command as age-restricted (``nsfw``)."
 msgstr "명령어를 연령 제한 명령어로 설정합니다(``nsfw``)."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_permissions.rst:33
+#: ../../source/api_permissions.rst:33
 msgid "Permissions of a guild"
 msgstr "서버별 권한"
 

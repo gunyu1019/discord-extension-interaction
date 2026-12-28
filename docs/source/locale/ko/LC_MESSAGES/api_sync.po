@@ -20,11 +20,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_sync.rst:2
+#: ../../source/api_sync.rst:2
 msgid "Synchronization"
 msgstr "동기화"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_sync.rst:6
+#: ../../source/api_sync.rst:6
 msgid ""
 "The synchronization applies the commands defined in the code to the "
 "commands registered on Discord. The classes on this page are used by "
@@ -35,7 +35,7 @@ msgstr ""
 ":meth:`Client.set_sync_command`, :meth:`Client.plan_sync_commands`, "
 ":meth:`Client.apply_sync_commands`\\ 에서 사용합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_sync.rst:9
+#: ../../source/api_sync.rst:9
 msgid "Policy"
 msgstr "정책"
 
@@ -74,7 +74,7 @@ msgstr "코드에 없는 명령어를 삭제할지 여부입니다."
 msgid "Check whether the policy allows an operation."
 msgstr "정책에서 작업을 허용하는지 확인합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_sync.rst:16
+#: ../../source/api_sync.rst:16
 msgid "Plan"
 msgstr "비교 결과"
 
@@ -171,7 +171,7 @@ msgid ""
 "global command."
 msgstr "명령어가 등록된 서버의 ID입니다. 전역 명령어는 ``None``\\ 입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_sync.rst:26
+#: ../../source/api_sync.rst:26
 msgid "Result"
 msgstr "동기화 결과"
 
@@ -234,11 +234,11 @@ msgstr "SyncStatus"
 msgid "The cause if the status is ``failed``."
 msgstr "상태가 ``failed``\\ 인 경우의 원인입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_sync.rst:35
+#: ../../source/api_sync.rst:35
 msgid "Scopes"
 msgstr "범위"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_sync.rst:37
+#: ../../source/api_sync.rst:37
 msgid "A scope specifies the guilds in which commands are registered."
 msgstr "범위(scope)는 명령어를 등록할 서버를 지정합니다."
 

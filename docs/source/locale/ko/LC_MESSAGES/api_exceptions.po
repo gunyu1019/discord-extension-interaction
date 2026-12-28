@@ -20,11 +20,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_exceptions.rst:2
+#: ../../source/api_exceptions.rst:2
 msgid "Exceptions"
 msgstr "예외"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_exceptions.rst:6
+#: ../../source/api_exceptions.rst:6
 msgid ""
 "The exceptions raised by this package. Failed requests raise the "
 "exceptions of discord.py, such as :exc:`discord.HTTPException`."
@@ -32,7 +32,7 @@ msgstr ""
 "이 패키지에서 발생하는 예외입니다. 디스코드에 대한 요청이 실패하면 :exc:`discord.HTTPException` 등 "
 "discord.py의 예외가 발생합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_exceptions.rst:9
+#: ../../source/api_exceptions.rst:9
 msgid "Commands"
 msgstr "명령어"
 
@@ -83,7 +83,7 @@ msgstr "애플리케이션 명령어가 디스코드의 제한을 초과했을 �
 msgid "Also inherits from :exc:`ValueError`."
 msgstr ":exc:`ValueError`\\ 도 상속합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_exceptions.rst:18
+#: ../../source/api_exceptions.rst:18
 msgid "Responses"
 msgstr "응답"
 
@@ -103,11 +103,11 @@ msgstr ""
 "예를 들어 :func:`option`\\ 의 ``channel_type``\\ 과 ``channel_types``\\ 를 함께 "
 "사용한 경우입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_exceptions.rst:25
+#: ../../source/api_exceptions.rst:25
 msgid "Components"
 msgstr "컴포넌트"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_exceptions.rst:27
+#: ../../source/api_exceptions.rst:27
 msgid "These exceptions are raised before a request is sent to Discord."
 msgstr "디스코드에 요청을 전송하기 전에 발생합니다."
 
@@ -155,7 +155,7 @@ msgstr "``custom_id`` 또는 ``id``\\ 가 중복되었을 때 발생합니다."
 msgid "No attached file matches an ``attachment://`` reference."
 msgstr "``attachment://``\\ 로 참조한 첨부 파일이 없을 때 발생합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_exceptions.rst:38
+#: ../../source/api_exceptions.rst:38
 msgid "Extensions"
 msgstr "확장"
 

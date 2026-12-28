@@ -20,27 +20,27 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:2
+#: ../../source/guide_options.rst:2
 msgid "Options"
 msgstr "옵션"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:6
+#: ../../source/guide_options.rst:6
 msgid ""
 "Describes the types of command options and how to configure their "
 "constraints and descriptions."
 msgstr "명령어 옵션의 타입과 입력 값의 제한, 설명을 설정하는 방법을 설명합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:9
+#: ../../source/guide_options.rst:9
 msgid "Required and optional options"
 msgstr "필수 옵션과 선택 옵션"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:11
+#: ../../source/guide_options.rst:11
 msgid ""
 "An option is optional if the parameter has a default value or the type "
 "hint ``Optional``. Otherwise it is required."
 msgstr "매개변수에 기본값이 있거나 타입 힌트가 ``Optional``\\ 이면 선택 옵션, 그 외에는 필수 옵션으로 정의됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:13
+#: ../../source/guide_options.rst:13
 #, python-brace-format
 msgid ""
 "from typing import Optional\n"
@@ -81,13 +81,13 @@ msgstr ""
 "\n"
 "client.add_interaction_command(party)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:33
+#: ../../source/guide_options.rst:33
 msgid ""
 "If the user enters only ``game``, the bot responds with \"Alex plays "
 "Chess and needs 4 players.\""
 msgstr "``game``\\ 에 \"체스\"만 입력하면 \"민수님의 체스 파티, 4명을 모집합니다.\"로 응답합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:35
+#: ../../source/guide_options.rst:35
 msgid ""
 "An omitted option has the default value of the parameter. With "
 "``Optional`` and without a default value, it is ``None``."
@@ -95,13 +95,13 @@ msgstr ""
 "입력하지 않은 옵션에는 매개변수의 기본값이 전달됩니다. ``Optional``\\ 이고 기본값이 없으면 ``None``\\ 이 "
 "전달됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:36
+#: ../../source/guide_options.rst:36
 msgid ""
 "Discord does not display the default value. Include it in the description"
 " of the option if necessary."
 msgstr "디스코드에는 기본값이 표시되지 않습니다. 필요한 경우 옵션의 설명에 기본값을 작성합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:37
+#: ../../source/guide_options.rst:37
 msgid ""
 "Discord requires that required options come first. The package sorts the "
 "options when the command is registered, so the parameters can be defined "
@@ -110,130 +110,130 @@ msgstr ""
 "디스코드에서는 필수 옵션이 선택 옵션보다 앞에 있어야 합니다. 명령어를 등록할 때 패키지에서 순서를 정렬하므로 매개변수의 순서는 "
 "제한이 없습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:40
+#: ../../source/guide_options.rst:40
 msgid "Types"
 msgstr "타입"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:42
+#: ../../source/guide_options.rst:42
 msgid "The type of an option is determined by the type hint."
 msgstr "옵션의 타입은 타입 힌트에 따라 결정됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:48
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:118
+#: ../../source/guide_options.rst:48
+#: ../../source/guide_options.rst:118
 msgid "Type hint"
 msgstr "타입 힌트"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:49
+#: ../../source/guide_options.rst:49
 msgid "Input"
 msgstr "입력 값"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:50
+#: ../../source/guide_options.rst:50
 msgid "Value passed to the function"
 msgstr "함수에 전달되는 값"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:51
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:53
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:253
+#: ../../source/guide_options.rst:51
+#: ../../source/guide_options.rst:53
+#: ../../source/guide_options.rst:253
 msgid "``str``"
 msgstr "``str``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:52
+#: ../../source/guide_options.rst:52
 msgid "Text"
 msgstr "텍스트"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:54
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:56
+#: ../../source/guide_options.rst:54
+#: ../../source/guide_options.rst:56
 msgid "``int``"
 msgstr "``int``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:55
+#: ../../source/guide_options.rst:55
 msgid "Integer"
 msgstr "정수"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:57
+#: ../../source/guide_options.rst:57
 msgid "``float``"
 msgstr "``float``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:58
+#: ../../source/guide_options.rst:58
 msgid "Number, including decimals"
 msgstr "소수를 포함한 숫자"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:59
+#: ../../source/guide_options.rst:59
 msgid "``float``. ``3.0`` for the input 3"
 msgstr "``float``. 3을 입력한 경우 ``3.0``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:60
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:62
+#: ../../source/guide_options.rst:60
+#: ../../source/guide_options.rst:62
 msgid "``bool``"
 msgstr "``bool``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:61
+#: ../../source/guide_options.rst:61
 msgid "True or False"
 msgstr "True 또는 False"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:63
+#: ../../source/guide_options.rst:63
 msgid "``discord.Member`` or ``discord.User``"
 msgstr "``discord.Member`` 또는 ``discord.User``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:64
+#: ../../source/guide_options.rst:64
 msgid "User"
 msgstr "사용자"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:65
+#: ../../source/guide_options.rst:65
 msgid ""
 ":class:`discord.Member` or :class:`discord.User`. See :ref:`options-"
 "users`."
 msgstr ":class:`discord.Member` 또는 :class:`discord.User`. :ref:`options-users` 참고"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:66
+#: ../../source/guide_options.rst:66
 msgid "``discord.Role``"
 msgstr "``discord.Role``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:67
+#: ../../source/guide_options.rst:67
 msgid "Role"
 msgstr "역할"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:68
+#: ../../source/guide_options.rst:68
 msgid ":class:`discord.Role`"
 msgstr ":class:`discord.Role`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:69
+#: ../../source/guide_options.rst:69
 msgid "``interaction.Mentionable``"
 msgstr "``interaction.Mentionable``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:70
+#: ../../source/guide_options.rst:70
 msgid "User or role"
 msgstr "사용자 또는 역할"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:71
+#: ../../source/guide_options.rst:71
 msgid ":class:`discord.Member`, :class:`discord.User` or :class:`discord.Role`"
 msgstr ":class:`discord.Member`, :class:`discord.User` 또는 :class:`discord.Role`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:72
+#: ../../source/guide_options.rst:72
 msgid "``discord.TextChannel`` and other channel types"
 msgstr "``discord.TextChannel`` 등의 채널 타입"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:73
+#: ../../source/guide_options.rst:73
 msgid "Channel or thread"
 msgstr "채널 또는 스레드"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:74
+#: ../../source/guide_options.rst:74
 msgid "The channel object. See :ref:`options-channels`."
 msgstr "채널 객체. :ref:`options-channels` 참고"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:75
+#: ../../source/guide_options.rst:75
 msgid "``discord.Attachment``"
 msgstr "``discord.Attachment``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:76
+#: ../../source/guide_options.rst:76
 msgid "File"
 msgstr "파일"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:77
+#: ../../source/guide_options.rst:77
 msgid ":class:`discord.Attachment`"
 msgstr ":class:`discord.Attachment`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:79
+#: ../../source/guide_options.rst:79
 msgid ""
 "``int`` and ``float`` support values up to ``2**53`` (16 digits). Discord"
 " IDs exceed this limit, so receive them as ``str`` and convert them with "
@@ -242,7 +242,7 @@ msgstr ""
 "``int``\\ 와 ``float``\\ 는 ``2**53``\\ (16자리)까지만 입력할 수 있습니다. 디스코드 ID는 이 "
 "범위를 초과하므로 ``str``\\ 로 입력받아 ``int()``\\ 로 변환합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:80
+#: ../../source/guide_options.rst:80
 msgid ""
 "Dates, emojis and messages have no option type. Receive them as ``str`` "
 "and validate them in the function. For messages, :doc:`message commands "
@@ -251,7 +251,7 @@ msgstr ""
 "날짜, 이모지, 메시지에 해당하는 타입은 없습니다. ``str``\\ 로 입력받아 함수에서 검증합니다. 메시지는 :doc:`메시지 "
 "명령어 <guide_commands>`\\ 로 받을 수도 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:81
+#: ../../source/guide_options.rst:81
 msgid ""
 "A missing or unsupported type hint is detected only during the "
 "synchronization. ``Failed to create command`` and the cause are logged, "
@@ -260,11 +260,11 @@ msgstr ""
 "타입 힌트가 없거나 지원하지 않는 타입이면 동기화할 때 오류가 발생합니다. 로그에 ``Failed to create "
 "command``\\ 와 원인이 기록되고 해당 명령어를 제외한 상태로 봇이 실행됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:86
+#: ../../source/guide_options.rst:86
 msgid "Users and roles"
 msgstr "사용자와 역할"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:88
+#: ../../source/guide_options.rst:88
 msgid ""
 "Even with the type hint ``discord.Member``, a :class:`discord.User` is "
 "passed if the user is not in the server, or if the command is used in a "
@@ -275,7 +275,7 @@ msgstr ""
 "명령어를 사용하면 :class:`discord.User`\\ 가 전달됩니다. ``User``\\ 에는 역할, 별명, "
 "``joined_at`` 정보가 없으므로 사용하기 전에 타입을 확인해야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:91
+#: ../../source/guide_options.rst:91
 #, python-brace-format
 msgid ""
 "@interaction.command(description=\"Show when a member joined\")\n"
@@ -303,7 +303,7 @@ msgstr ""
 "\n"
 "client.add_interaction_command(since)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:104
+#: ../../source/guide_options.rst:104
 msgid ""
 "With :class:`interaction.Mentionable <Mentionable>`, users and roles can "
 "both be selected. Use ``isinstance(target, discord.Role)`` to determine "
@@ -312,83 +312,83 @@ msgstr ""
 ":class:`interaction.Mentionable <Mentionable>`\\ 을 사용하면 사용자와 역할을 모두 선택할 수"
 " 있습니다. 선택한 대상의 종류는 ``isinstance(target, discord.Role)``\\ 로 확인합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:110
+#: ../../source/guide_options.rst:110
 msgid "Channels"
 msgstr "채널"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:112
+#: ../../source/guide_options.rst:112
 msgid "The class of the channel determines which channels can be selected."
 msgstr "채널 클래스에 따라 선택할 수 있는 채널의 종류가 결정됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:119
+#: ../../source/guide_options.rst:119
 msgid "Selectable channels"
 msgstr "선택할 수 있는 채널"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:120
+#: ../../source/guide_options.rst:120
 msgid "``discord.TextChannel``"
 msgstr "``discord.TextChannel``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:121
+#: ../../source/guide_options.rst:121
 msgid "Text and announcement channels"
 msgstr "텍스트 채널, 공지 채널"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:122
+#: ../../source/guide_options.rst:122
 msgid "``discord.VoiceChannel``"
 msgstr "``discord.VoiceChannel``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:123
+#: ../../source/guide_options.rst:123
 msgid "Voice channels"
 msgstr "음성 채널"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:124
+#: ../../source/guide_options.rst:124
 msgid "``discord.StageChannel``"
 msgstr "``discord.StageChannel``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:125
+#: ../../source/guide_options.rst:125
 msgid "Stage channels"
 msgstr "스테이지 채널"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:126
+#: ../../source/guide_options.rst:126
 msgid "``discord.ForumChannel``"
 msgstr "``discord.ForumChannel``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:127
+#: ../../source/guide_options.rst:127
 msgid "Forum and media channels"
 msgstr "포럼 채널, 미디어 채널"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:128
+#: ../../source/guide_options.rst:128
 msgid "``discord.CategoryChannel``"
 msgstr "``discord.CategoryChannel``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:129
+#: ../../source/guide_options.rst:129
 msgid "Categories"
 msgstr "카테고리"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:130
+#: ../../source/guide_options.rst:130
 msgid "``discord.Thread``"
 msgstr "``discord.Thread``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:131
+#: ../../source/guide_options.rst:131
 msgid "Public and private threads, including threads of announcement channels"
 msgstr "공개 스레드, 비공개 스레드(공지 채널의 스레드 포함)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:132
+#: ../../source/guide_options.rst:132
 msgid "``discord.abc.GuildChannel``"
 msgstr "``discord.abc.GuildChannel``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:133
+#: ../../source/guide_options.rst:133
 msgid "All channels"
 msgstr "모든 채널"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:134
+#: ../../source/guide_options.rst:134
 msgid "``Union[discord.TextChannel, discord.Thread]``"
 msgstr "``Union[discord.TextChannel, discord.Thread]``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:135
+#: ../../source/guide_options.rst:135
 msgid "Channels of both types"
 msgstr "두 종류의 채널"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:137
+#: ../../source/guide_options.rst:137
 #, python-brace-format
 msgid ""
 "from typing import Union\n"
@@ -428,7 +428,7 @@ msgstr ""
 "\n"
 "client.add_interaction_command(say)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:157
+#: ../../source/guide_options.rst:157
 msgid ""
 "Channels that are not in the cache of the bot, such as archived threads, "
 "are passed as :class:`~discord.app_commands.AppCommandChannel` or "
@@ -441,7 +441,7 @@ msgstr ""
 "``name``\\ 과 ``mention``\\ 이 있지만 ``send()``\\ 는 없습니다. 봇이 접근할 수 있는 채널이면 "
 "``fetch()``\\ 로 채널 객체를 가져올 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:158
+#: ../../source/guide_options.rst:158
 msgid ""
 "To restrict the channels further, specify ``channel_types`` in "
 ":func:`@interaction.option <option>`. For example, "
@@ -453,11 +453,11 @@ msgstr ""
 "``channel_types=[discord.ChannelType.news]``\\ 로 설정하면 공지 채널만 선택할 수 있습니다. "
 "이 설정은 타입 힌트보다 우선 적용됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:161
+#: ../../source/guide_options.rst:161
 msgid "Files"
 msgstr "파일"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:163
+#: ../../source/guide_options.rst:163
 #, python-brace-format
 msgid ""
 "@interaction.command(description=\"Send a picture to the photo contest\")"
@@ -485,13 +485,13 @@ msgstr ""
 "\n"
 "client.add_interaction_command(contest)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:174
+#: ../../source/guide_options.rst:174
 msgid ""
 "The example allows only images and posts the selected image in the "
 "channel."
 msgstr "이미지 파일만 선택할 수 있도록 제한하고, 선택한 이미지를 채널에 전송하는 예제입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:176
+#: ../../source/guide_options.rst:176
 msgid ""
 "``file_types`` takes up to 10 items: ``\"image\"``, ``\"video\"``, "
 "``\"audio\"`` or an extension such as ``\".pdf\"``. If omitted, all files"
@@ -500,13 +500,13 @@ msgstr ""
 "``file_types``\\ 에는 ``\"image\"``, ``\"video\"``, ``\"audio\"`` 또는 "
 "``\".pdf\"``\\ 와 같은 확장자를 최대 10개까지 지정합니다. 생략하면 모든 파일을 선택할 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:177
+#: ../../source/guide_options.rst:177
 msgid ""
 "Discord checks only the name of the file. If the code opens the file, "
 "validate its content separately."
 msgstr "디스코드는 파일 이름만 확인합니다. 코드에서 파일을 여는 경우 내용을 별도로 검증해야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:178
+#: ../../source/guide_options.rst:178
 msgid ""
 "``photo.url`` expires after some time. To keep the file, send it in a "
 "message as in the example, or save it with ``await "
@@ -515,15 +515,15 @@ msgstr ""
 "``photo.url``\\ 은 일정 시간이 지나면 만료됩니다. 파일을 보관하려면 예제와 같이 메시지로 전송하거나 ``await "
 "photo.save(\"photo.png\")``\\ 로 저장합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:181
+#: ../../source/guide_options.rst:181
 msgid "Setting choices"
 msgstr "선택지 설정하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:183
+#: ../../source/guide_options.rst:183
 msgid "Choices restrict the values of an option to a list."
 msgstr "선택지를 설정하면 목록에 있는 값만 선택할 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:185
+#: ../../source/guide_options.rst:185
 #, python-brace-format
 msgid ""
 "from typing import Literal\n"
@@ -574,47 +574,47 @@ msgstr ""
 "\n"
 "client.add_interaction_command(remind)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:210
+#: ../../source/guide_options.rst:210
 msgid "If the user selects \"One hour\", ``time`` is ``60``."
 msgstr "사용자가 \"1시간 전\"을 선택하면 ``time``\\ 에 ``60``\\ 이 전달됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:216
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:268
+#: ../../source/guide_options.rst:216
+#: ../../source/guide_options.rst:268
 msgid "Method"
 msgstr "방식"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:217
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:269
+#: ../../source/guide_options.rst:217
+#: ../../source/guide_options.rst:269
 msgid "Purpose"
 msgstr "용도"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:218
+#: ../../source/guide_options.rst:218
 msgid ":class:`CommandOptionChoice`"
 msgstr ":class:`CommandOptionChoice`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:219
+#: ../../source/guide_options.rst:219
 msgid ""
 "The displayed name differs from the value, or the name is :doc:`localized"
 " <guide_localization>`"
 msgstr "표시되는 이름과 값이 다르거나 이름을 :doc:`번역 <guide_localization>`\\ 하는 경우"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:220
+#: ../../source/guide_options.rst:220
 msgid "``Literal``"
 msgstr "``Literal``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:221
+#: ../../source/guide_options.rst:221
 msgid ""
 "The displayed name is identical to the value. All values must have the "
 "same type: ``str``, ``int`` or ``float``"
 msgstr "표시되는 이름과 값이 같은 경우. 모든 값이 ``str``, ``int``, ``float`` 중 같은 타입이어야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:223
+#: ../../source/guide_options.rst:223
 msgid ""
 "The type of the values must match the type hint. ``time`` is an ``int``, "
 "so the values are integers."
 msgstr "값의 타입은 타입 힌트와 일치해야 합니다. 예제의 ``time``\\ 은 ``int``\\ 이므로 정수를 지정합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:224
+#: ../../source/guide_options.rst:224
 msgid ""
 "An option can have up to 25 choices. For more values or for dynamic "
 "values, use :doc:`autocomplete <guide_autocomplete>`."
@@ -622,11 +622,11 @@ msgstr ""
 "옵션당 최대 25개까지 지정할 수 있습니다. 값이 더 많거나 동적으로 변경되는 경우 :doc:`자동완성 "
 "<guide_autocomplete>`\\ 을 사용합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:227
+#: ../../source/guide_options.rst:227
 msgid "Setting ranges and lengths"
 msgstr "값의 범위와 길이 설정하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:229
+#: ../../source/guide_options.rst:229
 #, python-brace-format
 msgid ""
 "@interaction.command(description=\"Rate the last event\")\n"
@@ -657,49 +657,49 @@ msgstr ""
 "\n"
 "client.add_interaction_command(rate)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:246
+#: ../../source/guide_options.rst:246
 msgid "Argument"
 msgstr "인수"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:247
+#: ../../source/guide_options.rst:247
 msgid "Type"
 msgstr "타입"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:248
+#: ../../source/guide_options.rst:248
 msgid "Constraint"
 msgstr "제한 대상"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:249
+#: ../../source/guide_options.rst:249
 msgid "``min_value``, ``max_value``"
 msgstr "``min_value``, ``max_value``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:250
+#: ../../source/guide_options.rst:250
 msgid "``int``, ``float``"
 msgstr "``int``, ``float``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:251
+#: ../../source/guide_options.rst:251
 msgid "Value of the number"
 msgstr "숫자의 크기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:252
+#: ../../source/guide_options.rst:252
 msgid "``min_length``, ``max_length``"
 msgstr "``min_length``, ``max_length``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:254
+#: ../../source/guide_options.rst:254
 msgid "Number of characters"
 msgstr "문자열의 길이"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:256
+#: ../../source/guide_options.rst:256
 msgid ""
 "Discord does not send the command until all values meet the constraints. "
 "The minimum and the maximum can be specified separately."
 msgstr "모든 값이 조건을 충족해야 명령어를 전송할 수 있습니다. 최솟값과 최댓값 중 하나만 지정할 수도 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:259
+#: ../../source/guide_options.rst:259
 msgid "Defining the option"
 msgstr "옵션 설정 방식"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:261
+#: ../../source/guide_options.rst:261
 msgid ""
 "The description and the other settings of an option can be specified in "
 "three ways. All of them support the same settings. If the description is "
@@ -708,39 +708,39 @@ msgstr ""
 "옵션의 설명과 기타 설정은 다음 세 가지 방식으로 지정할 수 있으며, 지원하는 설정은 모두 같습니다. 설명을 생략하면 디스코드에 "
 "\"No description.\"으로 표시됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:270
+#: ../../source/guide_options.rst:270
 msgid ":func:`@interaction.option(...) <option>`"
 msgstr ":func:`@interaction.option(...) <option>`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:271
+#: ../../source/guide_options.rst:271
 msgid "General use, as in the examples above"
 msgstr "위 예제와 같은 일반적인 경우"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:272
+#: ../../source/guide_options.rst:272
 msgid "``Annotated[str, interaction.CommandOption(...)]``"
 msgstr "``Annotated[str, interaction.CommandOption(...)]``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:273
+#: ../../source/guide_options.rst:273
 msgid ""
 "An option is shared by multiple parameters or commands, or its name "
 "differs from the parameter"
 msgstr "여러 매개변수나 명령어에서 옵션을 공유하는 경우, 옵션 이름이 매개변수 이름과 다른 경우"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:274
+#: ../../source/guide_options.rst:274
 msgid "``@interaction.command(options=[...])``"
 msgstr "``@interaction.command(options=[...])``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:275
+#: ../../source/guide_options.rst:275
 msgid "A list of :class:`CommandOption` objects already exists"
 msgstr "미리 생성한 :class:`CommandOption` 리스트를 사용하는 경우"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:277
+#: ../../source/guide_options.rst:277
 msgid ""
 "The following example uses an option defined with ``Annotated`` for two "
 "parameters."
 msgstr "``Annotated``\\ 로 정의한 옵션을 두 매개변수에 사용하는 예제입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:279
+#: ../../source/guide_options.rst:279
 #, python-brace-format
 msgid ""
 "from typing import Annotated\n"
@@ -779,23 +779,23 @@ msgstr ""
 "\n"
 "client.add_interaction_command(compare)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:297
+#: ../../source/guide_options.rst:297
 msgid ""
 "Both options have the same description and length. The names are taken "
 "from the parameters."
 msgstr "두 옵션의 설명과 길이 제한은 같으며, 이름은 각 매개변수의 이름이 사용됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:300
+#: ../../source/guide_options.rst:300
 msgid "Using a different option name"
 msgstr "매개변수와 다른 이름 사용하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:302
+#: ../../source/guide_options.rst:302
 msgid ""
 "The name of an option can be a word that cannot be used as a parameter in"
 " Python, such as ``from``."
 msgstr "``from``\\ 과 같이 파이썬에서 매개변수 이름으로 사용할 수 없는 단어도 옵션 이름으로 지정할 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:304
+#: ../../source/guide_options.rst:304
 #, python-brace-format
 msgid ""
 "@interaction.command(description=\"Move everyone to another voice "
@@ -839,17 +839,17 @@ msgstr ""
 "\n"
 "client.add_interaction_command(move)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:324
+#: ../../source/guide_options.rst:324
 msgid "Options are assigned to the parameters in the following order."
 msgstr "옵션은 다음 순서에 따라 매개변수에 연결됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:326
+#: ../../source/guide_options.rst:326
 msgid ""
 "Options whose name matches a parameter are assigned to this parameter "
 "(``reason``)."
 msgstr "이름이 일치하는 매개변수가 있으면 해당 매개변수에 연결합니다(``reason``)."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:327
+#: ../../source/guide_options.rst:327
 msgid ""
 "The remaining options are assigned to the remaining parameters in the "
 "order of definition (``from`` to ``source``, ``to`` to ``target``)."
@@ -857,7 +857,7 @@ msgstr ""
 "나머지 옵션은 정의된 순서대로 남은 매개변수에 연결합니다(``from``\\ 은 ``source``, ``to``\\ 는 "
 "``target``)."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:331
+#: ../../source/guide_options.rst:331
 msgid ""
 "Because of the second rule, a typo in ``name`` does not raise an error, "
 "and the option is registered with the wrong name or assigned to the wrong"
@@ -870,67 +870,67 @@ msgstr ""
 "interaction.CommandOption(name=\"from\")]``\\ 과 같이 ``Annotated``\\ 로 정의한 "
 "옵션은 항상 해당 매개변수에 연결됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:335
+#: ../../source/guide_options.rst:335
 msgid "Limits"
 msgstr "제한 사항"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:341
+#: ../../source/guide_options.rst:341
 msgid "Item"
 msgstr "항목"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:342
+#: ../../source/guide_options.rst:342
 msgid "Limit"
 msgstr "제한"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:343
+#: ../../source/guide_options.rst:343
 msgid "Options per command or subcommand"
 msgstr "명령어 또는 하위 명령어당 옵션"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:344
+#: ../../source/guide_options.rst:344
 msgid "25"
 msgstr "25개"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:345
+#: ../../source/guide_options.rst:345
 msgid "Name of an option"
 msgstr "옵션 이름"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:346
+#: ../../source/guide_options.rst:346
 msgid ""
 "1 to 32 characters. Same characters as the name of a :doc:`slash command "
 "<guide_commands>`"
 msgstr "1~32자. 사용할 수 있는 문자는 :doc:`슬래시 명령어 <guide_commands>`\\ 의 이름과 동일"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:347
+#: ../../source/guide_options.rst:347
 msgid "Description of an option"
 msgstr "옵션 설명"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:348
+#: ../../source/guide_options.rst:348
 msgid "1 to 100 characters"
 msgstr "1~100자"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:349
+#: ../../source/guide_options.rst:349
 msgid "Choices per option"
 msgstr "옵션당 선택지"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:350
+#: ../../source/guide_options.rst:350
 msgid ""
 "Up to 25. Names of 1 to 100 characters, string values of up to 100 "
 "characters"
 msgstr "25개. 이름 1~100자, 문자열 값 최대 100자"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:351
+#: ../../source/guide_options.rst:351
 msgid "``min_length`` and ``max_length``"
 msgstr "``min_length``, ``max_length``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:352
+#: ../../source/guide_options.rst:352
 msgid "Up to 6000"
 msgstr "최대 6,000"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:355
+#: ../../source/guide_options.rst:355
 msgid "See also"
 msgstr "관련 문서"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_options.rst:357
+#: ../../source/guide_options.rst:357
 msgid ":doc:`api_commands` - Arguments of ``option`` and ``CommandOption``"
 msgstr ":doc:`api_commands` - ``option``\\ 과 ``CommandOption``\\ 의 인수"
 

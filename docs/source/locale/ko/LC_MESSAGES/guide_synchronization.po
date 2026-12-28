@@ -20,11 +20,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:2
+#: ../../source/guide_synchronization.rst:2
 msgid "Command synchronization"
 msgstr "명령어 동기화"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:6
+#: ../../source/guide_synchronization.rst:6
 msgid ""
 "*Synchronization* applies the commands defined in the code to the "
 "commands registered on Discord. This guide describes when commands are "
@@ -33,100 +33,100 @@ msgstr ""
 "*동기화*\\ 는 코드에 정의된 명령어를 디스코드에 등록된 명령어에 반영하는 작업입니다. 동기화가 실행되는 시점, 변경 사항을 미리"
 " 확인하는 방법, 변경을 제한하는 방법을 설명합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:10
+#: ../../source/guide_synchronization.rst:10
 msgid "Operations"
 msgstr "동기화 작업"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:12
+#: ../../source/guide_synchronization.rst:12
 msgid ""
 "Commands are identified by their name and type. The client compares the "
 "code with Discord and performs one of the following operations for each "
 "command."
 msgstr "명령어는 이름과 종류로 구분합니다. 클라이언트는 코드와 디스코드의 명령어를 비교하여 명령어마다 다음 작업 중 하나를 수행합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:18
+#: ../../source/guide_synchronization.rst:18
 msgid "Code"
 msgstr "코드"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:19
+#: ../../source/guide_synchronization.rst:19
 msgid "Discord"
 msgstr "디스코드"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:20
+#: ../../source/guide_synchronization.rst:20
 msgid "Operation"
 msgstr "작업"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:21
+#: ../../source/guide_synchronization.rst:21
 msgid "Result"
 msgstr "결과"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:22
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:26
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:34
+#: ../../source/guide_synchronization.rst:22
+#: ../../source/guide_synchronization.rst:26
+#: ../../source/guide_synchronization.rst:34
 msgid "Defined"
 msgstr "있음"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:23
+#: ../../source/guide_synchronization.rst:23
 msgid "Not registered"
 msgstr "없음"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:24
+#: ../../source/guide_synchronization.rst:24
 msgid "``create``"
 msgstr "``create``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:25
+#: ../../source/guide_synchronization.rst:25
 msgid "The command is registered"
 msgstr "명령어 등록"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:27
+#: ../../source/guide_synchronization.rst:27
 msgid "Registered, different"
 msgstr "있음(내용이 다름)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:28
+#: ../../source/guide_synchronization.rst:28
 msgid "``edit``"
 msgstr "``edit``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:29
+#: ../../source/guide_synchronization.rst:29
 msgid "The command is edited"
 msgstr "명령어 수정"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:30
+#: ../../source/guide_synchronization.rst:30
 msgid "Not defined"
 msgstr "없음"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:31
+#: ../../source/guide_synchronization.rst:31
 msgid "Registered"
 msgstr "있음"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:32
+#: ../../source/guide_synchronization.rst:32
 msgid "``delete``"
 msgstr "``delete``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:33
+#: ../../source/guide_synchronization.rst:33
 msgid "The command and the permissions configured by administrators are deleted"
 msgstr "명령어와 서버 관리자가 설정한 권한 삭제"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:35
+#: ../../source/guide_synchronization.rst:35
 msgid "Registered, identical"
 msgstr "있음(내용이 같음)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:36
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:182
+#: ../../source/guide_synchronization.rst:36
+#: ../../source/guide_synchronization.rst:182
 msgid "``unchanged``"
 msgstr "``unchanged``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:37
+#: ../../source/guide_synchronization.rst:37
 msgid "No request is sent"
 msgstr "요청을 전송하지 않음"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:39
+#: ../../source/guide_synchronization.rst:39
 msgid ""
 "The description, options, translations and permissions are compared. The "
 "body of the function is not compared, so after changing it only a restart"
 " is required."
 msgstr "설명, 옵션, 번역, 권한을 비교합니다. 함수의 코드는 비교하지 않으므로 코드만 변경한 경우 봇을 다시 실행하면 됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:43
+#: ../../source/guide_synchronization.rst:43
 msgid ""
 "If ``guild_only()``, ``context()`` or ``install()`` is removed from a "
 "command, Discord keeps the previous restriction. Specify the new setting "
@@ -136,11 +136,11 @@ msgstr ""
 "제한이 유지됩니다. 변경할 설정을 명시적으로 지정해야 하며, ``@interaction.permission.context()``\\"
 " 로 지정하면 모든 장소에서 사용할 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:47
+#: ../../source/guide_synchronization.rst:47
 msgid "Timing"
 msgstr "동기화 시점"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:49
+#: ../../source/guide_synchronization.rst:49
 msgid ""
 "When the bot is ready for the first time. Listeners for ``on_ready`` do "
 "not wait for the synchronization. It is not repeated after a reconnect or"
@@ -149,7 +149,7 @@ msgstr ""
 "봇이 처음 준비되었을 때 실행됩니다. ``on_ready`` 리스너는 동기화가 완료될 때까지 대기하지 않습니다. 재연결하거나 "
 ":class:`AutoShardedClient`\\ 의 샤드가 여러 개인 경우에도 다시 실행되지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:50
+#: ../../source/guide_synchronization.rst:50
 msgid ""
 "When commands are added or removed while the bot is running, such as by "
 "loading an :doc:`extension <guide_extensions>`. Only these commands are "
@@ -158,7 +158,7 @@ msgstr ""
 ":doc:`확장 <guide_extensions>`\\ 을 불러오는 등 봇이 실행되는 동안 명령어를 추가하거나 제거하면 해당 "
 "명령어만 즉시 동기화됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:51
+#: ../../source/guide_synchronization.rst:51
 msgid ""
 "When :meth:`Client.apply_sync_commands` is called. This is required for "
 "bots that receive interactions only :doc:`over HTTP <guide_http>`, as "
@@ -167,59 +167,59 @@ msgstr ""
 ":meth:`Client.apply_sync_commands`\\ 를 호출하면 실행됩니다. :doc:`HTTP로만 "
 "<guide_http>` 상호작용을 수신하는 봇은 준비 상태가 되지 않으므로 이 메서드를 직접 호출해야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:54
+#: ../../source/guide_synchronization.rst:54
 msgid "Configuring the synchronization"
 msgstr "동기화 설정하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:60
+#: ../../source/guide_synchronization.rst:60
 msgid "Setting"
 msgstr "설정"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:61
+#: ../../source/guide_synchronization.rst:61
 msgid "New and changed commands"
 msgstr "새 명령어, 변경된 명령어"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:62
+#: ../../source/guide_synchronization.rst:62
 msgid "Commands not defined in the code"
 msgstr "코드에 없는 명령어"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:63
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:251
+#: ../../source/guide_synchronization.rst:63
+#: ../../source/guide_synchronization.rst:251
 msgid "None"
 msgstr "없음"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:64
+#: ../../source/guide_synchronization.rst:64
 msgid "Not sent"
 msgstr "전송하지 않음"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:65
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:68
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:74
+#: ../../source/guide_synchronization.rst:65
+#: ../../source/guide_synchronization.rst:68
+#: ../../source/guide_synchronization.rst:74
 msgid "Kept"
 msgstr "유지"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:66
+#: ../../source/guide_synchronization.rst:66
 msgid "``sync_command=True`` for a command"
 msgstr "명령어에 ``sync_command=True`` 지정"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:67
+#: ../../source/guide_synchronization.rst:67
 msgid "Only this command is sent"
 msgstr "해당 명령어만 전송"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:69
+#: ../../source/guide_synchronization.rst:69
 msgid "``interaction.Client(global_sync_command=True)``"
 msgstr "``interaction.Client(global_sync_command=True)``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:70
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:73
+#: ../../source/guide_synchronization.rst:70
+#: ../../source/guide_synchronization.rst:73
 msgid "Sent"
 msgstr "전송"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:71
+#: ../../source/guide_synchronization.rst:71
 msgid "**Deleted**"
 msgstr "**삭제**"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:72
+#: ../../source/guide_synchronization.rst:72
 msgid ""
 "``global_sync_command=True`` and "
 "``client.set_sync_command(interaction.SyncCommand(delete=False))``"
@@ -227,7 +227,7 @@ msgstr ""
 "``global_sync_command=True``\\ 와 "
 "``client.set_sync_command(interaction.SyncCommand(delete=False))``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:76
+#: ../../source/guide_synchronization.rst:76
 msgid ""
 "Without a setting, commands that are already registered are executed, but"
 " new commands and changes are not displayed. The settings apply only to "
@@ -237,7 +237,7 @@ msgstr ""
 "설정하지 않아도 이미 등록된 명령어는 실행되지만, 새 명령어와 변경 사항은 표시되지 않습니다. 이 설정은 전역 명령어에만 적용되며,"
 " 서버 명령어에는 필요하지 않습니다. :doc:`guide_guild_commands`\\ 를 참고합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:81
+#: ../../source/guide_synchronization.rst:81
 msgid ""
 "``global_sync_command=True`` deletes all global commands that are not "
 "defined in the code, including the commands of extensions that are not "
@@ -249,11 +249,11 @@ msgstr ""
 "확장의 명령어와 같은 토큰을 사용하는 다른 프로그램의 명령어도 포함됩니다. 서버 명령어와 :doc:`Activity "
 "<guide_activity>`\\ 의 진입점 명령어는 삭제되지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:85
+#: ../../source/guide_synchronization.rst:85
 msgid "Configuring a single command"
 msgstr "명령어별로 설정하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:87
+#: ../../source/guide_synchronization.rst:87
 #, python-brace-format
 msgid ""
 "@interaction.command(description=\"Try the new search\", "
@@ -272,7 +272,7 @@ msgstr ""
 "\n"
 "client.add_interaction_command(search)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:96
+#: ../../source/guide_synchronization.rst:96
 msgid ""
 "With ``global_sync_command=True``, all commands except ``/search`` are "
 "registered and edited. If ``/search`` is already registered on Discord, "
@@ -281,45 +281,45 @@ msgstr ""
 "``global_sync_command=True``\\ 로 설정한 경우 ``/search``\\ 를 제외한 모든 명령어를 등록하고 "
 "수정합니다. ``/search``\\ 가 디스코드에 이미 등록되어 있으면 변경하지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:98
+#: ../../source/guide_synchronization.rst:98
 msgid ""
 "If multiple settings are specified, the first one in the following order "
 "applies."
 msgstr "여러 설정을 지정한 경우 다음 순서에서 먼저 해당하는 설정이 적용됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:100
+#: ../../source/guide_synchronization.rst:100
 msgid ""
 "The policy of :meth:`Client.set_sync_command`, for all commands when the "
 "bot starts"
 msgstr ":meth:`Client.set_sync_command`\\ 의 정책(봇을 시작할 때 모든 명령어에 적용)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:101
+#: ../../source/guide_synchronization.rst:101
 msgid "``client.add_interaction_command(search, sync_command=...)``"
 msgstr "``client.add_interaction_command(search, sync_command=...)``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:102
+#: ../../source/guide_synchronization.rst:102
 msgid "``sync_command=...`` in the decorator, including commands in a cog"
 msgstr "데코레이터의 ``sync_command=...``\\ (Cog의 명령어 포함)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:103
+#: ../../source/guide_synchronization.rst:103
 msgid "``global_sync_command``"
 msgstr "``global_sync_command``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:106
+#: ../../source/guide_synchronization.rst:106
 msgid "Preventing deletions"
 msgstr "삭제 방지하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:108
+#: ../../source/guide_synchronization.rst:108
 msgid ""
 "A :class:`SyncCommand` is a *policy* that specifies the allowed "
 "operations."
 msgstr ":class:`SyncCommand`\\ 는 허용할 작업을 지정하는 *정책*\\ 입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:110
+#: ../../source/guide_synchronization.rst:110
 msgid "client.set_sync_command(interaction.SyncCommand(delete=False))"
 msgstr "client.set_sync_command(interaction.SyncCommand(delete=False))"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:114
+#: ../../source/guide_synchronization.rst:114
 msgid ""
 "Call the method before ``client.run()`` and keep "
 "``global_sync_command=True``, which is required for commands that are "
@@ -332,29 +332,29 @@ msgstr ""
 "``delete``\\ 의 기본값은 ``True``\\ 이며, ``SyncCommand(edit=False, "
 "delete=False)``\\ 로 설정하면 새 명령어만 등록합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:117
+#: ../../source/guide_synchronization.rst:117
 msgid ""
 "The policy applies when the bot starts, to later changes, and to "
 "``apply_sync_commands()``."
 msgstr "정책은 봇을 시작할 때, 이후 명령어를 변경할 때, ``apply_sync_commands()``\\ 를 호출할 때 적용됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:118
+#: ../../source/guide_synchronization.rst:118
 msgid ""
 "The policy applies to global commands. To specify a policy for the "
 "commands of a server, pass its ID as ``scope=``."
 msgstr "정책은 전역 명령어에 적용됩니다. 서버 명령어의 정책은 ``scope=``\\ 에 서버 ID를 전달하여 설정합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:119
+#: ../../source/guide_synchronization.rst:119
 msgid ""
 "Commands that are not deleted remain in the command list, but the bot "
 "does not respond to them. Delete them when they are no longer required."
 msgstr "삭제되지 않은 명령어는 목록에 계속 표시되지만 봇이 응답하지 않습니다. 더 이상 사용하지 않는 명령어는 삭제해야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:122
+#: ../../source/guide_synchronization.rst:122
 msgid "Previewing changes"
 msgstr "변경 사항 미리 확인하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:124
+#: ../../source/guide_synchronization.rst:124
 msgid ""
 ":meth:`Client.plan_sync_commands` compares the commands without changing "
 "them. Call it in a function registered with "
@@ -365,7 +365,7 @@ msgstr ""
 "전에 실행되는 :meth:`@client.multiple_setup_hook() "
 "<Client.multiple_setup_hook>` 함수에서 호출합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:127
+#: ../../source/guide_synchronization.rst:127
 msgid ""
 "import sys\n"
 "\n"
@@ -391,7 +391,7 @@ msgstr ""
 "        print(item.operation.value, item.key.name, item.error or \"\")\n"
 "    await client.close()"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:141
+#: ../../source/guide_synchronization.rst:141
 msgid ""
 "``python bot.py --preview`` prints the changes and exits. Without "
 "``--preview``, the bot starts normally."
@@ -399,7 +399,7 @@ msgstr ""
 "``python bot.py --preview``\\ 를 실행하면 변경 사항을 출력하고 종료합니다. ``--preview``\\ 를"
 " 지정하지 않으면 봇이 정상적으로 시작됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:143
+#: ../../source/guide_synchronization.rst:143
 msgid ""
 "delete vote\n"
 "edit rules\n"
@@ -411,36 +411,36 @@ msgstr ""
 "create poll\n"
 "unchanged quiz"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:150
+#: ../../source/guide_synchronization.rst:150
 msgid ""
 "Register all commands and load all extensions before the function is "
 "executed. Commands that are not registered at this point are displayed as"
 " ``delete``."
 msgstr "함수가 실행되기 전에 모든 명령어를 등록하고 확장을 불러와야 합니다. 등록되지 않은 명령어는 ``delete``\\ 로 표시됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:151
+#: ../../source/guide_synchronization.rst:151
 msgid ""
 "The result contains all differences, including operations that are not "
 "allowed by the policy."
 msgstr "정책에서 허용하지 않은 작업을 포함하여 모든 차이가 표시됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:152
+#: ../../source/guide_synchronization.rst:152
 msgid ""
 "To compare the commands of a server instead of the global commands, pass "
 "its ID as ``scope=``."
 msgstr "전역 명령어 대신 서버 명령어를 비교하려면 ``scope=``\\ 에 서버 ID를 전달합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:153
+#: ../../source/guide_synchronization.rst:153
 msgid ""
 "If a command cannot be registered, for example because its name is too "
 "long, the cause is available as ``item.error``."
 msgstr "이름이 너무 긴 경우 등 등록할 수 없는 명령어의 원인은 ``item.error``\\ 로 확인합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:156
+#: ../../source/guide_synchronization.rst:156
 msgid "Synchronizing manually"
 msgstr "수동으로 동기화하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:158
+#: ../../source/guide_synchronization.rst:158
 msgid ""
 ":meth:`Client.apply_sync_commands` synchronizes all commands immediately "
 "and returns a :class:`SyncResult`."
@@ -448,7 +448,7 @@ msgstr ""
 ":meth:`Client.apply_sync_commands`\\ 는 모든 명령어를 즉시 동기화하고 "
 ":class:`SyncResult`\\ 를 반환합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:160
+#: ../../source/guide_synchronization.rst:160
 msgid ""
 "import sys\n"
 "\n"
@@ -476,45 +476,45 @@ msgstr ""
 "entry.item.key.name)\n"
 "    await client.close()"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:178
+#: ../../source/guide_synchronization.rst:178
 msgid "``entry.status``"
 msgstr "``entry.status``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:179
+#: ../../source/guide_synchronization.rst:179
 msgid "Description"
 msgstr "설명"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:180
+#: ../../source/guide_synchronization.rst:180
 msgid "``applied``"
 msgstr "``applied``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:181
+#: ../../source/guide_synchronization.rst:181
 msgid "The operation was completed"
 msgstr "작업 완료"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:183
+#: ../../source/guide_synchronization.rst:183
 msgid "No change was required"
 msgstr "변경 사항 없음"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:184
+#: ../../source/guide_synchronization.rst:184
 msgid "``skipped``"
 msgstr "``skipped``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:185
+#: ../../source/guide_synchronization.rst:185
 msgid "The operation is not allowed by the policy"
 msgstr "정책에서 허용하지 않은 작업"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:186
+#: ../../source/guide_synchronization.rst:186
 msgid "``failed``"
 msgstr "``failed``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:187
+#: ../../source/guide_synchronization.rst:187
 msgid ""
 "The operation failed. The cause is available as ``entry.error``, and all "
 "failed entries as ``result.failures``"
 msgstr "작업 실패. 원인은 ``entry.error``, 실패한 항목 전체는 ``result.failures``\\ 로 확인합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:189
+#: ../../source/guide_synchronization.rst:189
 msgid ""
 "The ``sync_command`` settings are not applied. To specify a policy for a "
 "single call, use "
@@ -524,37 +524,37 @@ msgstr ""
 "``apply_sync_commands(policy=interaction.SyncCommand(delete=False))``\\ 와"
 " 같이 지정합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:191
+#: ../../source/guide_synchronization.rst:191
 msgid "For bots in production, the following procedure is recommended."
 msgstr "운영 중인 봇에는 다음 절차를 권장합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:193
+#: ../../source/guide_synchronization.rst:193
 msgid ""
 "Remove ``global_sync_command=True``, so that global commands are not "
 "changed when the bot starts."
 msgstr "봇을 시작할 때 전역 명령어가 변경되지 않도록 ``global_sync_command=True``\\ 를 제거합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:194
+#: ../../source/guide_synchronization.rst:194
 msgid ""
 "Run ``python bot.py --preview`` and check the lines with ``delete`` and "
 "``edit``."
 msgstr "``python bot.py --preview``\\ 를 실행하고 ``delete``\\ 와 ``edit`` 항목을 확인합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:195
+#: ../../source/guide_synchronization.rst:195
 msgid "Run ``python bot.py --sync``."
 msgstr "``python bot.py --sync``\\ 를 실행합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:196
+#: ../../source/guide_synchronization.rst:196
 msgid ""
 "Restart the bot immediately, as the running version does not support the "
 "new commands."
 msgstr "실행 중인 봇은 새 명령어를 처리할 수 없으므로 즉시 봇을 다시 실행합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:199
+#: ../../source/guide_synchronization.rst:199
 msgid "Renaming commands"
 msgstr "명령어 이름 변경하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:201
+#: ../../source/guide_synchronization.rst:201
 msgid ""
 "Discord treats a renamed command as a different command. The preview "
 "displays ``delete`` for the previous name and ``create`` for the new "
@@ -563,7 +563,7 @@ msgstr ""
 "디스코드는 이름이 변경된 명령어를 다른 명령어로 처리합니다. 변경 사항을 미리 확인하면 이전 이름은 ``delete``, 새 이름은"
 " ``create``\\ 로 표시됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:203
+#: ../../source/guide_synchronization.rst:203
 msgid ""
 "The permissions configured under **Integrations** in the server settings "
 "are deleted with the previous command and must be configured again. They "
@@ -572,17 +572,17 @@ msgstr ""
 "서버 설정의 **연동**\\ 에서 설정한 권한은 이전 명령어와 함께 삭제되므로 다시 설정해야 합니다. 설명이나 옵션만 변경한 경우 "
 "권한이 유지됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:207
+#: ../../source/guide_synchronization.rst:207
 msgid "Handling failures"
 msgstr "실패 처리하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:209
+#: ../../source/guide_synchronization.rst:209
 msgid ""
 "Commands that cannot be synchronized are skipped, and the remaining "
 "commands are processed. The cause is logged and dispatched as an event."
 msgstr "동기화할 수 없는 명령어는 건너뛰고 나머지 명령어를 처리합니다. 원인은 로그에 기록되며 이벤트로도 전달됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:211
+#: ../../source/guide_synchronization.rst:211
 #, python-brace-format
 msgid ""
 "@client.listener()\n"
@@ -593,7 +593,7 @@ msgstr ""
 "async def on_command_sync_error(command, error: Exception):\n"
 "    print(f\"/{command.name} 동기화 실패: {error}\")"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:217
+#: ../../source/guide_synchronization.rst:217
 msgid ""
 ":exc:`CommandLimitError` - The command was rejected by the client before "
 "sending, for example because of a missing description, an uppercase "
@@ -602,7 +602,7 @@ msgstr ""
 ":exc:`CommandLimitError` - 전송하기 전에 클라이언트의 검증에서 실패한 경우. 설명이 없거나, 슬래시 명령어 "
 "이름에 대문자가 있거나, 명령어 개수를 초과한 경우 등이 해당합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:218
+#: ../../source/guide_synchronization.rst:218
 msgid ""
 ":exc:`discord.HTTPException` - The request was rejected by Discord. If "
 "the registered commands could not be fetched, nothing is changed, and the"
@@ -611,7 +611,7 @@ msgstr ""
 ":exc:`discord.HTTPException` - 디스코드에서 요청을 거부한 경우. 등록된 명령어를 조회하지 못하면 아무것도 "
 "변경하지 않으며, 코드의 모든 명령어에 대해 이벤트가 발생합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:220
+#: ../../source/guide_synchronization.rst:220
 msgid ""
 "Failed operations are not retried until the next start. To retry "
 "immediately, call ``apply_sync_commands()``. If an ``edit`` fails, the "
@@ -620,11 +620,11 @@ msgstr ""
 "실패한 작업은 다음에 봇을 시작할 때까지 재시도하지 않습니다. 즉시 재시도하려면 ``apply_sync_commands()``\\ "
 "를 호출합니다. ``edit``\\ 에 실패하면 디스코드에는 이전 명령어가 유지됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:224
+#: ../../source/guide_synchronization.rst:224
 msgid "Testing changes"
 msgstr "변경 사항 테스트하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:226
+#: ../../source/guide_synchronization.rst:226
 msgid ""
 "Create a separate application for development in the Developer Portal and"
 " use its token. Only the commands of the application to which the token "
@@ -633,35 +633,35 @@ msgstr ""
 "Developer Portal에서 개발용 애플리케이션을 별도로 생성하고 해당 토큰을 사용합니다. 토큰이 속한 애플리케이션의 명령어만"
 " 동기화됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:227
+#: ../../source/guide_synchronization.rst:227
 msgid ""
 "Alternatively, register new commands only in a test server. See "
 ":doc:`guide_guild_commands`."
 msgstr "또는 새 명령어를 테스트 서버에만 등록합니다. :doc:`guide_guild_commands`\\ 를 참고합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:230
+#: ../../source/guide_synchronization.rst:230
 msgid "Managing commands directly"
 msgstr "명령어 직접 관리하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:232
+#: ../../source/guide_synchronization.rst:232
 msgid ""
 "The following methods read and change the commands on Discord directly. "
 "They are not required if the commands are synchronized."
 msgstr "다음 메서드는 디스코드의 명령어를 직접 조회하고 변경합니다. 동기화를 사용하는 경우 필요하지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:238
+#: ../../source/guide_synchronization.rst:238
 msgid "Method"
 msgstr "메서드"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:239
+#: ../../source/guide_synchronization.rst:239
 msgid "Return value"
 msgstr "반환값"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:240
+#: ../../source/guide_synchronization.rst:240
 msgid ":meth:`fetch_commands() <Client.fetch_commands>`"
 msgstr ":meth:`fetch_commands() <Client.fetch_commands>`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:241
+#: ../../source/guide_synchronization.rst:241
 msgid ""
 "All global commands. A list of four dictionaries for slash commands, user"
 " commands, message commands and the entry point command, with the names "
@@ -670,59 +670,59 @@ msgstr ""
 "모든 전역 명령어. 슬래시 명령어, 사용자 명령어, 메시지 명령어, 진입점 명령어 순서의 딕셔너리 4개로 구성된 리스트이며, 키는 "
 "명령어 이름입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:242
+#: ../../source/guide_synchronization.rst:242
 msgid ":meth:`fetch_guild_commands(guild) <Client.fetch_guild_commands>`"
 msgstr ":meth:`fetch_guild_commands(guild) <Client.fetch_guild_commands>`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:243
+#: ../../source/guide_synchronization.rst:243
 msgid "All commands of the server, in the same format"
 msgstr "서버의 모든 명령어(같은 형식)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:244
+#: ../../source/guide_synchronization.rst:244
 msgid ":meth:`fetch_command(command_id) <Client.fetch_command>`"
 msgstr ":meth:`fetch_command(command_id) <Client.fetch_command>`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:245
+#: ../../source/guide_synchronization.rst:245
 msgid "The command"
 msgstr "명령어"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:246
+#: ../../source/guide_synchronization.rst:246
 msgid ":meth:`register_command(command) <Client.register_command>`"
 msgstr ":meth:`register_command(command) <Client.register_command>`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:247
+#: ../../source/guide_synchronization.rst:247
 msgid "The data of the registered command (dictionary)"
 msgstr "등록한 명령어의 데이터(딕셔너리)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:248
+#: ../../source/guide_synchronization.rst:248
 msgid ":meth:`edit_command(command) <Client.edit_command>`"
 msgstr ":meth:`edit_command(command) <Client.edit_command>`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:249
+#: ../../source/guide_synchronization.rst:249
 msgid "The data of the edited command (dictionary)"
 msgstr "수정한 명령어의 데이터(딕셔너리)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:250
+#: ../../source/guide_synchronization.rst:250
 msgid ":meth:`delete_command(command) <Client.delete_command>`"
 msgstr ":meth:`delete_command(command) <Client.delete_command>`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:252
+#: ../../source/guide_synchronization.rst:252
 msgid ":meth:`overwrite_commands(commands) <Client.overwrite_commands>`"
 msgstr ":meth:`overwrite_commands(commands) <Client.overwrite_commands>`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:253
+#: ../../source/guide_synchronization.rst:253
 msgid ""
 "All commands after the change, in the format of ``fetch_commands()``. "
 "Commands that are not passed are deleted"
 msgstr "변경 후의 모든 명령어(``fetch_commands()``\\ 와 같은 형식). 인수에 포함하지 않은 명령어는 삭제됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:255
+#: ../../source/guide_synchronization.rst:255
 msgid ""
 "The following example prints all slash commands when the bot starts, and "
 "deletes a specific command."
 msgstr "봇을 시작할 때 모든 슬래시 명령어를 출력하고 특정 명령어를 삭제하는 예제입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:257
+#: ../../source/guide_synchronization.rst:257
 msgid ""
 "@client.multiple_setup_hook()\n"
 "async def delete_old_command():\n"
@@ -740,7 +740,7 @@ msgstr ""
 "    if \"vote\" in slash:\n"
 "        await client.delete_command(slash[\"vote\"])"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:267
+#: ../../source/guide_synchronization.rst:267
 msgid ""
 "For the commands of a server, pass its ID as ``scope=``. This is "
 "supported by all methods except ``fetch_commands()`` and "
@@ -749,49 +749,49 @@ msgstr ""
 "서버 명령어를 관리하려면 ``scope=``\\ 에 서버 ID를 전달합니다. ``fetch_commands()``\\ 와 "
 "``fetch_guild_commands()``\\ 를 제외한 모든 메서드에서 지원합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:268
+#: ../../source/guide_synchronization.rst:268
 msgid "Policies are not applied, and failures raise an exception."
 msgstr "정책은 적용되지 않으며, 실패하면 예외가 발생합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:269
+#: ../../source/guide_synchronization.rst:269
 msgid ""
 "Commands are executed only if they are also registered on the client with"
 " ``add_interaction_command()``."
 msgstr "명령어를 실행하려면 ``add_interaction_command()``\\ 로 클라이언트에도 등록해야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:270
+#: ../../source/guide_synchronization.rst:270
 msgid ""
 "Commands that were registered directly are deleted by "
 "``global_sync_command=True`` if they are not defined in the code."
 msgstr "직접 등록한 명령어도 코드에 없으면 ``global_sync_command=True``\\ 에 따라 삭제됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:273
+#: ../../source/guide_synchronization.rst:273
 msgid "Limits"
 msgstr "제한 사항"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:275
+#: ../../source/guide_synchronization.rst:275
 msgid ""
 "**Global commands**: 100 slash commands, 15 user commands, 15 message "
 "commands and 1 entry point command per application"
 msgstr "**전역 명령어**: 애플리케이션당 슬래시 명령어 100개, 사용자 명령어 15개, 메시지 명령어 15개, 진입점 명령어 1개"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:276
+#: ../../source/guide_synchronization.rst:276
 msgid ""
 "**Guild commands**: The same numbers per server, except for the entry "
 "point command, which is not available"
 msgstr "**서버 명령어**: 서버당 동일한 개수(진입점 명령어 제외)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:277
+#: ../../source/guide_synchronization.rst:277
 msgid ""
 "**Creation**: Up to 200 commands per server and day. Unchanged commands "
 "are not registered again when the bot restarts and are not counted."
 msgstr "**생성 횟수**: 서버마다 하루에 최대 200개. 변경되지 않은 명령어는 봇을 다시 실행해도 등록하지 않으므로 포함되지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:280
+#: ../../source/guide_synchronization.rst:280
 msgid "See also"
 msgstr "관련 문서"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:282
+#: ../../source/guide_synchronization.rst:282
 msgid ":doc:`api_sync` - Attributes of plans and results"
 msgstr ":doc:`api_sync` - 비교 결과와 동기화 결과의 속성"
 

@@ -20,11 +20,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:2
+#: ../../source/guide_activity.rst:2
 msgid "Activities"
 msgstr "Activity"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:6
+#: ../../source/guide_activity.rst:6
 msgid ""
 "An Activity is a web application that runs inside Discord, such as a "
 "multiplayer game. Users launch it from the App Launcher with the *entry "
@@ -33,7 +33,7 @@ msgstr ""
 "Activity는 멀티플레이어 게임과 같이 디스코드 안에서 실행되는 웹 애플리케이션입니다. 사용자는 앱 런처(App "
 "Launcher)에서 *진입점 명령어(entry point command)*\\ 로 Activity를 실행합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:8
+#: ../../source/guide_activity.rst:8
 msgid ""
 "This guide describes how to define the entry point command and how to "
 "launch the Activity from commands and components. For the development of "
@@ -46,15 +46,15 @@ msgstr ""
 "<https://docs.discord.com/developers/activities/building-an-activity>`__ "
 "문서를 참고합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:13
+#: ../../source/guide_activity.rst:13
 msgid "This feature has not been tested with a real Activity."
 msgstr "이 기능은 실제 Activity에서 테스트되지 않았습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:16
+#: ../../source/guide_activity.rst:16
 msgid "Enabling Activities"
 msgstr "Activity 활성화하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:18
+#: ../../source/guide_activity.rst:18
 msgid ""
 "In the `Developer Portal "
 "<https://discord.com/developers/applications>`__, select the application,"
@@ -64,7 +64,7 @@ msgstr ""
 "애플리케이션을 선택하고, **Activities**\\ 의 **Settings**\\ 에서 **Enable "
 "Activities**\\ 를 활성화합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:20
+#: ../../source/guide_activity.rst:20
 msgid ""
 "Discord then creates the entry point command \"Launch\", which launches "
 "the Activity without the bot. If the default command is sufficient, no "
@@ -73,19 +73,19 @@ msgstr ""
 "활성화하면 디스코드에서 \"Launch\"라는 진입점 명령어를 생성합니다. 이 명령어는 봇을 거치지 않고 Activity를 "
 "실행하며, 기본 명령어를 그대로 사용하는 경우 코드를 작성하지 않아도 됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:25
+#: ../../source/guide_activity.rst:25
 msgid "The entry point command in the App Launcher"
 msgstr "앱 런처에 표시된 진입점 명령어"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:28
+#: ../../source/guide_activity.rst:28
 msgid "Defining the entry point command"
 msgstr "진입점 명령어 정의하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:30
+#: ../../source/guide_activity.rst:30
 msgid "Define an entry point command to change its name and description."
 msgstr "진입점 명령어의 이름과 설명을 변경하려면 명령어를 직접 정의합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:32
+#: ../../source/guide_activity.rst:32
 msgid ""
 "play = interaction.ActivityCommand(\n"
 "    \"play\",\n"
@@ -103,7 +103,7 @@ msgstr ""
 "\n"
 "client.add_activity_command(play)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:42
+#: ../../source/guide_activity.rst:42
 msgid ""
 "After the synchronization, \"Launch\" is changed to ``play``. The "
 "Activity is launched by Discord, so a function is not required."
@@ -111,7 +111,7 @@ msgstr ""
 "명령어를 동기화하면 \"Launch\"가 ``play``\\ 로 변경됩니다. Activity는 디스코드에서 실행하므로 함수를 "
 "정의하지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:44
+#: ../../source/guide_activity.rst:44
 msgid ""
 ":class:`ActivityCommand` is created as an object, not with a decorator, "
 "and is registered with :meth:`Client.add_activity_command`."
@@ -119,7 +119,7 @@ msgstr ""
 ":class:`ActivityCommand`\\ 는 데코레이터 대신 객체로 생성하며, "
 ":meth:`Client.add_activity_command`\\ 로 등록합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:45
+#: ../../source/guide_activity.rst:45
 msgid ""
 "Options are not supported. Translations and places are specified with "
 "arguments such as ``name_localizations`` and ``contexts``. See "
@@ -128,27 +128,27 @@ msgstr ""
 "옵션은 지원하지 않습니다. 번역과 사용 장소는 ``name_localizations``, ``contexts`` 등의 인수로 "
 "지정합니다. :doc:`guide_localization`\\ 와 :doc:`guide_permissions`\\ 을 참고합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:48
+#: ../../source/guide_activity.rst:48
 msgid "Selecting the launch method"
 msgstr "실행 방식 설정하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:50
+#: ../../source/guide_activity.rst:50
 msgid "Specify an :class:`ActivityHandler` as the argument ``handler``."
 msgstr "``handler`` 인수에 :class:`ActivityHandler`\\ 를 지정합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:56
+#: ../../source/guide_activity.rst:56
 msgid "Value"
 msgstr "값"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:57
+#: ../../source/guide_activity.rst:57
 msgid "Description"
 msgstr "설명"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:58
+#: ../../source/guide_activity.rst:58
 msgid "``DISCORD_LAUNCH_ACTIVITY``"
 msgstr "``DISCORD_LAUNCH_ACTIVITY``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:59
+#: ../../source/guide_activity.rst:59
 msgid ""
 "Discord launches the Activity and sends a message to the channel. No "
 "event is sent to the bot. Suitable if the command only launches the "
@@ -157,11 +157,11 @@ msgstr ""
 "디스코드에서 Activity를 실행하고 채널에 메시지를 전송합니다. 봇에는 이벤트가 전달되지 않습니다. Activity를 실행하기만"
 " 하는 경우에 적합합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:60
+#: ../../source/guide_activity.rst:60
 msgid "``APP_HANDLER``"
 msgstr "``APP_HANDLER``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:61
+#: ../../source/guide_activity.rst:61
 msgid ""
 "Calls a function of the bot, which must respond (default). Suitable if "
 "additional processing or a custom message is required."
@@ -169,7 +169,7 @@ msgstr ""
 "봇의 함수를 호출하며, 함수에서 응답해야 합니다(기본값). 실행하기 전에 별도의 처리를 하거나 메시지를 직접 전송하는 경우에 "
 "적합합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:63
+#: ../../source/guide_activity.rst:63
 msgid ""
 "For ``APP_HANDLER``, pass a function as the second argument. It is "
 "defined without ``@interaction.command`` and receives only ``ctx``."
@@ -177,7 +177,7 @@ msgstr ""
 "``APP_HANDLER``\\ 를 사용하는 경우 두 번째 인수로 함수를 전달합니다. 함수는 "
 "``@interaction.command`` 없이 정의하며 ``ctx``\\ 만 매개변수로 받습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:65
+#: ../../source/guide_activity.rst:65
 #, python-brace-format
 msgid ""
 "import datetime\n"
@@ -215,17 +215,17 @@ msgstr ""
 ")\n"
 "client.add_activity_command(quiz, open_quiz)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:83
+#: ../../source/guide_activity.rst:83
 msgid ""
 "Permission decorators such as ``@interaction.permission.guild_only()`` "
 "can be used on the function."
 msgstr "함수에 ``@interaction.permission.guild_only()`` 등의 권한 데코레이터를 사용할 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:86
+#: ../../source/guide_activity.rst:86
 msgid "Launching from commands and components"
 msgstr "명령어와 컴포넌트에서 실행하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:88
+#: ../../source/guide_activity.rst:88
 msgid ""
 ":meth:`ctx.launch_activity() <InteractionContext.launch_activity>` "
 "launches the Activity from commands, component handlers and modal "
@@ -234,7 +234,7 @@ msgstr ""
 ":meth:`ctx.launch_activity() <InteractionContext.launch_activity>`\\ 를 "
 "사용하면 명령어, 컴포넌트 핸들러, 모달 핸들러에서 Activity를 실행할 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:90
+#: ../../source/guide_activity.rst:90
 msgid ""
 "@interaction.command(description=\"Invite the channel to the quiz\")\n"
 "async def invite(ctx: interaction.ApplicationContext):\n"
@@ -268,13 +268,13 @@ msgstr ""
 "client.add_interaction_command(invite)\n"
 "client.add_detect_component(join_quiz)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:108
+#: ../../source/guide_activity.rst:108
 msgid ""
 "``/invite`` sends a message with a button. The Activity is launched for "
 "the user who clicks the button."
 msgstr "``/invite``\\ 를 사용하면 버튼이 있는 메시지가 전송되고, 버튼을 클릭한 사용자에게 Activity가 실행됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:110
+#: ../../source/guide_activity.rst:110
 msgid ""
 "``launch_activity()`` must be the first response. After ``ctx.send()`` or"
 " ``ctx.defer()``, a ``RuntimeError`` is raised."
@@ -282,11 +282,11 @@ msgstr ""
 "``launch_activity()``\\ 는 첫 응답으로만 사용할 수 있습니다. ``ctx.send()`` 또는 "
 "``ctx.defer()``\\ 를 호출한 뒤에는 ``RuntimeError``\\ 가 발생합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:111
+#: ../../source/guide_activity.rst:111
 msgid "A subsequent ``ctx.send()`` sends a :doc:`follow-up <guide_responses>`."
 msgstr "이후에 호출한 ``ctx.send()``\\ 는 :doc:`후속 메시지 <guide_responses>`\\ 를 전송합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:112
+#: ../../source/guide_activity.rst:112
 msgid ""
 "The return value is a :class:`discord.InteractionCallbackResponse`. Its "
 "``activity_id`` is the ID of the launched instance."
@@ -294,17 +294,17 @@ msgstr ""
 ":class:`discord.InteractionCallbackResponse`\\ 를 반환합니다. ``activity_id``\\"
 " 는 실행된 인스턴스의 ID입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:115
+#: ../../source/guide_activity.rst:115
 msgid "Synchronization"
 msgstr "동기화"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:117
+#: ../../source/guide_activity.rst:117
 msgid ""
 "The entry point command is always a global command and cannot be "
 "registered for a server."
 msgstr "진입점 명령어는 항상 전역 명령어이며, 서버 명령어로 등록할 수 없습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:119
+#: ../../source/guide_activity.rst:119
 msgid ""
 "Each application has only one entry point command. If one is already "
 "registered on Discord, it is edited regardless of its name. Otherwise a "
@@ -313,7 +313,7 @@ msgstr ""
 "진입점 명령어는 애플리케이션마다 하나만 등록할 수 있습니다. 디스코드에 이미 등록되어 있으면 이름과 관계없이 해당 명령어를 "
 "수정하고, 없으면 새로 등록합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:121
+#: ../../source/guide_activity.rst:121
 msgid ""
 "The entry point command is **not deleted** by the synchronization, even "
 "if it is not defined in the code. It is also kept by "
@@ -324,7 +324,7 @@ msgstr ""
 ":meth:`Client.overwrite_commands`\\ 와 :meth:`Client.delete_interaction`\\"
 " 을 호출해도 유지되며, 삭제하려면 :meth:`Client.delete_command`\\ 를 사용해야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:124
+#: ../../source/guide_activity.rst:124
 msgid ""
 "If a command with ``APP_HANDLER`` is removed from the code, it remains on"
 " Discord without a function that responds to it. Change it to "
@@ -333,11 +333,11 @@ msgstr ""
 "``APP_HANDLER``\\ 로 설정한 명령어를 코드에서 삭제하면 디스코드에는 명령어가 남아 있지만 응답할 함수가 없는 상태가 "
 "됩니다. 삭제하는 대신 ``DISCORD_LAUNCH_ACTIVITY``\\ 로 변경해야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:127
+#: ../../source/guide_activity.rst:127
 msgid "See also"
 msgstr "관련 문서"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_activity.rst:129
+#: ../../source/guide_activity.rst:129
 msgid ":doc:`guide_components` - Buttons and other components"
 msgstr ":doc:`guide_components` - 버튼과 그 외 컴포넌트"
 

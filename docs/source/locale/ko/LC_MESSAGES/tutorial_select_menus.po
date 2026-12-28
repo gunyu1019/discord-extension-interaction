@@ -20,11 +20,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:2
+#: ../../source/tutorial_select_menus.rst:2
 msgid "Using select menus"
 msgstr "선택 메뉴 사용하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:6
+#: ../../source/tutorial_select_menus.rst:6
 msgid ""
 "Adds select menus to a message and processes the selected values. The "
 "example adds ``/praise``, which handles the selection in a separate "
@@ -34,15 +34,15 @@ msgstr ""
 "메시지에 선택 메뉴를 추가하고 선택한 값을 처리합니다. 예제에서는 별도의 핸들러에서 선택을 처리하는 ``/praise``\\ 와 "
 "명령어 안에서 선택을 기다리는 ``/order``\\ 를 추가합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:10
+#: ../../source/tutorial_select_menus.rst:10
 msgid "Sending a select menu"
 msgstr "선택 메뉴 전송하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:12
+#: ../../source/tutorial_select_menus.rst:12
 msgid "Add the command and the handler of its menu below ``light_off``."
 msgstr "``light_off`` 아래에 명령어와 메뉴의 핸들러를 추가합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:14
+#: ../../source/tutorial_select_menus.rst:14
 #, python-brace-format
 msgid ""
 "@interaction.command(description=\"Praise a member\")\n"
@@ -70,11 +70,11 @@ msgstr ""
 "    member = ctx.resolved_values[0]\n"
 "    await ctx.send(f\"{member.mention}님, 정말 잘했어요!\")"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:27
+#: ../../source/tutorial_select_menus.rst:27
 msgid "Register both above ``client.run()``."
 msgstr "``client.run()`` 위에서 명령어와 핸들러를 클라이언트에 등록합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:29
+#: ../../source/tutorial_select_menus.rst:29
 msgid ""
 "client.add_interaction_command(praise)\n"
 "client.add_detect_component(praise_member)"
@@ -82,7 +82,7 @@ msgstr ""
 "client.add_interaction_command(praise)\n"
 "client.add_detect_component(praise_member)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:34
+#: ../../source/tutorial_select_menus.rst:34
 msgid ""
 "A *select menu* is a component in which users select one or more items "
 "from a list. The first argument is the ``custom_id``, which has the same "
@@ -93,7 +93,7 @@ msgstr ""
 "``custom_id``\\ 이며 버튼의 ``custom_id``\\ 와 역할이 같습니다. ``placeholder``\\ 는 "
 "항목을 선택하기 전에 표시되는 텍스트입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:37
+#: ../../source/tutorial_select_menus.rst:37
 msgid ""
 "There are five types of select menus. The options of a :class:`Selection`"
 " are defined in the code, the lists of the other types are provided by "
@@ -102,95 +102,95 @@ msgstr ""
 "선택 메뉴에는 다섯 가지 종류가 있습니다. :class:`Selection`\\ 은 선택지를 코드에서 정의하고, 나머지는 "
 "디스코드에서 제공하는 목록을 사용합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:43
+#: ../../source/tutorial_select_menus.rst:43
 msgid "Class"
 msgstr "클래스"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:44
+#: ../../source/tutorial_select_menus.rst:44
 msgid "Items"
 msgstr "선택 항목"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:45
+#: ../../source/tutorial_select_menus.rst:45
 msgid "Type of ``ctx.resolved_values``"
 msgstr "``ctx.resolved_values``\\ 의 항목"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:46
+#: ../../source/tutorial_select_menus.rst:46
 msgid ":class:`Selection`"
 msgstr ":class:`Selection`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:47
+#: ../../source/tutorial_select_menus.rst:47
 msgid "Options defined in the code, up to 25"
 msgstr "코드에서 정의한 선택지(최대 25개)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:48
+#: ../../source/tutorial_select_menus.rst:48
 msgid "``str``, same as ``ctx.values``"
 msgstr "``str``. ``ctx.values``\\ 와 동일"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:49
+#: ../../source/tutorial_select_menus.rst:49
 msgid ":class:`UserSelection`"
 msgstr ":class:`UserSelection`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:50
+#: ../../source/tutorial_select_menus.rst:50
 msgid "Users"
 msgstr "사용자"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:51
+#: ../../source/tutorial_select_menus.rst:51
 msgid ":class:`discord.Member`"
 msgstr ":class:`discord.Member`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:52
+#: ../../source/tutorial_select_menus.rst:52
 msgid ":class:`RoleSelection`"
 msgstr ":class:`RoleSelection`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:53
+#: ../../source/tutorial_select_menus.rst:53
 msgid "Roles"
 msgstr "역할"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:54
+#: ../../source/tutorial_select_menus.rst:54
 msgid ":class:`discord.Role`"
 msgstr ":class:`discord.Role`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:55
+#: ../../source/tutorial_select_menus.rst:55
 msgid ":class:`MentionableSelection`"
 msgstr ":class:`MentionableSelection`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:56
+#: ../../source/tutorial_select_menus.rst:56
 msgid "Users and roles"
 msgstr "사용자와 역할"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:57
+#: ../../source/tutorial_select_menus.rst:57
 msgid ":class:`discord.Member` or :class:`discord.Role`"
 msgstr ":class:`discord.Member` 또는 :class:`discord.Role`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:58
+#: ../../source/tutorial_select_menus.rst:58
 msgid ":class:`ChannelSelection`"
 msgstr ":class:`ChannelSelection`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:59
+#: ../../source/tutorial_select_menus.rst:59
 msgid "Channels"
 msgstr "채널"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:60
+#: ../../source/tutorial_select_menus.rst:60
 msgid "Channel objects such as :class:`discord.TextChannel`"
 msgstr ":class:`discord.TextChannel` 등의 채널 객체"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:62
+#: ../../source/tutorial_select_menus.rst:62
 msgid ""
 "A select menu always takes up a whole row, so an :class:`ActionRow` is "
 "not required."
 msgstr "선택 메뉴는 항상 한 줄을 차지하므로 :class:`ActionRow`\\ 를 사용하지 않아도 됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:65
+#: ../../source/tutorial_select_menus.rst:65
 msgid "Getting the selected values"
 msgstr "선택한 값 가져오기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:67
+#: ../../source/tutorial_select_menus.rst:67
 msgid ""
 "``ctx.values`` - A list of strings. For a menu of members, it contains "
 "the IDs of the selected members."
 msgstr "``ctx.values`` - 문자열 리스트. 멤버를 선택하는 메뉴에서는 선택한 멤버의 ID가 포함됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:68
+#: ../../source/tutorial_select_menus.rst:68
 msgid ""
 "``ctx.resolved_values`` - A list of objects. For a menu of members, it "
 "contains :class:`discord.Member` objects, so ``member.mention`` can be "
@@ -199,7 +199,7 @@ msgstr ""
 "``ctx.resolved_values`` - 객체 리스트. 멤버를 선택하는 메뉴에서는 :class:`discord.Member` "
 "객체가 포함되므로 ``member.mention``\\ 을 바로 사용할 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:70
+#: ../../source/tutorial_select_menus.rst:70
 msgid ""
 "By default, one item can be selected, which is the first element of the "
 "list (``[0]``). To allow multiple selections, specify ``max_values``. For"
@@ -209,12 +209,12 @@ msgstr ""
 "있게 하려면 ``max_values``\\ 를 지정합니다. ``max_values=3``\\ 으로 설정하면 최대 세 명까지 선택할 "
 "수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:74
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:189
+#: ../../source/tutorial_select_menus.rst:74
+#: ../../source/tutorial_select_menus.rst:189
 msgid "Running the command"
 msgstr "실행 결과"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:76
+#: ../../source/tutorial_select_menus.rst:76
 msgid ""
 "Restart the bot and run ``/praise``. A message with the menu is displayed"
 " only to the user of the command. After a member is selected, the message"
@@ -223,11 +223,11 @@ msgstr ""
 "봇을 다시 실행하고 ``/praise``\\ 를 사용하면 메뉴가 있는 메시지가 본인에게만 표시됩니다. 멤버를 선택하면 해당 멤버의 "
 "멘션과 함께 \"정말 잘했어요!\"라는 메시지가 채널에 전송됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:81
+#: ../../source/tutorial_select_menus.rst:81
 msgid "The menu of ``/praise``"
 msgstr "``/praise``\\ 의 선택 메뉴"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:83
+#: ../../source/tutorial_select_menus.rst:83
 msgid ""
 "``praise_member`` responds with ``ctx.send()`` to send a new message that"
 " is visible to everyone. ``ctx.update()`` would edit the message with the"
@@ -236,11 +236,11 @@ msgstr ""
 "``praise_member``\\ 는 모든 사용자에게 표시되는 새 메시지를 전송하기 위해 ``ctx.send()``\\ 로 "
 "응답합니다. ``ctx.update()``\\ 를 사용하면 본인에게만 표시되는 메뉴 메시지가 수정됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:87
+#: ../../source/tutorial_select_menus.rst:87
 msgid "Waiting for a selection in the command"
 msgstr "명령어에서 선택 기다리기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:89
+#: ../../source/tutorial_select_menus.rst:89
 msgid ""
 ":meth:`Client.wait_for_component` waits for a selection inside the "
 "function of the command. Add ``/order`` below ``praise_member`` and "
@@ -250,7 +250,7 @@ msgstr ""
 "``praise_member`` 아래에 ``/order``\\ 를 추가하고 등록합니다. ``detect_component`` "
 "핸들러는 필요하지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:92
+#: ../../source/tutorial_select_menus.rst:92
 #, python-brace-format
 msgid ""
 "@interaction.command(description=\"Order a drink\")\n"
@@ -314,15 +314,15 @@ msgstr ""
 "\n"
 "client.add_interaction_command(order)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:121
+#: ../../source/tutorial_select_menus.rst:121
 msgid "SelectOption"
 msgstr "SelectOption"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:123
+#: ../../source/tutorial_select_menus.rst:123
 msgid "interaction.SelectOption(\"Green tea\", \"green tea\")"
 msgstr "interaction.SelectOption(\"녹차\", \"녹차\")"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:127
+#: ../../source/tutorial_select_menus.rst:127
 msgid ""
 "A :class:`SelectOption` consists of the label displayed to the user and "
 "the value that is included in ``selected.values``. The label and the "
@@ -331,11 +331,11 @@ msgstr ""
 ":class:`SelectOption`\\ 은 사용자에게 표시되는 라벨과 ``selected.values``\\ 에 포함되는 값으로"
 " 구성됩니다. 라벨과 값은 서로 다르게 지정할 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:131
+#: ../../source/tutorial_select_menus.rst:131
 msgid "wait_for_component"
 msgstr "wait_for_component"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:133
+#: ../../source/tutorial_select_menus.rst:133
 msgid ""
 "selected = await client.wait_for_component(\"drink\", check=check, "
 "timeout=30)"
@@ -343,7 +343,7 @@ msgstr ""
 "selected = await client.wait_for_component(\"drink\", check=check, "
 "timeout=30)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:137
+#: ../../source/tutorial_select_menus.rst:137
 msgid ""
 "The function waits until a component with the ``custom_id`` ``drink`` is "
 "used, and then continues with the next line. The return value "
@@ -353,55 +353,55 @@ msgstr ""
 "``custom_id``\\ 가 ``drink``\\ 인 컴포넌트가 사용될 때까지 대기한 뒤 다음 줄을 실행합니다. 반환값인 "
 "``selected``\\ 는 선택에 대한 컨텍스트이며 :class:`ComponentsContext` 객체입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:145
+#: ../../source/tutorial_select_menus.rst:145
 msgid "``detect_component``"
 msgstr "``detect_component``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:146
+#: ../../source/tutorial_select_menus.rst:146
 msgid "``wait_for_component``"
 msgstr "``wait_for_component``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:147
+#: ../../source/tutorial_select_menus.rst:147
 msgid "Variables of the command"
 msgstr "명령어의 변수"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:148
+#: ../../source/tutorial_select_menus.rst:148
 msgid "Not accessible"
 msgstr "접근 불가"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:149
+#: ../../source/tutorial_select_menus.rst:149
 msgid "Accessible"
 msgstr "접근 가능"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:150
+#: ../../source/tutorial_select_menus.rst:150
 msgid "After a restart"
 msgstr "봇 재실행 후"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:151
+#: ../../source/tutorial_select_menus.rst:151
 msgid "Messages sent before remain usable"
 msgstr "이전 메시지에서도 동작"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:152
+#: ../../source/tutorial_select_menus.rst:152
 msgid "Messages sent before no longer respond"
 msgstr "이전 메시지에서는 동작하지 않음"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:153
+#: ../../source/tutorial_select_menus.rst:153
 msgid "Suitable for"
 msgstr "용도"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:154
+#: ../../source/tutorial_select_menus.rst:154
 msgid "Messages that remain in the channel, such as ``/light``"
 msgstr "``/light``\\ 와 같이 채널에 계속 표시되는 메시지"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:155
+#: ../../source/tutorial_select_menus.rst:155
 msgid "One-time questions, such as ``/order``"
 msgstr "``/order``\\ 와 같은 일회성 질문"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:158
+#: ../../source/tutorial_select_menus.rst:158
 msgid "Checking the user"
 msgstr "사용자 확인하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:160
+#: ../../source/tutorial_select_menus.rst:160
 msgid ""
 "The menu can be used by everyone in the channel, and each use of "
 "``/order`` sends a menu with the same ``custom_id``. ``check`` specifies "
@@ -412,7 +412,7 @@ msgstr ""
 "메뉴가 전송됩니다. ``check``\\ 에는 선택을 허용할 조건을 지정합니다. ``check``\\ 가 ``False``\\ 를 "
 "반환하면 계속 대기합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:163
+#: ../../source/tutorial_select_menus.rst:163
 msgid ""
 "``selected.message.id == message.id`` - Checks that the selection was "
 "made in the menu of this command. ``ctx.send()`` returns the sent "
@@ -421,13 +421,13 @@ msgstr ""
 "``selected.message.id == message.id`` - 이 명령어가 전송한 메뉴에서 선택했는지 확인합니다. "
 "``message``\\ 는 ``ctx.send()``\\ 가 반환한 메시지입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:164
+#: ../../source/tutorial_select_menus.rst:164
 msgid ""
 "``selected.author == ctx.author`` - Checks that the selection was made by"
 " the user of the command."
 msgstr "``selected.author == ctx.author`` - 명령어를 사용한 사용자가 선택했는지 확인합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:166
+#: ../../source/tutorial_select_menus.rst:166
 msgid ""
 "``check`` must be a regular function without ``async``, and is passed "
 "without parentheses (``check=check``). Defining it inside the command "
@@ -437,7 +437,7 @@ msgstr ""
 "전달합니다(``check=check``). 명령어 안에서 정의하면 ``message``\\ 와 ``ctx``\\ 에 접근할 수 "
 "있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:169
+#: ../../source/tutorial_select_menus.rst:169
 msgid ""
 "If another user uses the menu, no response is sent and Discord displays "
 "that the interaction failed. To respond in this case, see "
@@ -446,11 +446,11 @@ msgstr ""
 "다른 사용자가 메뉴를 사용하면 응답이 전송되지 않으므로 해당 사용자에게 상호작용 실패가 표시됩니다. 이 경우에 응답하는 방법은 "
 ":doc:`tutorial_errors`\\ 를 참고합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:173
+#: ../../source/tutorial_select_menus.rst:173
 msgid "Setting a timeout"
 msgstr "제한 시간 설정하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:175
+#: ../../source/tutorial_select_menus.rst:175
 msgid ""
 "``timeout`` specifies the maximum time to wait in seconds. If it is "
 "exceeded, ``asyncio.TimeoutError`` is raised. Without a ``timeout``, the "
@@ -459,7 +459,7 @@ msgstr ""
 "``timeout``\\ 에는 최대 대기 시간을 초 단위로 지정합니다. 시간을 초과하면 ``asyncio.TimeoutError``"
 " 예외가 발생합니다. ``timeout``\\ 을 지정하지 않으면 봇이 종료될 때까지 대기합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:178
+#: ../../source/tutorial_select_menus.rst:178
 msgid ""
 "In the example, :meth:`ctx.edit() <InteractionContext.edit>` edits the "
 "response of the command, and ``components=[]`` removes the menu. "
@@ -470,11 +470,11 @@ msgstr ""
 "``components=[]``\\ 로 메뉴를 제거합니다. ``ctx.edit()``\\ 는 15분 동안만 사용할 수 있으므로 "
 "``timeout``\\ 은 15분보다 짧게 설정해야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:182
+#: ../../source/tutorial_select_menus.rst:182
 msgid "Responding to the selection"
 msgstr "선택에 응답하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:184
+#: ../../source/tutorial_select_menus.rst:184
 msgid ""
 "Like a button click, a selection requires a response within 3 seconds. "
 "``ctx`` is the context of the command, which has already been responded "
@@ -488,7 +488,7 @@ msgstr ""
 "``ctx.edit()``\\ 를 사용하면 메시지는 전송되거나 수정되지만 디스코드에 상호작용 실패가 표시되며, 터미널에는 오류가 "
 "출력되지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:191
+#: ../../source/tutorial_select_menus.rst:191
 msgid ""
 "Restart the bot, run ``/order`` and select **Green tea**. The content "
 "changes to \"One green tea, please!\" and the menu is removed. If nothing"
@@ -498,19 +498,19 @@ msgstr ""
 "봇을 다시 실행하고 ``/order``\\ 를 사용한 뒤 **녹차**\\ 를 선택하면 메시지의 내용이 \"녹차 한 잔 "
 "주문했습니다!\"로 변경되고 메뉴가 제거됩니다. 30초 동안 선택하지 않으면 내용이 \"주문하지 않았습니다.\"로 변경됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:196
+#: ../../source/tutorial_select_menus.rst:196
 msgid "The menu of ``/order``"
 msgstr "``/order``\\ 의 선택 메뉴"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:199
+#: ../../source/tutorial_select_menus.rst:199
 msgid "Complete code"
 msgstr "전체 코드"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:201
+#: ../../source/tutorial_select_menus.rst:201
 msgid "bot.py"
 msgstr "bot.py"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:201
+#: ../../source/tutorial_select_menus.rst:201
 #, python-brace-format
 msgid ""
 "import asyncio\n"

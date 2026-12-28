@@ -20,11 +20,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_components.rst:2
+#: ../../source/api_components.rst:2
 msgid "Components"
 msgstr "컴포넌트"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_components.rst:6
+#: ../../source/api_components.rst:6
 msgid ""
 "Components are the buttons, select menus and layout elements of a "
 "message. They are passed as a list to the ``components`` argument of "
@@ -33,7 +33,7 @@ msgstr ""
 "컴포넌트는 메시지의 버튼, 선택 메뉴, 레이아웃 요소입니다. :meth:`InteractionContext.send` 등의 "
 "메서드에서 ``components`` 인수에 리스트로 전달합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_components.rst:9
+#: ../../source/api_components.rst:9
 msgid "Handling components"
 msgstr "컴포넌트 처리"
 
@@ -123,7 +123,7 @@ msgstr "처리할 컴포넌트의 클래스입니다. 모든 컴포넌트를 처
 msgid "Optional[Type[Components]]"
 msgstr "Optional[Type[Components]]"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_components.rst:18
+#: ../../source/api_components.rst:18
 msgid "Buttons"
 msgstr "버튼"
 
@@ -227,7 +227,7 @@ msgstr ":class:`Button`\\ 과 :class:`OverflowMenu`\\ 를 합쳐 최대 5개 또
 msgid "list[Components]"
 msgstr "list[Components]"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_components.rst:26
+#: ../../source/api_components.rst:26
 msgid "Select menus"
 msgstr "선택 메뉴"
 
@@ -423,7 +423,7 @@ msgid ""
 "``True``. Only available in modals."
 msgstr "모달을 제출하기 위해 반드시 선택해야 하는지 여부입니다. 기본값은 ``True``\\ 입니다. 모달에서만 사용할 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_components.rst:54
+#: ../../source/api_components.rst:54
 msgid "Overflow menus"
 msgstr "오버플로 메뉴"
 
@@ -511,11 +511,11 @@ msgstr "유니코드 이모지, ``<:name:id>`` 형식의 문자열 또는 이모
 msgid "Whether the item is disabled."
 msgstr "항목을 비활성화할지 여부입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_components.rst:64
+#: ../../source/api_components.rst:64
 msgid "Layout and media"
 msgstr "레이아웃과 미디어"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_components.rst:66
+#: ../../source/api_components.rst:66
 msgid ""
 "These components require Components V2. A message that contains one of "
 "them cannot have ``content`` or embeds."
@@ -756,7 +756,7 @@ msgstr "dict | None"
 msgid "The ID of the attachment, if the media was uploaded."
 msgstr "업로드한 미디어의 첨부 파일 ID입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_components.rst:95
+#: ../../source/api_components.rst:95
 msgid "Processing received components"
 msgstr "수신한 컴포넌트 처리"
 

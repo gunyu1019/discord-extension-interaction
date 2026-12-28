@@ -20,11 +20,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_commands.rst:2
+#: ../../source/api_commands.rst:2
 msgid "Commands"
 msgstr "명령어"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_commands.rst:6
+#: ../../source/api_commands.rst:6
 msgid ""
 "Commands are defined with decorators and registered with "
 ":meth:`Client.add_interaction_command`. The decorators return objects of "
@@ -33,7 +33,7 @@ msgstr ""
 "명령어는 데코레이터로 정의하고 :meth:`Client.add_interaction_command`\\ 로 등록합니다. 데코레이터는"
 " 이 문서에서 설명하는 클래스의 객체를 반환합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_commands.rst:9
+#: ../../source/api_commands.rst:9
 msgid "Decorators"
 msgstr "데코레이터"
 
@@ -310,11 +310,11 @@ msgstr "길이 또는 파일 형식이 올바르지 않은 경우"
 msgid "``channel_type`` and ``channel_types`` are used together."
 msgstr "``channel_type``\\ 과 ``channel_types``\\ 를 함께 사용한 경우"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_commands.rst:18
+#: ../../source/api_commands.rst:18
 msgid "Command classes"
 msgstr "명령어 클래스"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_commands.rst:20
+#: ../../source/api_commands.rst:20
 msgid ""
 "Objects of these classes are created by the decorators. The methods are "
 "decorators that add further elements to a command."
@@ -770,7 +770,7 @@ msgstr ":func:`message`\\ 로 생성된 메시지 명령어입니다."
 msgid "Also has the attributes of :class:`ContextMenu`."
 msgstr ":class:`ContextMenu`\\ 의 속성도 포함합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_commands.rst:47
+#: ../../source/api_commands.rst:47
 msgid "Options"
 msgstr "옵션"
 
@@ -961,11 +961,11 @@ msgstr ""
 "함수에는 :class:`discord.Member`, :class:`discord.User`, "
 ":class:`discord.Role` 중 하나가 전달됩니다. 이 클래스는 타입 힌트로만 사용합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_commands.rst:59
+#: ../../source/api_commands.rst:59
 msgid "Registered commands"
 msgstr "등록된 명령어"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_commands.rst:61
+#: ../../source/api_commands.rst:61
 msgid ""
 "These classes represent the commands registered on Discord, which are "
 "returned by :meth:`Client.fetch_commands`."

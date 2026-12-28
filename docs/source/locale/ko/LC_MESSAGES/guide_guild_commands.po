@@ -20,75 +20,75 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:2
+#: ../../source/guide_guild_commands.rst:2
 msgid "Guild commands"
 msgstr "서버 명령어"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:6
+#: ../../source/guide_guild_commands.rst:6
 msgid ""
 "Registers commands only in specific servers, and adds or removes servers "
 "while the bot is running."
 msgstr "특정 서버에만 명령어를 등록하고, 봇이 실행되는 동안 대상 서버를 추가하거나 제거합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:8
+#: ../../source/guide_guild_commands.rst:8
 msgid ""
 "**Global command** - Available in all servers in which the bot is "
 "installed"
 msgstr "**전역 명령어** - 봇이 설치된 모든 서버에서 사용할 수 있는 명령어"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:9
+#: ../../source/guide_guild_commands.rst:9
 msgid ""
 "**Guild command** - Registered in specific servers and displayed only to "
 "their members"
 msgstr "**서버 명령어** - 특정 서버에만 등록되어 해당 서버의 멤버에게만 표시되는 명령어"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:12
+#: ../../source/guide_guild_commands.rst:12
 msgid "Registration methods"
 msgstr "등록 방식"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:18
+#: ../../source/guide_guild_commands.rst:18
 msgid "Purpose"
 msgstr "용도"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:19
+#: ../../source/guide_guild_commands.rst:19
 msgid "Method"
 msgstr "방식"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:20
+#: ../../source/guide_guild_commands.rst:20
 msgid "Commands for fixed servers, such as a staff server"
 msgstr "운영진 서버 등 고정된 서버에서 사용하는 명령어"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:21
+#: ../../source/guide_guild_commands.rst:21
 msgid ":meth:`Client.add_interaction_guild_command`"
 msgstr ":meth:`Client.add_interaction_guild_command`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:22
+#: ../../source/guide_guild_commands.rst:22
 msgid "Testing a command before the release"
 msgstr "공개하기 전 테스트하는 명령어"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:23
+#: ../../source/guide_guild_commands.rst:23
 msgid ":meth:`Client.add_interaction_guild_command` with a test server"
 msgstr "테스트 서버를 지정한 :meth:`Client.add_interaction_guild_command`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:24
+#: ../../source/guide_guild_commands.rst:24
 msgid "Commands that are enabled or disabled for each server"
 msgstr "서버별로 활성화 또는 비활성화하는 명령어"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:25
+#: ../../source/guide_guild_commands.rst:25
 msgid ":class:`GuildScope`"
 msgstr ":class:`GuildScope`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:27
+#: ../../source/guide_guild_commands.rst:27
 msgid ""
 "``global_sync_command=True`` applies only to global commands and is not "
 "required for guild commands."
 msgstr "``global_sync_command=True``\\ 는 전역 명령어에만 적용되는 설정이므로 서버 명령어에는 필요하지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:30
+#: ../../source/guide_guild_commands.rst:30
 msgid "Registering commands in fixed servers"
 msgstr "고정된 서버에 등록하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:32
+#: ../../source/guide_guild_commands.rst:32
 #, python-brace-format
 msgid ""
 "STAFF_SERVER = 123456789012345678\n"
@@ -113,11 +113,11 @@ msgstr ""
 "\n"
 "client.add_interaction_guild_command(usage, STAFF_SERVER)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:44
+#: ../../source/guide_guild_commands.rst:44
 msgid "``/usage`` is displayed only in the specified server."
 msgstr "``/usage``\\ 는 지정한 서버의 명령어 목록에만 표시됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:46
+#: ../../source/guide_guild_commands.rst:46
 msgid ""
 "The server is specified by its ID or as a :class:`discord.Guild`. To copy"
 " the ID, enable **Developer Mode** under **Advanced** in the user "
@@ -127,23 +127,23 @@ msgstr ""
 "서버는 ID 또는 :class:`discord.Guild` 객체로 지정합니다. 서버 ID는 디스코드 사용자 설정의 **고급**\\ "
 "에서 **개발자 모드**\\ 를 활성화한 뒤, 서버를 우클릭하고 **서버 ID 복사하기**\\ 를 선택하여 확인합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:50
+#: ../../source/guide_guild_commands.rst:50
 msgid "**Copy Server ID** in the menu of a server"
 msgstr "서버 메뉴의 **서버 ID 복사하기**"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:52
+#: ../../source/guide_guild_commands.rst:52
 msgid ""
 "The command is registered when the bot is ready, or immediately if the "
 "bot is already running."
 msgstr "명령어는 봇이 준비되면 등록됩니다. 봇이 이미 실행 중이면 즉시 등록됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:53
+#: ../../source/guide_guild_commands.rst:53
 msgid ""
 "To register a command in multiple servers, call the method for each "
 "server."
 msgstr "여러 서버에 등록하려면 서버마다 메서드를 호출합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:54
+#: ../../source/guide_guild_commands.rst:54
 msgid ""
 "To remove a command while the bot is running, call "
 ":meth:`Client.remove_interaction_guild_command` with the same arguments."
@@ -151,7 +151,7 @@ msgstr ""
 "봇이 실행되는 동안 명령어를 제거하려면 같은 인수로 "
 ":meth:`Client.remove_interaction_guild_command`\\ 를 호출합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:55
+#: ../../source/guide_guild_commands.rst:55
 msgid ""
 "Do not combine the method with :meth:`Client.add_interaction_command` for"
 " the same command. The command would be displayed twice in the server."
@@ -159,15 +159,15 @@ msgstr ""
 "같은 명령어에 :meth:`Client.add_interaction_command`\\ 를 함께 사용하지 않습니다. 함께 사용하면 "
 "해당 서버에 명령어가 중복으로 표시됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:58
+#: ../../source/guide_guild_commands.rst:58
 msgid "Testing new commands"
 msgstr "새 명령어 테스트하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:60
+#: ../../source/guide_guild_commands.rst:60
 msgid "Register a command only in a test server to test it before it is released."
 msgstr "테스트 서버에만 명령어를 등록하면 공개하기 전에 동작을 확인할 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:62
+#: ../../source/guide_guild_commands.rst:62
 msgid ""
 "TEST_SERVER = 234567890123456789\n"
 "\n"
@@ -191,7 +191,7 @@ msgstr ""
 "client.add_interaction_guild_command(quiz, TEST_SERVER)\n"
 "client.set_sync_command(interaction.SyncCommand(), scope=TEST_SERVER)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:75
+#: ../../source/guide_guild_commands.rst:75
 msgid ""
 "To release the command, replace ``add_interaction_guild_command(quiz, "
 "TEST_SERVER)`` with ``add_interaction_command(quiz)``."
@@ -199,7 +199,7 @@ msgstr ""
 "명령어를 공개하려면 ``add_interaction_guild_command(quiz, TEST_SERVER)``\\ 를 "
 "``add_interaction_command(quiz)``\\ 로 변경합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:77
+#: ../../source/guide_guild_commands.rst:77
 msgid ""
 "The last line deletes the commands of the test server that are not "
 "defined in the code each time the bot starts. Keep it after the release. "
@@ -213,11 +213,11 @@ msgstr ""
 "``/quiz``\\ 와 전역 명령어가 함께 표시됩니다. ``SyncCommand``\\ 에 대한 자세한 내용은 "
 ":doc:`guide_synchronization`\\ 를 참고합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:82
+#: ../../source/guide_guild_commands.rst:82
 msgid "Enabling commands per server"
 msgstr "서버별로 활성화하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:84
+#: ../../source/guide_guild_commands.rst:84
 msgid ""
 "A :class:`GuildScope` associates a set of servers with a set of commands."
 " When a server is added, all commands defined with this ``scope`` are "
@@ -226,7 +226,7 @@ msgstr ""
 ":class:`GuildScope`\\ 는 여러 서버와 여러 명령어를 하나의 단위로 묶습니다. 서버를 추가하면 해당 "
 "``scope``\\ 로 정의한 모든 명령어가 서버에 등록됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:87
+#: ../../source/guide_guild_commands.rst:87
 #, python-brace-format
 msgid ""
 "music = interaction.GuildScope()\n"
@@ -261,7 +261,7 @@ msgstr ""
 "client.add_interaction_command(play)\n"
 "client.add_interaction_command(stop)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:105
+#: ../../source/guide_guild_commands.rst:105
 msgid ""
 "The scope in the example has no servers, so the commands are not "
 "registered yet. With ``interaction.GuildScope([STAFF_SERVER, "
@@ -272,13 +272,13 @@ msgstr ""
 "``interaction.GuildScope([STAFF_SERVER, TEST_SERVER])``\\ 와 같이 서버를 지정하면 "
 "봇이 준비되었을 때 두 서버에 명령어가 등록됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:108
+#: ../../source/guide_guild_commands.rst:108
 msgid ""
 "The following global command enables or disables the feature for each "
 "server."
 msgstr "다음은 서버별로 기능을 활성화하거나 비활성화하는 전역 명령어입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:110
+#: ../../source/guide_guild_commands.rst:110
 msgid ""
 "@interaction.command(name=\"music\", description=\"Turn the music "
 "commands on or off\")\n"
@@ -324,62 +324,62 @@ msgstr ""
 "\n"
 "client.add_interaction_command(switch_music)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:131
+#: ../../source/guide_guild_commands.rst:131
 msgid ""
 "Both methods send multiple requests to Discord, so the response is "
 "deferred first. The following table shows the results for two servers A "
 "and B."
 msgstr "두 메서드는 디스코드에 여러 번 요청을 전송하므로 먼저 응답을 지연합니다. 서버 A와 B에 대한 실행 결과는 다음과 같습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:138
+#: ../../source/guide_guild_commands.rst:138
 msgid "Operation"
 msgstr "동작"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:139
+#: ../../source/guide_guild_commands.rst:139
 msgid "Server A"
 msgstr "서버 A"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:140
+#: ../../source/guide_guild_commands.rst:140
 msgid "Server B"
 msgstr "서버 B"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:141
+#: ../../source/guide_guild_commands.rst:141
 msgid "``await music.add_guild(A)``"
 msgstr "``await music.add_guild(A)``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:142
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:146
+#: ../../source/guide_guild_commands.rst:142
+#: ../../source/guide_guild_commands.rst:146
 msgid "``/play`` and ``/stop`` are registered"
 msgstr "``/play``, ``/stop`` 등록"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:143
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:145
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:152
+#: ../../source/guide_guild_commands.rst:143
+#: ../../source/guide_guild_commands.rst:145
+#: ../../source/guide_guild_commands.rst:152
 msgid "No change"
 msgstr "변경 없음"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:144
+#: ../../source/guide_guild_commands.rst:144
 msgid "``await music.add_guild(B)``"
 msgstr "``await music.add_guild(B)``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:147
+#: ../../source/guide_guild_commands.rst:147
 msgid "Registering ``/skip`` with ``scope=music`` on the client"
 msgstr "``scope=music``\\ 인 ``/skip``\\ 을 클라이언트에 등록"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:148
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:149
+#: ../../source/guide_guild_commands.rst:148
+#: ../../source/guide_guild_commands.rst:149
 msgid "``/skip`` is registered"
 msgstr "``/skip`` 등록"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:150
+#: ../../source/guide_guild_commands.rst:150
 msgid "``await music.remove_guild(A)``"
 msgstr "``await music.remove_guild(A)``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:151
+#: ../../source/guide_guild_commands.rst:151
 msgid "All three commands are deleted"
 msgstr "세 명령어 모두 삭제"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:154
+#: ../../source/guide_guild_commands.rst:154
 msgid ""
 "After :meth:`GuildScope.remove_guild`, the commands are not executed in "
 "the server, even if deleting them from Discord failed."
@@ -387,17 +387,17 @@ msgstr ""
 ":meth:`GuildScope.remove_guild`\\ 를 호출하면 디스코드에서 삭제하지 못한 경우에도 해당 서버에서 명령어가"
 " 실행되지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:155
+#: ../../source/guide_guild_commands.rst:155
 msgid ""
 "``music.guilds`` is a tuple of server IDs, and ``music.commands`` is a "
 "tuple of commands."
 msgstr "``music.guilds``\\ 는 서버 ID의 튜플, ``music.commands``\\ 는 명령어의 튜플입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:158
+#: ../../source/guide_guild_commands.rst:158
 msgid "Checking the registration result"
 msgstr "등록 결과 확인하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:160
+#: ../../source/guide_guild_commands.rst:160
 msgid ""
 ":meth:`GuildScope.add_guild` and :meth:`GuildScope.remove_guild` return a"
 " :class:`SyncResult`. ``failures`` is a list of the failed commands. The "
@@ -409,7 +409,7 @@ msgstr ""
 "``item.key.name``, 원인은 ``error``\\ 로 확인합니다. 일부 명령어가 실패해도 나머지 명령어는 정상적으로 "
 "처리됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:163
+#: ../../source/guide_guild_commands.rst:163
 msgid ""
 "Failed commands are not retried automatically. If the method is called "
 "again, ``add_guild()`` registers the missing commands and "
@@ -420,17 +420,17 @@ msgstr ""
 "등록하고, ``remove_guild()``\\ 는 남은 명령어를 삭제합니다. 실패 내역은 로그에 기록되고 이벤트로도 전달됩니다. "
 ":doc:`guide_synchronization`\\ 를 참고합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:166
+#: ../../source/guide_guild_commands.rst:166
 msgid "In the following cases an exception is raised and the server is not added."
 msgstr "다음과 같은 경우 예외가 발생하며 서버가 추가되지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:168
+#: ../../source/guide_guild_commands.rst:168
 msgid ""
 ":exc:`CommandRegistrationError` - The server already has another command "
 "of the bot with the same name."
 msgstr ":exc:`CommandRegistrationError` - 해당 서버에 이름이 같은 다른 명령어가 이미 등록되어 있는 경우"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:169
+#: ../../source/guide_guild_commands.rst:169
 msgid ""
 "``RuntimeError`` - The bot is not logged in. ``add_guild()`` can be "
 "called from a function with ``@client.multiple_setup_hook()`` at the "
@@ -441,17 +441,17 @@ msgstr ""
 "``@client.multiple_setup_hook()``\\ 으로 등록한 함수부터 호출할 수 있습니다. 미리 알고 있는 서버는 "
 "``GuildScope([...])``\\ 에 지정합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:172
+#: ../../source/guide_guild_commands.rst:172
 msgid "Using guild commands in a cog"
 msgstr "Cog에서 사용하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:174
+#: ../../source/guide_guild_commands.rst:174
 msgid ""
 "If the class has the attribute ``scope``, all commands of the cog are "
 "registered with this scope."
 msgstr "클래스에 ``scope`` 속성을 정의하면 Cog의 모든 명령어에 적용됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:176
+#: ../../source/guide_guild_commands.rst:176
 #, python-brace-format
 msgid ""
 "class Birthdays:\n"
@@ -478,11 +478,11 @@ msgstr ""
 "\n"
 "client.add_interaction_cog(Birthdays())"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:190
+#: ../../source/guide_guild_commands.rst:190
 msgid "The scope is accessible through :attr:`Client.cog`."
 msgstr "다른 코드에서는 :attr:`Client.cog`\\ 를 통해 ``scope``\\ 에 접근합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:192
+#: ../../source/guide_guild_commands.rst:192
 msgid ""
 "async def turn_on_birthdays(guild: discord.Guild):\n"
 "    await client.cog[\"Birthdays\"].scope.add_guild(guild)"
@@ -490,7 +490,7 @@ msgstr ""
 "async def turn_on_birthdays(guild: discord.Guild):\n"
 "    await client.cog[\"Birthdays\"].scope.add_guild(guild)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:197
+#: ../../source/guide_guild_commands.rst:197
 msgid ""
 "``scope`` specified on a command takes precedence. "
 "``scope=interaction.GlobalScope()`` defines a global command."
@@ -498,7 +498,7 @@ msgstr ""
 "명령어에 지정한 ``scope``\\ 가 우선 적용됩니다. ``scope=interaction.GlobalScope()``\\ 로 "
 "지정하면 전역 명령어로 등록됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:198
+#: ../../source/guide_guild_commands.rst:198
 msgid ""
 "Without the attribute, the commands are global, and ``scope`` is a "
 ":class:`GlobalScope`, which has no ``add_guild()``."
@@ -506,23 +506,23 @@ msgstr ""
 "속성을 정의하지 않으면 전역 명령어로 등록됩니다. 이때 ``scope``\\ 는 :class:`GlobalScope`\\ 이며 "
 "``add_guild()``\\ 를 제공하지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:199
+#: ../../source/guide_guild_commands.rst:199
 msgid ""
 "The attribute must be set before ``add_interaction_cog()`` is called. "
 "Later assignments have no effect."
 msgstr "``add_interaction_cog()``\\ 를 호출하기 전에 속성을 설정해야 합니다. 이후에 변경한 값은 적용되지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:200
+#: ../../source/guide_guild_commands.rst:200
 msgid ""
 "The servers of a scope are kept when the :doc:`extension "
 "<guide_extensions>` is reloaded."
 msgstr ":doc:`확장 <guide_extensions>`\\ 을 다시 불러와도 ``GuildScope``\\ 의 서버 목록은 유지됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:203
+#: ../../source/guide_guild_commands.rst:203
 msgid "Storing the servers"
 msgstr "서버 목록 저장하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:205
+#: ../../source/guide_guild_commands.rst:205
 msgid ""
 "A ``GuildScope`` does not store its servers. After a restart, it contains"
 " only the servers specified in the code. If servers are added while the "
@@ -531,7 +531,7 @@ msgstr ""
 "``GuildScope``\\ 는 서버 목록을 저장하지 않으므로, 봇을 다시 실행하면 코드에 지정한 서버만 포함됩니다. 실행 중에 "
 "서버를 추가하는 경우 서버 ID를 파일 등에 저장해야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:208
+#: ../../source/guide_guild_commands.rst:208
 msgid ""
 "import json\n"
 "import pathlib\n"
@@ -569,7 +569,7 @@ msgstr ""
 "\n"
 "music = interaction.GuildScope(load_servers())"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:228
+#: ../../source/guide_guild_commands.rst:228
 msgid ""
 "The last line replaces ``music = interaction.GuildScope()``. Call "
 "``save_servers()`` after each ``add_guild()`` and ``remove_guild()``, and"
@@ -579,7 +579,7 @@ msgstr ""
 "``save_servers()``\\ 는 ``add_guild()``\\ 와 ``remove_guild()``\\ 를 호출한 뒤, "
 "그리고 ``on_guild_remove`` 리스너에서 호출합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:230
+#: ../../source/guide_guild_commands.rst:230
 msgid ""
 "If the data must be loaded asynchronously, such as from a database, call "
 "``add_guild()`` for each server in a function registered with "
@@ -589,7 +589,7 @@ msgstr ""
 "<Client.multiple_setup_hook>`\\ 으로 등록한 함수에서 서버마다 ``add_guild()``\\ 를 "
 "호출합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:232
+#: ../../source/guide_guild_commands.rst:232
 msgid ""
 "When the bot starts, the client compares the registered commands of each "
 "server with the code and sends only new or changed commands. Commands "
@@ -601,7 +601,7 @@ msgstr ""
 "변경하거나 삭제한 명령어는 서버에 남아 있지만 실행되지 않습니다. 봇을 시작할 때 이러한 명령어를 삭제하려면 "
 "``GuildScope``\\ 를 생성하는 코드 아래에 다음 코드를 추가합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:235
+#: ../../source/guide_guild_commands.rst:235
 msgid ""
 "for server in music.guilds:\n"
 "    client.set_sync_command(interaction.SyncCommand(), scope=server)"
@@ -609,23 +609,23 @@ msgstr ""
 "for server in music.guilds:\n"
 "    client.set_sync_command(interaction.SyncCommand(), scope=server)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:241
+#: ../../source/guide_guild_commands.rst:241
 msgid "Leaving a server"
 msgstr "봇이 서버에서 나간 경우"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:247
+#: ../../source/guide_guild_commands.rst:247
 msgid "Situation"
 msgstr "상황"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:248
+#: ../../source/guide_guild_commands.rst:248
 msgid "Behavior of the client"
 msgstr "클라이언트의 동작"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:249
+#: ../../source/guide_guild_commands.rst:249
 msgid "The bot is removed from the server, or the server is deleted"
 msgstr "봇이 서버에서 나가거나 추방된 경우, 서버가 삭제된 경우"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:250
+#: ../../source/guide_guild_commands.rst:250
 msgid ""
 "Removes the server from all scopes, and the commands added with "
 "``add_interaction_guild_command()``. Calling ``remove_guild()`` is not "
@@ -634,11 +634,11 @@ msgstr ""
 "모든 ``GuildScope``\\ 와 ``add_interaction_guild_command()``\\ 로 등록한 명령어에서 "
 "해당 서버를 제거합니다. ``remove_guild()``\\ 를 호출하지 않아도 됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:251
+#: ../../source/guide_guild_commands.rst:251
 msgid "The bot is invited to the server again"
 msgstr "봇이 서버에 다시 초대된 경우"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:252
+#: ../../source/guide_guild_commands.rst:252
 msgid ""
 "None. To register the commands again, call ``add_guild()`` in a listener "
 "for ``on_guild_join``."
@@ -646,15 +646,15 @@ msgstr ""
 "자동으로 등록하지 않습니다. 명령어를 다시 등록하려면 ``on_guild_join`` 리스너에서 ``add_guild()``\\ 를"
 " 호출합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:253
+#: ../../source/guide_guild_commands.rst:253
 msgid "The server is temporarily unavailable due to an outage of Discord"
 msgstr "디스코드 장애로 서버를 일시적으로 사용할 수 없는 경우"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:254
+#: ../../source/guide_guild_commands.rst:254
 msgid "None. The server remains in the scope."
 msgstr "서버가 ``GuildScope``\\ 에 유지됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:256
+#: ../../source/guide_guild_commands.rst:256
 msgid ""
 "The first case requires the intent ``guilds``, which is included in "
 "``discord.Intents.default()``. If the bot is removed while it is offline,"
@@ -665,11 +665,11 @@ msgstr ""
 " 오프라인일 때 추방된 경우 클라이언트에 전달되지 않으므로 다음에 시작할 때 등록이 실패합니다. 이 경우 저장된 서버 ID를 "
 "삭제합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:260
+#: ../../source/guide_guild_commands.rst:260
 msgid "Using the same name"
 msgstr "이름이 같은 명령어"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:262
+#: ../../source/guide_guild_commands.rst:262
 msgid ""
 "A global command and a guild command can have the same name. The guild "
 "command does not replace the global command: both are displayed in the "
@@ -678,7 +678,7 @@ msgstr ""
 "전역 명령어와 서버 명령어는 이름이 같을 수 있습니다. 서버 명령어가 전역 명령어를 대체하지 않으며, 서버에 두 명령어가 모두 "
 "표시되고 사용자가 선택한 명령어가 실행됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:263
+#: ../../source/guide_guild_commands.rst:263
 msgid ""
 "If a function is used for both, distinguish them with "
 "``ctx.command_guild_id``. It is the server ID for a guild command and "
@@ -687,7 +687,7 @@ msgstr ""
 "하나의 함수를 양쪽에 사용하는 경우 ``ctx.command_guild_id``\\ 로 구분합니다. 서버 명령어이면 서버 ID, "
 "전역 명령어이면 ``None``\\ 입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:264
+#: ../../source/guide_guild_commands.rst:264
 msgid ""
 "Two scopes can contain commands with the same name if they have no server"
 " in common. This allows a different implementation for each server."
@@ -695,7 +695,7 @@ msgstr ""
 "두 ``GuildScope``\\ 에 공통된 서버가 없으면 같은 이름의 명령어를 등록할 수 있습니다. 이를 통해 서버별로 다르게 "
 "동작하는 명령어를 구현할 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:265
+#: ../../source/guide_guild_commands.rst:265
 msgid ""
 "If the name would be duplicated in a server, adding the command or the "
 "server raises a :exc:`CommandRegistrationError`."
@@ -703,17 +703,17 @@ msgstr ""
 "한 서버에서 이름이 중복되면 명령어 또는 서버를 추가할 때 :exc:`CommandRegistrationError`\\ 가 "
 "발생합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:268
+#: ../../source/guide_guild_commands.rst:268
 msgid "Limits"
 msgstr "제한 사항"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:270
+#: ../../source/guide_guild_commands.rst:270
 msgid ""
 "Each server can have 100 slash commands, 15 user commands and 15 message "
 "commands, not including global commands."
 msgstr "전역 명령어를 제외하고 서버마다 슬래시 명령어 100개, 사용자 명령어 15개, 메시지 명령어 15개까지 등록할 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:271
+#: ../../source/guide_guild_commands.rst:271
 msgid ""
 "Up to 200 commands per server can be created per day. Removing and adding"
 " a server of a scope with 10 commands creates 10 commands."
@@ -721,7 +721,7 @@ msgstr ""
 "서버마다 하루에 최대 200개의 명령어를 생성할 수 있습니다. 명령어가 10개인 ``GuildScope``\\ 에서 서버를 제거한 "
 "뒤 다시 추가하면 10개를 생성한 것으로 계산됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:272
+#: ../../source/guide_guild_commands.rst:272
 msgid ""
 "``guild_only()``, ``has_permission()`` and ``nsfw()`` are used in the "
 "same way as for global commands. See :doc:`guide_permissions`."
@@ -729,7 +729,7 @@ msgstr ""
 "``guild_only()``, ``has_permission()``, ``nsfw()``\\ 는 전역 명령어와 동일하게 "
 "사용합니다. :doc:`guide_permissions`\\ 을 참고합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:273
+#: ../../source/guide_guild_commands.rst:273
 msgid ""
 "``context()`` with ``dm`` or ``private``, and ``install()``, are only "
 "available for global commands. For guild commands, a ``TypeError`` is "
@@ -738,11 +738,11 @@ msgstr ""
 "``dm`` 또는 ``private``\\ 을 허용하는 ``context()``\\ 와 ``install()``\\ 은 전역 "
 "명령어에만 사용할 수 있습니다. 서버 명령어에 사용하면 ``TypeError``\\ 가 발생합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:276
+#: ../../source/guide_guild_commands.rst:276
 msgid "See also"
 msgstr "관련 문서"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:278
+#: ../../source/guide_guild_commands.rst:278
 msgid ":doc:`api_sync` - Reference of ``GuildScope`` and ``SyncResult``"
 msgstr ":doc:`api_sync` - ``GuildScope``\\ 와 ``SyncResult`` 레퍼런스"
 

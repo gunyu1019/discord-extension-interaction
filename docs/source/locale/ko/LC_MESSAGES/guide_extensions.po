@@ -20,11 +20,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:2
+#: ../../source/guide_extensions.rst:2
 msgid "Extensions"
 msgstr "확장"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:6
+#: ../../source/guide_extensions.rst:6
 msgid ""
 "An extension is a Python file with commands, listeners and handlers that "
 "is loaded by the client. Extensions can be loaded by folder, receive "
@@ -33,15 +33,15 @@ msgstr ""
 "확장(Extension)은 명령어, 리스너, 핸들러를 정의한 파이썬 파일로, 클라이언트에서 불러와 사용합니다. 폴더 단위로 "
 "불러오거나 인수를 전달할 수 있으며, 봇이 실행되는 동안 다시 불러올 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:9
+#: ../../source/guide_extensions.rst:9
 msgid "Creating an extension"
 msgstr "확장 생성하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:11
+#: ../../source/guide_extensions.rst:11
 msgid "cogs/greetings.py"
 msgstr "cogs/greetings.py"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:11
+#: ../../source/guide_extensions.rst:11
 #, python-brace-format
 msgid ""
 "from discord.ext import interaction\n"
@@ -70,7 +70,7 @@ msgstr ""
 "def setup(client: interaction.Client):\n"
 "    client.add_interaction_cog(Greetings())"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:26
+#: ../../source/guide_extensions.rst:26
 msgid ""
 "``client.load_extension(\"cogs.greetings\")`` executes the file and calls"
 " its function ``setup``. The name is specified in the same format as in "
@@ -81,7 +81,7 @@ msgstr ""
 "``setup`` 함수를 호출합니다. 이름은 import 구문과 같은 형식으로 ``.py``\\ 를 제외하고 지정합니다. 단계별 "
 "예제는 :doc:`tutorial_cogs`\\ 를 참고합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:29
+#: ../../source/guide_extensions.rst:29
 msgid ""
 "``setup`` can register cogs, commands, component and modal handlers, "
 "listeners and startup tasks, and load other extensions."
@@ -89,7 +89,7 @@ msgstr ""
 "``setup``\\ 에서는 Cog, 명령어, 컴포넌트와 모달 핸들러, 리스너, 시작 작업을 등록하고 다른 확장을 불러올 수 "
 "있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:30
+#: ../../source/guide_extensions.rst:30
 msgid ""
 "``setup`` must be a regular function. If it is defined with ``async "
 "def``, nothing is registered, and only the warning ``RuntimeWarning: "
@@ -98,13 +98,13 @@ msgstr ""
 "``setup``\\ 은 일반 함수여야 합니다. ``async def``\\ 로 정의하면 아무것도 등록되지 않고 "
 "``RuntimeWarning: coroutine 'setup' was never awaited`` 경고만 출력됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:31
+#: ../../source/guide_extensions.rst:31
 msgid ""
 "If ``setup`` raises an exception, everything registered up to that point "
 "is removed."
 msgstr "``setup``\\ 에서 예외가 발생하면 그 전에 등록한 항목이 모두 제거됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:32
+#: ../../source/guide_extensions.rst:32
 msgid ""
 ":meth:`Client.load_extension` also supports relative names: "
 "``client.load_extension(\".greetings\", package=\"cogs\")``."
@@ -112,49 +112,49 @@ msgstr ""
 ":meth:`Client.load_extension`\\ 은 ``client.load_extension(\".greetings\","
 " package=\"cogs\")``\\ 와 같은 상대 경로 형식도 지원합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:35
+#: ../../source/guide_extensions.rst:35
 msgid "Loading a folder"
 msgstr "폴더의 확장 불러오기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:37
+#: ../../source/guide_extensions.rst:37
 msgid ""
 ":meth:`Client.load_extensions` loads all files of a folder in "
 "alphabetical order."
 msgstr ":meth:`Client.load_extensions`\\ 는 폴더에 있는 모든 파일을 이름순으로 불러옵니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:39
+#: ../../source/guide_extensions.rst:39
 msgid "client.load_extensions(\"cogs\")"
 msgstr "client.load_extensions(\"cogs\")"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:47
+#: ../../source/guide_extensions.rst:47
 msgid "File"
 msgstr "파일"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:48
+#: ../../source/guide_extensions.rst:48
 msgid "Behavior"
 msgstr "동작"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:49
+#: ../../source/guide_extensions.rst:49
 msgid "``cogs/greetings.py``"
 msgstr "``cogs/greetings.py``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:50
+#: ../../source/guide_extensions.rst:50
 msgid "Loaded as ``cogs.greetings``"
 msgstr "``cogs.greetings``\\ 로 불러옴"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:51
+#: ../../source/guide_extensions.rst:51
 msgid "``cogs/__init__.py``"
 msgstr "``cogs/__init__.py``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:52
+#: ../../source/guide_extensions.rst:52
 msgid "Skipped. The file is not required."
 msgstr "불러오지 않음. 이 파일은 없어도 됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:53
+#: ../../source/guide_extensions.rst:53
 msgid "``cogs/admin/roles.py``"
 msgstr "``cogs/admin/roles.py``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:54
+#: ../../source/guide_extensions.rst:54
 msgid ""
 "Not loaded, as subfolders are not included. Call "
 "``client.load_extensions(\"cogs.admin\")`` separately."
@@ -162,17 +162,17 @@ msgstr ""
 "불러오지 않음. 하위 폴더는 포함되지 않으므로 ``client.load_extensions(\"cogs.admin\")``\\ 을 "
 "별도로 호출합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:55
+#: ../../source/guide_extensions.rst:55
 msgid "``cogs/helpers.py`` without ``setup``"
 msgstr "``setup``\\ 이 없는 ``cogs/helpers.py``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:56
+#: ../../source/guide_extensions.rst:56
 msgid ""
 "Raises a :exc:`NoEntryPointError` and stops. Place files that are only "
 "imported in a different folder."
 msgstr ":exc:`NoEntryPointError`\\ 가 발생하고 중단됨. import만 하는 파일은 다른 폴더에 저장해야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:58
+#: ../../source/guide_extensions.rst:58
 msgid ""
 "The folder is searched relative to the executed program. To use a "
 "different location, specify it as the second argument: "
@@ -183,11 +183,11 @@ msgstr ""
 "``client.load_extensions(\"cogs\", \"/srv/my-bot\")``\\ 은 ``/srv/my-"
 "bot/cogs``\\ 의 파일을 불러옵니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:61
+#: ../../source/guide_extensions.rst:61
 msgid "Passing arguments"
 msgstr "인수 전달하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:63
+#: ../../source/guide_extensions.rst:63
 msgid ""
 "Objects shared by multiple extensions, such as a database connection, can"
 " be passed to ``load_extension()`` as keyword arguments, which are passed"
@@ -196,11 +196,11 @@ msgstr ""
 "데이터베이스 연결과 같이 여러 확장에서 공유하는 객체는 ``load_extension()``\\ 에 키워드 인수로 전달합니다. "
 "전달한 인수는 ``setup``\\ 의 같은 이름의 매개변수로 전달됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:65
+#: ../../source/guide_extensions.rst:65
 msgid "cogs/birthdays.py"
 msgstr "cogs/birthdays.py"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:65
+#: ../../source/guide_extensions.rst:65
 #, python-brace-format
 msgid ""
 "import sqlite3\n"
@@ -254,11 +254,11 @@ msgstr ""
 "def setup(client: interaction.Client, database: sqlite3.Connection):\n"
 "    client.add_interaction_cog(Birthdays(database))"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:90
+#: ../../source/guide_extensions.rst:90
 msgid "bot.py"
 msgstr "bot.py"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:90
+#: ../../source/guide_extensions.rst:90
 msgid ""
 "import sqlite3\n"
 "\n"
@@ -276,7 +276,7 @@ msgstr ""
 "    database = sqlite3.connect(\"bot.db\")\n"
 "    client.load_extension(\"cogs.birthdays\", database=database)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:101
+#: ../../source/guide_extensions.rst:101
 msgid ""
 "``load_birthdays`` is a startup task, described in the following section."
 " Asynchronous connections, which most database packages require, can be "
@@ -285,7 +285,7 @@ msgstr ""
 "``load_birthdays``\\ 는 다음 절에서 설명하는 시작 작업입니다. 대부분의 데이터베이스 패키지에 필요한 비동기 연결을"
 " 시작 작업에서 생성할 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:103
+#: ../../source/guide_extensions.rst:103
 msgid ""
 "``load_extensions()`` passes the arguments to all files. Extensions that "
 "do not use them must also accept them: ``def setup(client, **kwargs)``."
@@ -293,7 +293,7 @@ msgstr ""
 "``load_extensions()``\\ 에 전달한 인수는 모든 파일에 전달됩니다. 인수를 사용하지 않는 확장도 ``def "
 "setup(client, **kwargs)``\\ 와 같이 정의해야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:104
+#: ../../source/guide_extensions.rst:104
 msgid ""
 "``name``, ``package`` and ``directory`` are used by the methods and "
 "cannot be used as argument names."
@@ -301,11 +301,11 @@ msgstr ""
 "``name``, ``package``, ``directory``\\ 는 메서드에서 사용하는 이름이므로 인수 이름으로 사용할 수 "
 "없습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:107
+#: ../../source/guide_extensions.rst:107
 msgid "Startup tasks"
 msgstr "시작 작업 등록하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:109
+#: ../../source/guide_extensions.rst:109
 msgid ""
 "Functions registered with :meth:`@client.multiple_setup_hook() "
 "<Client.multiple_setup_hook>` are executed once when the bot starts."
@@ -313,7 +313,7 @@ msgstr ""
 ":meth:`@client.multiple_setup_hook() <Client.multiple_setup_hook>`\\ 으로 "
 "등록한 함수는 봇을 시작할 때 한 번 실행됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:111
+#: ../../source/guide_extensions.rst:111
 msgid ""
 "LOG_CHANNEL = 123456789012345678  # The ID of a channel in your server\n"
 "\n"
@@ -331,19 +331,19 @@ msgstr ""
 "    channel = client.get_partial_messageable(LOG_CHANNEL)\n"
 "    await channel.send(\"봇을 시작합니다.\")"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:121
+#: ../../source/guide_extensions.rst:121
 msgid ""
 "The message is sent once per start. In contrast, a listener for "
 "``on_ready`` can be called multiple times, for example after a reconnect."
 msgstr "메시지는 봇을 시작할 때 한 번만 전송됩니다. 반면 ``on_ready`` 리스너는 재연결 등으로 여러 번 호출될 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:123
+#: ../../source/guide_extensions.rst:123
 msgid ""
 "Multiple functions can be registered. They take no arguments and are "
 "executed one after another in the order of registration."
 msgstr "여러 함수를 등록할 수 있습니다. 인수는 전달되지 않으며, 등록한 순서대로 하나씩 실행됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:124
+#: ../../source/guide_extensions.rst:124
 msgid ""
 "The functions are executed after the login and before the connection to "
 "the gateway. Requests to Discord and ``client.user`` are available, "
@@ -352,7 +352,7 @@ msgstr ""
 "로그인한 뒤, 게이트웨이에 연결되기 전에 실행됩니다. 디스코드에 대한 요청과 ``client.user``\\ 는 사용할 수 있지만 "
 "``client.guilds``\\ 는 비어 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:125
+#: ../../source/guide_extensions.rst:125
 msgid ""
 "Do not call ``await client.wait_until_ready()``. The connection starts "
 "only after the tasks are completed, so the bot would wait indefinitely."
@@ -360,11 +360,11 @@ msgstr ""
 "``await client.wait_until_ready()``\\ 를 호출하지 않아야 합니다. 시작 작업이 완료된 후에 연결되므로"
 " 무한히 대기하게 됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:126
+#: ../../source/guide_extensions.rst:126
 msgid "If a function raises an exception, the bot does not start."
 msgstr "예외가 발생하면 봇이 시작되지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:127
+#: ../../source/guide_extensions.rst:127
 msgid ""
 "In a cog or in ``setup``, use :meth:`Client.add_setup_hook`, such as "
 "``client.add_setup_hook(self.prepare)``."
@@ -372,7 +372,7 @@ msgstr ""
 "Cog나 ``setup``\\ 에서는 ``client.add_setup_hook(self.prepare)``\\ 와 같이 "
 ":meth:`Client.add_setup_hook`\\ 을 사용합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:129
+#: ../../source/guide_extensions.rst:129
 msgid ""
 "If ``setup_hook`` is overridden in a subclass of the client, call the "
 "method of the superclass. Otherwise the startup tasks are not executed."
@@ -380,7 +380,7 @@ msgstr ""
 "클라이언트를 상속하여 ``setup_hook``\\ 을 재정의한 경우 상위 클래스의 메서드를 호출해야 합니다. 호출하지 않으면 시작"
 " 작업이 실행되지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:131
+#: ../../source/guide_extensions.rst:131
 msgid ""
 "class GuardBot(interaction.Client):\n"
 "    async def setup_hook(self):\n"
@@ -400,7 +400,7 @@ msgstr ""
 "client = GuardBot(global_sync_command=True, "
 "intents=discord.Intents.default())"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:141
+#: ../../source/guide_extensions.rst:141
 msgid ""
 "Defining ``setup_hook`` with ``@client.event`` also replaces the method. "
 "Use ``@client.multiple_setup_hook()`` instead."
@@ -408,11 +408,11 @@ msgstr ""
 "``@client.event``\\ 로 ``setup_hook``\\ 을 정의한 경우에도 메서드가 대체되므로 "
 "``@client.multiple_setup_hook()``\\ 을 사용해야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:144
+#: ../../source/guide_extensions.rst:144
 msgid "Reloading an extension"
 msgstr "확장 다시 불러오기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:146
+#: ../../source/guide_extensions.rst:146
 msgid ""
 ":meth:`Client.reload_extension` replaces a loaded extension with the "
 "current version of the file, without restarting the bot. The following "
@@ -421,7 +421,7 @@ msgstr ""
 ":meth:`Client.reload_extension`\\ 은 봇을 다시 실행하지 않고 불러온 확장을 현재 파일의 내용으로 "
 "교체합니다. 다음은 ``bot.py``\\ 에 정의하는 명령어로, 특정 서버에만 등록됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:149
+#: ../../source/guide_extensions.rst:149
 #, python-brace-format
 msgid ""
 "OWN_SERVER = interaction.GuildScope([123456789012345678])  # The ID of "
@@ -466,7 +466,7 @@ msgstr ""
 "\n"
 "client.add_interaction_command(reload)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:170
+#: ../../source/guide_extensions.rst:170
 msgid ""
 "After ``cogs/greetings.py`` is changed, run ``/reload`` with "
 "``greetings`` for ``file``. The new code is used from the next "
@@ -479,19 +479,19 @@ msgstr ""
 "\"다시 불러오지 못했습니다. Extension 'cogs.greetings' raised an error: ...\"로 응답하고 "
 "이전 코드가 유지됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:173
+#: ../../source/guide_extensions.rst:173
 msgid "An extension is reloaded in the following steps."
 msgstr "확장은 다음 순서로 다시 불러옵니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:175
+#: ../../source/guide_extensions.rst:175
 msgid "The new file is executed. If an error occurs, nothing is changed."
 msgstr "새 파일을 실행합니다. 오류가 발생하면 변경되지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:176
+#: ../../source/guide_extensions.rst:176
 msgid "The previous version is unloaded and its ``teardown`` is called."
 msgstr "이전 확장을 해제하고 ``teardown``\\ 을 호출합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:177
+#: ../../source/guide_extensions.rst:177
 msgid ""
 "The new ``setup`` is called with the original arguments. If an error "
 "occurs, the previous version is restored by calling its ``setup``."
@@ -499,20 +499,20 @@ msgstr ""
 "처음 불러올 때 전달한 인수로 새 ``setup``\\ 을 호출합니다. 오류가 발생하면 이전 확장의 ``setup``\\ 을 "
 "호출하여 복원합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:183
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:216
+#: ../../source/guide_extensions.rst:183
+#: ../../source/guide_extensions.rst:216
 msgid "Item"
 msgstr "항목"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:184
+#: ../../source/guide_extensions.rst:184
 msgid "After reloading"
 msgstr "다시 불러온 후"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:185
+#: ../../source/guide_extensions.rst:185
 msgid "Commands registered on Discord"
 msgstr "디스코드에 등록된 명령어"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:186
+#: ../../source/guide_extensions.rst:186
 msgid ""
 "Only differences are sent. If only the body of a function was changed, no"
 " request is sent. A renamed command is registered as a new command, "
@@ -521,37 +521,37 @@ msgstr ""
 "변경된 내용만 전송됩니다. 함수의 코드만 변경한 경우 요청을 전송하지 않습니다. 이름을 변경하면 새 명령어로 등록되며 서버 관리자가"
 " 설정한 권한은 유지되지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:187
+#: ../../source/guide_extensions.rst:187
 msgid "Servers of a :class:`GuildScope`"
 msgstr ":class:`GuildScope`\\ 의 서버"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:188
+#: ../../source/guide_extensions.rst:188
 msgid "Kept, including servers added while the bot was running"
 msgstr "유지(실행 중에 추가한 서버 포함)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:189
+#: ../../source/guide_extensions.rst:189
 msgid "Components of sent messages"
 msgstr "이미 전송한 메시지의 컴포넌트"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:190
+#: ../../source/guide_extensions.rst:190
 msgid "Handled by the new code"
 msgstr "새 코드로 처리"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:191
+#: ../../source/guide_extensions.rst:191
 msgid "Data of a cog, such as ``self.count``"
 msgstr "``self.count``\\ 와 같은 Cog의 데이터"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:192
+#: ../../source/guide_extensions.rst:192
 msgid ""
 "Lost, as ``setup`` creates a new instance. Store persistent data in an "
 "object passed as an argument."
 msgstr "``setup``\\ 에서 새 인스턴스를 생성하므로 초기화. 유지해야 하는 데이터는 인수로 전달한 객체에 저장합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:193
+#: ../../source/guide_extensions.rst:193
 msgid "Modules imported by the extension"
 msgstr "확장에서 import한 모듈"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:194
+#: ../../source/guide_extensions.rst:194
 msgid ""
 "Not reloaded. Changes require a restart. If the extension is a package "
 "with ``setup`` in ``__init__.py``, the modules of the package are "
@@ -560,15 +560,15 @@ msgstr ""
 "다시 불러오지 않음. 변경한 경우 봇을 다시 실행해야 합니다. ``__init__.py``\\ 에 ``setup``\\ 을 정의한 "
 "패키지이면 패키지의 모듈도 함께 다시 불러옵니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:195
+#: ../../source/guide_extensions.rst:195
 msgid "Startup tasks of the extension"
 msgstr "확장의 시작 작업"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:196
+#: ../../source/guide_extensions.rst:196
 msgid "Not executed again"
 msgstr "다시 실행되지 않음"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:200
+#: ../../source/guide_extensions.rst:200
 msgid ""
 "The methods for loading, unloading and reloading are synchronous. While "
 "the bot is running, they return before the commands on Discord are "
@@ -579,66 +579,66 @@ msgstr ""
 "실패하면 ``on_command_sync_error`` 이벤트가 발생합니다. :doc:`guide_synchronization`\\"
 " 를 참고합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:204
+#: ../../source/guide_extensions.rst:204
 msgid "Unloading an extension"
 msgstr "확장 해제하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:206
+#: ../../source/guide_extensions.rst:206
 msgid "client.unload_extension(\"cogs.greetings\")"
 msgstr "client.unload_extension(\"cogs.greetings\")"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:210
+#: ../../source/guide_extensions.rst:210
 msgid ""
 ":meth:`Client.unload_extension` removes everything that was registered in"
 " ``setup``."
 msgstr ":meth:`Client.unload_extension`\\ 은 ``setup``\\ 에서 등록한 항목을 모두 제거합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:217
+#: ../../source/guide_extensions.rst:217
 msgid "After unloading"
 msgstr "해제 후"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:218
+#: ../../source/guide_extensions.rst:218
 msgid ""
 "Cogs, commands, handlers, listeners and startup tasks registered in "
 "``setup``"
 msgstr "``setup``\\ 에서 등록한 Cog, 명령어, 핸들러, 리스너, 시작 작업"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:219
+#: ../../source/guide_extensions.rst:219
 msgid "Removed"
 msgstr "제거"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:220
+#: ../../source/guide_extensions.rst:220
 msgid "Extensions loaded in ``setup``"
 msgstr "``setup``\\ 에서 불러온 확장"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:221
+#: ../../source/guide_extensions.rst:221
 msgid "Unloaded"
 msgstr "해제"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:222
+#: ../../source/guide_extensions.rst:222
 msgid "Running functions, including those waiting with ``wait_for_component()``"
 msgstr "실행 중인 함수(``wait_for_component()``\\ 로 대기 중인 함수 포함)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:223
+#: ../../source/guide_extensions.rst:223
 msgid "Run until completion"
 msgstr "완료될 때까지 실행"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:224
+#: ../../source/guide_extensions.rst:224
 msgid "Items registered after ``setup``, such as by a command"
 msgstr "명령어 등 ``setup`` 이후에 등록한 항목"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:225
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:227
+#: ../../source/guide_extensions.rst:225
+#: ../../source/guide_extensions.rst:227
 msgid "Kept"
 msgstr "유지"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:226
+#: ../../source/guide_extensions.rst:226
 msgid ""
 "Background tasks, open connections and functions registered with "
 "``@client.event``"
 msgstr "백그라운드 작업, 열린 연결, ``@client.event``\\ 로 등록한 함수"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:229
+#: ../../source/guide_extensions.rst:229
 msgid ""
 "Synchronized commands are also deleted from Discord, including the "
 "permissions configured by administrators. To keep them, for example if "
@@ -653,11 +653,11 @@ msgstr ""
 "sync_command=False)``\\ 를 호출합니다. 이 경우 명령어는 계속 표시되지만 봇이 응답하지 않으며, 다음에 봇을 "
 "시작할 때 확장을 불러오지 않으면 ``global_sync_command=True``\\ 에 따라 삭제됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:234
+#: ../../source/guide_extensions.rst:234
 msgid "Releasing resources"
 msgstr "리소스 정리하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:236
+#: ../../source/guide_extensions.rst:236
 msgid ""
 "An extension can define the function ``teardown``, which is called when "
 "it is unloaded or reloaded. Use it to release resources that the client "
@@ -666,11 +666,11 @@ msgstr ""
 "확장에 ``teardown`` 함수를 정의하면 확장을 해제하거나 다시 불러올 때 호출됩니다. 백그라운드 작업 등 클라이언트가 "
 "자동으로 제거하지 않는 리소스를 정리할 때 사용합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:238
+#: ../../source/guide_extensions.rst:238
 msgid "cogs/status.py"
 msgstr "cogs/status.py"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:238
+#: ../../source/guide_extensions.rst:238
 msgid ""
 "import asyncio\n"
 "import random\n"
@@ -722,7 +722,7 @@ msgstr ""
 "def teardown(client: interaction.Client):\n"
 "    task.cancel()"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:265
+#: ../../source/guide_extensions.rst:265
 msgid ""
 "The example changes the status of the bot every hour. Without "
 "``teardown``, the previous task continues after a reload, and two tasks "
@@ -731,7 +731,7 @@ msgstr ""
 "봇의 상태 메시지를 한 시간마다 변경하는 예제입니다. ``teardown``\\ 을 정의하지 않으면 다시 불러온 뒤에도 이전 작업이"
 " 종료되지 않아 두 작업이 동시에 실행됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:267
+#: ../../source/guide_extensions.rst:267
 msgid ""
 "Load the extension in a startup task. ``asyncio.create_task()`` requires "
 "a running event loop."
@@ -739,59 +739,59 @@ msgstr ""
 "이 확장은 시작 작업에서 불러와야 합니다. ``asyncio.create_task()``\\ 에는 실행 중인 이벤트 루프가 "
 "필요합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:268
+#: ../../source/guide_extensions.rst:268
 msgid "``teardown`` must be a regular function and receives only the client."
 msgstr "``teardown``\\ 은 일반 함수여야 하며 클라이언트만 인수로 전달됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:269
+#: ../../source/guide_extensions.rst:269
 msgid "The cogs of the extension are already removed when ``teardown`` is called."
 msgstr "``teardown``\\ 이 호출되는 시점에 확장의 Cog는 이미 제거된 상태입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:270
+#: ../../source/guide_extensions.rst:270
 msgid "``teardown`` is not called when the bot is stopped."
 msgstr "봇을 종료할 때는 ``teardown``\\ 이 호출되지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:273
+#: ../../source/guide_extensions.rst:273
 msgid "Exceptions"
 msgstr "예외"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:279
+#: ../../source/guide_extensions.rst:279
 msgid "Exception"
 msgstr "예외"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:280
+#: ../../source/guide_extensions.rst:280
 msgid "Cause"
 msgstr "원인"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:281
+#: ../../source/guide_extensions.rst:281
 msgid ":exc:`ExtensionNotFound`"
 msgstr ":exc:`ExtensionNotFound`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:282
+#: ../../source/guide_extensions.rst:282
 msgid ""
 "The file does not exist, or for ``load_extensions()`` the folder does not"
 " exist."
 msgstr "파일이 없는 경우. ``load_extensions()``\\ 에서는 폴더가 없는 경우"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:283
+#: ../../source/guide_extensions.rst:283
 msgid ":exc:`ModuleNotFoundError`"
 msgstr ":exc:`ModuleNotFoundError`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:284
+#: ../../source/guide_extensions.rst:284
 msgid "The folder in the name does not exist, or the name includes ``.py``."
 msgstr "이름에 지정한 폴더가 없거나 이름에 ``.py``\\ 를 포함한 경우"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:285
+#: ../../source/guide_extensions.rst:285
 msgid ":exc:`ExtensionFailed`"
 msgstr ":exc:`ExtensionFailed`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:286
+#: ../../source/guide_extensions.rst:286
 msgid ""
 "The file or its ``setup`` raised an exception, which is available as "
 "``error.original``."
 msgstr "파일 또는 ``setup``\\ 에서 예외가 발생한 경우. 원래 예외는 ``error.original``\\ 로 확인합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:288
+#: ../../source/guide_extensions.rst:288
 msgid ""
 "All exceptions except ``ModuleNotFoundError`` are subclasses of "
 ":exc:`ExtensionError` and provide the name of the extension as "
@@ -801,13 +801,13 @@ msgstr ""
 "클래스이며, 확장 이름은 ``error.name``\\ 으로 확인합니다. 그 외 하위 클래스는 "
 ":doc:`api_exceptions`\\ 를 참고합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:290
+#: ../../source/guide_extensions.rst:290
 msgid ""
 "``load_extensions()`` stops at the first error. Extensions that were "
 "loaded before remain loaded."
 msgstr "``load_extensions()``\\ 는 처음 오류가 발생한 파일에서 중단됩니다. 그 전에 불러온 확장은 유지됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:294
+#: ../../source/guide_extensions.rst:294
 msgid ""
 "Do not suppress these exceptions when the bot starts. The bot would run "
 "without the commands of the extension, and ``global_sync_command=True`` "
@@ -816,19 +816,19 @@ msgstr ""
 "봇을 시작할 때 이 예외를 무시하지 않아야 합니다. 확장의 명령어가 등록되지 않은 상태로 봇이 실행되며, "
 "``global_sync_command=True``\\ 인 경우 디스코드에서 해당 명령어가 삭제됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:297
+#: ../../source/guide_extensions.rst:297
 msgid "See also"
 msgstr "관련 문서"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:299
+#: ../../source/guide_extensions.rst:299
 msgid ":doc:`api_client` - Arguments of the methods"
 msgstr ":doc:`api_client` - 메서드의 인수"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:300
+#: ../../source/guide_extensions.rst:300
 msgid ":doc:`guide_commands` - Defining cogs"
 msgstr ":doc:`guide_commands` - Cog 정의"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_extensions.rst:301
+#: ../../source/guide_extensions.rst:301
 msgid ":doc:`guide_guild_commands` - Commands for specific servers"
 msgstr ":doc:`guide_guild_commands` - 특정 서버에만 등록하는 명령어"
 

@@ -20,11 +20,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_http.rst:2
+#: ../../source/api_http.rst:2
 msgid "HTTP interactions"
 msgstr "HTTP 상호작용"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_http.rst:6
+#: ../../source/api_http.rst:6
 msgid ""
 "By default, a bot receives interactions through its gateway connection. "
 "With this class, interactions are received by an `aiohttp "
@@ -33,11 +33,11 @@ msgstr ""
 "봇은 기본적으로 게이트웨이 연결을 통해 상호작용을 수신합니다. 이 클래스를 사용하면 `aiohttp "
 "<https://docs.aiohttp.org/en/stable/>`__ 웹 서버로 상호작용을 수신할 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_http.rst:9
+#: ../../source/api_http.rst:9
 msgid "Installation"
 msgstr "설치"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_http.rst:11
+#: ../../source/api_http.rst:11
 msgid ""
 "The extra ``http`` is required. The class is not included in "
 "``discord.ext.interaction`` and must be imported from its own module."
@@ -45,11 +45,11 @@ msgstr ""
 "``http`` 추가 의존성이 필요합니다. 이 클래스는 ``discord.ext.interaction``\\ 에 포함되지 않으므로 "
 "별도의 모듈에서 불러와야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_http.rst:13
+#: ../../source/api_http.rst:13
 msgid "python -m pip install -U \"discord-extension-interaction[http]\""
 msgstr "python -m pip install -U \"discord-extension-interaction[http]\""
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_http.rst:17
+#: ../../source/api_http.rst:17
 msgid ""
 "from discord.ext.interaction.aiohttp_interactions import "
 "AiohttpInteractionAdapter"
@@ -57,7 +57,7 @@ msgstr ""
 "from discord.ext.interaction.aiohttp_interactions import "
 "AiohttpInteractionAdapter"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_http.rst:22
+#: ../../source/api_http.rst:22
 msgid "Adapter"
 msgstr "어댑터"
 

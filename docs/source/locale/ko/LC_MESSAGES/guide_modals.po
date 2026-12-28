@@ -20,21 +20,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:2
+#: ../../source/guide_modals.rst:2
 msgid "Modals"
 msgstr "모달"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:6
+#: ../../source/guide_modals.rst:6
 msgid ""
 "Describes the input components of a modal, how to get the submitted "
 "values, and how to handle submissions."
 msgstr "모달에 사용할 수 있는 입력 컴포넌트와 제출된 값을 가져오는 방법, 모달을 처리하는 방법을 설명합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:9
+#: ../../source/guide_modals.rst:9
 msgid "Opening a modal"
 msgstr "모달 열기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:11
+#: ../../source/guide_modals.rst:11
 msgid ""
 "Open a modal with :meth:`ctx.modal() <ApplicationContext.modal>`, passing"
 " a ``custom_id``, a title and a list of components. For a basic example, "
@@ -43,11 +43,11 @@ msgstr ""
 ":meth:`ctx.modal() <ApplicationContext.modal>`\\ 에 ``custom_id``, 제목, "
 "컴포넌트 리스트를 전달하여 모달을 엽니다. 기본 예제는 :doc:`tutorial_modals`\\ 를 참고합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:13
+#: ../../source/guide_modals.rst:13
 msgid "Available in the functions of commands and in component handlers."
 msgstr "명령어의 함수와 컴포넌트 핸들러에서 사용할 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:14
+#: ../../source/guide_modals.rst:14
 msgid ""
 "A modal must be opened as the first response. After ``ctx.defer()`` or "
 "``ctx.send()``, a ``RuntimeError`` is raised."
@@ -55,76 +55,76 @@ msgstr ""
 "첫 응답으로만 열 수 있습니다. ``ctx.defer()`` 또는 ``ctx.send()``\\ 를 호출한 뒤에는 "
 "``RuntimeError``\\ 가 발생합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:15
+#: ../../source/guide_modals.rst:15
 msgid ""
 "A modal cannot be opened in a modal handler. To request further input, "
 "send a button that opens the next modal."
 msgstr "모달 핸들러에서 다른 모달을 열 수 없습니다. 추가로 입력받으려면 다음 모달을 여는 버튼을 전송합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:18
+#: ../../source/guide_modals.rst:18
 msgid "Input components"
 msgstr "입력 컴포넌트의 종류"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:20
+#: ../../source/guide_modals.rst:20
 msgid ""
 "Each input component must be placed in a :class:`Label`, which specifies "
 "its title and ``description``."
 msgstr "입력 컴포넌트는 각각 제목과 설명(``description``)을 지정하는 :class:`Label`\\ 에 포함해야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:26
+#: ../../source/guide_modals.rst:26
 msgid "Component"
 msgstr "컴포넌트"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:27
+#: ../../source/guide_modals.rst:27
 msgid "Description"
 msgstr "설명"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:28
+#: ../../source/guide_modals.rst:28
 msgid "Submitted value"
 msgstr "제출된 값"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:29
+#: ../../source/guide_modals.rst:29
 msgid "Empty value"
 msgstr "입력하지 않은 경우"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:30
+#: ../../source/guide_modals.rst:30
 msgid ":class:`TextInput`"
 msgstr ":class:`TextInput`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:31
+#: ../../source/guide_modals.rst:31
 msgid "Single-line or multi-line text"
 msgstr "한 줄 또는 여러 줄 텍스트"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:32
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:44
+#: ../../source/guide_modals.rst:32
+#: ../../source/guide_modals.rst:44
 msgid "``value`` (``str``)"
 msgstr "``value``\\ (``str``)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:33
+#: ../../source/guide_modals.rst:33
 msgid "``\"\"``"
 msgstr "``\"\"``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:34
+#: ../../source/guide_modals.rst:34
 msgid ":class:`Selection`"
 msgstr ":class:`Selection`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:35
+#: ../../source/guide_modals.rst:35
 msgid "Select menu with up to 25 options"
 msgstr "최대 25개의 선택지가 있는 선택 메뉴"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:36
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:48
+#: ../../source/guide_modals.rst:36
+#: ../../source/guide_modals.rst:48
 msgid "``values`` (``list[str]``)"
 msgstr "``values``\\ (``list[str]``)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:37
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:41
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:49
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:57
+#: ../../source/guide_modals.rst:37
+#: ../../source/guide_modals.rst:41
+#: ../../source/guide_modals.rst:49
+#: ../../source/guide_modals.rst:57
 msgid "``[]``"
 msgstr "``[]``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:38
+#: ../../source/guide_modals.rst:38
 msgid ""
 ":class:`UserSelection`, :class:`RoleSelection`, "
 ":class:`MentionableSelection`, :class:`ChannelSelection`"
@@ -132,76 +132,76 @@ msgstr ""
 ":class:`UserSelection`, :class:`RoleSelection`, "
 ":class:`MentionableSelection`, :class:`ChannelSelection`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:39
+#: ../../source/guide_modals.rst:39
 msgid "Select menu of users, roles or channels"
 msgstr "사용자, 역할, 채널 선택 메뉴"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:40
+#: ../../source/guide_modals.rst:40
 msgid "``ctx.get_resolved_values()``, a list of objects"
 msgstr "``ctx.get_resolved_values()``\\ (객체 리스트)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:42
+#: ../../source/guide_modals.rst:42
 msgid ":class:`RadioGroup`"
 msgstr ":class:`RadioGroup`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:43
+#: ../../source/guide_modals.rst:43
 msgid "2 to 10 options, single selection"
 msgstr "하나만 선택할 수 있는 선택지 2~10개"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:45
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:61
+#: ../../source/guide_modals.rst:45
+#: ../../source/guide_modals.rst:61
 msgid "``None``"
 msgstr "``None``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:46
+#: ../../source/guide_modals.rst:46
 msgid ":class:`CheckboxGroup`"
 msgstr ":class:`CheckboxGroup`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:47
+#: ../../source/guide_modals.rst:47
 msgid "1 to 10 options, multiple selection"
 msgstr "여러 개를 선택할 수 있는 선택지 1~10개"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:50
+#: ../../source/guide_modals.rst:50
 msgid ":class:`Checkbox`"
 msgstr ":class:`Checkbox`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:51
+#: ../../source/guide_modals.rst:51
 msgid "Single checkbox"
 msgstr "단일 체크박스"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:52
+#: ../../source/guide_modals.rst:52
 msgid "``value`` (``bool``)"
 msgstr "``value``\\ (``bool``)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:53
+#: ../../source/guide_modals.rst:53
 msgid "``False``"
 msgstr "``False``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:54
+#: ../../source/guide_modals.rst:54
 msgid ":class:`FileUpload`"
 msgstr ":class:`FileUpload`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:55
+#: ../../source/guide_modals.rst:55
 msgid "Upload of up to 10 files"
 msgstr "최대 10개의 파일 업로드"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:56
+#: ../../source/guide_modals.rst:56
 msgid "``ctx.file_uploads``, a list of :class:`discord.Attachment` for each input"
 msgstr "``ctx.file_uploads``\\ (입력란별 :class:`discord.Attachment` 리스트)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:58
+#: ../../source/guide_modals.rst:58
 msgid ":class:`ColorPicker`"
 msgstr ":class:`ColorPicker`"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:59
+#: ../../source/guide_modals.rst:59
 msgid "Color picker"
 msgstr "색상 선택"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:60
+#: ../../source/guide_modals.rst:60
 msgid "``value`` (:class:`discord.Colour`)"
 msgstr "``value``\\ (:class:`discord.Colour`)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:63
+#: ../../source/guide_modals.rst:63
 msgid ""
 "``value`` and ``values`` are attributes of the component returned by "
 ":meth:`ctx.get_component() <ModalSubmitContext.get_component>`."
@@ -209,17 +209,17 @@ msgstr ""
 "``value``\\ 와 ``values``\\ 는 :meth:`ctx.get_component() "
 "<ModalSubmitContext.get_component>`\\ 가 반환하는 컴포넌트의 속성입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:65
+#: ../../source/guide_modals.rst:65
 msgid ""
 "To display text without an input, add a :class:`TextDisplay` directly to "
 "the list, without a ``Label``."
 msgstr "입력란 없이 텍스트만 표시하려면 ``Label`` 없이 :class:`TextDisplay`\\ 를 리스트에 직접 추가합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:68
+#: ../../source/guide_modals.rst:68
 msgid "Using multiple inputs"
 msgstr "여러 입력란 사용하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:70
+#: ../../source/guide_modals.rst:70
 #, python-brace-format
 msgid ""
 "@interaction.command(description=\"Suggest an event for this server\")\n"
@@ -349,7 +349,7 @@ msgstr ""
 "client.add_interaction_command(suggest_event)\n"
 "client.add_detect_modal(event_form)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:128
+#: ../../source/guide_modals.rst:128
 msgid ""
 "The modal contains a text input, a menu of voice channels, a radio group "
 "with **Everyone** preselected, a checkbox group and a file upload. After "
@@ -361,11 +361,11 @@ msgstr ""
 "제출하면 \"노래방, #라운지, 참여 인원: 모두\"와 같이 입력한 값과 선택한 날짜로 응답하며, 업로드한 파일이 있으면 함께 "
 "첨부합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:133
+#: ../../source/guide_modals.rst:133
 msgid "The modal of ``/suggest_event``"
 msgstr "``/suggest_event``\\ 의 모달"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:135
+#: ../../source/guide_modals.rst:135
 msgid ""
 "For ``RadioGroupOption`` and ``CheckboxGroupOption``, the first argument "
 "is the value and the second is the label. The order is the reverse of "
@@ -374,7 +374,7 @@ msgstr ""
 "``RadioGroupOption``\\ 과 ``CheckboxGroupOption``\\ 의 첫 번째 인수는 값, 두 번째 인수는"
 " 라벨입니다. ``SelectOption``\\ 과 순서가 반대입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:136
+#: ../../source/guide_modals.rst:136
 msgid ""
 ":meth:`ctx.get_resolved_values() "
 "<ModalSubmitContext.get_resolved_values>` and :attr:`ctx.file_uploads "
@@ -385,7 +385,7 @@ msgstr ""
 "<ModalSubmitContext.get_resolved_values>`\\ 와 :attr:`ctx.file_uploads "
 "<ModalSubmitContext.file_uploads>`\\ 는 항목이 하나인 경우에도 리스트로 제공됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:137
+#: ../../source/guide_modals.rst:137
 msgid ""
 "Uploaded files are deleted from Discord after some time. To keep a file, "
 "send it in a message or save it, as its ``url`` expires."
@@ -393,7 +393,7 @@ msgstr ""
 "업로드된 파일은 일정 시간이 지나면 디스코드에서 삭제되고 ``url``\\ 도 만료됩니다. 파일을 보관하려면 메시지로 다시 "
 "전송하거나 저장해야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:138
+#: ../../source/guide_modals.rst:138
 msgid ""
 "If the ``custom_id`` does not exist in the modal, ``get_component()`` and"
 " ``get_resolved_values()`` return ``None``. All inputs are available as "
@@ -403,60 +403,60 @@ msgstr ""
 "``get_resolved_values()``\\ 는 ``None``\\ 을 반환합니다. 모든 입력란은 "
 "``ctx.components`` 리스트로 가져옵니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:141
+#: ../../source/guide_modals.rst:141
 msgid "Configuring inputs"
 msgstr "입력 조건 설정하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:143
+#: ../../source/guide_modals.rst:143
 msgid "By default, all inputs except ``Checkbox`` are required."
 msgstr "``Checkbox``\\ 를 제외한 모든 입력란은 기본적으로 필수입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:149
+#: ../../source/guide_modals.rst:149
 msgid "Argument"
 msgstr "인수"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:150
+#: ../../source/guide_modals.rst:150
 msgid "Components"
 msgstr "대상 컴포넌트"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:151
+#: ../../source/guide_modals.rst:151
 msgid "Function"
 msgstr "기능"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:152
+#: ../../source/guide_modals.rst:152
 msgid "``required=False``"
 msgstr "``required=False``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:153
+#: ../../source/guide_modals.rst:153
 msgid "All except ``Checkbox``"
 msgstr "``Checkbox``\\ 를 제외한 모든 컴포넌트"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:154
+#: ../../source/guide_modals.rst:154
 msgid "Allows the input to be empty"
 msgstr "입력을 생략할 수 있도록 설정"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:155
+#: ../../source/guide_modals.rst:155
 msgid "``min_length``, ``max_length``"
 msgstr "``min_length``, ``max_length``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:156
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:165
+#: ../../source/guide_modals.rst:156
+#: ../../source/guide_modals.rst:165
 msgid "``TextInput``"
 msgstr "``TextInput``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:157
+#: ../../source/guide_modals.rst:157
 msgid "The minimum and maximum length of the text, up to 4000 characters"
 msgstr "텍스트의 최소, 최대 길이. 최대 4,000자"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:158
+#: ../../source/guide_modals.rst:158
 msgid "``min_values``, ``max_values``"
 msgstr "``min_values``, ``max_values``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:159
+#: ../../source/guide_modals.rst:159
 msgid "Select menus, ``CheckboxGroup``, ``FileUpload``"
 msgstr "선택 메뉴, ``CheckboxGroup``, ``FileUpload``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:160
+#: ../../source/guide_modals.rst:160
 msgid ""
 "The minimum and maximum number of items or files. The default is 1, for "
 "``max_values`` of a ``CheckboxGroup`` the number of options. "
@@ -466,36 +466,36 @@ msgstr ""
 "``max_values``\\ 는 선택지의 개수입니다. ``min_values=0``\\ 은 ``required=False``\\ "
 "와 함께 지정해야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:161
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:346
+#: ../../source/guide_modals.rst:161
+#: ../../source/guide_modals.rst:346
 msgid "``placeholder``"
 msgstr "``placeholder``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:162
+#: ../../source/guide_modals.rst:162
 msgid "``TextInput``, select menus"
 msgstr "``TextInput``, 선택 메뉴"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:163
+#: ../../source/guide_modals.rst:163
 msgid "The text displayed while the input is empty"
 msgstr "입력하지 않았을 때 표시되는 텍스트"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:164
+#: ../../source/guide_modals.rst:164
 msgid "``value``"
 msgstr "``value``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:166
+#: ../../source/guide_modals.rst:166
 msgid "The initial text"
 msgstr "미리 입력된 텍스트"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:167
+#: ../../source/guide_modals.rst:167
 msgid "``default``"
 msgstr "``default``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:168
+#: ../../source/guide_modals.rst:168
 msgid "All except ``TextInput`` and ``FileUpload``"
 msgstr "``TextInput``, ``FileUpload``\\ 를 제외한 모든 컴포넌트"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:169
+#: ../../source/guide_modals.rst:169
 msgid ""
 "The preselected value: ``default=True`` for a ``Checkbox`` or an option, "
 "a color for ``ColorPicker``, and objects for the menus of users, roles "
@@ -504,27 +504,27 @@ msgstr ""
 "미리 선택된 값. ``Checkbox``\\ 와 선택지는 ``default=True``, ``ColorPicker``\\ 는 색상,"
 " 사용자·역할·채널 메뉴는 해당 객체를 지정합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:170
+#: ../../source/guide_modals.rst:170
 msgid "``channel_types``"
 msgstr "``channel_types``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:171
+#: ../../source/guide_modals.rst:171
 msgid "``ChannelSelection``"
 msgstr "``ChannelSelection``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:172
+#: ../../source/guide_modals.rst:172
 msgid "The types of channels in the menu"
 msgstr "메뉴에 표시할 채널의 종류"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:173
+#: ../../source/guide_modals.rst:173
 msgid "``file_types``"
 msgstr "``file_types``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:174
+#: ../../source/guide_modals.rst:174
 msgid "``FileUpload``"
 msgstr "``FileUpload``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:175
+#: ../../source/guide_modals.rst:175
 msgid ""
 "``\"image\"``, ``\"video\"``, ``\"audio\"`` or an extension such as "
 "``\".pdf\"``. Discord checks only the name of the file."
@@ -532,7 +532,7 @@ msgstr ""
 "``\"image\"``, ``\"video\"``, ``\"audio\"`` 또는 ``\".pdf\"``\\ 와 같은 확장자. "
 "디스코드는 파일 이름만 확인합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:177
+#: ../../source/guide_modals.rst:177
 msgid ""
 "A ``Checkbox`` cannot be required. For a mandatory confirmation, such as "
 "\"I have read the rules\", use a ``CheckboxGroup`` with one option."
@@ -540,17 +540,17 @@ msgstr ""
 "``Checkbox``\\ 는 필수로 설정할 수 없습니다. \"규칙을 읽었습니다\"와 같은 필수 동의 항목은 선택지가 하나인 "
 "``CheckboxGroup``\\ 으로 구현합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:180
+#: ../../source/guide_modals.rst:180
 msgid "Editing existing data"
 msgstr "기존 데이터 수정하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:182
+#: ../../source/guide_modals.rst:182
 msgid ""
 "To identify the entry being edited, include its ID in the ``custom_id`` "
 "and handle the modal with a regular expression."
 msgstr "수정할 항목을 구분하려면 항목의 ID를 ``custom_id``\\ 에 포함하고, 정규식으로 모달을 처리합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:184
+#: ../../source/guide_modals.rst:184
 #, python-brace-format
 msgid ""
 "import re\n"
@@ -640,7 +640,7 @@ msgstr ""
 "client.add_interaction_command(edit_note)\n"
 "client.add_detect_modal(save_note)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:227
+#: ../../source/guide_modals.rst:227
 msgid ""
 "``/edit_note number:1`` opens a modal in which the text, color and state "
 "of the note are filled in. The pattern must match the entire "
@@ -650,11 +650,11 @@ msgstr ""
 "``/edit_note number:1``\\ 을 사용하면 메모의 내용, 색상, 완료 여부가 입력된 모달이 열립니다. 정규식은 "
 "``custom_id`` 전체와 일치해야 하며, 그룹의 값은 ``ctx.custom_id_match``\\ 로 가져옵니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:231
+#: ../../source/guide_modals.rst:231
 msgid "Waiting for a submission"
 msgstr "제출 기다리기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:233
+#: ../../source/guide_modals.rst:233
 msgid ""
 ":meth:`Client.wait_for_modal` waits for the submission in the function "
 "that opened the modal, so its variables, such as ``ctx.target``, remain "
@@ -663,7 +663,7 @@ msgstr ""
 ":meth:`Client.wait_for_modal`\\ 을 사용하면 모달을 연 함수에서 제출을 기다릴 수 있으며, "
 "``ctx.target`` 등 함수의 변수를 그대로 사용할 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:235
+#: ../../source/guide_modals.rst:235
 #, python-brace-format
 msgid ""
 "import asyncio\n"
@@ -720,7 +720,7 @@ msgstr ""
 "\n"
 "client.add_interaction_command(report)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:262
+#: ../../source/guide_modals.rst:262
 msgid ""
 "``form`` is the context of the submission. Respond with ``form``, as "
 "``ctx`` has already been responded to by opening the modal."
@@ -728,7 +728,7 @@ msgstr ""
 "``form``\\ 은 제출된 모달의 컨텍스트입니다. ``ctx``\\ 는 모달을 열면서 이미 응답했으므로 ``form``\\ 으로"
 " 응답해야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:264
+#: ../../source/guide_modals.rst:264
 msgid ""
 "Always specify ``timeout`` in seconds. No event is sent when the user "
 "closes the modal, so the function would wait until the bot is stopped."
@@ -736,7 +736,7 @@ msgstr ""
 "``timeout``\\ 을 초 단위로 반드시 지정해야 합니다. 사용자가 모달을 닫아도 이벤트가 전달되지 않으므로, 지정하지 않으면"
 " 봇이 종료될 때까지 대기합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:265
+#: ../../source/guide_modals.rst:265
 msgid ""
 "``ctx.id`` makes the ``custom_id`` unique. If the user closes the modal "
 "and opens it again, each function receives only its own modal."
@@ -744,7 +744,7 @@ msgstr ""
 "``ctx.id``\\ 를 포함하면 ``custom_id``\\ 가 매번 달라집니다. 사용자가 모달을 닫고 다시 열어도 각 함수가 "
 "자신이 연 모달만 처리합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:266
+#: ../../source/guide_modals.rst:266
 msgid ""
 "If the ``custom_id`` is fixed, specify a ``check``, such as "
 "``check=lambda form: form.author == ctx.author``. If it returns "
@@ -754,7 +754,7 @@ msgstr ""
 "ctx.author``\\ 와 같이 ``check``\\ 를 지정해야 합니다. ``check``\\ 가 ``False``\\ 를 "
 "반환하면 다음 절의 순서에 따라 다른 핸들러를 확인합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:267
+#: ../../source/guide_modals.rst:267
 msgid ""
 "A waiting function ends when the bot is restarted. ``detect_modal`` also "
 "handles modals that were opened before a restart."
@@ -762,41 +762,41 @@ msgstr ""
 "대기 중인 함수는 봇을 다시 실행하면 종료됩니다. ``detect_modal``\\ 은 봇을 다시 실행하기 전에 연 모달도 "
 "처리합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:270
+#: ../../source/guide_modals.rst:270
 msgid "Handler selection order"
 msgstr "핸들러 선택 순서"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:272
+#: ../../source/guide_modals.rst:272
 msgid ""
 "A submission is passed to the first matching handler in the following "
 "order."
 msgstr "제출된 모달은 다음 순서에서 가장 먼저 일치하는 핸들러로 전달됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:274
+#: ../../source/guide_modals.rst:274
 msgid ""
 "The function waiting with ``wait_for_modal``. If there are multiple, the "
 "one that started waiting first."
 msgstr "``wait_for_modal``\\ 로 대기 중인 함수. 여러 개인 경우 먼저 대기를 시작한 함수"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:275
+#: ../../source/guide_modals.rst:275
 msgid "All ``detect_modal`` handlers with an identical ``custom_id``."
 msgstr "``custom_id``\\ 가 동일한 모든 ``detect_modal`` 핸들러"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:276
+#: ../../source/guide_modals.rst:276
 msgid ""
 "The ``detect_modal`` handler with a matching pattern. If there are "
 "multiple, the one registered first."
 msgstr "정규식이 일치하는 ``detect_modal`` 핸들러. 여러 개인 경우 먼저 등록된 핸들러"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:277
+#: ../../source/guide_modals.rst:277
 msgid "Listeners for the event ``on_modal``."
 msgstr "``on_modal`` 이벤트의 리스너"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:279
+#: ../../source/guide_modals.rst:279
 msgid "Use ``on_modal`` to respond to modals that no longer have a handler."
 msgstr "핸들러가 없는 모달에는 ``on_modal`` 이벤트에서 응답합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:281
+#: ../../source/guide_modals.rst:281
 msgid ""
 "@client.listener()\n"
 "async def on_modal(ctx: interaction.ModalSubmitContext):\n"
@@ -807,7 +807,7 @@ msgstr ""
 "async def on_modal(ctx: interaction.ModalSubmitContext):\n"
 "    await ctx.send(\"만료된 양식입니다. 다시 열어 주세요.\", hidden=True)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:287
+#: ../../source/guide_modals.rst:287
 msgid ""
 "Without this listener, Discord displays an error to the user, and nothing"
 " is logged. For the events that occur after a ``detect_modal`` handler, "
@@ -816,17 +816,17 @@ msgstr ""
 "리스너가 없으면 사용자에게 오류가 표시되고 로그에는 기록되지 않습니다. ``detect_modal`` 핸들러가 완료되거나 실패했을 "
 "때 발생하는 이벤트는 :doc:`guide_events`\\ 를 참고합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:291
+#: ../../source/guide_modals.rst:291
 msgid "Editing the message of a component"
 msgstr "컴포넌트가 있는 메시지 수정하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:293
+#: ../../source/guide_modals.rst:293
 msgid ""
 "If the modal was opened by a component, ``ctx.update()`` edits the "
 "message that contains the component."
 msgstr "컴포넌트에서 연 모달에서는 ``ctx.update()``\\ 로 컴포넌트가 있는 메시지를 수정할 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:295
+#: ../../source/guide_modals.rst:295
 msgid ""
 "@interaction.command(description=\"Hang up a whiteboard\")\n"
 "async def whiteboard(ctx: interaction.ApplicationContext):\n"
@@ -884,13 +884,13 @@ msgstr ""
 "client.add_detect_component(edit_board)\n"
 "client.add_detect_modal(board_form)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:323
+#: ../../source/guide_modals.rst:323
 msgid ""
 "**Edit** opens a modal with the current content of the message. After the"
 " submission, the content is changed and the button remains."
 msgstr "**수정**\\ 을 클릭하면 메시지의 현재 내용이 입력된 모달이 열립니다. 제출하면 메시지의 내용이 변경되고 버튼은 유지됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:325
+#: ../../source/guide_modals.rst:325
 msgid ""
 "If the modal was opened by a command, ``ctx.message`` is ``None``, and "
 "``ctx.update()`` raises a ``RuntimeError``."
@@ -898,71 +898,71 @@ msgstr ""
 "명령어로 연 모달에서는 ``ctx.message``\\ 가 ``None``\\ 이며, ``ctx.update()``\\ 를 호출하면"
 " ``RuntimeError``\\ 가 발생합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:328
+#: ../../source/guide_modals.rst:328
 msgid "Limits"
 msgstr "제한 사항"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:334
+#: ../../source/guide_modals.rst:334
 msgid "Item"
 msgstr "항목"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:335
+#: ../../source/guide_modals.rst:335
 msgid "Limit"
 msgstr "제한"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:336
+#: ../../source/guide_modals.rst:336
 msgid "Components per modal, including ``TextDisplay``"
 msgstr "모달당 컴포넌트(``TextDisplay`` 포함)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:337
+#: ../../source/guide_modals.rst:337
 msgid "1 to 5"
 msgstr "1~5개"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:338
+#: ../../source/guide_modals.rst:338
 msgid "Title of the modal, ``label`` of a ``Label``"
 msgstr "모달의 제목, ``Label``\\ 의 ``label``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:339
+#: ../../source/guide_modals.rst:339
 msgid "Up to 45 characters each"
 msgstr "각각 최대 45자"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:340
+#: ../../source/guide_modals.rst:340
 msgid "``description`` of a ``Label``"
 msgstr "``Label``\\ 의 ``description``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:341
+#: ../../source/guide_modals.rst:341
 msgid "Up to 100 characters"
 msgstr "최대 100자"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:342
+#: ../../source/guide_modals.rst:342
 msgid "``custom_id`` of the modal and of an input"
 msgstr "모달과 입력란의 ``custom_id``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:343
+#: ../../source/guide_modals.rst:343
 msgid "1 to 100 characters. Unique among the inputs"
 msgstr "1~100자. 입력란 간 중복 불가"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:344
+#: ../../source/guide_modals.rst:344
 msgid "Input and ``value`` of a ``TextInput``"
 msgstr "``TextInput``\\ 의 입력 텍스트와 ``value``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:345
+#: ../../source/guide_modals.rst:345
 msgid "Up to 4000 characters"
 msgstr "최대 4,000자"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:347
+#: ../../source/guide_modals.rst:347
 msgid "Up to 100 characters for ``TextInput``, 150 for select menus"
 msgstr "``TextInput`` 최대 100자, 선택 메뉴 최대 150자"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:348
+#: ../../source/guide_modals.rst:348
 msgid "Value, label and description of an option"
 msgstr "선택지의 값, 라벨, 설명"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:349
+#: ../../source/guide_modals.rst:349
 msgid "Up to 100 characters each"
 msgstr "각각 최대 100자"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:351
+#: ../../source/guide_modals.rst:351
 msgid ""
 "``ctx.modal()`` validates the modal before opening it, and raises a "
 "subclass of :exc:`ComponentError` if it is invalid. For the attributes of"
@@ -971,19 +971,19 @@ msgstr ""
 "``ctx.modal()``\\ 은 모달을 열기 전에 검증하며, 오류가 있으면 :exc:`ComponentError`\\ 의 하위 "
 "클래스가 발생합니다. 예외의 속성은 :doc:`guide_components_v2`\\ 를 참고합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:354
+#: ../../source/guide_modals.rst:354
 msgid "See also"
 msgstr "관련 문서"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:356
+#: ../../source/guide_modals.rst:356
 msgid ":doc:`api_modals` - Arguments of the input components"
 msgstr ":doc:`api_modals` - 입력 컴포넌트의 인수"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:357
+#: ../../source/guide_modals.rst:357
 msgid ":doc:`guide_components` - Regular expressions and waiting for components"
 msgstr ":doc:`guide_components` - 정규식 사용과 컴포넌트 대기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_modals.rst:358
+#: ../../source/guide_modals.rst:358
 msgid ":doc:`guide_responses` - Response methods, which also apply to modals"
 msgstr ":doc:`guide_responses` - 모달에도 적용되는 응답 메서드"
 

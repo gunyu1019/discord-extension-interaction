@@ -20,11 +20,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_client.rst:2
+#: ../../source/api_client.rst:2
 msgid "Client"
 msgstr "클라이언트"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_client.rst:6
+#: ../../source/api_client.rst:6
 msgid ""
 ":class:`Client` represents the bot. It connects to Discord and passes the"
 " received commands, components and modals to the registered functions. "
@@ -113,11 +113,11 @@ msgstr "봇 소유자가 여러 명인 경우의 사용자 ID입니다. :meth:`i
 msgid "Collection[int] | None"
 msgstr "Collection[int] | None"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_client.rst:11
+#: ../../source/api_client.rst:11
 msgid "Commands"
 msgstr "명령어"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_client.rst:13
+#: ../../source/api_client.rst:13
 msgid ""
 "Registers the commands defined with :func:`command`, :func:`user` or "
 ":func:`message` on the client. For usage, see :doc:`guide_commands`."
@@ -390,11 +390,11 @@ msgstr "콜백이 명령어의 ``handler`` 설정과 맞지 않는 경우"
 msgid "An entry point command is already registered on the client."
 msgstr "클라이언트에 진입점 명령어가 이미 등록된 경우"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_client.rst:23
+#: ../../source/api_client.rst:23
 msgid "Running commands"
 msgstr "명령어 실행"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_client.rst:25
+#: ../../source/api_client.rst:25
 msgid ""
 "The client executes the commands automatically. Override these methods in"
 " a subclass to apply a condition to all commands or to change the "
@@ -505,11 +505,11 @@ msgstr "명령어의 컨텍스트입니다."
 msgid "The command was rejected by :meth:`can_run`."
 msgstr ":meth:`can_run`\\ 에서 명령어가 거부된 경우"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_client.rst:33
+#: ../../source/api_client.rst:33
 msgid "Components"
 msgstr "컴포넌트"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_client.rst:35
+#: ../../source/api_client.rst:35
 msgid ""
 "Components are received either with a registered handler or by waiting "
 "for them inside a function."
@@ -679,11 +679,11 @@ msgstr "대기 중인 함수에서 수신하지 않은 컴포넌트에 대해 �
 msgid "Whether the component was handled, including rejections and errors."
 msgstr "컴포넌트가 처리되었는지 여부입니다. 거부되거나 오류가 발생한 경우도 포함됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_client.rst:45
+#: ../../source/api_client.rst:45
 msgid "Modals"
 msgstr "모달"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_client.rst:47
+#: ../../source/api_client.rst:47
 msgid "Modals are received in the same ways as components."
 msgstr "모달은 컴포넌트와 같은 방식으로 수신합니다."
 
@@ -763,11 +763,11 @@ msgid ""
 "     closed it."
 msgstr "``timeout`` 이내에 모달이 제출되지 않은 경우. 사용자가 모달을 닫은 경우도 포함됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_client.rst:55
+#: ../../source/api_client.rst:55
 msgid "Cogs"
 msgstr "Cog"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_client.rst:57
+#: ../../source/api_client.rst:57
 msgid "A cog is a class that groups related commands, handlers and listeners."
 msgstr "Cog는 관련 있는 명령어, 핸들러, 리스너를 묶는 클래스입니다."
 
@@ -877,11 +877,11 @@ msgstr ""
 "값은 :meth:`add_interaction_cog`\\ 에 전달한 인스턴스입니다. 인스턴스의 ``scope`` 속성은 정의한 "
 ":class:`GuildScope` 또는 :class:`GlobalScope`\\ 입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_client.rst:64
+#: ../../source/api_client.rst:64
 msgid "Extensions"
 msgstr "확장"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_client.rst:66
+#: ../../source/api_client.rst:66
 msgid ""
 "An extension is a file that registers its commands and cogs on the "
 "client. It can be reloaded while the bot is running."
@@ -1157,7 +1157,7 @@ msgstr ""
 "새 코드 또는 새 ``setup``\\ 에서 예외가 발생한 경우. 원래 예외는 ``__cause__``\\ 로 확인합니다. 확장은 "
 "이전 버전으로 복원됩니다. 이전 ``setup``\\ 도 실패하면 로그에 기록되고 확장은 해제된 상태가 됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_client.rst:74
+#: ../../source/api_client.rst:74
 msgid "Events and startup"
 msgstr "이벤트와 시작 작업"
 
@@ -1268,11 +1268,11 @@ msgstr ""
 ":meth:`add_setup_hook`\\ 으로 등록한 함수를 실행합니다. 하위 클래스에서 재정의하는 경우 ``await "
 "super().setup_hook()``\\ 을 호출해야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_client.rst:85
+#: ../../source/api_client.rst:85
 msgid "Synchronization"
 msgstr "동기화"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_client.rst:87
+#: ../../source/api_client.rst:87
 msgid ""
 "The synchronization applies the commands of the client to the commands "
 "registered on Discord. For details, see :doc:`guide_synchronization`."
@@ -1376,11 +1376,11 @@ msgstr ""
 msgid "The result for each command."
 msgstr "명령어별 처리 결과입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_client.rst:96
+#: ../../source/api_client.rst:96
 msgid "Commands registered on Discord"
 msgstr "디스코드에 등록된 명령어"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_client.rst:98
+#: ../../source/api_client.rst:98
 msgid ""
 "The following methods directly read and change the commands registered on"
 " Discord. They are not required if the commands are synchronized."
@@ -1536,7 +1536,7 @@ msgstr "명령어를 교체할 서버입니다. 지정하지 않으면 전역 �
 msgid "The registered commands, in the format of :meth:`fetch_commands`."
 msgstr "등록된 명령어입니다. 형식은 :meth:`fetch_commands`\\ 와 같습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_client.rst:109
+#: ../../source/api_client.rst:109
 msgid "AutoShardedClient"
 msgstr "AutoShardedClient"
 
@@ -1554,11 +1554,11 @@ msgstr ""
 "많은 서버에서 사용되는 봇을 위한 클래스입니다. :class:`discord.AutoShardedClient`\\ 를 상속하며 "
 "인수, 속성, 메서드는 :class:`Client`\\ 와 같습니다. 명령어는 샤드 개수와 관계없이 한 번만 동기화됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_client.rst:114
+#: ../../source/api_client.rst:114
 msgid "Version"
 msgstr "버전"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/api_client.rst:119
+#: ../../source/api_client.rst:119
 msgid ""
 "The version of the installed package. The same value is available as a "
 "string as ``interaction.__version__``."
