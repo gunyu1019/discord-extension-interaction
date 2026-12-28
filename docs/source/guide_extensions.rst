@@ -267,7 +267,7 @@ The example changes the status of the bot every hour. Without ``teardown``, the 
 * Load the extension in a startup task. ``asyncio.create_task()`` requires a running event loop.
 * ``teardown`` must be a regular function and receives only the client.
 * The cogs of the extension are already removed when ``teardown`` is called.
-* ``teardown`` is not called when the bot is stopped.
+* ``teardown`` is not called when the bot is stopped, or if ``setup`` raised an exception.
 
 Exceptions
 ----------
