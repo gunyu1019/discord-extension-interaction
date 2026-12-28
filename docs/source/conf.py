@@ -32,6 +32,7 @@ extensions = [
     "sphinx.ext.napoleon",
     "sphinx.ext.intersphinx",
     "photo",  # _ext/photo.py
+    "code_colors",  # _ext/code_colors.py
 ]
 add_module_names = False
 autodoc_member_order = "bysource"
@@ -47,7 +48,7 @@ intersphinx_mapping = {
 
 photo_spaces = True  # False hides the spaces of photos that are missing in images/.
 
-pygments_style = "code_colors.CodeColors"  # _ext/code_colors.py
+pygments_style = "code_colors.CodeColors"
 
 templates_path = ["_templates"]
 
