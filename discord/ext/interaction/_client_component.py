@@ -526,8 +526,8 @@ class ComponentEventMixin:
     async def process_components(self, component: ComponentsContext) -> bool:
         """Execute the :func:`detect_component` handlers of a component.
 
-        Called by the client for each received component that was not received by a
-        waiting function. :meth:`can_run` is checked first.
+        :meth:`can_run` is checked first. The client does not call this method, so
+        overriding it has no effect on received components.
 
         Parameters
         ----------
