@@ -102,7 +102,6 @@ Commands are defined in the same way as for the gateway. The following parts are
 * :meth:`client.login() <discord.Client.login>` logs in without connecting to the gateway, and executes the :doc:`startup tasks <guide_extensions>`.
 * Commands are not synchronized automatically. Call :meth:`client.apply_sync_commands() <Client.apply_sync_commands>`. As with ``global_sync_command=True``, global commands that are not defined in the code are **deleted**.
 * ``DISCORD_PUBLIC_KEY`` is the **Public Key** on the **General Information** page of the `Developer Portal <https://discord.com/developers/applications>`__. Set it as an environment variable, in the same way as the token in :doc:`tutorial_setup`. The public key is not confidential.
-* The adapter processes the requests to the path ``/interactions``.
 
 Setting the endpoint URL
 ------------------------
@@ -203,7 +202,7 @@ To define the routes as a list, use ``adapter.handle`` as the request handler.
 * Log in within ``on_startup``. The client must use the event loop of the web server.
 * Middlewares must not modify the body of the request, as the signature is verified with the original body.
 * With multiple processes, each process receives only a part of the requests. ``wait_for_component()`` does not receive interactions that are sent to another process.
-* The adapter supports only aiohttp. Other web frameworks are not supported.
+* The adapter supports only aiohttp.
 
 Responding within the request
 -----------------------------
