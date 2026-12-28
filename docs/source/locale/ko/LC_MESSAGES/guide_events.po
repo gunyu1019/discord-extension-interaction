@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:47+0900\n"
+"POT-Creation-Date: 2026-12-28 23:55+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -152,12 +152,12 @@ msgstr ""
 msgid ""
 "``members``, ``presences`` and ``message_content`` are not included in "
 "the default intents. They must also be enabled under **Privileged Gateway"
-" Intents** on the **Bot** page of the Developer Portal. Otherwise the bot"
-" does not start. Commands, components and modals do not require intents."
+" Intents** on the **Bot** page of the Developer Portal. Commands, "
+"components and modals do not require intents."
 msgstr ""
 "``members``, ``presences``, ``message_content``\\ 는 기본 인텐트에 포함되지 않습니다. "
 "사용하려면 Developer Portal의 **Bot** 페이지에 있는 **Privileged Gateway Intents**\\ "
-"에서도 활성화해야 하며, 활성화하지 않으면 봇이 실행되지 않습니다. 명령어, 컴포넌트, 모달에는 인텐트가 필요하지 않습니다."
+"에서도 활성화해야 합니다. 명령어, 컴포넌트, 모달에는 인텐트가 필요하지 않습니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_events.rst:60
 msgid ""
@@ -756,18 +756,10 @@ msgid "See also"
 msgstr "관련 문서"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_events.rst:303
-msgid ":doc:`api_events` - Arguments of all events"
-msgstr ":doc:`api_events` - 이벤트의 인수"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_events.rst:304
 msgid ":doc:`tutorial_errors` - Basic example of error handling"
 msgstr ":doc:`tutorial_errors` - 오류 처리 기본 예제"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_events.rst:305
-msgid ":doc:`guide_permissions` - Conditions for all commands"
-msgstr ":doc:`guide_permissions` - 모든 명령어에 적용하는 조건"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_events.rst:306
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_events.rst:304
 msgid ":doc:`guide_extensions` - Listeners in extensions"
 msgstr ":doc:`guide_extensions` - 확장에서 리스너 사용"
 
