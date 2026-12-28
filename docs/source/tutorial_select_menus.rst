@@ -183,6 +183,7 @@ Responding to the selection
 
 Like a button click, a selection requires a response within 3 seconds.
 ``ctx`` is the context of the command, which has already been responded to. Respond with the context of the selection instead, such as ``selected.update()``.
+If ``ctx.send()`` or ``ctx.edit()`` is used, the message is sent or edited, but Discord displays that the interaction failed, and no error is printed in the terminal.
 
 Running the command
 ```````````````````
@@ -331,27 +332,3 @@ Complete code
    client.add_detect_component(praise_member)
    client.add_interaction_command(order)
    client.run(os.environ["DISCORD_TOKEN"])
-
-Troubleshooting
----------------
-
-.. list-table::
-   :header-rows: 1
-   :widths: 40 60
-
-   * - Symptom
-     - Solution
-   * - The bot responds, but Discord displays that the interaction failed
-     - The selection was responded to with ``ctx.send()`` or ``ctx.edit()``. Use ``selected.update()`` or ``selected.send()``.
-   * - ``TypeError: check must not be a coroutine function.``
-     - Remove ``async`` before ``def check``.
-   * - ``AttributeError: 'coroutine' object has no attribute 'update'``
-     - ``await`` is missing before ``client.wait_for_component()``.
-   * - ``TimeoutError`` is raised and the menu remains
-     - Nothing was selected within the ``timeout``. Handle the exception with ``except asyncio.TimeoutError``.
-   * - The content changes, but the menu remains
-     - ``components=[]`` is missing in ``ctx.edit()`` or ``selected.update()``.
-   * - ``selected.values == "coffee"`` is always ``False``
-     - ``selected.values`` is a list. Compare its first element, ``selected.values[0]``.
-   * - ``ComponentLimitError: ... Selection has 26 options; the limit is 25.``
-     - Reduce the options to 25 or fewer, or split them into multiple menus.
