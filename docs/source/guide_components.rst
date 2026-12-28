@@ -50,7 +50,7 @@ The handler for **Ask the team** is defined in the last example of this page.
 
 * ``emoji`` takes a unicode emoji, ``"<:name:id>"`` for a custom emoji, or an emoji object of discord.py.
 * ``disabled=True`` disables the button. The argument is also available for select menus.
-* A premium button takes only ``sku_id``: ``interaction.Button(sku_id=...)``. Discord displays the name and the price. Specifying a label or an emoji raises an error.
+* A premium button takes only ``sku_id``: ``interaction.Button(sku_id=...)``. Discord displays the name and the price.
 
 Creating select menus
 ---------------------
@@ -302,9 +302,7 @@ If no handler matches, Discord displays that the interaction failed. Respond to 
 
 The following measures reduce the number of expired components.
 
-* Use ``detect_component`` for permanent messages. Waiting functions end when the bot is restarted.
 * Remove or disable the components after a ``TimeoutError``, as in ``/invite``.
-* If ``check`` rejects users, register a handler that responds to them, such as ``not_the_host``.
 * If the ``custom_id`` is changed in the code, keep a handler for the previous value.
 
 The event does not occur for the components of a :class:`discord.ui.View`.
@@ -338,6 +336,4 @@ See also
 --------
 
 * :doc:`api_components` - Arguments of buttons and select menus
-* :doc:`guide_components_v2` - Layouts with text, images and components
 * :doc:`guide_permissions` - Restricting the use of components
-* :doc:`guide_responses` - Editing messages and sending new ones
