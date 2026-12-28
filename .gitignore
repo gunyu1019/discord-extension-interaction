@@ -133,3 +133,6 @@ dmypy.json
 .idea/
 main.py
 main_1.py
+
+# The bot for the photos of the documentation
+docs_screenshot/
