@@ -275,6 +275,4 @@ Limits
 See also
 --------
 
-* :doc:`guide_synchronization` - Synchronization process and failures
-* :doc:`guide_permissions` - Permissions of commands
 * :doc:`api_sync` - Reference of ``GuildScope`` and ``SyncResult``
