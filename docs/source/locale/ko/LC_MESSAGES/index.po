@@ -240,11 +240,11 @@ msgstr "**문제 해결** - 명령어와 응답에서 자주 발생하는 문제
 
 #: ../../source/index.rst:79
 msgid ""
-"**Migration** - Describes the changes from 0.6.x and 0.7.0 in the "
+"**Migration** - Describes the changes from 0.6.x in the "
 "`migration guide <https://github.com/gunyu1019/discord-extension-"
 "interaction/blob/main/MIGRATION.md>`__."
 msgstr ""
-"**마이그레이션** - 0.6.x 또는 0.7.0에서 변경된 사항은 `마이그레이션 안내 "
+"**마이그레이션** - 0.6.x에서 변경된 사항은 `마이그레이션 안내 "
 "<https://github.com/gunyu1019/discord-extension-"
 "interaction/blob/main/MIGRATION.md>`__\\ 를 참고합니다."
 
