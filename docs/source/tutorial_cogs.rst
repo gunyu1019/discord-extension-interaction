@@ -412,27 +412,3 @@ Complete code
 
    def setup(client: interaction.Client):
        client.add_interaction_cog(Errors())
-
-Troubleshooting
----------------
-
-.. list-table::
-   :header-rows: 1
-   :widths: 40 60
-
-   * - Symptom
-     - Solution
-   * - ``ExtensionNotFound: Extension '...' could not be loaded or found.`` or ``ModuleNotFoundError: No module named 'cogs...'``
-     - Specify the name with a dot and without ``.py``, such as ``"cogs.moderation"``. Check the name of the file and that the folder ``cogs`` is in the same location as ``bot.py``.
-   * - ``NoEntryPointError: Extension 'cogs.moderation' has no 'setup' function.``
-     - Define the function ``setup`` at the end of the file, outside of the class.
-   * - ``ExtensionFailed: Extension 'cogs.moderation' raised an error: ...``
-     - An error occurred in the file. The cause is at the end of the message. The next three rows are examples.
-   * - ``... TypeError: add_interaction_cog() needs an instance, not the class 'Moderation'.``
-     - The parentheses are missing. Pass ``Moderation()``.
-   * - ``... NameError: name 'client' is not defined``
-     - Replace ``@client.listener()`` with ``@interaction.listener()``.
-   * - ``... CommandRegistrationError: The command clean is already an existing command.``
-     - The command is also registered in ``bot.py``. Delete the function and its registration from ``bot.py``.
-   * - ``TypeError: Basic.hello() takes 1 positional argument but 2 were given``
-     - ``self`` is missing as the first parameter of the method.
