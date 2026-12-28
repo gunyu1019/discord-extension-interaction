@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:37+0900\n"
+"POT-Creation-Date: 2026-12-28 23:57+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -831,14 +831,4 @@ msgid ""
 "Two inputs have the same ``custom_id``. Specify a different value for "
 "each input."
 msgstr "두 입력란의 ``custom_id``\\ 가 중복되었습니다. 입력란마다 다른 값을 지정합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:348
-msgid "Next steps"
-msgstr "다음 단계"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:350
-msgid ""
-":doc:`tutorial_permissions` describes how to restrict the users of a "
-"command."
-msgstr "명령어를 사용할 수 있는 사용자를 제한하는 방법은 :doc:`tutorial_permissions`\\ 를 참고합니다."
 

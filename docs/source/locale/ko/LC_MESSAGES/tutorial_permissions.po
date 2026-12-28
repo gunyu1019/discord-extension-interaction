@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:37+0900\n"
+"POT-Creation-Date: 2026-12-28 23:57+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -828,14 +828,4 @@ msgid ""
 "The channel has no messages, or the bot does not have the permission Read"
 " Message History."
 msgstr "채널에 메시지가 없거나 봇에 메시지 기록 보기(Read Message History) 권한이 없는 경우입니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:343
-msgid "Next steps"
-msgstr "다음 단계"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_permissions.rst:345
-msgid ""
-":doc:`tutorial_errors` describes how to respond to the user when an "
-"unexpected error occurs."
-msgstr "예상하지 못한 오류가 발생했을 때 사용자에게 응답하는 방법은 :doc:`tutorial_errors`\\ 를 참고합니다."
 

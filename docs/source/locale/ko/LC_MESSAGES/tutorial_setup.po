@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:35+0900\n"
+"POT-Creation-Date: 2026-12-28 23:57+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -400,12 +400,4 @@ msgid ""
 msgstr ""
 "설치 링크에 ``bot`` 스코프가 포함되지 않은 경우입니다. **Installation** 페이지에서 스코프를 추가하고 저장한 뒤"
 " 링크를 다시 엽니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:182
-msgid "Next steps"
-msgstr "다음 단계"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_setup.rst:184
-msgid "Create the first command of the bot in :doc:`tutorial_first_command`."
-msgstr ":doc:`tutorial_first_command`\\ 에서 봇의 첫 번째 명령어를 생성합니다."
 

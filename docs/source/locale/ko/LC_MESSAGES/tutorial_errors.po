@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:37+0900\n"
+"POT-Creation-Date: 2026-12-28 23:57+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -1008,14 +1008,4 @@ msgid ""
 msgstr ""
 "리스너를 ``client.add_interaction_command()``\\ 에 전달한 경우입니다. "
 "``@client.listener()``\\ 가 리스너를 등록하므로 해당 줄을 삭제합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:421
-msgid "Next steps"
-msgstr "다음 단계"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:423
-msgid ""
-":doc:`tutorial_cogs` describes how to split the code, which now exceeds "
-"200 lines, into multiple files."
-msgstr "200줄이 넘은 코드를 여러 파일로 분리하는 방법은 :doc:`tutorial_cogs`\\ 를 참고합니다."
 

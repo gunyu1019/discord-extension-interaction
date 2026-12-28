@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:37+0900\n"
+"POT-Creation-Date: 2026-12-28 23:57+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -1004,30 +1004,4 @@ msgstr "``TypeError: Basic.hello() takes 1 positional argument but 2 were given`
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:438
 msgid "``self`` is missing as the first parameter of the method."
 msgstr "메서드의 첫 번째 매개변수 ``self``\\ 가 누락되었습니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:441
-msgid "Next steps"
-msgstr "다음 단계"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:443
-msgid ""
-"This is the last chapter of the tutorial. For details on each feature, "
-"see the guides."
-msgstr "튜토리얼의 마지막 단계입니다. 기능별 상세 사용 방법은 가이드를 참고합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:445
-msgid ":doc:`guide_commands` - Types of commands and subcommands"
-msgstr ":doc:`guide_commands` - 명령어의 종류와 하위 명령어"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:446
-msgid ":doc:`guide_components_v2` - Layouts of messages"
-msgstr ":doc:`guide_components_v2` - 메시지 레이아웃 구성"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:447
-msgid ":doc:`guide_extensions` - Loading, unloading and reloading extensions"
-msgstr ":doc:`guide_extensions` - 확장 불러오기, 해제, 다시 불러오기"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_cogs.rst:448
-msgid ":doc:`faq` - Common errors and solutions"
-msgstr ":doc:`faq` - 자주 발생하는 오류와 해결 방법"
 

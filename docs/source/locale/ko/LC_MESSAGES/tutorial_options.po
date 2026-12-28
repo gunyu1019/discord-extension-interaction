@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:35+0900\n"
+"POT-Creation-Date: 2026-12-28 23:57+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -684,12 +684,4 @@ msgid ""
 msgstr ""
 "``@interaction.option``\\ 의 ``name``\\ 이 매개변수 이름과 다릅니다. 일치하는 매개변수가 없으면 남은"
 " 매개변수 중 첫 번째에 적용되므로 오류가 발생하지 않습니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:263
-msgid "Next steps"
-msgstr "다음 단계"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:265
-msgid ":doc:`tutorial_buttons` describes messages with buttons."
-msgstr "버튼이 있는 메시지를 전송하는 방법은 :doc:`tutorial_buttons`\\ 를 참고합니다."
 

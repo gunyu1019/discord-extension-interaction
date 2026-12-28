@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:35+0900\n"
+"POT-Creation-Date: 2026-12-28 23:57+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -871,12 +871,4 @@ msgstr "``ComponentLimitError: ... Selection has 26 options; the limit is 25.``"
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:357
 msgid "Reduce the options to 25 or fewer, or split them into multiple menus."
 msgstr "선택지를 25개 이하로 줄이거나 여러 메뉴로 나눕니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:360
-msgid "Next steps"
-msgstr "다음 단계"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_select_menus.rst:362
-msgid ":doc:`tutorial_modals` describes modals, in which users enter text."
-msgstr "사용자에게 텍스트를 입력받는 방법은 :doc:`tutorial_modals`\\ 를 참고합니다."
 

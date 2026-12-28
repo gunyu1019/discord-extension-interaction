@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:35+0900\n"
+"POT-Creation-Date: 2026-12-28 23:57+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -519,14 +519,4 @@ msgid ""
 "``import asyncio`` is missing at the top of the file. The same applies to"
 " ``random``."
 msgstr "파일 상단에 ``import asyncio``\\ 가 누락되었습니다. ``random``\\ 도 동일합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:214
-msgid "Next steps"
-msgstr "다음 단계"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:216
-msgid ""
-":doc:`tutorial_options` describes commands that take values from the "
-"user, such as a number or a member of the server."
-msgstr "숫자, 서버 멤버 등의 값을 사용자에게 입력받는 방법은 :doc:`tutorial_options`\\ 를 참고합니다."
 

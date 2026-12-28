@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:35+0900\n"
+"POT-Creation-Date: 2026-12-28 23:57+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -542,14 +542,4 @@ msgid ""
 msgstr ""
 "프로젝트에 ``discord.py``\\ 라는 파일이 있어 패키지 대신 해당 파일을 불러온 경우입니다. 파일 이름을 "
 "``bot.py`` 등으로 변경합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:225
-msgid "Next steps"
-msgstr "다음 단계"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_first_command.rst:227
-msgid ""
-":doc:`tutorial_responses` describes responses that are displayed only to "
-"the user, and commands that take longer to respond."
-msgstr "본인에게만 표시되는 응답과 처리 시간이 긴 명령어의 응답 방법은 :doc:`tutorial_responses`\\ 를 참고합니다."
 

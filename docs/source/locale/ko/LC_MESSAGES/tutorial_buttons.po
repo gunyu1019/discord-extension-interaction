@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:32+0900\n"
+"POT-Creation-Date: 2026-12-28 23:57+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -671,14 +671,4 @@ msgid ""
 msgstr ""
 "``components``\\ 에는 항상 리스트를 전달해야 합니다. 한 줄만 전송할 때도 "
 "``components=[buttons]``\\ 로 작성합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:276
-msgid "Next steps"
-msgstr "다음 단계"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_buttons.rst:278
-msgid ""
-":doc:`tutorial_select_menus` describes menus in which users select from a"
-" list, such as the members of the server."
-msgstr "서버 멤버와 같은 목록에서 값을 선택하는 메뉴는 :doc:`tutorial_select_menus`\\ 를 참고합니다."
 
