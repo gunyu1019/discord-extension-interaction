@@ -194,29 +194,3 @@ Complete code
    client.add_interaction_command(hello)
    client.add_interaction_command(whoami)
    client.run(os.environ["DISCORD_TOKEN"])
-
-Troubleshooting
----------------
-
-.. list-table::
-   :header-rows: 1
-   :widths: 40 60
-
-   * - Symptom
-     - Solution
-   * - ``KeyError: 'DISCORD_TOKEN'``
-     - The environment variable is not set in the current terminal. Set it as described in :doc:`tutorial_setup`.
-   * - ``LoginFailure: Improper token has been passed.``
-     - The token is invalid or has been reset. Issue a new token and set the environment variable again.
-   * - The command is not displayed in the list
-     - Check that the command is registered with ``client.add_interaction_command()``, then restart the bot and reload Discord.
-   * - Discord displays "The application did not respond"
-     - The bot is not running, or an error occurred in the function. Errors of the function are printed in the terminal.
-   * - ``RuntimeWarning: coroutine ... was never awaited``
-     - ``await`` is missing before ``ctx.send()``.
-   * - ``SyntaxError: 'await' outside async function``
-     - ``async`` is missing before ``def``.
-   * - ``CommandLimitError: ... name must be in lowercase``
-     - The name of the function contains an uppercase letter. Use lowercase letters only.
-   * - ``No module named 'discord.ext'; 'discord' is not a package``
-     - A file of the project is named ``discord.py`` and is imported instead of the package. Rename the file, for example to ``bot.py``.
