@@ -436,10 +436,3 @@ The attributes of ``ctx.envelope`` correspond to the `Discord documentation <htt
 .. warning::
 
    ``ctx.envelope`` contains the token of the interaction. Do not send the entire object to a channel.
-
-See also
---------
-
-* :doc:`api_context` - Methods and attributes of the contexts
-* :doc:`guide_components` - Creating and handling buttons and select menus
-* :doc:`guide_messages` - Messages that are not a response
