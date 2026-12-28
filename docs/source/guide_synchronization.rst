@@ -279,6 +279,4 @@ Limits
 See also
 --------
 
-* :doc:`guide_guild_commands` - Commands for specific servers
-* :doc:`guide_extensions` - Extensions and startup tasks
 * :doc:`api_sync` - Attributes of plans and results
