@@ -92,19 +92,6 @@ msgid ""
 msgstr "개인 정보를 포함한 응답이나 입력 오류 안내와 같이 다른 사용자에게 표시할 필요가 없는 메시지에 적합합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:35
-#, python-brace-format
-msgid ""
-"result = random.choice([\"Great luck\", \"Good luck\", \"A quiet day\"])\n"
-"await ctx.send(f\"Your fortune: {result}\", hidden=True)"
-msgstr ""
-"result = random.choice([\"큰 행운\", \"작은 행운\", \"평온한 하루\"])\n"
-"await ctx.send(f\"오늘의 운세: {result}\", hidden=True)"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:40
-msgid "``random.choice()`` returns a random element of the list."
-msgstr "``random.choice()``\\ 는 리스트에서 임의의 항목을 하나 반환합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:42
 msgid ""
 "Restart the bot and run ``/fortune``. One of the three fortunes is "
 "displayed only to the user, for example \"Your fortune: Good luck\"."
@@ -112,15 +99,15 @@ msgstr ""
 "봇을 다시 실행하고 ``/fortune``\\ 을 사용하면 \"오늘의 운세: 작은 행운\"과 같이 세 가지 운세 중 하나가 "
 "본인에게만 표시됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:46
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:39
 msgid "A response with ``hidden=True``"
 msgstr "``hidden=True``\\ 로 전송한 응답"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:49
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:42
 msgid "Deferring the response"
 msgstr "응답 지연하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:51
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:44
 msgid ""
 "The first response to a command must be sent within 3 seconds. After "
 "that, Discord displays \"The application did not respond\" and rejects "
@@ -129,11 +116,11 @@ msgstr ""
 "명령어의 첫 응답은 3초 이내에 전송해야 합니다. 3초가 지나면 디스코드에 \"애플리케이션이 응답하지 않습니다\"가 표시되고, "
 "이후의 응답은 거부됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:56
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:49
 msgid "The message displayed after 3 seconds without a response"
 msgstr "3초 이내에 응답하지 않은 경우 표시되는 메시지"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:58
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:51
 msgid ""
 "If a command takes longer, for example because of a request to an "
 "external API, *defer* the response first. Add the import and the "
@@ -142,11 +129,11 @@ msgstr ""
 "외부 API 요청과 같이 처리에 3초 이상 걸리는 명령어는 먼저 응답을 *지연(defer)*\\ 해야 합니다. 앞의 예제와 같은 "
 "방법으로 import 구문과 ``/lunch`` 명령어를 추가합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:61
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:54
 msgid "import asyncio"
 msgstr "import asyncio"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:65
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:58
 #, python-brace-format
 msgid ""
 "@interaction.command(description=\"Let the bot choose your lunch\")\n"
@@ -169,7 +156,7 @@ msgstr ""
 "\n"
 "client.add_interaction_command(lunch)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:77
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:70
 msgid ""
 ":meth:`ctx.defer() <InteractionContext.defer>` counts as the first "
 "response, and Discord displays that the bot is thinking. The next "
@@ -180,7 +167,7 @@ msgstr ""
 " 봇이 생각하는 중이라고 표시됩니다. 다음에 호출하는 ``ctx.send()``\\ 의 메시지가 실제 응답으로 표시되며, 15분 "
 "이내에 전송해야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:80
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:73
 msgid ""
 "Call ``ctx.defer()`` in the first line of the function, before any long "
 "operation. In the example, ``asyncio.sleep(5)`` represents an operation "
@@ -189,7 +176,7 @@ msgstr ""
 "``ctx.defer()``\\ 는 오래 걸리는 작업보다 먼저, 함수의 첫 줄에서 호출합니다. 예제의 "
 "``asyncio.sleep(5)``\\ 는 5초가 걸리는 작업을 대신하는 코드입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:81
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:74
 msgid ""
 "The visibility of the response is determined when it is deferred. For a "
 "hidden response, call ``ctx.defer(hidden=True)``. It cannot be hidden "
@@ -198,21 +185,21 @@ msgstr ""
 "응답의 표시 범위는 지연할 때 결정됩니다. 본인에게만 표시하려면 ``ctx.defer(hidden=True)``\\ 를 호출해야 "
 "하며, 이후 ``ctx.send(hidden=True)``\\ 로 변경할 수 없습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:83
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:76
 msgid ""
 "Restart the bot and run ``/lunch``. After 5 seconds, the response is "
 "displayed, for example \"How about curry?\"."
 msgstr "봇을 다시 실행하고 ``/lunch``\\ 를 사용하면 5초 후 \"카레 어떠세요?\"와 같은 응답이 표시됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:87
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:80
 msgid "A deferred response"
 msgstr "응답을 지연한 상태"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:90
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:83
 msgid "Asynchronous processing"
 msgstr "비동기 처리"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:92
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:85
 msgid ""
 "The bot runs only one function at a time, but switches to other functions"
 " while a function is waiting at ``await``. If ``/hello`` is used 1 second"
@@ -221,41 +208,41 @@ msgstr ""
 "봇은 한 번에 하나의 함수만 실행하지만, 함수가 ``await``\\ 에서 대기하는 동안 다른 함수를 실행합니다. "
 "``/lunch``\\ 를 사용하고 1초 뒤에 ``/hello``\\ 를 사용한 경우 다음과 같이 처리됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:99
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:92
 msgid "Time"
 msgstr "시간"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:100
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:93
 msgid "Processing"
 msgstr "처리 내용"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:101
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:94
 msgid "0 seconds"
 msgstr "0초"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:102
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:95
 msgid ""
 "Starts ``/lunch``, defers the response and waits at ``await "
 "asyncio.sleep(5)``"
 msgstr "``/lunch``\\ 를 실행하여 응답을 지연하고 ``await asyncio.sleep(5)``\\ 에서 대기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:103
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:96
 msgid "1 second"
 msgstr "1초"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:104
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:97
 msgid "Runs ``/hello`` and responds with \"Hello!\""
 msgstr "``/hello``\\ 를 실행하여 \"안녕하세요!\"로 응답"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:105
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:98
 msgid "5 seconds"
 msgstr "5초"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:106
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:99
 msgid "Resumes ``/lunch`` after the ``await`` and sends the response"
 msgstr "``/lunch``\\ 를 ``await`` 다음 줄부터 이어서 실행하고 응답을 전송"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:108
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:101
 msgid ""
 "``await`` is used with functions defined with ``async def``, such as "
 "``ctx.send()``, ``ctx.defer()`` and ``asyncio.sleep()``. It is not used "
@@ -265,7 +252,7 @@ msgstr ""
 " ``async def``\\ 로 정의된 함수에 사용합니다. ``random.choice()``\\ 와 같은 일반 함수에는 사용하지"
 " 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:113
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:106
 msgid ""
 "Regular functions that take a long time, such as ``time.sleep()`` and "
 "``requests.get()``, **block the entire bot** until they finish. Use "
@@ -275,65 +262,65 @@ msgstr ""
 "**봇 전체가 중단됩니다.** ``asyncio.sleep()``, ``aiohttp`` 등 비동기 방식의 함수와 패키지를 사용해야"
 " 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:117
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:110
 msgid "Selecting a response method"
 msgstr "응답 방식 선택하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:123
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:116
 msgid "Code"
 msgstr "코드"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:124
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:117
 msgid "Processing time"
 msgstr "처리 시간"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:125
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:118
 msgid "Visible to"
 msgstr "표시 대상"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:126
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:119
 msgid "``ctx.send(\"...\")``"
 msgstr "``ctx.send(\"...\")``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:127
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:130
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:120
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:123
 msgid "Less than 3 seconds"
 msgstr "3초 미만"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:128
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:134
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:121
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:127
 msgid "Everyone in the channel"
 msgstr "채널의 모든 사용자"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:129
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:122
 msgid "``ctx.send(\"...\", hidden=True)``"
 msgstr "``ctx.send(\"...\", hidden=True)``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:131
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:137
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:124
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:130
 msgid "The user"
 msgstr "본인"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:132
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:125
 msgid "``ctx.defer()``, then ``ctx.send(\"...\")``"
 msgstr "``ctx.defer()`` 호출 후 ``ctx.send(\"...\")``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:133
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:136
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:126
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:129
 msgid "3 seconds or longer"
 msgstr "3초 이상"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:135
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:128
 msgid "``ctx.defer(hidden=True)``, then ``ctx.send(\"...\")``"
 msgstr "``ctx.defer(hidden=True)`` 호출 후 ``ctx.send(\"...\")``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:139
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:132
 msgid ""
 "If the processing time may exceed 3 seconds, deferring the response is "
 "recommended."
 msgstr "처리 시간이 3초를 초과할 가능성이 있으면 응답을 지연하는 것을 권장합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:141
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:134
 msgid ""
 "Calling ``ctx.send()`` again after the first response sends an additional"
 " message. To edit or delete sent messages, see :doc:`guide_responses`."
@@ -341,15 +328,15 @@ msgstr ""
 "첫 응답을 전송한 뒤 ``ctx.send()``\\ 를 다시 호출하면 메시지가 추가로 전송됩니다. 전송한 메시지를 수정하거나 "
 "삭제하는 방법은 :doc:`guide_responses`\\ 을 참고합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:145
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:138
 msgid "Complete code"
 msgstr "전체 코드"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:147
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:140
 msgid "bot.py"
 msgstr "bot.py"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:147
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:140
 #, python-brace-format
 msgid ""
 "import asyncio\n"
@@ -435,88 +422,4 @@ msgstr ""
 "client.add_interaction_command(fortune)\n"
 "client.add_interaction_command(lunch)\n"
 "client.run(os.environ[\"DISCORD_TOKEN\"])"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:192
-msgid "Troubleshooting"
-msgstr "문제 해결"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:198
-msgid "Symptom"
-msgstr "증상"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:199
-msgid "Solution"
-msgstr "해결 방법"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:200
-msgid "``NotFound: 404 Not Found (error code: 10062): Unknown interaction``"
-msgstr "``NotFound: 404 Not Found (error code: 10062): Unknown interaction``"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:201
-msgid ""
-"The first response was sent after more than 3 seconds. Call "
-"``ctx.defer()`` in the first line of the function."
-msgstr "첫 응답이 3초를 초과했습니다. 함수의 첫 줄에서 ``ctx.defer()``\\ 를 호출합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:202
-msgid "No other command responds while a command is running"
-msgstr "명령어 하나가 실행되는 동안 다른 명령어가 응답하지 않음"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:203
-msgid ""
-"A blocking function such as ``time.sleep()`` is used. Use ``await "
-"asyncio.sleep()`` instead."
-msgstr ""
-"``time.sleep()``\\ 과 같이 봇을 중단시키는 함수를 사용한 경우입니다. ``await "
-"asyncio.sleep()``\\ 으로 변경합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:204
-msgid ""
-"``RuntimeError: A deferred response can not be hidden afterwards. Use "
-"ctx.defer(hidden=True).``"
-msgstr ""
-"``RuntimeError: A deferred response can not be hidden afterwards. Use "
-"ctx.defer(hidden=True).``"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:205
-msgid ""
-"The response was deferred without ``hidden=True``. Pass ``hidden=True`` "
-"to ``ctx.defer()`` instead of ``ctx.send()``."
-msgstr ""
-"``hidden=True`` 없이 응답을 지연한 경우입니다. ``ctx.send()`` 대신 ``ctx.defer()``\\ 에 "
-"``hidden=True``\\ 를 전달합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:206
-msgid "The bot keeps thinking and no response is displayed"
-msgstr "봇이 생각하는 중으로 표시되고 응답이 전송되지 않음"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:207
-msgid ""
-"``ctx.send()`` was not called after ``ctx.defer()``, or an error occurred"
-" before it. Check the terminal for errors."
-msgstr ""
-"``ctx.defer()`` 이후 ``ctx.send()``\\ 가 호출되지 않았거나, 호출되기 전에 오류가 발생한 경우입니다. "
-"터미널에서 오류를 확인합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:208
-msgid "``RuntimeError: This interaction has already been responded to.``"
-msgstr "``RuntimeError: This interaction has already been responded to.``"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:209
-msgid ""
-"``ctx.defer()`` was called after ``ctx.send()``. It can only be used as "
-"the first response."
-msgstr ""
-"``ctx.send()``\\ 로 응답한 뒤 ``ctx.defer()``\\ 를 호출한 경우입니다. ``ctx.defer()``\\"
-" 는 첫 응답으로만 사용할 수 있습니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:210
-msgid "``NameError: name 'asyncio' is not defined``"
-msgstr "``NameError: name 'asyncio' is not defined``"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_responses.rst:211
-msgid ""
-"``import asyncio`` is missing at the top of the file. The same applies to"
-" ``random``."
-msgstr "파일 상단에 ``import asyncio``\\ 가 누락되었습니다. ``random``\\ 도 동일합니다."
 
