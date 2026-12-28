@@ -181,21 +181,24 @@ msgstr ""
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:76
 msgid ""
-"The name of the function is the name of the event. "
+"The name of the function is the name of the event. If the name is "
+"incorrect, the listener is not called, and no error occurs. "
 "``on_interaction_command_error`` occurs when the function of a command "
 "raises an exception, and passes the context and the exception."
 msgstr ""
-"함수 이름은 이벤트 이름과 같아야 합니다. ``on_interaction_command_error``\\ 는 명령어의 함수에서 "
-"예외가 발생했을 때 호출되며, 컨텍스트와 예외가 전달됩니다."
+"함수 이름은 이벤트 이름과 같아야 합니다. 이름이 잘못되면 리스너가 호출되지 않으며, 오류도 발생하지 않습니다. "
+"``on_interaction_command_error``\\ 는 명령어의 함수에서 예외가 발생했을 때 호출되며, 컨텍스트와 예외가"
+" 전달됩니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:77
 msgid ""
 ":meth:`@client.listener() <Client.listener>` defines and registers the "
-"listener, so a separate ``client.add_...`` call is not required. The "
-"parentheses cannot be omitted."
+"listener, so a separate ``client.add_...`` call is not required. Without "
+"the parentheses, the listener is not registered, and no error occurs."
 msgstr ""
 ":meth:`@client.listener() <Client.listener>`\\ 는 리스너를 정의하면서 등록하므로 "
-"``client.add_...``\\ 를 호출하지 않아도 됩니다. 괄호는 생략할 수 없습니다."
+"``client.add_...``\\ 를 호출하지 않아도 됩니다. 괄호를 생략하면 리스너가 등록되지 않으며, 오류도 발생하지 "
+"않습니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:79
 msgid ""
@@ -930,82 +933,4 @@ msgstr ""
 "client.add_interaction_command(clean)\n"
 "client.add_interaction_command(divide)\n"
 "client.run(os.environ[\"DISCORD_TOKEN\"])"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:401
-msgid "Troubleshooting"
-msgstr "문제 해결"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:407
-msgid "Symptom"
-msgstr "증상"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:408
-msgid "Solution"
-msgstr "해결 방법"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:409
-msgid ""
-"Discord still displays \"The application did not respond\", and the "
-"terminal shows only the error of the command"
-msgstr "디스코드에 \"애플리케이션이 응답하지 않습니다\"가 계속 표시되고 터미널에는 명령어의 오류만 출력됨"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:410
-msgid ""
-"The listener is not called. Check that ``@client.listener()`` has "
-"parentheses and that the name of the function is "
-"``on_interaction_command_error``. An incorrect name does not raise an "
-"error."
-msgstr ""
-"리스너가 호출되지 않은 경우입니다. ``@client.listener()``\\ 의 괄호와 함수 이름 "
-"``on_interaction_command_error``\\ 를 확인합니다. 이름이 잘못되어도 오류가 발생하지 않습니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:411
-msgid ""
-"``TypeError: on_interaction_command_error() takes 1 positional argument "
-"but 2 were given``"
-msgstr ""
-"``TypeError: on_interaction_command_error() takes 1 positional argument "
-"but 2 were given``"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:412
-msgid "The listener must accept both ``ctx`` and ``error``."
-msgstr "리스너는 ``ctx``\\ 와 ``error``\\ 를 모두 매개변수로 정의해야 합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:413
-msgid "``Ignoring exception in on_interaction_command_error``"
-msgstr "``Ignoring exception in on_interaction_command_error``"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:414
-msgid ""
-"An error occurred in the listener. Check the traceback below the message."
-" The user receives no response in this case."
-msgstr "리스너에서 오류가 발생했습니다. 메시지 아래의 트레이스백을 확인합니다. 이 경우 사용자에게 응답이 전송되지 않습니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:415
-msgid ""
-"``RuntimeError: A deferred response can not be hidden afterwards. Use "
-"ctx.defer(hidden=True).``"
-msgstr ""
-"``RuntimeError: A deferred response can not be hidden afterwards. Use "
-"ctx.defer(hidden=True).``"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:416
-msgid ""
-"``hidden=True`` was used after ``ctx.defer()`` without ``hidden=True``. "
-"Specify ``hidden=not ctx.deferred`` in ``report_error``."
-msgstr ""
-"``hidden=True`` 없이 ``ctx.defer()``\\ 를 호출한 뒤 ``hidden=True``\\ 를 사용한 "
-"경우입니다. ``report_error``\\ 에서 ``hidden=not ctx.deferred``\\ 로 지정합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:417
-msgid "``AttributeError: 'function' object has no attribute 'type'``"
-msgstr "``AttributeError: 'function' object has no attribute 'type'``"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_errors.rst:418
-msgid ""
-"The listener was passed to ``client.add_interaction_command()``. Remove "
-"this line, as ``@client.listener()`` already registers the listener."
-msgstr ""
-"리스너를 ``client.add_interaction_command()``\\ 에 전달한 경우입니다. "
-"``@client.listener()``\\ 가 리스너를 등록하므로 해당 줄을 삭제합니다."
 
