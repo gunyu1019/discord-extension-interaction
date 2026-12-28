@@ -314,27 +314,3 @@ Complete code
    client.add_detect_modal(feedback_form)
    client.add_interaction_command(clean)
    client.run(os.environ["DISCORD_TOKEN"])
-
-Troubleshooting
----------------
-
-.. list-table::
-   :header-rows: 1
-   :widths: 40 60
-
-   * - Symptom
-     - Solution
-   * - ``ValueError: has_permission() needs at least one permission set to True.``
-     - Specify at least one permission, such as ``manage_messages=True``.
-   * - ``TypeError: Unknown permission name: 'manage_message'``
-     - The name of the permission is incorrect. For the available names, see :class:`discord.Permissions`.
-   * - ``TypeError: guild_only() takes 0 positional arguments but 1 was given``
-     - The parentheses after ``guild_only`` are missing.
-   * - ``TypeError: light_on: permissions can only be set on a top-level command, ...``
-     - The decorator was used on the handler of a component or a modal. It is only available for commands.
-   * - ``Forbidden: 403 Forbidden (error code: 50013): Missing Permissions``
-     - The bot does not have the permission for the operation. Check ``ctx.app_permissions`` first, as in the example.
-   * - The bot keeps responding with "I need the permission Manage Messages."
-     - Check that the changes to the role were saved, and that the permission is not denied in the channel settings.
-   * - The bot responds with "Deleted 0 messages."
-     - The channel has no messages, or the bot does not have the permission Read Message History.
