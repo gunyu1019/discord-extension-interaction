@@ -73,8 +73,8 @@ Registering a listener
 
 An *event* represents an occurrence such as the use of a command or an error in a command, and a *listener* is a function that is called when the event occurs.
 
-* The name of the function is the name of the event. ``on_interaction_command_error`` occurs when the function of a command raises an exception, and passes the context and the exception.
-* :meth:`@client.listener() <Client.listener>` defines and registers the listener, so a separate ``client.add_...`` call is not required. The parentheses cannot be omitted.
+* The name of the function is the name of the event. If the name is incorrect, the listener is not called, and no error occurs. ``on_interaction_command_error`` occurs when the function of a command raises an exception, and passes the context and the exception.
+* :meth:`@client.listener() <Client.listener>` defines and registers the listener, so a separate ``client.add_...`` call is not required. Without the parentheses, the listener is not registered, and no error occurs.
 
 ``report_error`` is a regular asynchronous function. It is separated from the listener because the listeners for components use it as well.
 
@@ -396,23 +396,3 @@ Complete code
    client.add_interaction_command(clean)
    client.add_interaction_command(divide)
    client.run(os.environ["DISCORD_TOKEN"])
-
-Troubleshooting
----------------
-
-.. list-table::
-   :header-rows: 1
-   :widths: 40 60
-
-   * - Symptom
-     - Solution
-   * - Discord still displays "The application did not respond", and the terminal shows only the error of the command
-     - The listener is not called. Check that ``@client.listener()`` has parentheses and that the name of the function is ``on_interaction_command_error``. An incorrect name does not raise an error.
-   * - ``TypeError: on_interaction_command_error() takes 1 positional argument but 2 were given``
-     - The listener must accept both ``ctx`` and ``error``.
-   * - ``Ignoring exception in on_interaction_command_error``
-     - An error occurred in the listener. Check the traceback below the message. The user receives no response in this case.
-   * - ``RuntimeError: A deferred response can not be hidden afterwards. Use ctx.defer(hidden=True).``
-     - ``hidden=True`` was used after ``ctx.defer()`` without ``hidden=True``. Specify ``hidden=not ctx.deferred`` in ``report_error``.
-   * - ``AttributeError: 'function' object has no attribute 'type'``
-     - The listener was passed to ``client.add_interaction_command()``. Remove this line, as ``@client.listener()`` already registers the listener.
