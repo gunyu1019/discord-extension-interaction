@@ -156,8 +156,6 @@ Errors
 
    * - Exception
      - Cause
-   * - ``ValueError``
-     - The token begins with ``Bot`` or ``Bearer``, the number of entries is exceeded, or the same target is specified twice
    * - :exc:`discord.Forbidden`
      - The user does not have the permission to change the settings
    * - :exc:`discord.NotFound`
@@ -172,5 +170,4 @@ See also
 --------
 
 * :doc:`api_permissions` - Reference of the classes and methods
-* :doc:`guide_permissions` - Permission settings in the code
 * :doc:`guide_synchronization` - Fetching and managing registered commands
