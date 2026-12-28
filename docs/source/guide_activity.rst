@@ -114,6 +114,8 @@ Launching from commands and components
 Synchronization
 ---------------
 
+The entry point command is always a global command and cannot be registered for a server.
+
 Each application has only one entry point command. If one is already registered on Discord, it is edited regardless of its name. Otherwise a new one is registered.
 
 The entry point command is **not deleted** by the synchronization, even if it is not defined in the code.
@@ -121,29 +123,7 @@ It is also kept by :meth:`Client.overwrite_commands` and :meth:`Client.delete_in
 
 If a command with ``APP_HANDLER`` is removed from the code, it remains on Discord without a function that responds to it. Change it to ``DISCORD_LAUNCH_ACTIVITY`` instead of removing it.
 
-Errors
-------
-
-The entry point command is always a global command and cannot be registered for a server.
-
-.. list-table::
-   :header-rows: 1
-   :widths: 56 44
-
-   * - Cause
-     - Error
-   * - A second entry point command is registered
-     - :exc:`CommandRegistrationError`
-   * - ``APP_HANDLER`` without an asynchronous function, or ``DISCORD_LAUNCH_ACTIVITY`` with a function
-     - ``TypeError``
-   * - The command is registered with ``add_interaction_command()`` or ``add_interaction_guild_command()``
-     - ``TypeError``
-   * - ``launch_activity()`` is called after a response or in an autocomplete function
-     - ``RuntimeError``
-
 See also
 --------
 
-* :meth:`Client.add_activity_command` and :class:`ActivityCommand` - Reference of the arguments
-* :doc:`guide_synchronization` - Synchronizing commands with Discord
 * :doc:`guide_components` - Buttons and other components
