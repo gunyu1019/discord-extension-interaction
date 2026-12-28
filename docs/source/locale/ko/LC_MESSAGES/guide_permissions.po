@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:41+0900\n"
+"POT-Creation-Date: 2026-12-28 23:55+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -30,11 +30,11 @@ msgid ""
 "which a command is available, and how to check conditions in the code."
 msgstr "명령어를 사용할 수 있는 사용자, 장소, 설치 방식을 제한하고, 코드에서 조건을 확인하는 방법을 설명합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:9
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:11
 msgid "Restricting users"
 msgstr "사용자 제한하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:11
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:13
 msgid ""
 ":func:`@interaction.permission.has_permission "
 "<permission.has_permission>` displays a command only to members with the "
@@ -43,7 +43,7 @@ msgstr ""
 ":func:`@interaction.permission.has_permission "
 "<permission.has_permission>`\\ 은 지정한 권한이 있는 멤버에게만 명령어를 표시합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:13
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:15
 #, python-brace-format
 msgid ""
 "@interaction.command(description=\"Let members write only every few "
@@ -69,7 +69,7 @@ msgstr ""
 "\n"
 "client.add_interaction_command(slowmode)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:25
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:27
 msgid ""
 "``/slowmode`` is displayed only to members who have both permissions. "
 "Discord performs the check, so no additional code is required in the "
@@ -78,17 +78,17 @@ msgstr ""
 "``/slowmode``\\ 는 두 권한을 모두 가진 멤버에게만 표시됩니다. 권한은 디스코드에서 확인하므로 함수에 별도의 코드를 "
 "작성하지 않아도 됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:28
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:30
 msgid ""
 "If multiple permissions are specified, all of them are required. For the "
 "names, see :class:`discord.Permissions`."
 msgstr "여러 권한을 지정하면 모든 권한이 필요합니다. 권한의 이름은 :class:`discord.Permissions`\\ 를 참고합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:29
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:31
 msgid "The owner and the administrators of a server can use all commands."
 msgstr "서버 소유자와 관리자는 모든 명령어를 사용할 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:30
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:32
 msgid ""
 "Use ``has_permission(administrator=True)`` only for commands that are "
 "restricted to administrators. In other cases, specify the permission "
@@ -98,7 +98,7 @@ msgstr ""
 "관리자 전용 명령어에는 ``has_permission(administrator=True)``\\ 를 사용합니다. 그 외에는 "
 "``ban_members``\\ 와 같이 작업에 필요한 권한을 지정하여 관리자가 아닌 운영진도 사용할 수 있게 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:31
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:33
 msgid ""
 "Permissions apply to the entire command. Using the decorators on a "
 "subcommand, a group or a component handler raises a ``TypeError``. For "
@@ -107,7 +107,7 @@ msgstr ""
 "권한은 명령어 전체에 적용됩니다. 하위 명령어, 그룹, 컴포넌트 핸들러에 데코레이터를 사용하면 ``TypeError``\\ 가 "
 "발생합니다. 권한을 다르게 설정하려면 명령어를 분리해야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:32
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:34
 msgid ""
 "The decorators are available for slash, user and message commands, "
 "including commands in a cog, and can be placed above or below "
@@ -116,33 +116,33 @@ msgstr ""
 "슬래시 명령어, 사용자 명령어, 메시지 명령어에 모두 사용할 수 있으며 Cog에서도 동일합니다. "
 "``@interaction.command``\\ 의 위 또는 아래에 작성할 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:35
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:37
 msgid "Settings of the server administrator"
 msgstr "서버 관리자의 권한 설정"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:37
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:39
 msgid ""
 "``has_permission()`` specifies the default for all servers. "
 "Administrators can change the setting for their own server."
 msgstr "``has_permission()``\\ 은 모든 서버에 적용되는 기본값입니다. 서버 관리자는 서버별로 설정을 변경할 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:39
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:41
 msgid ""
 "Select **Integrations** in the server settings, and click **Manage** next"
 " to the bot."
 msgstr "서버 설정에서 **연동**\\ 을 선택하고 봇의 **관리**\\ 를 클릭합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:40
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:42
 msgid ""
 "Allow or deny the use for roles, members and channels, either for the "
 "entire bot or for each command."
 msgstr "봇 전체 또는 명령어별로 역할, 멤버, 채널의 사용을 허용하거나 차단합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:44
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:46
 msgid "The settings of a command under **Integrations**"
 msgstr "**연동**\\ 의 명령어 권한 설정 화면"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:46
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:48
 msgid ""
 "A role that is allowed for a specific command can use it without the "
 "permissions of ``has_permission()``. If the role is allowed only for the "
@@ -151,11 +151,11 @@ msgstr ""
 "특정 명령어에 허용된 역할은 ``has_permission()``\\ 의 권한이 없어도 해당 명령어를 사용할 수 있습니다. 봇 "
 "전체에만 허용된 역할에는 권한이 필요합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:47
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:49
 msgid "If a command is deleted or renamed, its settings are deleted from Discord."
 msgstr "명령어를 삭제하거나 이름을 변경하면 해당 명령어의 설정도 디스코드에서 삭제됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:49
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:51
 msgid ""
 "``has_permission()`` therefore does not guarantee that the user has the "
 "permission. For operations that strictly require a permission, also check"
@@ -166,47 +166,47 @@ msgstr ""
 ":ref:`함수에서도 권한을 확인 <permissions-in-function>`\\ 해야 합니다. 웹 대시보드에서 이 설정을 "
 "변경하는 방법은 :doc:`guide_permission_api`\\ 를 참고합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:53
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:55
 msgid "Restricting places"
 msgstr "사용 장소 제한하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:55
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:57
 msgid ""
 "Discord distinguishes three places in which a command can be used. By "
 "default, a command is available in all of them."
 msgstr "디스코드는 명령어를 사용할 수 있는 장소를 세 가지로 구분합니다. 기본적으로 모든 장소에서 명령어를 사용할 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:61
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:115
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:63
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:116
 msgid "Argument"
 msgstr "인수"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:62
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:64
 msgid "Place"
 msgstr "장소"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:63
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:118
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:65
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:119
 msgid "``guild``"
 msgstr "``guild``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:64
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:66
 msgid "Channels of a server"
 msgstr "서버의 채널"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:65
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:67
 msgid "``dm``"
 msgstr "``dm``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:66
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:68
 msgid "Direct messages with the bot"
 msgstr "봇과의 DM"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:67
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:69
 msgid "``private``"
 msgstr "``private``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:68
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:70
 msgid ""
 "Direct messages with other users and group DMs. Applies only if "
 ":ref:`user installation <permissions-install>` is enabled."
@@ -214,7 +214,7 @@ msgstr ""
 "다른 사용자와의 DM, 그룹 DM. :ref:`사용자 설치 <permissions-install>`\\ 를 허용한 경우에만 "
 "적용됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:70
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:72
 msgid ""
 "Specify ``False`` in :func:`@interaction.permission.context "
 "<permission.context>` for places in which the command should not be "
@@ -224,7 +224,7 @@ msgstr ""
 "<permission.context>`\\ 에서 ``False``\\ 로 지정합니다. 생략한 인수는 ``True``\\ 로 "
 "처리됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:72
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:74
 #, python-brace-format
 msgid ""
 "@interaction.command(description=\"Show what the bot has saved about "
@@ -245,54 +245,53 @@ msgstr ""
 "\n"
 "client.add_interaction_command(my_data)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:82
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:84
 msgid ""
 "``/my_data`` is available only in DMs with the bot. Common combinations "
 "are as follows."
 msgstr "``/my_data``\\ 는 봇과의 DM에서만 사용할 수 있습니다. 자주 사용하는 조합은 다음과 같습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:88
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:90
 msgid "Available in"
 msgstr "사용 장소"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:89
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:91
 msgid "Decorator"
 msgstr "데코레이터"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:90
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:92
 msgid "Servers only"
 msgstr "서버"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:91
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:93
 msgid "``guild_only()``, equivalent to ``context(dm=False, private=False)``"
 msgstr "``guild_only()``. ``context(dm=False, private=False)``\\ 와 동일"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:92
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:94
 msgid "DMs with the bot only"
 msgstr "봇과의 DM"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:93
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:95
 msgid "``context(guild=False, private=False)``"
 msgstr "``context(guild=False, private=False)``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:94
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:96
 msgid "Servers and DMs with the bot"
 msgstr "서버, 봇과의 DM"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:95
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:177
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:97
 msgid "``context(private=False)``"
 msgstr "``context(private=False)``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:96
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:98
 msgid "All places"
 msgstr "모든 장소"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:97
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:99
 msgid "None, or ``context()``"
 msgstr "없음 또는 ``context()``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:99
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:101
 msgid ""
 "Server permissions do not exist in DMs, so ``has_permission()`` is "
 "usually combined with ``guild_only()``."
@@ -300,11 +299,7 @@ msgstr ""
 "DM에는 서버 권한이 없으므로 ``has_permission()``\\ 은 일반적으로 ``guild_only()``\\ 와 함께 "
 "사용합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:100
-msgid "If all three arguments are ``False``, a ``ValueError`` is raised."
-msgstr "세 인수를 모두 ``False``\\ 로 지정하면 ``ValueError``\\ 가 발생합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:101
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:102
 msgid ""
 ":doc:`Guild commands <guide_guild_commands>` are available only in "
 "servers. ``guild_only()`` is allowed, but allowing other places or using "
@@ -314,7 +309,7 @@ msgstr ""
 "``guild_only()``\\ 는 사용할 수 있지만, 다른 장소를 허용하거나 ``install()``\\ 을 사용하면 "
 "``TypeError``\\ 가 발생합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:102
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:103
 msgid ""
 "If the decorator is removed from the code, Discord keeps the previous "
 "setting. To allow all places again, specify ``context()``."
@@ -322,45 +317,45 @@ msgstr ""
 "코드에서 데코레이터를 삭제해도 디스코드에는 이전 설정이 유지됩니다. 모든 장소에서 다시 허용하려면 ``context()``\\ 를 "
 "지정합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:107
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:108
 msgid "Restricting the installation type"
 msgstr "설치 방식 제한하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:109
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:110
 msgid ""
 "A bot can be installed to a server (guild installation) or to the account"
 " of a user (user installation)."
 msgstr "봇은 서버에 설치(서버 설치)하거나 사용자의 계정에 설치(사용자 설치)할 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:116
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:117
 msgid "Installed by"
 msgstr "설치 주체"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:117
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:118
 msgid "Commands available to"
 msgstr "명령어 제공 대상"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:119
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:120
 msgid "A user with the permission to manage the server"
 msgstr "서버 관리 권한이 있는 사용자"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:120
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:121
 msgid "All members of the server, in the server and in DMs with the bot"
 msgstr "서버의 모든 멤버(해당 서버와 봇과의 DM)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:121
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:122
 msgid "``user``"
 msgstr "``user``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:122
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:123
 msgid "Any user"
 msgstr "모든 사용자"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:123
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:124
 msgid "Only the user, in all servers and DMs of the user"
 msgstr "설치한 사용자(사용자가 참가한 모든 서버와 DM)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:125
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:126
 msgid ""
 "By default, applications support only guild installation. Enable **User "
 "Install** on the **Installation** page of the `Developer Portal "
@@ -373,11 +368,11 @@ msgstr ""
 "페이지에서 **User Install**\\ 을 활성화한 뒤, :func:`@interaction.permission.install"
 " <permission.install>`\\ 로 명령어별 설치 방식을 지정합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:130
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:131
 msgid "**User Install** on the **Installation** page"
 msgstr "**Installation** 페이지의 **User Install**"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:132
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:133
 #, python-brace-format
 msgid ""
 "@interaction.command(description=\"Convert a temperature to Fahrenheit\")"
@@ -401,7 +396,7 @@ msgstr ""
 "\n"
 "client.add_interaction_command(fahrenheit)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:143
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:144
 msgid ""
 "Users who have installed the bot can use ``/fahrenheit`` in all servers "
 "and DMs, including DMs with other users. ``install()`` specifies the "
@@ -412,13 +407,13 @@ msgstr ""
 "``install()``\\ 은 설치 방식, ``context()``\\ 는 사용 장소를 지정하며, 두 조건을 모두 충족해야 "
 "명령어가 표시됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:146
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:147
 msgid ""
 "If a command is used in a server that has not installed the bot, the "
 "following restrictions apply."
 msgstr "봇이 설치되지 않은 서버에서 명령어를 사용하면 다음과 같은 제한이 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:148
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:149
 msgid ""
 "``ctx.guild`` is ``None``, and only ``ctx.guild_id`` is available. "
 "``ctx.author`` is a :class:`discord.User` without roles."
@@ -426,19 +421,19 @@ msgstr ""
 "``ctx.guild``\\ 는 ``None``\\ 이며 ``ctx.guild_id``\\ 만 사용할 수 있습니다. "
 "``ctx.author``\\ 는 역할 정보가 없는 :class:`discord.User`\\ 입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:149
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:150
 msgid ""
 "The bot can respond with the methods of the context, but cannot perform "
 "other operations in the server, such as deleting messages."
 msgstr "컨텍스트의 메서드로 응답할 수 있지만, 메시지 삭제 등 서버에 대한 다른 작업은 수행할 수 없습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:150
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:151
 msgid ""
 "The response is visible to others only if the user can send messages in "
 "the channel."
 msgstr "사용자가 채널에 메시지를 보낼 수 있는 경우에만 다른 사용자에게 응답이 표시됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:151
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:152
 msgid ""
 "Up to five additional messages can be sent after the first response. The "
 "remaining number is available as ``ctx.followup_remaining``. See "
@@ -447,7 +442,7 @@ msgstr ""
 "첫 응답 이후 추가 메시지는 최대 5개까지 전송할 수 있으며, 남은 개수는 ``ctx.followup_remaining``\\ 으로"
 " 확인합니다. :doc:`guide_responses`\\ 을 참고합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:153
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:154
 msgid ""
 "If ``install()`` is omitted, new commands use the settings of the "
 "**Installation** page. Commands that are already registered keep their "
@@ -458,10 +453,19 @@ msgstr ""
 "명령어는 페이지의 설정을 변경해도 이전 설정이 유지되므로 ``install()``\\ 을 지정해야 합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:157
+msgid ""
+"If user installation is enabled, add ``install(user=False)`` to server "
+"management commands. They do not work in servers in which the bot is not "
+"installed."
+msgstr ""
+"사용자 설치를 허용한 경우 서버 관리 명령어에는 ``install(user=False)``\\ 를 추가합니다. 봇이 설치되지 않은 "
+"서버에서는 해당 명령어가 동작하지 않습니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:160
 msgid "Age-restricted commands"
 msgstr "연령 제한 설정하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:159
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:162
 msgid ""
 "Use :func:`@interaction.permission.nsfw <permission.nsfw>` for commands "
 "with adult content. Such commands can only be used by users aged 18 or "
@@ -473,122 +477,74 @@ msgstr ""
 "<permission.nsfw>`\\ 를 사용합니다. 18세 이상의 사용자만 사용할 수 있으며, 서버에서는 연령 제한 채널에서만 "
 "사용할 수 있습니다. 봇과의 DM에서는 사용자가 설정에서 연령 제한 명령어를 허용해야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:163
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:166
 msgid ""
 "Bots in the App Directory of Discord cannot provide age-restricted "
 "commands."
 msgstr "디스코드의 앱 디렉터리에 등록된 봇은 연령 제한 명령어를 제공할 수 없습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:166
-msgid "Recommended settings"
-msgstr "용도별 권장 설정"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:172
-msgid "Command"
-msgstr "명령어"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:173
-msgid "Decorators"
-msgstr "데코레이터"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:174
-msgid "Server management (bans, deleting messages, settings)"
-msgstr "서버 관리(차단, 메시지 삭제, 설정)"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:175
-msgid "``guild_only()`` and ``has_permission(...)``"
-msgstr "``guild_only()``, ``has_permission(...)``"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:176
-msgid "General information (help, rules)"
-msgstr "일반 정보(도움말, 규칙)"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:178
-msgid "Personal tools (conversion, translation, notes)"
-msgstr "개인용 도구(단위 변환, 번역, 메모)"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:179
-msgid "``install(guild=False)`` and ``context()``"
-msgstr "``install(guild=False)``, ``context()``"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:180
-msgid "Adult content"
-msgstr "성인용 콘텐츠"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:181
-msgid "``nsfw()``, combined with ``guild_only()`` for servers only"
-msgstr "``nsfw()``. 서버에서만 제공하는 경우 ``guild_only()`` 추가"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:183
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:8
 msgid ""
-"If user installation is enabled, add ``install(user=False)`` to server "
-"management commands. They do not work in servers in which the bot is not "
-"installed."
+"The settings of the decorators above can also be specified with the "
+"arguments ``default_member_permissions``, ``contexts``, "
+"``integration_types`` and ``nsfw`` of :func:`command`, :func:`user` and "
+":func:`message`."
 msgstr ""
-"사용자 설치를 허용한 경우 서버 관리 명령어에는 ``install(user=False)``\\ 를 추가합니다. 봇이 설치되지 않은 "
-"서버에서는 해당 명령어가 동작하지 않습니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:185
-msgid ""
-"The same settings can be specified with the arguments "
-"``default_member_permissions``, ``contexts``, ``integration_types`` and "
-"``nsfw`` of :func:`command`, :func:`user` and :func:`message`."
-msgstr ""
-"같은 설정을 :func:`command`, :func:`user`, :func:`message`\\ 의 "
+"위에서 설명한 데코레이터의 설정은 :func:`command`, :func:`user`, :func:`message`\\ 의 "
 "``default_member_permissions``, ``contexts``, ``integration_types``, "
 "``nsfw`` 인수로도 지정할 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:190
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:171
 msgid "Checking conditions in the function"
 msgstr "함수에서 조건 확인하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:192
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:173
 msgid ""
 "The following conditions are not checked by Discord and must be checked "
 "in the code."
 msgstr "다음 조건은 디스코드에서 확인하지 않으므로 코드에서 직접 확인해야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:198
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:179
 msgid "Condition"
 msgstr "조건"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:199
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:180
 msgid "Code"
 msgstr "코드"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:200
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:181
 msgid "The bot has the permission in the channel"
 msgstr "채널에서 봇의 권한"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:201
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:182
 msgid "``ctx.app_permissions.manage_messages``"
 msgstr "``ctx.app_permissions.manage_messages``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:202
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:183
 msgid "The user has the permission in the channel"
 msgstr "채널에서 사용자의 권한"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:203
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:184
 msgid "``ctx.permissions.manage_messages``"
 msgstr "``ctx.permissions.manage_messages``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:204
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:185
 msgid "The user has a role"
 msgstr "사용자의 역할 보유 여부"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:205
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:186
 msgid "``ctx.author.get_role(role_id) is not None``"
 msgstr "``ctx.author.get_role(role_id) is not None``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:206
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:187
 msgid "The user is the owner of the bot"
 msgstr "사용자가 봇 소유자인지 여부"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:207
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:188
 msgid "``await client.is_owner(ctx.author)``"
 msgstr "``await client.is_owner(ctx.author)``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:209
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:190
 msgid ""
 "``has_permission()`` applies only to the user. Check the permissions of "
 "the bot before each operation that requires them, as in "
@@ -597,7 +553,7 @@ msgstr ""
 "``has_permission()``\\ 은 사용자의 권한에만 적용됩니다. 봇의 권한이 필요한 작업을 수행하기 전에는 "
 ":doc:`tutorial_permissions`\\ 의 예제와 같이 봇의 권한을 확인해야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:211
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:192
 #, python-brace-format
 msgid ""
 "SUPPORT_TEAM = 123456789012345678  # The ID of a role\n"
@@ -629,7 +585,7 @@ msgstr ""
 "\n"
 "client.add_interaction_command(next_question)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:227
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:208
 msgid ""
 ":meth:`Client.is_owner` requests the owner of the bot from Discord once. "
 "If the bot belongs to a team, members with the role Admin or Developer "
@@ -642,11 +598,11 @@ msgstr ""
 " 또는 Developer 역할의 팀원이 소유자에 해당합니다. 함수에서 확인하는 명령어는 모든 사용자의 목록에 표시되므로, 소유자 "
 "전용 명령어는 특정 서버에만 등록하는 것을 권장합니다. :doc:`guide_guild_commands`\\ 를 참고합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:231
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:212
 msgid "Restricting components"
 msgstr "컴포넌트 사용 제한하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:233
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:214
 msgid ""
 "Discord has no permission settings for components. Every user who can see"
 " the message can use its components, even if the command that sent it is "
@@ -655,7 +611,7 @@ msgstr ""
 "디스코드는 컴포넌트에 대한 권한 설정을 제공하지 않습니다. 명령어의 사용을 제한해도 메시지를 볼 수 있는 모든 사용자가 컴포넌트를 "
 "사용할 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:235
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:216
 msgid ""
 "@interaction.detect_component(custom_id=\"close_signup\")\n"
 "async def close_signup(ctx: interaction.ComponentsContext):\n"
@@ -678,13 +634,13 @@ msgstr ""
 "\n"
 "client.add_detect_component(close_signup)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:247
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:228
 msgid ""
 "``ctx.permissions`` contains the permissions of the user who used the "
 "component, not of the user of the command."
 msgstr "``ctx.permissions``\\ 는 명령어 사용자와 관계없이 컴포넌트를 사용한 사용자의 권한입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:249
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:230
 msgid ""
 "To restrict a component to the user of the command, compare "
 "``ctx.author`` with ``ctx.message.interaction_metadata.user``."
@@ -692,13 +648,13 @@ msgstr ""
 "명령어를 사용한 사용자만 허용하려면 ``ctx.author``\\ 와 "
 "``ctx.message.interaction_metadata.user``\\ 를 비교합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:250
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:231
 msgid ""
 "Components of a message sent with ``hidden=True`` cannot be used by other"
 " users."
 msgstr "``hidden=True``\\ 로 전송한 메시지의 컴포넌트는 다른 사용자가 사용할 수 없습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:251
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:232
 msgid ""
 "``ctx.permissions`` is also available in modal handlers. Checking the "
 "permission before opening the modal is recommended."
@@ -706,11 +662,11 @@ msgstr ""
 "모달 핸들러에서도 ``ctx.permissions``\\ 를 사용할 수 있습니다. 다만 모달을 열기 전에 권한을 확인하는 것을 "
 "권장합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:254
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:235
 msgid "Applying a condition to the entire bot"
 msgstr "봇 전체에 조건 적용하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:256
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:237
 msgid ""
 "To apply a condition to all commands and components, override "
 ":meth:`Client.can_run` in a subclass of :class:`Client`. The method is "
@@ -719,7 +675,7 @@ msgstr ""
 "모든 명령어와 컴포넌트에 조건을 적용하려면 :class:`Client`\\ 를 상속하여 :meth:`Client.can_run`\\"
 " 을 재정의합니다. 이 메서드는 명령어와 컴포넌트를 처리하기 전에 호출됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:259
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:240
 #, python-brace-format
 msgid ""
 "class Bot(interaction.Client):\n"
@@ -769,7 +725,7 @@ msgstr ""
 "async def on_component_permission_error(ctx, error):\n"
 "    await ctx.send(str(error), hidden=True)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:283
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:264
 msgid ""
 "In the example, blocked users receive the message of the "
 ":exc:`CheckFailure`. Without the two listeners, only the default error of"
@@ -778,7 +734,7 @@ msgstr ""
 "예제에서 차단된 사용자에게는 :exc:`CheckFailure`\\ 의 메시지로 응답합니다. 두 리스너가 없으면 디스코드의 기본 "
 "오류만 표시됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:285
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:266
 msgid ""
 "If ``can_run()`` returns ``False`` or raises a :exc:`CheckFailure`, the "
 "function is not called, and ``on_interaction_command_error`` (commands) "
@@ -788,7 +744,7 @@ msgstr ""
 "호출되지 않고, 명령어는 ``on_interaction_command_error``, 컴포넌트는 "
 "``on_component_permission_error`` 이벤트가 발생합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:286
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:267
 msgid ""
 "If another exception is raised, ``on_interaction_command_error`` or "
 "``on_component_error`` occurs."
@@ -796,7 +752,7 @@ msgstr ""
 "다른 예외가 발생하면 ``on_interaction_command_error`` 또는 ``on_component_error`` "
 "이벤트가 발생합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:287
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:268
 msgid ""
 "The method must return ``True`` to allow the execution. If ``return "
 "True`` is omitted, all commands and components are rejected."
@@ -804,7 +760,7 @@ msgstr ""
 "실행을 허용하려면 ``True``\\ 를 반환해야 합니다. ``return True``\\ 를 누락하면 모든 명령어와 컴포넌트가 "
 "거부됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:288
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:269
 msgid ""
 "``ctx`` is the context of the command or component. Components awaited "
 "with :meth:`Client.wait_for_component` are also checked."
@@ -812,13 +768,13 @@ msgstr ""
 "``ctx``\\ 는 명령어 또는 컴포넌트의 컨텍스트입니다. :meth:`Client.wait_for_component`\\ 로 "
 "대기하는 컴포넌트에도 적용됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:289
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:270
 msgid ""
 "Autocomplete and modals are not checked. The command or component that "
 "opens a modal has already been checked."
 msgstr "자동완성과 모달에는 적용되지 않습니다. 모달을 여는 명령어나 컴포넌트에는 이미 적용된 상태입니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:290
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:271
 msgid ""
 "A rejected command is logged as an error, a rejected component is not. "
 "See :doc:`guide_events`."
@@ -826,19 +782,11 @@ msgstr ""
 "거부된 명령어는 로그에 오류로 기록되지만, 거부된 컴포넌트는 기록되지 않습니다. :doc:`guide_events`\\ 를 "
 "참고합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:293
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:274
 msgid "See also"
 msgstr "관련 문서"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:295
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:276
 msgid ":doc:`api_permissions` - Arguments of the decorators"
 msgstr ":doc:`api_permissions` - 데코레이터의 인수"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:296
-msgid ":doc:`guide_guild_commands` - Commands for specific servers"
-msgstr ":doc:`guide_guild_commands` - 특정 서버에만 등록하는 명령어"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_permissions.rst:297
-msgid ":doc:`guide_events` - Listeners and error events"
-msgstr ":doc:`guide_events` - 리스너와 오류 이벤트"
 
