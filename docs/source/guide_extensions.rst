@@ -282,16 +282,10 @@ Exceptions
      - The file does not exist, or for ``load_extensions()`` the folder does not exist.
    * - :exc:`ModuleNotFoundError`
      - The folder in the name does not exist, or the name includes ``.py``.
-   * - :exc:`ExtensionAlreadyLoaded`
-     - ``load_extension()`` was called for a loaded extension. Use ``reload_extension()``.
-   * - :exc:`ExtensionNotLoaded`
-     - ``reload_extension()`` or ``unload_extension()`` was called for an extension that is not loaded.
-   * - :exc:`NoEntryPointError`
-     - The file does not define ``setup``.
    * - :exc:`ExtensionFailed`
      - The file or its ``setup`` raised an exception, which is available as ``error.original``.
 
-All exceptions except ``ModuleNotFoundError`` are subclasses of :exc:`ExtensionError` and provide the name of the extension as ``error.name``.
+All exceptions except ``ModuleNotFoundError`` are subclasses of :exc:`ExtensionError` and provide the name of the extension as ``error.name``. For the other subclasses, see :doc:`api_exceptions`.
 
 ``load_extensions()`` stops at the first error. Extensions that were loaded before remain loaded.
 
@@ -304,5 +298,4 @@ See also
 
 * :doc:`api_client` - Arguments of the methods
 * :doc:`guide_commands` - Defining cogs
-* :doc:`guide_synchronization` - Registering and deleting commands on Discord
 * :doc:`guide_guild_commands` - Commands for specific servers
