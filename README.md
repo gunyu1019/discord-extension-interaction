@@ -127,4 +127,4 @@ The entry point command of an Activity. [activity.py](https://github.com/gunyu10
 An aiohttp endpoint with signature verification. [http_receiver.py](https://github.com/gunyu1019/discord-extension-interaction/blob/main/examples/http_receiver.py)
 
 # Upgrading
-Coming from 0.6.x or 0.7.0? Read the [migration guide](https://github.com/gunyu1019/discord-extension-interaction/blob/main/MIGRATION.md). All changes are listed in the [changelog](https://github.com/gunyu1019/discord-extension-interaction/blob/main/CHANGELOG.md).
+Coming from 0.6.x? Read the [migration guide](https://github.com/gunyu1019/discord-extension-interaction/blob/main/MIGRATION.md). All changes are listed in the [changelog](https://github.com/gunyu1019/discord-extension-interaction/blob/main/CHANGELOG.md).

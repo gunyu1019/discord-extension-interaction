@@ -76,7 +76,7 @@ Documentation
 * **Guides** - Describe each feature in detail, starting with :doc:`guide_commands`.
 * **API Reference** - Lists the parameters, return values and exceptions of all classes and methods, starting with :doc:`api_client`.
 * **Troubleshooting** - Lists common problems with commands and responses, and their solutions, in :doc:`faq`.
-* **Migration** - Describes the changes from 0.6.x and 0.7.0 in the `migration guide <https://github.com/gunyu1019/discord-extension-interaction/blob/main/MIGRATION.md>`__.
+* **Migration** - Describes the changes from 0.6.x in the `migration guide <https://github.com/gunyu1019/discord-extension-interaction/blob/main/MIGRATION.md>`__.
 
 .. toctree::
    :maxdepth: 1
