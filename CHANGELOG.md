@@ -1,90 +1,72 @@
 # Changelog
 
-`B-xx` are the bug numbers of the 1.0 work. For what you have to change, read the [migration guide](MIGRATION.md).
+## 1.0.0
 
-## 1.0.0 (changes since 0.6.2)
-
-Entries marked *0.7.0* were already released in 0.7.0.
+Changes since 0.6.2. For the changes that require modifications of existing code, see the [migration guide](MIGRATION.md).
 
 ### Added
-* Autocomplete handlers per option (`@command.autocomplete`) and `on_autocomplete_error`.
-* Localization of commands, subcommands, groups, options and choices, with a function per language.
-* `interaction.permission`: NSFW, default member permissions, contexts and installation types.
-* Guild commands, `GuildScope`, `client.cog` and `remove_interaction_cog`.
-* `unload_extension` and `reload_extension`.
-* Synchronization preview and policies (`plan_sync_commands`, `apply_sync_commands`, `set_sync_command`), `on_command_sync_error`
-  and checks of Discord's command limits.
-* `fetch_guild_commands` and `overwrite_commands`.
-* Entry point commands of Activities and `ctx.launch_activity()`.
-* Select menus for users, roles, mentionables and channels, premium buttons, automatic action rows.
-* Components V2, including `Collapsible` and `OverflowMenu`; `UnknownComponent`; component validation errors.
-* Regex `custom_id`, several IDs in `wait_for_component`, `ignore_component_custom_id`.
-* Modal inputs (`Label`, `RadioGroup`, `CheckboxGroup`, `Checkbox`, `FileUpload`, `ColorPicker`), `detect_modal`,
-  `wait_for_modal`, `on_modal_complete`, `on_modal_error`.
-* Receiving interactions over HTTP (`AiohttpInteractionAdapter`, extra `http`).
-* `CommandPermissionsAPI`.
-* Context information (`me`, `permissions`, `app_permissions`, `context`, `entitlements`, `envelope`, ...),
-  `ctx.fetch()`, `ctx.followup_remaining`, `ctx.resolved_values`.
-* `poll`, `silent`, `delete_after`, `nonce` for messages; `min_length`, `max_length` options (*0.7.0*); `file_types` options.
-* `Message.from_message()` and `ctx.interaction` (*0.7.0*).
+* Autocomplete with `@command.autocomplete` and the event `on_autocomplete_error`
+* Localization of commands, subcommands, groups, options and choices
+* `interaction.permission` for default member permissions, contexts, installation types and age-restricted commands
+* Guild commands with `GuildScope` and `add_interaction_guild_command`
+* Synchronization with `plan_sync_commands`, `apply_sync_commands`, `set_sync_command`, `overwrite_commands` and the event
+  `on_command_sync_error`. Commands are checked against the limits of Discord.
+* `unload_extension`, `reload_extension`, `remove_interaction_cog` and `client.cog`
+* Entry point commands of Activities and `ctx.launch_activity()`
+* Select menus for users, roles, mentionables and channels, and premium buttons
+* Components V2, including `Collapsible` and `OverflowMenu`
+* Validation of components before they are sent (`ComponentError`)
+* Regular expressions as the `custom_id` of `detect_component`, and multiple IDs in `wait_for_component`
+* Modals with `Label`, `RadioGroup`, `CheckboxGroup`, `Checkbox`, `FileUpload` and `ColorPicker`, `detect_modal`,
+  `wait_for_modal` and the events `on_modal_complete` and `on_modal_error`
+* Receiving interactions over HTTP with `AiohttpInteractionAdapter` (extra `http`)
+* `CommandPermissionsAPI`
+* Attributes of the context, such as `permissions`, `app_permissions`, `context`, `entitlements`, `resolved_values`,
+  `followup_remaining` and `interaction`
+* `poll`, `silent` and `delete_after` for responses, and `Message.from_message()`
+* `min_length`, `max_length` and `file_types` for options
 
 ### Changed
-* discord.py 2.7.1 or newer, below 3; events are received through discord.py (*0.7.0*).
-* The package no longer uses `discord.ext.commands`. Its errors are classes of its own, with the new
-  `ExtensionError` and `CheckFailure`. A client that is also a `commands.Bot`, or has an
-  `app_commands.CommandTree`, is not supported.
-* `add_interaction`, `listen`, `interaction.context` and `ModalContext` are renamed; the old names are deprecated.
-* `ctx.target` is a property; the method is `ctx.resolve_target`.
-* `ctx.edit()` and `ctx.update()` change only what is passed.
-* A component is handled in one place only.
-* `TextInput(required=...)` defaults to `True`.
-* `add_interaction_cog` needs an instance, and registers the items of a cog in the order they are written.
-* Errors of components and modals reach `Client.on_error` too, like those of commands.
-* `ctx.locale` is a `discord.Locale` (*0.7.0*).
+* discord.py 2.7.1 or newer, below 3, is required. Interactions are received through its events.
+* The package no longer uses `discord.ext.commands`. `commands.Bot` and `app_commands.CommandTree` are not supported.
+* `add_interaction`, `listen`, `interaction.context` and `ModalContext` are renamed. The old names are deprecated.
+* `ctx.target` is a property. The method is renamed to `ctx.resolve_target()`.
+* `ctx.edit()` and `ctx.update()` change only the passed arguments.
+* A component or a modal is processed by only one waiting function or handler.
+* `required` of `TextInput` is `True` by default.
+* `add_interaction_cog` requires an instance and registers the items of a cog in the order of their definition.
+* Errors of components are also passed to `Client.on_error`.
 
 ### Removed
-* `checks.py` and `on_command_permission_error`.
-* `on_command`: use `on_interaction_command`.
-* `MessageCommand` and `MessageSendable` of the module `message`, which nothing used.
-* `enums.Locale`.
-* `on_payload_receive` and `on_interaction_create` (*0.7.0*).
+* The module `checks` and the event `on_command_permission_error`
+* The events `on_command`, `on_payload_receive` and `on_interaction_create`
+* `enums.Locale`, `message.MessageCommand` and `message.MessageSendable`
 
 ### Fixed
 
 Responses
-* B-01: `update()` after a response sent a new message.
-* B-02: `send(hidden=True)` after `defer()` was silently public.
-* B-03: `send` and `update` ignored the default `allowed_mentions` (*0.7.0*).
-* B-04: a first response with a file was deferred first.
-* B-05: `update()` after `defer()` left "thinking" behind.
-* B-06: `update(content=...)` removed the components.
-* B-07: `edit()` without content removed it (*0.7.0*).
-* B-08: `defer()` or `modal()` after a response sent a second initial response.
-* B-09: a failed `modal()` or `autocomplete()` counted as a response (*0.7.0*).
-* B-10, B-11: `update()` after `defer_update()` responded twice with a file, or failed in threads (*0.7.0*).
-* B-12: `suppress_embeds` was ignored in follow-ups.
+* `ctx.update()` sent a new message if a response had already been sent, and removed the components if only `content` was passed.
+* `ctx.update()` failed after `ctx.defer_update()` in threads and with files.
+* `ctx.edit()` removed the content if `content` was not passed.
+* `ctx.send(hidden=True)` after `ctx.defer()` was displayed to everyone. It now raises a `RuntimeError`.
+* The default `allowed_mentions` of the client, and `suppress_embeds` of follow-ups, were ignored.
+* Stickers could not be sent, and attachments could not be kept when a message was edited.
 
-Received values
-* B-13: commands of a guild that is not cached failed. B-14: `ctx.channel` was `None` in threads.
-* B-28: attachment options failed (*0.7.0*). B-29: mentionable options were ID strings (*0.7.0*).
-* B-30: role options failed without a cached guild (*0.7.0*).
-* `ctx.content` of a subcommand shows its name and values instead of an internal object.
-* B-31: an empty number failed autocomplete. B-32: the focused option of a subcommand was unknown.
+Commands and options
+* Commands failed in servers that are not cached, and `ctx.channel` was `None` in threads.
+* Subcommands in groups failed.
+* Options were passed to the wrong parameters if their order was different.
+* Options with the type hints `discord.Attachment`, `discord.Member` and `discord.Thread` failed, and mentionable options were passed as ID strings.
+* Autocomplete failed for empty `float` options, and the focused option of a subcommand was not available.
 
-Component events
-* B-15: `on_components_cancelled` fired for buttons of a `discord.ui.View`. B-16: it also fired after an error.
-* B-17: `custom_id` with capitals was never matched (*0.7.0*). B-18: two handlers both answered.
-* B-19: `on_component_complete` fired when a check failed (*0.7.0*). B-20: a rejection by `can_run` fired three events.
-* B-21, B-22: waiters piled up or removed each other (*0.7.0*). B-23: `component_type=interaction.Button` never matched.
+Components and modals
+* `wait_for_component` did not receive components with uppercase letters in the `custom_id`, and `component_type=interaction.Button` never matched.
+* Multiple handlers responded to the same component, and simultaneous calls of `wait_for_component` affected each other.
+* `on_components_cancelled` was dispatched for buttons of a `discord.ui.View` and after errors, and `on_modal` for a `discord.ui.Modal`.
 
-Commands and synchronization
-* B-24, B-25: subcommands in groups failed (*0.7.0*). B-26: options in another order than the arguments mixed values up.
-* B-27: `discord.Member` and `discord.Thread` hints failed (*0.7.0*).
-* B-33: one failing command stopped synchronization. B-34: a reconnect deleted commands again.
-* B-35: an Activity's entry point command broke synchronization.
-* B-36, B-37: `edit_command`, `delete_command` and the cache of `fetch_command` used the wrong ID (*0.7.0*).
-
-Extensions, listeners and messages
-* B-38: `load_extensions` loaded `__init__.py`. B-39: a failing `setup` left registrations behind.
-* B-40: `remove_listener` without a name did nothing. B-41: `remove_setup_hook` added the hook again (*0.7.0*).
-* B-42: stickers were sent wrong (*0.7.0*). B-43: keeping attachments on edit failed (*0.7.0*).
+Synchronization and extensions
+* A command with an error stopped the synchronization, and commands were deleted again after each reconnect.
+* The synchronization failed for applications with the entry point command of an Activity.
+* `edit_command` and `delete_command` used the wrong ID.
+* `load_extensions` loaded `__init__.py`, and commands remained registered if `setup` failed.
+* `remove_listener` without a name had no effect, and `remove_setup_hook` added the hook again.
