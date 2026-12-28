@@ -97,7 +97,6 @@ Specify ``False`` in :func:`@interaction.permission.context <permission.context>
      - None, or ``context()``
 
 * Server permissions do not exist in DMs, so ``has_permission()`` is usually combined with ``guild_only()``.
-* If all three arguments are ``False``, a ``ValueError`` is raised.
 * :doc:`Guild commands <guide_guild_commands>` are available only in servers. ``guild_only()`` is allowed, but allowing other places or using ``install()`` raises a ``TypeError``.
 * If the decorator is removed from the code, Discord keeps the previous setting. To allow all places again, specify ``context()``.
 
@@ -153,6 +152,8 @@ If a command is used in a server that has not installed the bot, the following r
 If ``install()`` is omitted, new commands use the settings of the **Installation** page.
 Commands that are already registered keep their previous setting when the page is changed, so specify ``install()`` for them.
 
+If user installation is enabled, add ``install(user=False)`` to server management commands. They do not work in servers in which the bot is not installed.
+
 Age-restricted commands
 -----------------------
 
@@ -162,27 +163,7 @@ In DMs with the bot, the user must first allow age-restricted commands in the us
 
 Bots in the App Directory of Discord cannot provide age-restricted commands.
 
-Recommended settings
---------------------
-
-.. list-table::
-   :header-rows: 1
-   :widths: 45 55
-
-   * - Command
-     - Decorators
-   * - Server management (bans, deleting messages, settings)
-     - ``guild_only()`` and ``has_permission(...)``
-   * - General information (help, rules)
-     - ``context(private=False)``
-   * - Personal tools (conversion, translation, notes)
-     - ``install(guild=False)`` and ``context()``
-   * - Adult content
-     - ``nsfw()``, combined with ``guild_only()`` for servers only
-
-If user installation is enabled, add ``install(user=False)`` to server management commands. They do not work in servers in which the bot is not installed.
-
-The same settings can be specified with the arguments ``default_member_permissions``, ``contexts``, ``integration_types`` and ``nsfw`` of :func:`command`, :func:`user` and :func:`message`.
+The settings of the decorators above can also be specified with the arguments ``default_member_permissions``, ``contexts``, ``integration_types`` and ``nsfw`` of :func:`command`, :func:`user` and :func:`message`.
 
 .. _permissions-in-function:
 
@@ -293,5 +274,3 @@ See also
 --------
 
 * :doc:`api_permissions` - Arguments of the decorators
-* :doc:`guide_guild_commands` - Commands for specific servers
-* :doc:`guide_events` - Listeners and error events
