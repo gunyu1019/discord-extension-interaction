@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:50+0900\n"
+"POT-Creation-Date: 2026-12-28 23:55+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -792,14 +792,6 @@ msgid "See also"
 msgstr "관련 문서"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:282
-msgid ":doc:`guide_guild_commands` - Commands for specific servers"
-msgstr ":doc:`guide_guild_commands` - 특정 서버에만 등록하는 명령어"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:283
-msgid ":doc:`guide_extensions` - Extensions and startup tasks"
-msgstr ":doc:`guide_extensions` - 확장과 시작 작업"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_synchronization.rst:284
 msgid ":doc:`api_sync` - Attributes of plans and results"
 msgstr ":doc:`api_sync` - 비교 결과와 동기화 결과의 속성"
 
