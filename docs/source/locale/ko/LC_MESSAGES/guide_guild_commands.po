@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:41+0900\n"
+"POT-Creation-Date: 2026-12-28 23:55+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -743,14 +743,6 @@ msgid "See also"
 msgstr "관련 문서"
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:278
-msgid ":doc:`guide_synchronization` - Synchronization process and failures"
-msgstr ":doc:`guide_synchronization` - 동기화 과정과 실패 처리"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:279
-msgid ":doc:`guide_permissions` - Permissions of commands"
-msgstr ":doc:`guide_permissions` - 명령어 권한 설정"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_guild_commands.rst:280
 msgid ":doc:`api_sync` - Reference of ``GuildScope`` and ``SyncResult``"
 msgstr ":doc:`api_sync` - ``GuildScope``\\ 와 ``SyncResult`` 레퍼런스"
 
