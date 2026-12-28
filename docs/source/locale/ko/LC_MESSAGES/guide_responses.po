@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:44+0900\n"
+"POT-Creation-Date: 2026-12-28 23:55+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -1204,20 +1204,4 @@ msgid ""
 "``ctx.envelope`` contains the token of the interaction. Do not send the "
 "entire object to a channel."
 msgstr "``ctx.envelope``\\ 에는 상호작용 토큰이 포함되어 있으므로 전체 내용을 채널에 전송하지 않습니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:441
-msgid "See also"
-msgstr "관련 문서"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:443
-msgid ":doc:`api_context` - Methods and attributes of the contexts"
-msgstr ":doc:`api_context` - 컨텍스트의 메서드와 속성"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:444
-msgid ":doc:`guide_components` - Creating and handling buttons and select menus"
-msgstr ":doc:`guide_components` - 버튼과 선택 메뉴의 생성 및 처리"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_responses.rst:445
-msgid ":doc:`guide_messages` - Messages that are not a response"
-msgstr ":doc:`guide_messages` - 응답이 아닌 채널 메시지"
 
