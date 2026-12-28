@@ -117,6 +117,8 @@ Handlers are defined and registered in the same way as commands.
      - :meth:`Client.add_interaction_command`
      - :meth:`Client.add_detect_component`
 
+If a button handler is registered with ``client.add_interaction_command()``, ``AttributeError: 'DetectComponent' object has no attribute 'scope'`` is raised.
+
 custom_id
 `````````
 
@@ -125,6 +127,11 @@ When a button is clicked, Discord sends its ``custom_id`` to the bot, and the cl
 
 * 1 to 100 characters.
 * Must be unique within a message. Buttons of different messages can share a ``custom_id``.
+* Case-sensitive.
+
+.. note::
+
+   If no handler with the ``custom_id`` is registered, Discord displays that the interaction failed, and no error is printed in the terminal.
 
 Editing the message
 ```````````````````
@@ -249,25 +256,3 @@ Complete code
    client.add_detect_component(light_on)
    client.add_detect_component(light_off)
    client.run(os.environ["DISCORD_TOKEN"])
-
-Troubleshooting
----------------
-
-.. list-table::
-   :header-rows: 1
-   :widths: 40 60
-
-   * - Symptom
-     - Solution
-   * - Discord displays that the interaction failed, and the terminal shows no error
-     - No handler was found for the button. Check that the handler is registered with ``client.add_detect_component()`` and that the ``custom_id`` of the button and the decorator are identical. The ``custom_id`` is case-sensitive.
-   * - ``AttributeError: 'DetectComponent' object has no attribute 'scope'``
-     - The handler was registered with ``client.add_interaction_command()``. Use ``client.add_detect_component()``.
-   * - ``DuplicateComponentError: ... The custom_id 'light_on' is already used by ...``
-     - The ``custom_id`` is used twice in the message. Specify a different value for each button.
-   * - ``ComponentFieldError: ... Button needs a custom_id unless it has the link or premium style.``
-     - Specify a ``custom_id`` for the button.
-   * - ``ComponentLimitError: ... ActionRow has 6 components; the limit is 5.``
-     - Move the remaining buttons to a second :class:`ActionRow` and add both to the ``components`` list.
-   * - ``TypeError: 'ActionRow' object is not iterable``
-     - ``components`` must be a list, even for a single row: ``components=[buttons]``.
