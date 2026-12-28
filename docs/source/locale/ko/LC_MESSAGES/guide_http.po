@@ -266,9 +266,11 @@ msgstr "명령어를 정의하는 방법은 게이트웨이와 같으며, 다음
 msgid ""
 ":meth:`client.login() <discord.Client.login>` logs in without connecting "
 "to the gateway, and executes the :doc:`startup tasks <guide_extensions>`."
+" The logged warning about the interaction endpoint URL can be ignored."
 msgstr ""
 ":meth:`client.login() <discord.Client.login>`\\ 은 게이트웨이에 연결하지 않고 로그인하며, "
-":doc:`시작 작업 <guide_extensions>`\\ 을 실행합니다."
+":doc:`시작 작업 <guide_extensions>`\\ 을 실행합니다. 이때 로그에 기록되는 엔드포인트 URL "
+"경고는 무시해도 됩니다."
 
 #: ../../source/guide_http.rst:103
 msgid ""
