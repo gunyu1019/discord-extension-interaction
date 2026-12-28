@@ -260,76 +260,81 @@ msgid ""
 ":func:`@interaction.detect_modal <detect_modal>` defines the handler for "
 "a modal with the given ``custom_id``, and :meth:`Client.add_detect_modal`"
 " registers it. The handler is not called if the user closes the modal "
-"without submitting it."
+"without submitting it. If no handler with the ``custom_id`` is "
+"registered, Discord displays an error after the submission, and no error "
+"is printed in the terminal."
 msgstr ""
 ":func:`@interaction.detect_modal <detect_modal>`\\ 은 지정한 ``custom_id``\\ "
 "의 모달을 처리하는 핸들러를 정의하며, :meth:`Client.add_detect_modal`\\ 로 등록합니다. 사용자가 "
-"제출하지 않고 모달을 닫으면 핸들러가 호출되지 않습니다."
+"제출하지 않고 모달을 닫으면 핸들러가 호출되지 않습니다. ``custom_id``\\ 가 일치하는 핸들러가 등록되어 있지 않으면 "
+"모달을 제출할 때 디스코드에 오류가 표시되며, 터미널에는 오류가 출력되지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:109
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:110
 msgid ""
 "The ``custom_id`` of the modal and the ``custom_id`` of an input have "
 "different purposes."
 msgstr "모달의 ``custom_id``\\ 와 입력란의 ``custom_id``\\ 는 용도가 다릅니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:115
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:116
 msgid "``custom_id``"
 msgstr "``custom_id``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:116
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:117
 msgid "Target"
 msgstr "대상"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:117
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:118
 msgid "Purpose"
 msgstr "용도"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:118
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:119
 msgid "``\"feedback_form\"``"
 msgstr "``\"feedback_form\"``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:119
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:120
 msgid "Modal"
 msgstr "모달"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:120
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:121
 msgid "Identifies the modal in ``detect_modal``"
 msgstr "``detect_modal``\\ 에서 모달을 식별"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:121
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:122
 msgid "``\"title\"``, ``\"content\"``"
 msgstr "``\"title\"``, ``\"content\"``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:122
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:123
 msgid "Input"
 msgstr "입력란"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:123
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:124
 msgid "Identifies the input in ``ctx.get_component()``"
 msgstr "``ctx.get_component()``\\ 에서 입력란을 식별"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:125
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:126
 msgid ""
 ":meth:`ctx.get_component() <ModalSubmitContext.get_component>` returns "
-"the submitted input, and its ``value`` is the entered text. The ``value``"
-" of an empty input is an empty string, which can be checked with ``if "
+"the submitted input, and its ``value`` is the entered text. If the modal "
+"has no input with the ``custom_id``, it returns ``None``. The ``value`` "
+"of an empty input is an empty string, which can be checked with ``if "
 "content:``."
 msgstr ""
 ":meth:`ctx.get_component() <ModalSubmitContext.get_component>`\\ 는 제출된 "
-"입력란을 반환하며, 입력한 텍스트는 ``value`` 속성으로 가져옵니다. 입력을 생략한 경우 ``value``\\ 는 빈 "
-"문자열이므로 ``if content:``\\ 로 입력 여부를 확인할 수 있습니다."
+"입력란을 반환하며, 입력한 텍스트는 ``value`` 속성으로 가져옵니다. 모달에 ``custom_id``\\ 가 일치하는 입력란이"
+" 없으면 ``None``\\ 을 반환합니다. 입력을 생략한 경우 ``value``\\ 는 빈 문자열이므로 ``if "
+"content:``\\ 로 입력 여부를 확인할 수 있습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:128
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:130
 msgid ""
 "The example prints the values with ``print()``. In production, store them"
 " or send them to a channel."
 msgstr "예제에서는 ``print()``\\ 로 값을 출력합니다. 실제 서비스에서는 데이터베이스 등에 저장하거나 채널에 전송합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:131
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:133
 msgid "Responding to a modal"
 msgstr "모달에 응답하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:133
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:135
 msgid ""
 "A submission requires its own response within 3 seconds after the modal "
 "is submitted. The time for entering the text is not included. "
@@ -339,21 +344,21 @@ msgstr ""
 "모달을 제출하면 3초 이내에 별도로 응답해야 합니다. 텍스트를 입력하는 시간은 포함되지 않습니다. ``ctx.send()``\\ 와"
 " ``ctx.defer()``\\ 는 명령어와 동일하게 사용하며, 모달에 대한 응답으로 다른 모달을 열 수 없습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:137
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:139
 msgid "Running the bot"
 msgstr "실행 결과"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:139
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:141
 msgid ""
 "Restart the bot and run ``/feedback``. The modal \"Feedback\" opens with "
 "the inputs for the title and the details."
 msgstr "봇을 다시 실행하고 ``/feedback``\\ 을 사용하면 제목과 자세한 내용을 입력하는 \"의견 보내기\" 모달이 열립니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:143
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:145
 msgid "The modal of ``/feedback``"
 msgstr "``/feedback``\\ 의 모달"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:145
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:147
 msgid ""
 "After the modal is submitted, \"Thank you for your feedback: ...\" is "
 "displayed only to the user, and the entered text is printed in the "
@@ -362,19 +367,19 @@ msgstr ""
 "모달을 제출하면 \"의견을 보내 주셔서 감사합니다: ...\"라는 메시지가 본인에게만 표시되고, 입력한 내용이 터미널에 출력됩니다."
 " 자세한 내용은 생략할 수 있으며 제목은 반드시 입력해야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:148
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:150
 msgid "alex: A channel for music / We could share our playlists there."
 msgstr "alex: 음악 채널을 만들어 주세요 / 플레이리스트를 함께 나누면 좋겠어요."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:153
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:155
 msgid "Complete code"
 msgstr "전체 코드"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:155
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:157
 msgid "bot.py"
 msgstr "bot.py"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:155
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:157
 #, python-brace-format
 msgid ""
 "import asyncio\n"
@@ -734,101 +739,4 @@ msgstr ""
 "client.add_interaction_command(feedback)\n"
 "client.add_detect_modal(feedback_form)\n"
 "client.run(os.environ[\"DISCORD_TOKEN\"])"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:324
-msgid "Troubleshooting"
-msgstr "문제 해결"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:330
-msgid "Symptom"
-msgstr "증상"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:331
-msgid "Solution"
-msgstr "해결 방법"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:332
-msgid ""
-"Discord displays an error after the submission, and the terminal shows no"
-" error"
-msgstr "모달을 제출하면 디스코드에 오류가 표시되고 터미널에는 오류가 없음"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:333
-msgid ""
-"No handler was found for the modal. Check that the handler is registered "
-"with ``client.add_detect_modal()`` and that the ``custom_id`` of "
-"``ctx.modal()`` and ``detect_modal`` are identical."
-msgstr ""
-"모달의 핸들러를 찾지 못한 경우입니다. ``client.add_detect_modal()``\\ 로 핸들러를 등록했는지, "
-"``ctx.modal()``\\ 과 ``detect_modal``\\ 의 ``custom_id``\\ 가 일치하는지 확인합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:334
-msgid "``ComponentPlacementError: ... Put it into a Label.``"
-msgstr "``ComponentPlacementError: ... Put it into a Label.``"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:335
-msgid ""
-"An input component is not placed in a ``Label``. Use "
-"``interaction.Label(..., label=\"...\")``."
-msgstr ""
-"``Label``\\ 에 포함되지 않은 입력 컴포넌트가 있습니다. ``interaction.Label(..., "
-"label=\"...\")``\\ 로 감쌉니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:336
-msgid "``RuntimeError: This interaction has already been deferred.``"
-msgstr "``RuntimeError: This interaction has already been deferred.``"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:337
-msgid ""
-"Remove ``ctx.defer()`` before ``ctx.modal()``. Perform long operations in"
-" the handler of the modal."
-msgstr "``ctx.modal()`` 앞의 ``ctx.defer()``\\ 를 삭제합니다. 오래 걸리는 작업은 모달 핸들러에서 처리합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:338
-msgid "``AttributeError: 'NoneType' object has no attribute 'value'``"
-msgstr "``AttributeError: 'NoneType' object has no attribute 'value'``"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:339
-msgid ""
-"The modal has no input with the ``custom_id`` passed to "
-"``ctx.get_component()``. Check that it matches the ``custom_id`` of the "
-"``TextInput``."
-msgstr ""
-"``ctx.get_component()``\\ 에 전달한 ``custom_id``\\ 의 입력란이 없습니다. "
-"``TextInput``\\ 의 ``custom_id``\\ 와 일치하는지 확인합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:340
-msgid "``ComponentLimitError: ... the limit is 45.``"
-msgstr "``ComponentLimitError: ... the limit is 45.``"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:341
-msgid ""
-"The title of the modal or of a ``Label`` is limited to 45 characters. For"
-" longer texts, use ``description`` of the ``Label`` (up to 100 "
-"characters)."
-msgstr ""
-"모달과 ``Label``\\ 의 제목은 45자까지 지정할 수 있습니다. 더 긴 텍스트는 ``Label``\\ 의 "
-"``description``\\ (최대 100자)에 지정합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:342
-msgid ""
-"``ComponentLimitError: ... The modal has 6 components; 1 to 5 are "
-"allowed.``"
-msgstr ""
-"``ComponentLimitError: ... The modal has 6 components; 1 to 5 are "
-"allowed.``"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:343
-msgid "Reduce the number of inputs, or split them into multiple commands."
-msgstr "입력란을 5개 이하로 줄이거나 여러 명령어로 나눕니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:344
-msgid "``DuplicateComponentError: ... is already used by ...``"
-msgstr "``DuplicateComponentError: ... is already used by ...``"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_modals.rst:345
-msgid ""
-"Two inputs have the same ``custom_id``. Specify a different value for "
-"each input."
-msgstr "두 입력란의 ``custom_id``\\ 가 중복되었습니다. 입력란마다 다른 값을 지정합니다."
 
