@@ -86,6 +86,7 @@ Description and range
 
 The decorator :func:`@interaction.option <option>` specifies the details of the option with the same ``name`` as the parameter.
 It must be placed between ``@interaction.command`` and the function.
+If no parameter has this name, the option is assigned to the first remaining parameter without an error, and Discord displays the name specified in the decorator.
 
 .. list-table::
    :header-rows: 1
@@ -138,11 +139,16 @@ Add ``/coffee`` below ``roll`` in the same way. It has two options, so ``@intera
 
    client.add_interaction_command(coffee)
 
-``choices`` restricts the values of an option to a list. Up to 25 choices can be specified.
+``choices`` restricts the values of an option to a list. Up to 25 choices can be specified. For longer lists, use autocomplete (:doc:`guide_autocomplete`).
 A :class:`CommandOptionChoice` consists of the name displayed to the user and the value passed to the function.
 If the user selects "Small", ``size`` is ``"small"``.
 
 The type of the values must match the type hint of the parameter: ``str`` values for ``str``, integers for ``int``.
+
+.. warning::
+
+   The choices cannot be specified as strings, such as ``choices=["small", "large"]``.
+   In this case, the command is not registered, and ``'str' object has no attribute 'to_dict'`` is printed in the terminal.
 
 Restart the bot and run ``/coffee``. Both options are required, as they have no default value.
 After a member and a size are selected, the bot responds with, for example, "@Alex, here is a large coffee for you."
@@ -156,8 +162,10 @@ In a message it is displayed as "@Alex", and the member is notified.
 
 .. note::
 
-   Changes to options are applied to Discord when the bot starts.
-   Restart the bot after changing a type, a description or a choice. If the previous options are still displayed, reload Discord with :kbd:`Ctrl+R`.
+   Changes to options are applied to Discord when the bot starts. If the previous options are still displayed, reload Discord with :kbd:`Ctrl+R`.
+
+   If the synchronization of a command fails, the bot still starts, and ``Failed to create command`` or ``Failed to edit command`` is printed in the terminal with the cause.
+   The command is then not registered or not updated on Discord. Other commands are not affected.
 
 Complete code
 -------------
@@ -231,30 +239,3 @@ Complete code
    client.add_interaction_command(roll)
    client.add_interaction_command(coffee)
    client.run(os.environ["DISCORD_TOKEN"])
-
-Troubleshooting
----------------
-
-If an error occurs during the synchronization, the bot starts, but ``Failed to create command`` or ``Failed to edit command`` is printed in the terminal.
-The command is then not registered or not updated on Discord. Other commands are not affected.
-
-.. list-table::
-   :header-rows: 1
-   :widths: 45 55
-
-   * - Symptom
-     - Solution
-   * - ``Failed to create command "roll": option type invalid: option 'sides' ... has no type.``
-     - The parameter has no type hint. Specify a type, such as ``sides: int``.
-   * - ``Failed to create command "roll": ... options['Sides'].name must be in lowercase``
-     - The name of the parameter contains an uppercase letter. Change it to lowercase in the function and in ``@interaction.option``.
-   * - ``Failed to create command "coffee": ... options['size'].choices may have 25 entries, not 26.``
-     - Reduce the number of choices to 25 or fewer. For longer lists, use autocomplete (:doc:`guide_autocomplete`).
-   * - ``Failed to create command "coffee": 'str' object has no attribute 'to_dict'``
-     - ``choices`` contains strings, such as ``choices=["small", "large"]``. Use ``interaction.CommandOptionChoice`` for each choice.
-   * - ``TypeError: min_value and max_value of option 'sides' ... can only be used with int and float``
-     - ``min_value`` and ``max_value`` are only available for options of the types ``int`` and ``float``.
-   * - ``TypeError: There is no parameter for the options 'size' of function 'coffee'``
-     - The function has no parameter for the option. Add the parameter. The error also occurs if ``ctx`` is missing.
-   * - Discord displays the option as ``side`` although the parameter is ``sides``
-     - The ``name`` of ``@interaction.option`` does not match the parameter. If no parameter matches, the option is assigned to the first remaining parameter, so no error occurs.
