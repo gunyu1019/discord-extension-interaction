@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: discord-extension-interaction \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:47+0900\n"
+"POT-Creation-Date: 2026-12-28 23:55+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -150,10 +150,10 @@ msgstr "``disabled=True``\\ 로 설정하면 버튼이 비활성화됩니다. �
 msgid ""
 "A premium button takes only ``sku_id``: "
 "``interaction.Button(sku_id=...)``. Discord displays the name and the "
-"price. Specifying a label or an emoji raises an error."
+"price."
 msgstr ""
 "프리미엄 버튼은 ``interaction.Button(sku_id=...)``\\ 과 같이 ``sku_id``\\ 만 지정합니다. "
-"상품 이름과 가격은 디스코드에서 표시하며, 라벨이나 이모지를 지정하면 오류가 발생합니다."
+"상품 이름과 가격은 디스코드에서 표시합니다."
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:56
 msgid "Creating select menus"
@@ -811,29 +811,17 @@ msgstr "만료된 컴포넌트를 줄이려면 다음과 같이 구현합니다.
 
 #: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:305
 msgid ""
-"Use ``detect_component`` for permanent messages. Waiting functions end "
-"when the bot is restarted."
-msgstr "계속 표시되는 메시지에는 ``detect_component``\\ 를 사용합니다. 대기 중인 함수는 봇을 다시 실행하면 종료됩니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:306
-msgid ""
 "Remove or disable the components after a ``TimeoutError``, as in "
 "``/invite``."
 msgstr "``/invite``\\ 와 같이 ``TimeoutError``\\ 가 발생하면 컴포넌트를 제거하거나 비활성화합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:307
-msgid ""
-"If ``check`` rejects users, register a handler that responds to them, "
-"such as ``not_the_host``."
-msgstr "``check``\\ 에서 사용자를 제한하는 경우 ``not_the_host``\\ 와 같이 응답할 핸들러를 등록합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:308
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:306
 msgid ""
 "If the ``custom_id`` is changed in the code, keep a handler for the "
 "previous value."
 msgstr "코드에서 ``custom_id``\\ 를 변경하는 경우 이전 값을 처리하는 핸들러를 유지합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:310
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:308
 msgid ""
 "The event does not occur for the components of a "
 ":class:`discord.ui.View`. If other components are handled outside of this"
@@ -845,11 +833,11 @@ msgstr ""
 "컴포넌트가 있으면 ``client.ignore_component_custom_id`` 리스트에 ``custom_id`` 또는 "
 "정규식을 추가합니다. 핸들러에서 발생한 예외는 :doc:`guide_events`\\ 를 참고합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:315
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:313
 msgid "Disabling components"
 msgstr "컴포넌트 비활성화하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:317
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:315
 msgid ""
 "``components=[]`` removes all components. To keep them visible, disable "
 "them and update the message. In a ``detect_component`` handler, get the "
@@ -858,7 +846,7 @@ msgstr ""
 "``components=[]``\\ 를 전달하면 모든 컴포넌트가 제거됩니다. 컴포넌트를 표시한 상태로 유지하려면 비활성화한 뒤 "
 "메시지를 수정합니다. ``detect_component`` 핸들러에서는 ``ctx.message``\\ 에서 컴포넌트를 가져옵니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:320
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:318
 msgid ""
 "@interaction.detect_component()\n"
 "async def ask_team(ctx: interaction.ComponentsContext):\n"
@@ -883,13 +871,13 @@ msgstr ""
 "\n"
 "client.add_detect_component(ask_team)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:333
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:331
 msgid ""
 "Multiple users can click a button before the message is updated. If only "
 "one user is allowed, store the state in the code."
 msgstr "메시지가 수정되기 전에 여러 사용자가 동시에 클릭할 수 있습니다. 한 명만 허용하는 경우 코드에서 상태를 별도로 관리해야 합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:335
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:333
 msgid ""
 "To remove a handler, call "
 "``client.remove_detect_component(\"ask_team\")`` with the ``custom_id`` "
@@ -898,23 +886,15 @@ msgstr ""
 "핸들러를 제거하려면 ``client.remove_detect_component(\"ask_team\")``\\ 과 같이 핸들러의 "
 "``custom_id`` 또는 정규식을 전달합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:338
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:336
 msgid "See also"
 msgstr "관련 문서"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:340
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:338
 msgid ":doc:`api_components` - Arguments of buttons and select menus"
 msgstr ":doc:`api_components` - 버튼과 선택 메뉴의 인수"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:341
-msgid ":doc:`guide_components_v2` - Layouts with text, images and components"
-msgstr ":doc:`guide_components_v2` - 텍스트, 이미지, 컴포넌트를 조합한 레이아웃"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:342
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:339
 msgid ":doc:`guide_permissions` - Restricting the use of components"
 msgstr ":doc:`guide_permissions` - 컴포넌트 사용 제한"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/guide_components.rst:343
-msgid ":doc:`guide_responses` - Editing messages and sending new ones"
-msgstr ":doc:`guide_responses` - 메시지 수정과 전송"
 
