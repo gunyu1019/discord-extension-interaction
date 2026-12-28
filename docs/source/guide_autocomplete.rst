@@ -66,9 +66,7 @@ If nothing is entered, all three names are displayed. After ``r`` is entered, on
    Suggestions for the entered text
 
 * The function is called each time the input changes. The current input is available in ``ctx.options``.
-* Up to 25 values can be returned. The example limits the list with ``[:25]``.
 * The user can send a value that is not in the list. Validate the value in the command, as in ``tag``.
-* In a cog, define the function as a method with ``self`` as the first parameter.
 
 Names and values
 ----------------
@@ -291,4 +289,3 @@ See also
 
 * :meth:`Command.autocomplete` - Reference of the decorator
 * :class:`AutocompleteContext` - Attributes of the context
-* :doc:`guide_options` - Types, choices and limits of options
