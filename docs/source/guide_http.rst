@@ -99,7 +99,7 @@ The web server uses `aiohttp <https://docs.aiohttp.org/en/stable/web.html>`__, w
 
 Commands are defined in the same way as for the gateway. The following parts are different.
 
-* :meth:`client.login() <discord.Client.login>` logs in without connecting to the gateway, and executes the :doc:`startup tasks <guide_extensions>`.
+* :meth:`client.login() <discord.Client.login>` logs in without connecting to the gateway, and executes the :doc:`startup tasks <guide_extensions>`. The logged warning about the interaction endpoint URL can be ignored.
 * Commands are not synchronized automatically. Call :meth:`client.apply_sync_commands() <Client.apply_sync_commands>`. As with ``global_sync_command=True``, global commands that are not defined in the code are **deleted**.
 * ``DISCORD_PUBLIC_KEY`` is the **Public Key** on the **General Information** page of the `Developer Portal <https://discord.com/developers/applications>`__. Set it as an environment variable, in the same way as the token in :doc:`tutorial_setup`. The public key is not confidential.
 
