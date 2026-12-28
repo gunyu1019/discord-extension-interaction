@@ -236,38 +236,42 @@ msgstr ""
 msgid ""
 "The decorator :func:`@interaction.option <option>` specifies the details "
 "of the option with the same ``name`` as the parameter. It must be placed "
-"between ``@interaction.command`` and the function."
+"between ``@interaction.command`` and the function. If no parameter has "
+"this name, the option is assigned to the first remaining parameter "
+"without an error, and Discord displays the name specified in the "
+"decorator."
 msgstr ""
 ":func:`@interaction.option <option>` 데코레이터는 ``name``\\ 과 이름이 같은 매개변수의 세부 "
-"사항을 지정합니다. ``@interaction.command``\\ 와 함수 사이에 작성해야 합니다."
+"사항을 지정합니다. ``@interaction.command``\\ 와 함수 사이에 작성해야 합니다. 이름이 같은 매개변수가 없으면"
+" 오류 없이 남은 매개변수 중 첫 번째에 적용되며, 디스코드에는 데코레이터에 지정한 이름이 표시됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:94
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:95
 msgid "Property"
 msgstr "속성"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:95
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:96
 msgid "Description"
 msgstr "설명"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:96
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:97
 msgid "``description``"
 msgstr "``description``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:97
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:98
 msgid ""
 "The description displayed to the user. If omitted, \"No description.\" is"
 " displayed."
 msgstr "사용자에게 표시되는 설명. 생략하면 \"No description.\"으로 표시됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:98
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:99
 msgid "``min_value``, ``max_value``"
 msgstr "``min_value``, ``max_value``"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:99
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:100
 msgid "The minimum and maximum of a number. If omitted, the range is not limited."
 msgstr "숫자의 최솟값과 최댓값. 생략하면 범위를 제한하지 않습니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:101
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:102
 msgid ""
 "Without a minimum, a user could enter ``0``, and ``random.randint(1, 0)``"
 " raises an error."
@@ -275,39 +279,39 @@ msgstr ""
 "최솟값을 지정하지 않으면 사용자가 ``0``\\ 을 입력할 수 있으며, 이 경우 ``random.randint(1, 0)``\\ "
 "에서 오류가 발생합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:104
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:105
 msgid "Running the command"
 msgstr "실행 결과"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:106
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:107
 msgid "Restart the bot and run ``/roll``."
 msgstr "봇을 다시 실행하고 ``/roll``\\ 을 사용합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:108
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:109
 msgid ""
 "``20`` for ``sides``: Responds with a number from 1 to 20, for example "
 "\"You rolled 14.\""
 msgstr "``sides``\\ 에 ``20`` 입력: \"주사위 결과: 14\"와 같이 1부터 20 사이의 숫자로 응답"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:109
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:110
 msgid "``sides`` omitted: Responds with a number from 1 to 6"
 msgstr "``sides`` 생략: 1부터 6 사이의 숫자로 응답"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:110
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:111
 msgid ""
 "``1`` or text for ``sides``: Discord rejects the value, and the command "
 "is not sent"
 msgstr "``sides``\\ 에 ``1`` 또는 문자 입력: 디스코드에서 값을 거부하며 명령어가 전송되지 않음"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:114
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:115
 msgid "The ``sides`` option with a rejected value"
 msgstr "허용되지 않는 값을 입력한 ``sides`` 옵션"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:117
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:118
 msgid "Setting choices"
 msgstr "선택지 설정하기"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:119
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:120
 msgid ""
 "Add ``/coffee`` below ``roll`` in the same way. It has two options, so "
 "``@interaction.option`` is used twice."
@@ -315,7 +319,7 @@ msgstr ""
 "같은 방법으로 ``roll`` 아래에 ``/coffee``\\ 를 추가합니다. 옵션이 두 개이므로 "
 "``@interaction.option``\\ 을 두 번 사용합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:121
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:122
 #, python-brace-format
 msgid ""
 "@interaction.command(description=\"Buy a member a coffee\")\n"
@@ -358,18 +362,20 @@ msgstr ""
 "\n"
 "client.add_interaction_command(coffee)"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:141
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:142
 msgid ""
 "``choices`` restricts the values of an option to a list. Up to 25 choices"
-" can be specified. A :class:`CommandOptionChoice` consists of the name "
-"displayed to the user and the value passed to the function. If the user "
-"selects \"Small\", ``size`` is ``\"small\"``."
+" can be specified. For longer lists, use autocomplete "
+"(:doc:`guide_autocomplete`). A :class:`CommandOptionChoice` consists of "
+"the name displayed to the user and the value passed to the function. If "
+"the user selects \"Small\", ``size`` is ``\"small\"``."
 msgstr ""
-"``choices``\\ 는 옵션에 입력할 수 있는 값을 목록으로 제한하며, 최대 25개까지 지정할 수 있습니다. "
-":class:`CommandOptionChoice`\\ 는 사용자에게 표시되는 이름과 함수에 전달되는 값으로 구성됩니다. 사용자가 "
-"\"작은 컵\"을 선택하면 ``size``\\ 에 ``\"작은\"``\\ 이 전달됩니다."
+"``choices``\\ 는 옵션에 입력할 수 있는 값을 목록으로 제한하며, 최대 25개까지 지정할 수 있습니다. 목록이 더 긴 "
+"경우 자동완성(:doc:`guide_autocomplete`)을 사용합니다. :class:`CommandOptionChoice`\\"
+" 는 사용자에게 표시되는 이름과 함수에 전달되는 값으로 구성됩니다. 사용자가 \"작은 컵\"을 선택하면 ``size``\\ 에 "
+"``\"작은\"``\\ 이 전달됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:145
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:146
 msgid ""
 "The type of the values must match the type hint of the parameter: ``str``"
 " values for ``str``, integers for ``int``."
@@ -377,7 +383,16 @@ msgstr ""
 "값의 타입은 매개변수의 타입 힌트와 일치해야 합니다. 타입 힌트가 ``str``\\ 이면 문자열, ``int``\\ 이면 정수를 "
 "지정합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:147
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:150
+msgid ""
+"The choices cannot be specified as strings, such as ``choices=[\"small\","
+" \"large\"]``. In this case, the command is not registered, and ``'str' "
+"object has no attribute 'to_dict'`` is printed in the terminal."
+msgstr ""
+"선택지는 ``choices=[\"작은\", \"큰\"]``\\ 과 같이 문자열로 지정할 수 없습니다. 문자열로 지정하면 명령어가 "
+"등록되지 않으며, 터미널에 ``'str' object has no attribute 'to_dict'``\\ 가 출력됩니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:153
 msgid ""
 "Restart the bot and run ``/coffee``. Both options are required, as they "
 "have no default value. After a member and a size are selected, the bot "
@@ -386,11 +401,11 @@ msgstr ""
 "봇을 다시 실행하고 ``/coffee``\\ 를 사용합니다. 두 옵션 모두 기본값이 없으므로 반드시 입력해야 합니다. 멤버와 컵 "
 "크기를 선택하면 \"@민수님, 큰 컵 커피가 나왔습니다.\"와 같이 응답합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:152
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:158
 msgid "The choices of the ``size`` option"
 msgstr "``size`` 옵션의 선택지"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:154
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:160
 msgid ""
 "``member.mention`` is the mention of the member, such as ``<@1234>``. In "
 "a message it is displayed as \"@Alex\", and the member is notified."
@@ -398,24 +413,34 @@ msgstr ""
 "``member.mention``\\ 은 ``<@1234>`` 형식의 멘션 문자열입니다. 메시지에서는 \"@민수\"로 표시되며 해당"
 " 멤버에게 알림이 전송됩니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:159
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:165
 msgid ""
-"Changes to options are applied to Discord when the bot starts. Restart "
-"the bot after changing a type, a description or a choice. If the previous"
-" options are still displayed, reload Discord with :kbd:`Ctrl+R`."
+"Changes to options are applied to Discord when the bot starts. If the "
+"previous options are still displayed, reload Discord with :kbd:`Ctrl+R`."
 msgstr ""
-"옵션의 변경 사항은 봇을 시작할 때 디스코드에 반영됩니다. 타입, 설명, 선택지를 변경한 뒤에는 봇을 다시 실행합니다. 이전 옵션이"
-" 계속 표시되면 :kbd:`Ctrl+R`\\ 로 디스코드를 새로고침합니다."
+"옵션의 변경 사항은 봇을 시작할 때 디스코드에 반영됩니다. 이전 옵션이 계속 표시되면 :kbd:`Ctrl+R`\\ 로 디스코드를 "
+"새로고침합니다."
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:163
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:167
+msgid ""
+"If the synchronization of a command fails, the bot still starts, and "
+"``Failed to create command`` or ``Failed to edit command`` is printed in "
+"the terminal with the cause. The command is then not registered or not "
+"updated on Discord. Other commands are not affected."
+msgstr ""
+"명령어를 동기화하지 못하면 봇은 실행되지만 터미널에 ``Failed to create command`` 또는 ``Failed to "
+"edit command``\\ 와 원인이 출력됩니다. 이 경우 해당 명령어는 디스코드에 등록되지 않거나 이전 상태로 유지되며, 다른"
+" 명령어에는 영향을 주지 않습니다."
+
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:171
 msgid "Complete code"
 msgstr "전체 코드"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:165
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:173
 msgid "bot.py"
 msgstr "bot.py"
 
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:165
+#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:173
 #, python-brace-format
 msgid ""
 "import asyncio\n"
@@ -558,130 +583,4 @@ msgstr ""
 "client.add_interaction_command(roll)\n"
 "client.add_interaction_command(coffee)\n"
 "client.run(os.environ[\"DISCORD_TOKEN\"])"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:236
-msgid "Troubleshooting"
-msgstr "문제 해결"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:238
-msgid ""
-"If an error occurs during the synchronization, the bot starts, but "
-"``Failed to create command`` or ``Failed to edit command`` is printed in "
-"the terminal. The command is then not registered or not updated on "
-"Discord. Other commands are not affected."
-msgstr ""
-"동기화 중 오류가 발생하면 봇은 실행되지만 터미널에 ``Failed to create command`` 또는 ``Failed to "
-"edit command``\\ 가 출력됩니다. 이 경우 해당 명령어는 디스코드에 등록되지 않거나 이전 상태로 유지되며, 다른 "
-"명령어에는 영향을 주지 않습니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:245
-msgid "Symptom"
-msgstr "증상"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:246
-msgid "Solution"
-msgstr "해결 방법"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:247
-msgid ""
-"``Failed to create command \"roll\": option type invalid: option 'sides' "
-"... has no type.``"
-msgstr ""
-"``Failed to create command \"roll\": option type invalid: option 'sides' "
-"... has no type.``"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:248
-msgid "The parameter has no type hint. Specify a type, such as ``sides: int``."
-msgstr "매개변수에 타입 힌트가 없습니다. ``sides: int``\\ 와 같이 타입을 지정합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:249
-msgid ""
-"``Failed to create command \"roll\": ... options['Sides'].name must be in"
-" lowercase``"
-msgstr ""
-"``Failed to create command \"roll\": ... options['Sides'].name must be in"
-" lowercase``"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:250
-msgid ""
-"The name of the parameter contains an uppercase letter. Change it to "
-"lowercase in the function and in ``@interaction.option``."
-msgstr ""
-"매개변수 이름에 대문자가 포함되어 있습니다. 함수와 ``@interaction.option``\\ 의 이름을 모두 소문자로 "
-"변경합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:251
-msgid ""
-"``Failed to create command \"coffee\": ... options['size'].choices may "
-"have 25 entries, not 26.``"
-msgstr ""
-"``Failed to create command \"coffee\": ... options['size'].choices may "
-"have 25 entries, not 26.``"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:252
-msgid ""
-"Reduce the number of choices to 25 or fewer. For longer lists, use "
-"autocomplete (:doc:`guide_autocomplete`)."
-msgstr "선택지를 25개 이하로 줄입니다. 목록이 더 긴 경우 자동완성(:doc:`guide_autocomplete`)을 사용합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:253
-msgid ""
-"``Failed to create command \"coffee\": 'str' object has no attribute "
-"'to_dict'``"
-msgstr ""
-"``Failed to create command \"coffee\": 'str' object has no attribute "
-"'to_dict'``"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:254
-msgid ""
-"``choices`` contains strings, such as ``choices=[\"small\", \"large\"]``."
-" Use ``interaction.CommandOptionChoice`` for each choice."
-msgstr ""
-"``choices=[\"작은\", \"큰\"]``\\ 과 같이 문자열을 전달한 경우입니다. 각 선택지를 "
-"``interaction.CommandOptionChoice``\\ 로 생성합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:255
-msgid ""
-"``TypeError: min_value and max_value of option 'sides' ... can only be "
-"used with int and float``"
-msgstr ""
-"``TypeError: min_value and max_value of option 'sides' ... can only be "
-"used with int and float``"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:256
-msgid ""
-"``min_value`` and ``max_value`` are only available for options of the "
-"types ``int`` and ``float``."
-msgstr ""
-"``min_value``\\ 와 ``max_value``\\ 는 ``int``, ``float`` 타입의 옵션에만 사용할 수 "
-"있습니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:257
-msgid ""
-"``TypeError: There is no parameter for the options 'size' of function "
-"'coffee'``"
-msgstr ""
-"``TypeError: There is no parameter for the options 'size' of function "
-"'coffee'``"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:258
-msgid ""
-"The function has no parameter for the option. Add the parameter. The "
-"error also occurs if ``ctx`` is missing."
-msgstr "함수에 해당 옵션의 매개변수가 없습니다. 매개변수를 추가합니다. ``ctx``\\ 가 누락된 경우에도 발생합니다."
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:259
-msgid ""
-"Discord displays the option as ``side`` although the parameter is "
-"``sides``"
-msgstr "매개변수는 ``sides``\\ 이지만 디스코드에는 옵션이 ``side``\\ 로 표시됨"
-
-#: Z:/discord-extension-interaction-4/.claude/worktrees/docs-sphinx-907281/docs/source/tutorial_options.rst:260
-msgid ""
-"The ``name`` of ``@interaction.option`` does not match the parameter. If "
-"no parameter matches, the option is assigned to the first remaining "
-"parameter, so no error occurs."
-msgstr ""
-"``@interaction.option``\\ 의 ``name``\\ 이 매개변수 이름과 다릅니다. 일치하는 매개변수가 없으면 남은"
-" 매개변수 중 첫 번째에 적용되므로 오류가 발생하지 않습니다."
 
