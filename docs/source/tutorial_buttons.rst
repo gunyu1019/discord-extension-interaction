@@ -271,8 +271,3 @@ Troubleshooting
      - Move the remaining buttons to a second :class:`ActionRow` and add both to the ``components`` list.
    * - ``TypeError: 'ActionRow' object is not iterable``
      - ``components`` must be a list, even for a single row: ``components=[buttons]``.
-
-Next steps
-----------
-
-:doc:`tutorial_select_menus` describes menus in which users select from a list, such as the members of the server.

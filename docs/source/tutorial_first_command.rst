@@ -220,8 +220,3 @@ Troubleshooting
      - The name of the function contains an uppercase letter. Use lowercase letters only.
    * - ``No module named 'discord.ext'; 'discord' is not a package``
      - A file of the project is named ``discord.py`` and is imported instead of the package. Rename the file, for example to ``bot.py``.
-
-Next steps
-----------
-
-:doc:`tutorial_responses` describes responses that are displayed only to the user, and commands that take longer to respond.

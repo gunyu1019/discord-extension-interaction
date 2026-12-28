@@ -355,8 +355,3 @@ Troubleshooting
      - ``selected.values`` is a list. Compare its first element, ``selected.values[0]``.
    * - ``ComponentLimitError: ... Selection has 26 options; the limit is 25.``
      - Reduce the options to 25 or fewer, or split them into multiple menus.
-
-Next steps
-----------
-
-:doc:`tutorial_modals` describes modals, in which users enter text.

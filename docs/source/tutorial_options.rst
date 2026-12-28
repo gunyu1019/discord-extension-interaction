@@ -258,8 +258,3 @@ The command is then not registered or not updated on Discord. Other commands are
      - The function has no parameter for the option. Add the parameter. The error also occurs if ``ctx`` is missing.
    * - Discord displays the option as ``side`` although the parameter is ``sides``
      - The ``name`` of ``@interaction.option`` does not match the parameter. If no parameter matches, the option is assigned to the first remaining parameter, so no error occurs.
-
-Next steps
-----------
-
-:doc:`tutorial_buttons` describes messages with buttons.

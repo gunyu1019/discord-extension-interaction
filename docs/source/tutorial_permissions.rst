@@ -338,8 +338,3 @@ Troubleshooting
      - Check that the changes to the role were saved, and that the permission is not denied in the channel settings.
    * - The bot responds with "Deleted 0 messages."
      - The channel has no messages, or the bot does not have the permission Read Message History.
-
-Next steps
-----------
-
-:doc:`tutorial_errors` describes how to respond to the user when an unexpected error occurs.

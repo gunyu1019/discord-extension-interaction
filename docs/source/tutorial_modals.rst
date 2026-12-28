@@ -343,8 +343,3 @@ Troubleshooting
      - Reduce the number of inputs, or split them into multiple commands.
    * - ``DuplicateComponentError: ... is already used by ...``
      - Two inputs have the same ``custom_id``. Specify a different value for each input.
-
-Next steps
-----------
-
-:doc:`tutorial_permissions` describes how to restrict the users of a command.

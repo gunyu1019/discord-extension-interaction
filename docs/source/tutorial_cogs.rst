@@ -436,13 +436,3 @@ Troubleshooting
      - The command is also registered in ``bot.py``. Delete the function and its registration from ``bot.py``.
    * - ``TypeError: Basic.hello() takes 1 positional argument but 2 were given``
      - ``self`` is missing as the first parameter of the method.
-
-Next steps
-----------
-
-This is the last chapter of the tutorial. For details on each feature, see the guides.
-
-* :doc:`guide_commands` - Types of commands and subcommands
-* :doc:`guide_components_v2` - Layouts of messages
-* :doc:`guide_extensions` - Loading, unloading and reloading extensions
-* :doc:`faq` - Common errors and solutions

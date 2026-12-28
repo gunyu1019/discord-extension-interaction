@@ -416,8 +416,3 @@ Troubleshooting
      - ``hidden=True`` was used after ``ctx.defer()`` without ``hidden=True``. Specify ``hidden=not ctx.deferred`` in ``report_error``.
    * - ``AttributeError: 'function' object has no attribute 'type'``
      - The listener was passed to ``client.add_interaction_command()``. Remove this line, as ``@client.listener()`` already registers the listener.
-
-Next steps
-----------
-
-:doc:`tutorial_cogs` describes how to split the code, which now exceeds 200 lines, into multiple files.

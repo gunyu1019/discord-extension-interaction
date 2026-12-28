@@ -177,8 +177,3 @@ Troubleshooting
      - The variable was set in a different terminal window. Set it in the current window.
    * - The bot is not in the member list
      - The install link does not include the ``bot`` scope. Add the scope on the **Installation** page, save the changes and open the link again.
-
-Next steps
-----------
-
-Create the first command of the bot in :doc:`tutorial_first_command`.

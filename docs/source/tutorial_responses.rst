@@ -209,8 +209,3 @@ Troubleshooting
      - ``ctx.defer()`` was called after ``ctx.send()``. It can only be used as the first response.
    * - ``NameError: name 'asyncio' is not defined``
      - ``import asyncio`` is missing at the top of the file. The same applies to ``random``.
-
-Next steps
-----------
-
-:doc:`tutorial_options` describes commands that take values from the user, such as a number or a member of the server.
