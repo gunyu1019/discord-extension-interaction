@@ -748,8 +748,10 @@ msgid "The cogs of the extension are already removed when ``teardown`` is called
 msgstr "``teardown``\\ 이 호출되는 시점에 확장의 Cog는 이미 제거된 상태입니다."
 
 #: ../../source/guide_extensions.rst:270
-msgid "``teardown`` is not called when the bot is stopped."
-msgstr "봇을 종료할 때는 ``teardown``\\ 이 호출되지 않습니다."
+msgid ""
+"``teardown`` is not called when the bot is stopped, or if ``setup`` raised"
+" an exception."
+msgstr "봇을 종료할 때와 ``setup``\\ 에서 예외가 발생한 경우에는 ``teardown``\\ 이 호출되지 않습니다."
 
 #: ../../source/guide_extensions.rst:273
 msgid "Exceptions"
