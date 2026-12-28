@@ -52,7 +52,7 @@ Listeners also support the :ref:`events of discord.py <discord-api-events>`. For
            await channel.send(f"Welcome, {member.mention}!")
 
 ``members``, ``presences`` and ``message_content`` are not included in the default intents.
-They must also be enabled under **Privileged Gateway Intents** on the **Bot** page of the Developer Portal. Otherwise the bot does not start.
+They must also be enabled under **Privileged Gateway Intents** on the **Bot** page of the Developer Portal.
 Commands, components and modals do not require intents.
 
 .. warning::
@@ -300,7 +300,5 @@ For components and modals, use :meth:`Client.wait_for_component` and :meth:`Clie
 See also
 --------
 
-* :doc:`api_events` - Arguments of all events
 * :doc:`tutorial_errors` - Basic example of error handling
-* :doc:`guide_permissions` - Conditions for all commands
 * :doc:`guide_extensions` - Listeners in extensions
