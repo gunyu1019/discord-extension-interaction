@@ -216,7 +216,6 @@ A *cog* is a class that groups commands. The commands can share data through ``s
 
 :meth:`Client.add_interaction_cog` registers all commands, subcommands, :doc:`component handlers <guide_components>`, :doc:`modal handlers <guide_modals>` and :doc:`listeners <guide_events>` of the class.
 
-* Pass an instance, such as ``Counter(client)``. Passing the class raises a ``TypeError``.
 * ``client.cog["Counter"]`` returns the registered instance. The key is the name of the class, or the ``name`` passed to ``add_interaction_cog()``.
 * The class attribute ``scope`` restricts the commands to specific servers. See :doc:`guide_guild_commands`.
 
@@ -262,5 +261,4 @@ See also
 --------
 
 * :doc:`api_commands` - Arguments of the decorators
-* :doc:`guide_options` - Types, ranges and choices of options
 * :doc:`guide_responses` - Responding to commands
