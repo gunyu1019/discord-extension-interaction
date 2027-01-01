@@ -46,7 +46,7 @@ intersphinx_mapping = {
     "dpy": ("https://discordpy.readthedocs.io/en/stable/", None),
 }
 
-photo_spaces = True  # False hides the spaces of photos that are missing in images/.
+photo_spaces = False  # True shows a space for each photo that is missing in images/.
 
 pygments_style = "code_colors.CodeColors"
 

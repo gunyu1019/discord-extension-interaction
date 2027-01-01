@@ -5,7 +5,7 @@
        What the photo shows
 
 It takes images/buttons-light.ko.png in the Korean pages if there is one, and
-images/buttons-light.png otherwise. Set ``photo_spaces = False`` in conf.py to hide the
+images/buttons-light.png otherwise. Set ``photo_spaces = True`` in conf.py to show the
 spaces of missing photos.
 """
 
