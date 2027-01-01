@@ -82,16 +82,18 @@ code, pre, .sig {
 }
 
 /* Photos, and the spaces for those that are still missing. */
+.photo {
+    text-align: center;
+}
+
 .photo img {
-    max-height: 32rem;
-    margin: 0 auto;
+    max-height: 40rem;
     border: 1px solid hsl(var(--border));
     border-radius: .5rem;
 }
 
 .photo figcaption {
     margin-top: .5rem;
-    text-align: center;
 }
 
 .photo-space {
