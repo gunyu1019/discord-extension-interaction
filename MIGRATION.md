@@ -15,12 +15,12 @@ Describes the changes that require modifications of existing code. For new featu
 ## Renamed
 The old names are available throughout 1.x and emit a `DeprecationWarning`.
 
-| 0.6.2 | 1.0 |
-|---|---|
+| 0.6.2                    | 1.0                              |
+|--------------------------|----------------------------------|
 | `client.add_interaction` | `client.add_interaction_command` |
-| `client.listen` | `client.listener` |
-| `@interaction.context` | `@interaction.message` |
-| `ModalContext` | `ModalSubmitContext` |
+| `client.listen`          | `client.listener`                |
+| `@interaction.context`   | `@interaction.message`           |
+| `ModalContext`           | `ModalSubmitContext`             |
 
 If a subclass overrides a method with an old name, rename the method. The override is not called under the new name.
 
@@ -42,15 +42,15 @@ The package no longer uses `discord.ext.commands`.
 The module `checks`, the argument `checks` and the event `on_command_permission_error` are removed.
 Check decorators of discord.py raise a `TypeError`. Pass the arguments that followed `checks` by keyword, as their positions have changed.
 
-| 0.6.2 | 1.0 |
-|---|---|
-| `has_permissions`, `has_guild_permissions` | `@interaction.permission.has_permission()` |
-| `guild_only`, `dm_only` | `@interaction.permission.guild_only()`, `@interaction.permission.context(guild=False)` |
-| `is_nsfw` | `@interaction.permission.nsfw()` |
-| `bot_has_permissions`, `bot_has_guild_permissions` | `ctx.app_permissions` in the function |
-| `has_role`, `has_any_role`, `bot_has_role`, `bot_has_any_role` | `ctx.author.roles` or `ctx.guild.me.roles` in the function |
-| `is_owner` | `await client.is_owner(ctx.author)` in the function |
-| `check`, `check_any` | A condition in the function, or `Client.can_run` |
+| 0.6.2                                                          | 1.0                                                                                    |
+|----------------------------------------------------------------|----------------------------------------------------------------------------------------|
+| `has_permissions`, `has_guild_permissions`                     | `@interaction.permission.has_permission()`                                             |
+| `guild_only`, `dm_only`                                        | `@interaction.permission.guild_only()`, `@interaction.permission.context(guild=False)` |
+| `is_nsfw`                                                      | `@interaction.permission.nsfw()`                                                       |
+| `bot_has_permissions`, `bot_has_guild_permissions`             | `ctx.app_permissions` in the function                                                  |
+| `has_role`, `has_any_role`, `bot_has_role`, `bot_has_any_role` | `ctx.author.roles` or `ctx.guild.me.roles` in the function                             |
+| `is_owner`                                                     | `await client.is_owner(ctx.author)` in the function                                    |
+| `check`, `check_any`                                           | A condition in the function, or `Client.can_run`                                       |
 
 The decorators of `interaction.permission` are checked by Discord. Conditions in the function are checked by the bot.
 
@@ -76,9 +76,9 @@ class Bot(interaction.Client):
 
 ### Events
 
-| 0.6.2 | 1.0 |
-|---|---|
-| `on_command` | `on_interaction_command` |
+| 0.6.2                                         | 1.0                            |
+|-----------------------------------------------|--------------------------------|
+| `on_command`                                  | `on_interaction_command`       |
 | `on_payload_receive`, `on_interaction_create` | `on_interaction` of discord.py |
 
 * Register `on_interaction_command` with `@client.listener()`. With `@client.event` or as a method of a subclass, it replaces the execution of commands.
