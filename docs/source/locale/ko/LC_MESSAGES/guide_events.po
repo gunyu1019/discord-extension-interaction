@@ -156,7 +156,7 @@ msgid ""
 "components and modals do not require intents."
 msgstr ""
 "``members``, ``presences``, ``message_content``\\ 는 기본 인텐트에 포함되지 않습니다. "
-"사용하려면 Developer Portal의 **Bot** 페이지에 있는 **Privileged Gateway Intents**\\ "
+"사용하려면 Developer Portal의 **봇** 페이지에 있는 **Privileged Gateway Intents**\\ "
 "에서도 활성화해야 합니다. 명령어, 컴포넌트, 모달에는 인텐트가 필요하지 않습니다."
 
 #: ../../source/guide_events.rst:60

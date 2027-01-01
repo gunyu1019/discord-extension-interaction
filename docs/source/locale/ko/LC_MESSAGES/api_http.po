@@ -71,8 +71,8 @@ msgid ""
 "URL\" in the Discord Developer Portal. All interactions are then sent to "
 "this URL instead of the gateway."
 msgstr ""
-"외부에서 접근할 수 있는 HTTPS URL을 Developer Portal의 \"Interactions Endpoint URL\"에"
-" 설정합니다. 설정하면 모든 상호작용이 게이트웨이 대신 해당 URL로 전송됩니다."
+"외부에서 접근할 수 있는 HTTPS URL을 Developer Portal의 \"인터랙션 엔드포인트 URL\"에 설정합니다. "
+"설정하면 모든 상호작용이 게이트웨이 대신 해당 URL로 전송됩니다."
 
 #: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:7 of
 msgid ""
@@ -218,9 +218,7 @@ msgstr "명령어가 등록된 클라이언트입니다."
 msgid ""
 "The \"Public Key\" of the application in the Discord Developer Portal, as"
 " a hexadecimal string or 32 bytes."
-msgstr ""
-"Developer Portal에 있는 애플리케이션의 \"Public Key\"입니다. 16진수 문자열 또는 32바이트 값으로 "
-"전달합니다."
+msgstr "Developer Portal에 있는 애플리케이션의 \"퍼블릭 키\"입니다. 16진수 문자열 또는 32바이트 값으로 전달합니다."
 
 #: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:57 of
 #, python-brace-format
@@ -322,7 +320,7 @@ msgstr "예외"
 
 #: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter:86 of
 msgid "The public key or a limit is invalid."
-msgstr "공개 키 또는 제한값이 올바르지 않은 경우"
+msgstr "퍼블릭 키 또는 제한값이 올바르지 않은 경우"
 
 #: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter.register:1
 #: of
@@ -339,7 +337,7 @@ msgstr "경로를 추가할 웹 애플리케이션입니다."
 msgid ""
 "The path of the \"Interactions Endpoint URL\", such as "
 "``\"/interactions\"``."
-msgstr "\"Interactions Endpoint URL\"의 경로입니다(예: ``\"/interactions\"``)."
+msgstr "\"인터랙션 엔드포인트 URL\"의 경로입니다(예: ``\"/interactions\"``)."
 
 #: discord.ext.interaction.aiohttp_interactions.AiohttpInteractionAdapter.handle:1
 #: of

@@ -170,11 +170,11 @@ msgstr ""
 
 #: ../../source/tutorial_setup.rst:75
 msgid "Click **New Application**."
-msgstr "**New Application**\\ 을 클릭합니다."
+msgstr "**신규 애플리케이션**\\ 을 클릭합니다."
 
 #: ../../source/tutorial_setup.rst:76
 msgid "Enter a name and click **Create**."
-msgstr "이름을 입력하고 **Create**\\ 를 클릭합니다."
+msgstr "이름을 입력하고 **만들기**\\ 를 클릭합니다."
 
 #: ../../source/tutorial_setup.rst:78
 msgid "The bot is created together with the application."
@@ -205,31 +205,31 @@ msgstr "봇의 권한을 설정하고 설치 링크를 통해 서버에 초대�
 
 #: ../../source/tutorial_setup.rst:94
 msgid "Open the **Installation** page in the menu on the left."
-msgstr "왼쪽 메뉴에서 **Installation** 페이지를 엽니다."
+msgstr "왼쪽 메뉴에서 **설치** 페이지를 엽니다."
 
 #: ../../source/tutorial_setup.rst:95
 msgid ""
 "Check that **Guild Install** is selected under **Installation Contexts**."
 " *Guild* is the term for a server in the Discord API."
 msgstr ""
-"**Installation Contexts**\\ 에서 **Guild Install**\\ 이 선택되어 있는지 확인합니다. "
-"*Guild*\\ 는 디스코드 API에서 서버를 의미합니다."
+"**설치 환경**\\ 에서 **길드 설치**\\ 가 선택되어 있는지 확인합니다. *길드(Guild)*\\ 는 디스코드 API에서 "
+"서버를 의미합니다."
 
 #: ../../source/tutorial_setup.rst:96
 msgid "Select **Discord Provided Link** under **Install Link**."
-msgstr "**Install Link**\\ 에서 **Discord Provided Link**\\ 를 선택합니다."
+msgstr "**설치 링크**\\ 에서 **Discord 제공 링크**\\ 를 선택합니다."
 
 #: ../../source/tutorial_setup.rst:97
 msgid ""
 "Add the scopes ``applications.commands`` and ``bot`` to **Guild Install**"
 " under **Default Install Settings**."
 msgstr ""
-"**Default Install Settings**\\ 의 **Guild Install**\\ 에 "
-"``applications.commands``\\ 와 ``bot`` 스코프를 추가합니다."
+"**기본 설치 설정**\\ 의 **길드 설치**\\ 에 ``applications.commands``\\ 와 ``bot`` 스코프를"
+" 추가합니다."
 
 #: ../../source/tutorial_setup.rst:98
 msgid "Select **Send Messages** in the **Permissions** menu."
-msgstr "**Permissions** 메뉴에서 **Send Messages**\\ 를 선택합니다."
+msgstr "**권한** 메뉴에서 **메시지 보내기**\\ 를 선택합니다."
 
 #: ../../source/tutorial_setup.rst:99
 msgid "Save the changes and copy the install link."
@@ -243,7 +243,7 @@ msgstr "브라우저에서 링크를 열고, 서버에 추가하는 항목을 �
 
 #: ../../source/tutorial_setup.rst:104
 msgid "The completed settings on the **Installation** page"
-msgstr "**Installation** 페이지의 설정 예시"
+msgstr "**설치** 페이지의 설정 예시"
 
 #: ../../source/tutorial_setup.rst:108
 msgid "The screen opened by the install link"
@@ -295,19 +295,19 @@ msgstr ""
 
 #: ../../source/tutorial_setup.rst:129
 msgid "Open the **Bot** page in the Developer Portal."
-msgstr "Developer Portal에서 **Bot** 페이지를 엽니다."
+msgstr "Developer Portal에서 **봇** 페이지를 엽니다."
 
 #: ../../source/tutorial_setup.rst:130
 msgid ""
 "Click **Reset Token** under **Token** and copy the issued token. The "
 "token is displayed only once. If it is lost, it must be reset again."
 msgstr ""
-"**Token** 항목의 **Reset Token**\\ 을 클릭하고 발급된 토큰을 복사합니다. 토큰은 발급 시 한 번만 표시되며,"
-" 분실한 경우 재발급해야 합니다."
+"**토큰** 항목의 **토큰 초기화**\\ 를 클릭하고 발급된 토큰을 복사합니다. 토큰은 발급 시 한 번만 표시되며, 분실한 경우 "
+"재발급해야 합니다."
 
 #: ../../source/tutorial_setup.rst:134
 msgid "**Reset Token** on the **Bot** page"
-msgstr "**Bot** 페이지의 **Reset Token**"
+msgstr "**봇** 페이지의 **토큰 초기화**"
 
 #: ../../source/tutorial_setup.rst:136
 msgid ""
@@ -349,6 +349,6 @@ msgid ""
 "the token is exposed, click **Reset Token** immediately. The previous "
 "token is invalidated."
 msgstr ""
-"채팅, 스크린샷, GitHub 등에 토큰을 공개하지 않습니다. 토큰이 유출된 경우 즉시 **Reset Token**\\ 을 클릭하여"
-" 재발급합니다. 재발급하면 이전 토큰은 사용할 수 없습니다."
+"채팅, 스크린샷, GitHub 등에 토큰을 공개하지 않습니다. 토큰이 유출된 경우 즉시 **토큰 초기화**\\ 를 클릭하여 "
+"재발급합니다. 재발급하면 이전 토큰은 사용할 수 없습니다."
 

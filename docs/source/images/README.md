@@ -21,10 +21,10 @@
 
 | 파일 이름 | 보여 줄 것 | 찍는 방법 |
 |---|---|---|
-| `setup-new-application` | 새 애플리케이션 생성 화면 | Developer Portal에서 **New Application**을 누른 직후 |
-| `setup-installation` | **Installation** 페이지의 설정 예시 | 설치 링크와 **Guild Install**의 스코프, 권한이 함께 보이게 |
+| `setup-new-application` | 새 애플리케이션 생성 화면 | Developer Portal에서 **신규 애플리케이션**을 누른 직후 |
+| `setup-installation` | **설치** 페이지의 설정 예시 | 설치 링크와 **길드 설치**의 스코프, 권한이 함께 보이게 |
 | `setup-add-to-server` | 설치 링크로 연결되는 화면 | 봇을 초대할 서버를 고르는 단계 |
-| `setup-reset-token` | **Bot** 페이지의 **Reset Token** | **버튼을 누르기 전에** 찍습니다. 토큰이 보이면 안 됩니다 |
+| `setup-reset-token` | **봇** 페이지의 **토큰 초기화** | **버튼을 누르기 전에** 찍습니다. 토큰이 보이면 안 됩니다 |
 
 ### 명령어 생성하기 (`tutorial_first_command`)
 
@@ -104,7 +104,7 @@
 | 파일 이름 | 보여 줄 것 | 찍는 방법 |
 |---|---|---|
 | `permissions-integrations` | **연동**의 명령어 권한 설정 화면 | 서버 설정 > 연동 > 봇의 **관리** > 명령어 선택 |
-| `permissions-user-install` | **Installation** 페이지의 **User Install** | Developer Portal에서 **User Install**을 켠 상태 |
+| `permissions-user-install` | **설치** 페이지의 **사용자 설치** | Developer Portal에서 **사용자 설치**를 켠 상태 |
 
 ### 서버 명령어 (`guide_guild_commands`)
 
@@ -151,7 +151,7 @@
 
 | 파일 이름 | 보여 줄 것 | 찍는 방법 |
 |---|---|---|
-| `http-endpoint-url` | **General Information** 페이지의 **Interactions Endpoint URL** | 주소를 입력하고 저장한 상태. 실제 주소는 가립니다 |
+| `http-endpoint-url` | **일반 정보** 페이지의 **인터랙션 엔드포인트 URL** | 주소를 입력하고 저장한 상태. 실제 주소는 가립니다 |
 
 ## 버튼 스타일 사진용 코드
 

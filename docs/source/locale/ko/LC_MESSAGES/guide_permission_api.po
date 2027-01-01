@@ -362,9 +362,7 @@ msgstr "애플리케이션"
 msgid ""
 "``client.application_id`` after the login, or the **General Information**"
 " page of the Developer Portal"
-msgstr ""
-"로그인한 후의 ``client.application_id`` 또는 Developer Portal의 **General "
-"Information** 페이지"
+msgstr "로그인한 후의 ``client.application_id`` 또는 Developer Portal의 **일반 정보** 페이지"
 
 #: ../../source/guide_permission_api.rst:145
 msgid "Command"

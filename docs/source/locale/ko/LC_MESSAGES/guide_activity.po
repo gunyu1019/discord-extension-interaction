@@ -61,8 +61,7 @@ msgid ""
 " open **Settings** under **Activities** and enable **Enable Activities**."
 msgstr ""
 "`Developer Portal <https://discord.com/developers/applications>`__\\ 에서 "
-"애플리케이션을 선택하고, **Activities**\\ 의 **Settings**\\ 에서 **Enable "
-"Activities**\\ 를 활성화합니다."
+"애플리케이션을 선택하고, **활동**\\ 의 **설정**\\ 에서 **활동 활성화**\\ 를 켭니다."
 
 #: ../../source/guide_activity.rst:20
 msgid ""

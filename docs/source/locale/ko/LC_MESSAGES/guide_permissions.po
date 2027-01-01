@@ -364,13 +364,13 @@ msgid ""
 ":func:`@interaction.permission.install <permission.install>`."
 msgstr ""
 "애플리케이션은 기본적으로 서버 설치만 지원합니다. `Developer Portal "
-"<https://discord.com/developers/applications>`__\\ 의 **Installation** "
-"페이지에서 **User Install**\\ 을 활성화한 뒤, :func:`@interaction.permission.install"
-" <permission.install>`\\ 로 명령어별 설치 방식을 지정합니다."
+"<https://discord.com/developers/applications>`__\\ 의 **설치** 페이지에서 **사용자 "
+"설치**\\ 를 활성화한 뒤, :func:`@interaction.permission.install "
+"<permission.install>`\\ 로 명령어별 설치 방식을 지정합니다."
 
 #: ../../source/guide_permissions.rst:131
 msgid "**User Install** on the **Installation** page"
-msgstr "**Installation** 페이지의 **User Install**"
+msgstr "**설치** 페이지의 **사용자 설치**"
 
 #: ../../source/guide_permissions.rst:133
 #, python-brace-format
@@ -449,8 +449,8 @@ msgid ""
 "previous setting when the page is changed, so specify ``install()`` for "
 "them."
 msgstr ""
-"``install()``\\ 을 생략하면 새 명령어에는 **Installation** 페이지의 설정이 적용됩니다. 이미 등록된 "
-"명령어는 페이지의 설정을 변경해도 이전 설정이 유지되므로 ``install()``\\ 을 지정해야 합니다."
+"``install()``\\ 을 생략하면 새 명령어에는 **설치** 페이지의 설정이 적용됩니다. 이미 등록된 명령어는 페이지의 "
+"설정을 변경해도 이전 설정이 유지되므로 ``install()``\\ 을 지정해야 합니다."
 
 #: ../../source/guide_permissions.rst:157
 msgid ""

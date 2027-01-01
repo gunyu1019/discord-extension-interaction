@@ -563,8 +563,8 @@ msgid ""
 "``embeds``, ``attachments`` and ``poll`` are empty."
 msgstr ""
 "이 기능에는 *메시지 내용 인텐트(message content intent)*\\ 가 필요합니다. Developer Portal의 "
-"**Bot** 페이지에 있는 **Privileged Gateway Intents**\\ 와 코드에서 모두 활성화해야 합니다. "
-"코드에서 활성화하지 않으면 ``content``, ``components``, ``embeds``, ``attachments``, "
+"**봇** 페이지에 있는 **Privileged Gateway Intents**\\ 와 코드에서 모두 활성화해야 합니다. 코드에서 "
+"활성화하지 않으면 ``content``, ``components``, ``embeds``, ``attachments``, "
 "``poll``\\ 이 비어 있습니다."
 
 #: ../../source/guide_messages.rst:218
